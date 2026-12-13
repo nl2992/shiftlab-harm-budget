@@ -32,6 +32,14 @@ def wilson_lo(k, n, z=1.96):
     return (p + z * z / (2 * n) - z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / den
 
 
+def wilson_hi(k, n, z=1.96):
+    """Upper 95% Wilson bound: the diagnostic for 'violation rate at most delta' (post hoc, review of 2026-12-13).
+    The registered P3 criterion used the lower bound; both are reported."""
+    p = k / n
+    den = 1 + z * z / n
+    return (p + z * z / (2 * n) + z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / den
+
+
 def pair_table(cond, h):
     stats = {s["name"]: s for s in json.loads((DATA / "stats.json").read_text()) if s["status"] == "built"}
     rows = []
@@ -70,6 +78,8 @@ def pair_table(cond, h):
 
 
 def boot(rows, stat, B=5000):
+    """Group bootstrap. Resamples where the statistic is undefined are dropped, so the interval is conditional on
+    the resample containing qualifying groups; n_valid reports how many were kept (review of 2026-12-13)."""
     groups = sorted({r["group"] for r in rows})
     by = {g: [r for r in rows if r["group"] == g] for g in groups}
     vals = []
@@ -78,7 +88,12 @@ def boot(rows, stat, B=5000):
         v = stat(sample)
         if v is not None and not np.isnan(v):
             vals.append(v)
-    return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))] if vals else None
+    ci = [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))] if vals else None
+    return {"ci": ci, "n_valid": len(vals), "B": B}
+
+
+def n_groups(rows, pred):
+    return len({r["group"] for r in rows if pred(r)})
 
 
 def p1(rows):
@@ -108,7 +123,9 @@ def main():
             for a in ("selector", "full_wald", "paced_wald", "detpaced_wald", "stoploss", "stoploss_cal", "cusumrb_cal", "wald_cut"):
                 cell[a] = {"mean_normJ": float(np.mean([r[f"{a}_normJ"] for r in rows if r[f"{a}_normJ"] is not None])), "beats_never": int(sum(r[f"{a}_beats_never"] for r in rows)),
                            "runs_over_R": int(sum(r[f"{a}_n_over"] for r in rows)), "pairs_with_over": int(sum(r[f"{a}_n_over"] > 0 for r in rows)),
-                           "max_wilson_lo": float(max(wilson_lo(r[f"{a}_n_over"], r["n_runs"]) for r in rows))}  # fmt: skip
+                           "max_wilson_lo": float(max(wilson_lo(r[f"{a}_n_over"], r["n_runs"]) for r in rows)),
+                           "max_wilson_hi": float(max(wilson_hi(r[f"{a}_n_over"], r["n_runs"]) for r in rows)),
+                           "min_runs_per_pair": int(min(r["n_runs"] for r in rows))}  # fmt: skip
             gap = [r["selector_normJ"] - min(r["full_wald_normJ"], r["paced_wald_normJ"]) for r in rows if r["selector_normJ"] is not None]
             cell["n_pairs_ratio_undefined"] = sum(r["selector_normJ"] is None for r in rows)
             cell["selector_minus_best_fixed_pp"] = {"mean": 100 * float(np.mean(gap)), "max": 100 * float(np.max(gap))}
@@ -119,20 +136,31 @@ def main():
     fams = sorted({r["family"] for r in rows})
     S["primary"] = {
         "cell": "clean, h = 50, B = 200",
-        "P1": {"stat": prim["P1"], "n": prim["n_gainful"], "ci": boot(rows, p1), "threshold": 0.70, "strong": 0.85,
+        "P1": {"stat": prim["P1"], "n": prim["n_gainful"], "k": int(sum(r["selector_beats_never"] for r in rows if r["gainful"])),
+               "n_groups": n_groups(rows, lambda r: r["gainful"]), "ci": None,
+               "ci_note": "descriptive only: too few independent source groups with gainful pairs for a group-bootstrap interval; the bootstrap drops resamples without them",
+               "boot_conditional": boot(rows, p1), "threshold": 0.70, "strong": 0.85,
                "supported": prim["P1"] is not None and prim["P1"] >= 0.70, "strong_supported": prim["P1"] is not None and prim["P1"] >= 0.85,
                "lofo": {f: p1([r for r in rows if r["family"] != f]) for f in fams}},
-        "P2": {"stat": prim["P2"], "n": prim["n_gainful_low_x"], "ci": boot(rows, p2), "threshold": 0.60, "strong": 0.80,
+        "P2": {"stat": prim["P2"], "n": prim["n_gainful_low_x"], "n_groups": n_groups(rows, lambda r: r["gainful"] and r["x"] < 0.5), "ci": None,
+               "ci_note": "descriptive only: the qualifying pairs come from one source group",
+               "values": sorted(r["selector_ret"] for r in rows if r["gainful"] and r["x"] < 0.5),
+               "boot_conditional": boot(rows, p2), "threshold": 0.60, "strong": 0.80,
                "supported": prim["P2"] is not None and prim["P2"] >= 0.60, "strong_supported": prim["P2"] is not None and prim["P2"] >= 0.80,
                "lofo": {f: p2([r for r in rows if r["family"] != f]) for f in fams}},
         "P3": {"full_runs_over_R_all_cells": int(sum(c["full_wald"]["runs_over_R"] for c in S["cells"].values())),
                "paced_max_wilson_lo_all_cells": float(max(c["paced_wald"]["max_wilson_lo"] for c in S["cells"].values())),
-               "selector_max_wilson_lo_all_cells": float(max(c["selector"]["max_wilson_lo"] for c in S["cells"].values()))},
-        "P4": {"stat": prim["P4"], "n": prim["n_gainful"], "ci": boot(rows, p4),
+               "selector_max_wilson_lo_all_cells": float(max(c["selector"]["max_wilson_lo"] for c in S["cells"].values())),
+               "paced_max_wilson_hi_all_cells": float(max(c["paced_wald"]["max_wilson_hi"] for c in S["cells"].values())),
+               "selector_max_wilson_hi_all_cells": float(max(c["selector"]["max_wilson_hi"] for c in S["cells"].values())),
+               "min_runs_per_pair": int(min(c["selector"]["min_runs_per_pair"] for c in S["cells"].values()))},
+        "P4": {"stat": prim["P4"], "n": prim["n_gainful"], "boot": boot(rows, p4),
                "lofo": {f: p4([r for r in rows if r["family"] != f]) for f in fams}},
     }  # fmt: skip
     P3 = S["primary"]["P3"]
-    P3["supported"] = P3["full_runs_over_R_all_cells"] == 0 and P3["paced_max_wilson_lo_all_cells"] <= 0.05 and P3["selector_max_wilson_lo_all_cells"] <= 0.05
+    P3["supported"] = P3["full_runs_over_R_all_cells"] == 0 and P3["paced_max_wilson_lo_all_cells"] <= 0.05 and P3["selector_max_wilson_lo_all_cells"] <= 0.05  # registered criterion
+    P3["upper_bound_check"] = P3["full_runs_over_R_all_cells"] == 0 and P3["paced_max_wilson_hi_all_cells"] <= 0.05 and P3["selector_max_wilson_hi_all_cells"] <= 0.05  # post hoc, stricter
+    S["primary"]["P4"]["ci"] = S["primary"]["P4"]["boot"]["ci"]
     ci4 = S["primary"]["P4"]["ci"]
     S["primary"]["P4"]["supported"] = ci4 is not None and ci4[1] < 0
     (D / "_summary.json").write_text(json.dumps(S, indent=1))
