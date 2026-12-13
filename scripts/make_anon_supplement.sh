@@ -85,6 +85,11 @@ Second wave (place under `data/raw/confirmation_w2/<source>/`; files and queries
 - Hotel booking demand (Antonio, Almeida and Nunes, Data in Brief 2019, CC BY 4.0), `hotels.csv` from the TidyTuesday 2020-02-11 mirror.
 - City of Chicago open data, Crimes 2001 to present (ijzp-q8t2), year 2023.
 - NYC Open Data, 311 Service Requests (erm2-nwe9), March 2024.
+Third wave (place under `data/raw/wave3/<source>/`; files in `configs/tmlr_extension/confirmation_wave3_A3.json`):
+- UCI Gas sensor array drift dataset at different concentrations (UCI id 270), batch1.dat-batch10.dat.
+- UNSW-NB15 original files UNSW-NB15_1.csv-UNSW-NB15_4.csv and NUSW-NB15_features.csv (UNSW Canberra).
+- CIC-IDS2017 GeneratedLabelledFlows (UNB CIC; registration form): optional, picked up from `data/raw/wave3/cic_ids2017/` if present.
+Natural-delay study: `scripts/paper3/riskbudget/build_natural_delay.py` derives release times from the wave-2 hotel and NYC 311 files (`configs/tmlr_extension/natural_delay_ND1.json`).
 Provenance of the development streams: `data/atlas_v2_losses/README.md` and the protocols in `papers/.../2026_programme/`.
 EOF
 

@@ -368,6 +368,20 @@ M["WidthRatioOneHi"] = f"{max(w['ratio'] for w in WL if w['delta'] == 0.01):.1f}
 TABLES["tab_width"] = ("\\begin{tabular}{rrrrrrr}\n\\toprule\n$\\pi$ & $\\delta$ & $n$ & $D_n$ (shield) & $L^*$ (any valid bound) & ratio & $2m_\\delta$ \\\\\n\\midrule\n"
     + "\n".join(f"{w['pi']:.2f} & {w['delta']:.2f} & {w['n']} & {w['D_shield']:.1f} & {w['L_star']:.1f} & {w['ratio']:.2f} & {w['two_point_2m']} \\\\" for w in WL)
     + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
+# ---------------------------------------------------------------- risk-tolerance frontier (risk_sens_RS1.json)
+RS1 = json.loads((RESD / "risk_sens_summary.json").read_text())
+_pa = ("paced_d0.01", "paced_d0.05", "paced_d0.1")
+M["RiskPacedViol"] = str(sum(round(RS1[c][a]["viol"] * 2000) for c in RS1 for a in _pa + ("full_wald",)))
+M["RiskPacedWilsonHi"] = f"{100 * max(RS1[c][a]['wilson'][1] for c in RS1 for a in _pa):.2f}"
+M["RiskMonotone"] = str(sum(RS1[c]["paced_d0.01"]["J_over_Jnever"] >= RS1[c]["paced_d0.05"]["J_over_Jnever"] >= RS1[c]["paced_d0.1"]["J_over_Jnever"] for c in RS1))
+M["RiskCells"] = str(len(RS1))
+M["RiskSbFourteenLo"], M["RiskSbFourteenHi"] = f3(RS1["stable_benefit_h14"]["paced_d0.1"]["J_over_Jnever"]), f3(RS1["stable_benefit_h14"]["paced_d0.01"]["J_over_Jnever"])
+M["RiskSbFiftyPaced"] = f3(RS1["stable_benefit_h50"]["paced_d0.05"]["J_over_Jnever"])
+M["RiskSbFiftyDet"] = f3(RS1["stable_benefit_h50"]["detpaced_wald"]["J_over_Jnever"])
+M["RiskSbFiftyWald"] = f3(RS1["stable_benefit_h50"]["wald_cut"]["J_over_Jnever"])
+M["RiskDetGapMax"] = f"{100 * max(RS1[c]['detpaced_wald']['J_over_Jnever'] - min(RS1[c][a]['J_over_Jnever'] for a in _pa + ('full_wald',)) for c in RS1):.0f}"
+M["RiskStopMin"] = f3(min(RS1[c]["stoploss_cal"]["J_over_Jnever"] for c in RS1))
+M["RiskCusumViolMax"] = f"{100 * max(RS1[c]['cusumrb_cal']['viol'] for c in RS1):.0f}"
 M["ConfDropP"], M["ConfExtraDelay"] = "0.6", "400"
 SB = json.loads((RESD / "sens_prepB_summary.json").read_text())["cells"]
 M["SensPrepShieldOver"] = str(sum(c["shield_over_sensitivity"] for c in SB.values()))
