@@ -16,9 +16,9 @@ Driven by a 10-minute loop; each tick does the next unchecked item, logs it belo
 - [x] 0a Wave-3 protocol `configs/tmlr_extension/confirmation_wave3_A3.json` (sources, order, labels, features, exclusions, model pairs A/B, split, delays, seeds 5310…, frozen arms, metrics list from plan 1.5, reporting); hash in log; commit before download.
 - [ ] 0b DISCERN (arXiv 2609.17560, Balachandran, v2 2026-12-09) read; related-work paragraph and contrast table (certified no-regression verdict vs realised cumulative harm with fees and pending feedback); soften any "repeated promotions are new" phrasing.
 ### Stage 1-3: wave 3 (independent sources)
-- [ ] 1a Download gas sensor (UCI 270). Build pairs (native 6-class labels, 10 batches in order).
-- [ ] 1b CIC-IDS2017 GeneratedLabelledFlows: try official route; if form-gated -> USER (ask the user to download it and put it in data/raw/wave3/cic_ids2017/).
-- [ ] 1c UNSW-NB15 four CSVs (UNSW-NB15_1..4.csv): try the official SharePoint folder in the built-in browser (anonymous link); else USER. If unusable, TON_IoT contingency.
+- [x] 1a Download gas sensor (UCI 270). Build pairs (native 6-class labels, 10 batches in order).
+- [ ] USER 1b CIC-IDS2017 GeneratedLabelledFlows: try official route; if form-gated -> USER (ask the user to download it and put it in data/raw/wave3/cic_ids2017/).
+- [x] 1c UNSW-NB15 four CSVs (UNSW-NB15_1..4.csv): try the official SharePoint folder in the built-in browser (anonymous link); else USER. If unusable, TON_IoT contingency.
 - [ ] 2a Build stats.json + losses for every obtained source, committed before any arm runs.
 - [ ] 3a Run the frozen arms (seed block ext_wave3); analyse wave 3 alone + pooled; extended metrics (max harm, violation Wilson, J/J_never, vs best budget-aware comparator, promotions, rollbacks, labels bought, share of harmful episodes, retention). Cluster by source group.
 ### Stage 4: natural label delays
@@ -38,3 +38,7 @@ Driven by a 10-minute loop; each tick does the next unchecked item, logs it belo
 
 ## Log
 - 2026-12-13 0a: A3 written before any wave-3 download, sha256 3563ec30c89e194f37a3d8beebe626602f182ce0c069bc3d32fcfb24c6e10282.
+- 2026-12-13 1a: UCI 270 gas sensor zip (10,118,308 bytes, sha256 98fe3a30…), 13,910 rows, 6 classes.
+- 2026-12-13 1b: CIC-IDS2017 official route is a download form asking for name, email, organisation, job title and country -> USER (put the GeneratedLabelledFlows CSVs in data/raw/wave3/cic_ids2017/; the loader picks them up).
+- 2026-12-13 1c: UNSW-NB15 official SharePoint folder is anonymously readable; UNSW-NB15_1..4.csv (168,979,718 / 165,221,021 / 154,588,103 / 97,588,754 bytes) and NUSW-NB15_features.csv downloaded.
+- 2026-12-13 2a: wave 3 built (CONF_WAVE=3): gas_sensor_drift A/B (K = 3; errors 0.449/0.543 and 0.579/0.543), unsw_nb15 A/B (K = 20; 0.078/0.015 and 0.017/0.015), cic_ids2017 recorded as not obtained. stats.json sha256 1b722994…; committed before any arm runs. Runner takes CONF_SEED_BLOCK (ext_wave3).

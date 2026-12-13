@@ -153,6 +153,64 @@ POOL_W2 = [("hotel_bookings", "hospitality", "hotel_bookings", hotels), ("chicag
            ("nyc_311_2024_03", "civic services", "nyc_311", nyc311)]  # fmt: skip
 
 
+# ---------------------------------------------------------------- wave 3 (amendment A3, confirmation_wave3_A3.json)
+RAW3 = ROOT / "data/raw/wave3"
+
+
+def gas():
+    rows, ys = [], []
+    for b in range(1, 11):  # batches 1-10 in chronological order, file order within a batch
+        for line in (RAW3 / f"gas_sensor_drift/batch{b}.dat").read_text().split("\n"):
+            if not line.strip():
+                continue
+            head, *kv = line.split()
+            ys.append(int(head.split(";")[0]))  # class;concentration -> class only (concentration excluded)
+            v = np.zeros(128)
+            for t in kv:
+                i, val = t.split(":")
+                v[int(i) - 1] = float(val)
+            rows.append(v)
+    x = pd.DataFrame(np.array(rows), columns=[f"f{i}" for i in range(1, 129)])
+    return x, np.array(ys), [], None, 100, {"n_classes": int(len(set(ys)))}
+
+
+def unsw():
+    names = pd.read_csv(RAW3 / "unsw_nb15/NUSW-NB15_features.csv", encoding="latin-1")["Name"].str.strip().tolist()
+    d = pd.concat([pd.read_csv(RAW3 / f"unsw_nb15/UNSW-NB15_{i}.csv", header=None, names=names, low_memory=False, encoding="latin-1") for i in range(1, 5)], ignore_index=True)
+    d.columns = [c.strip() for c in d.columns]
+    lab = next(c for c in d.columns if c.lower() == "label")
+    st = next(c for c in d.columns if c.lower() == "stime")
+    d = d.iloc[np.argsort(pd.to_numeric(d[st], errors="coerce").to_numpy(), kind="stable")].reset_index(drop=True)
+    d, m = thin(d)
+    y = pd.to_numeric(d[lab], errors="coerce").fillna(0).astype(int).to_numpy()
+    drop = {"srcip", "sport", "dstip", "dsport", "stime", "ltime", "attack_cat", "label"}
+    cat = [c for c in d.columns if c.lower() in ("proto", "state", "service")]
+    num = [c for c in d.columns if c.lower() not in drop and c not in cat]
+    x = d[num].apply(pd.to_numeric, errors="coerce").fillna(0)
+    x[cat] = d[cat].astype(str)
+    return x, y, cat, None, 100, {"thin": m}
+
+
+def cic():
+    fs = sorted((RAW3 / "cic_ids2017").glob("*.csv"))
+    if not fs:
+        raise RuntimeError("not obtained: the official download requires a registration form with personal details; left for the user")
+    d = pd.concat([pd.read_csv(f, encoding="latin-1", low_memory=False) for f in fs], ignore_index=True)
+    d.columns = [c.strip() for c in d.columns]
+    d = d[d["Label"].astype(str) != "Label"]
+    ts = pd.to_datetime(d["Timestamp"], dayfirst=True, errors="coerce", format="mixed")
+    d = d.iloc[np.argsort(ts.to_numpy(), kind="stable")].reset_index(drop=True)
+    d, m = thin(d)
+    y = (d["Label"].astype(str).str.strip().str.upper() != "BENIGN").astype(int).to_numpy()
+    drop = {"Flow ID", "Source IP", "Destination IP", "Source Port", "Destination Port", "Timestamp", "Label"}
+    x = d[[c for c in d.columns if c not in drop]].apply(pd.to_numeric, errors="coerce").replace([np.inf, -np.inf], np.nan).fillna(0)
+    return x, y, [], None, 100, {"thin": m}
+
+
+POOL_W3 = [("gas_sensor_drift", "chemical sensing", "uci_gas_drift", gas), ("cic_ids2017", "network intrusion", "cic_ids2017", cic),
+           ("unsw_nb15", "network intrusion", "unsw_nb15", unsw)]  # fmt: skip
+
+
 def unavailable(reason):
     def f():
         raise RuntimeError(reason)
@@ -236,7 +294,7 @@ def build(stream, family, group, loader) -> list[dict]:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     stats = []
-    for stream, family, group, loader in (POOL_W2 if os.environ.get("CONF_WAVE") == "2" else POOL):
+    for stream, family, group, loader in {"2": POOL_W2, "3": POOL_W3}.get(os.environ.get("CONF_WAVE", ""), POOL):
         try:
             ss = build(stream, family, group, loader)
         except Exception as e:  # recorded, never silently dropped
