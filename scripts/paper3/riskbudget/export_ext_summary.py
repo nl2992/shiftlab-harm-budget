@@ -249,11 +249,20 @@ DESC = {  # source definitions from confirmation_amendment_A1.json; prediction t
     "tlc_2024_02": ("taxi trips", "tip above 20\\% of the fare", "as above"),
     "tlc_2024_03": ("taxi trips", "tip above 20\\% of the fare", "as above"),
 }
+DESC.update({  # wave 2, from confirmation_wave2_A2.json
+    "hotel_bookings": ("hospitality", "booking cancelled", "at booking (rows ordered by booking date): hotel, lead time, arrival date, stay length, party, meal, country, channel, history, room type, deposit, agent, customer type, rate; fields recorded after booking excluded"),
+    "chicago_crimes_2023": ("public safety", "arrest made", "at report: offence type and description, location type, domestic flag, beat, district, ward, community area, FBI code, hour, weekday"),
+    "nyc_311_2024_03": ("civic services", "closed within 72 hours", "at creation: agency, complaint type, descriptor, location type, ZIP code, borough, channel, hour, weekday"),
+})
 EXCL = {"unsw_nb15": "not obtained: files only in a SharePoint folder share, no direct download",
         "cic_ids2017": "not obtained: download behind a registration form",
         "ctu13_s1": "unbuildable: one class in the first 15\\% (incumbent of pair B cannot be fit)"}
+CST2 = json.loads((ROOT / "data/confirmation_losses_w2/stats.json").read_text())
 seen, lines = set(), []
-for s_ in CST:
+for s_ in CST + [{"stream": "__wave2__"}] + CST2:
+    if s_["stream"] == "__wave2__":
+        lines.append("\\midrule\n\\multicolumn{6}{@{}l}{\\emph{Second wave (later amendment, added after review)}} \\\\")
+        continue
     st = s_["stream"]
     if st in seen:
         continue
@@ -266,8 +275,32 @@ for s_ in CST:
     thin = s_.get("thin") or 1
     nr = f"{s_['n_rows']:,}".replace(",", "{,}")
     lines.append(f"{tt} & {nr} ({thin}) & {s_['K']} & {s_['delay']} & {lab} & {when} \\\\")
-TABLES["tab_ext_confstreams"] = ("\\begin{tabular}{@{}l r r r >{\\raggedright\\arraybackslash}p{3.0cm} >{\\raggedright\\arraybackslash}p{5.6cm}@{}}\n\\toprule\n"
+TABLES["tab_ext_confstreams"] = ("\\begin{tabular}{@{}l r r r >{\\raggedright\\arraybackslash}p{3.0cm} >{\\raggedright\\arraybackslash}p{5.4cm}@{}}\n\\toprule\n"
     "stream & rows (thinning) & episodes & $d$ & positive label & prediction time and features \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
+# ---------------------------------------------------------------- wave 2 (amendment A2): reported separately
+W2 = json.loads((RESD / "confirmation_summary_w2.json").read_text())
+W2C, W2P = W2["cells"], W2["primary"]
+b2 = [s for s in CST2 if s["status"] == "built"]
+M["ConfWTwoPairs"] = str(len(b2))
+M["ConfWTwoStreams"] = str(len({s["stream"] for s in b2}))
+M["ConfWTwoFamilies"] = str(len({s["family"] for s in b2}))
+M["ConfWTwoGainful"] = str(W2C["clean_h50"]["n_gainful"])
+M["ConfWTwoGainfulMax"] = str(max(c["n_gainful"] for c in W2C.values()))
+M["ConfWTwoRunsPerPair"] = f"{W2P['P3']['min_runs_per_pair']:,}".replace(",", "{,}")
+M["ConfWTwoRunsPerCell"] = f"{sum(s['K'] for s in b2) * 50:,}".replace(",", "{,}")
+M["ConfWTwoShieldOver"] = str(sum(W2C[k][a]["runs_over_R"] for k in W2C for a in ("full_wald", "paced_wald", "selector")))
+M["ConfWTwoWilsonHi"] = f"{100 * W2P['P3']['selector_max_wilson_hi_all_cells']:.1f}"
+M["ConfWTwoWaldOverMin"] = str(min(W2C[k]["wald_cut"]["runs_over_R"] for k in W2C))
+M["ConfWTwoWaldOverMax"] = str(max(W2C[k]["wald_cut"]["runs_over_R"] for k in W2C))
+M["ConfWTwoWaldOverFourteenMin"] = str(min(W2C[k]["wald_cut"]["runs_over_R"] for k in W2C if k.endswith("h14")))
+M["ConfWTwoWaldOverFiftyMax"] = str(max(W2C[k]["wald_cut"]["runs_over_R"] for k in W2C if k.endswith("h50")))
+_hb = {r["name"]: r for r in W2["pairs_primary"]}["hotel_bookings__B"]
+M["ConfWTwoHotelGain"] = f"{100 * _hb['wald_gain']:.1f}"
+M["ConfWTwoSelFifty"] = f3(W2C["clean_h50"]["selector"]["mean_normJ"])
+M["ConfWTwoSelGap"] = f"{max(abs(W2C[k]['selector_minus_best_fixed_pp']['mean']) for k in W2C):.2f}"
+M["ConfTotalStreams"] = str(len({s["stream"] for s in built}) + len({s["stream"] for s in b2}))
+M["ConfTotalFamilies"] = str(len({s["family"] for s in built} | {s["family"] for s in b2}))
+assert W2P["P1"]["n"] == 0 and json.loads((RESD / "confirmation_summary_pooled.json").read_text())["primary"]["P1"]["n"] == PR["P1"]["n"]
 M["ConfDropP"], M["ConfExtraDelay"] = "0.6", "400"
 SB = json.loads((RESD / "sens_prepB_summary.json").read_text())["cells"]
 M["SensPrepShieldOver"] = str(sum(c["shield_over_sensitivity"] for c in SB.values()))

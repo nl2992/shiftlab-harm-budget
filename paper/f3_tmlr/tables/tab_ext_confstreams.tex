@@ -1,4 +1,4 @@
-\begin{tabular}{@{}l r r r >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
+\begin{tabular}{@{}l r r r >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{5.4cm}@{}}
 \toprule
 stream & rows (thinning) & episodes & $d$ & positive label & prediction time and features \\
 \midrule
@@ -15,5 +15,10 @@ amazon\_magazines & 71{,}497 (1) & 17 & 100 & rating at least 4 & as above \\
 tlc\_2024\_01 & 383{,}065 (6) & 20 & 100 & tip above 20\% of the fare & at drop-off, before payment: metered fare, distance, passengers, rate code, zones, pickup hour and weekday; the tip is not yet recorded \\
 tlc\_2024\_02 & 387{,}041 (6) & 20 & 100 & tip above 20\% of the fare & as above \\
 tlc\_2024\_03 & 367{,}977 (7) & 20 & 100 & tip above 20\% of the fare & as above \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Second wave (later amendment, added after review)}} \\
+hotel\_bookings & 119{,}390 (1) & 20 & 100 & booking cancelled & at booking (rows ordered by booking date): hotel, lead time, arrival date, stay length, party, meal, country, channel, history, room type, deposit, agent, customer type, rate; fields recorded after booking excluded \\
+chicago\_crimes\_2023 & 263{,}908 (1) & 20 & 100 & arrest made & at report: offence type and description, location type, domestic flag, beat, district, ward, community area, FBI code, hour, weekday \\
+nyc\_311\_2024\_03 & 266{,}667 (1) & 20 & 100 & closed within 72 hours & at creation: agency, complaint type, descriptor, location type, ZIP code, borough, channel, hour, weekday \\
 \bottomrule
 \end{tabular}
