@@ -68,7 +68,7 @@ def main():
             sys.exit(f"{f} sha256 {got} != logged {h}")
     arm_list = [x for x in arms() if x["name"] in FROZEN_ARMS]
     assert {x["name"] for x in arm_list} == FROZEN_ARMS, sorted(FROZEN_ARMS - {x["name"] for x in arm_list})
-    lo = json.loads((CFG / "seed_registry.json").read_text())["blocks"]["ext_confirmation"][0]
+    lo = json.loads((CFG / "seed_registry.json").read_text())["blocks"][os.environ.get("CONF_SEED_BLOCK", "ext_confirmation")][0]
     off = int(os.environ.get("CONF_SEED_OFFSET", "0"))  # wave 2 (amendment A2): 50
     seeds = list(range(lo + off, lo + off + 50))
     stats = [s for s in json.loads((DATA / "stats.json").read_text()) if s["status"] == "built" and (PAIRS is None or s["pair"] in PAIRS)]
