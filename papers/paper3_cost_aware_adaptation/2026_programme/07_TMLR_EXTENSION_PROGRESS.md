@@ -140,7 +140,7 @@ Next: Stage 4 preparation (protocol, freeze, candidate streams; downloads on hol
 - [x] Freeze: configs/tmlr_extension/frozen_method.json (primary = Stage 1 selector over the frozen full / paced shields with wald_cut inner; baselines) + confirmation_protocol.json (conditions, h, B/T, k = 3, delta, 50 seeds from ext_confirmation, metrics, gainful definition, bootstrap, LOFO); record sha256 here.
 - [x] (revision 2: programmatic overlap check excluded 6, eligibility 1; 7 verified sources sent to the user for approval) Candidate stream list (15-25, >= 3 families) with licence, chronology, source URL, expected size; disjoint from the 119 development caches and other ShiftLab projects. Model-pair recipe (2 pairs per stream; split 30/20/50).
 - [ ] Builder script for confirmation streams + model pairs: written per source after approval (file formats differ); generic model-pair + episode code can follow screen100_build.py / fresh_real.py.
-- [ ] HOLD: user approval for each download (file, source, size).
+- [x] User approval for all 7 verified sources (2026-12-12, in chat: 'All 7, download approval given'). Amendment A1 written before any download (delay rule, thinning, files, labels, features per source; no hypothesis, threshold, arm or seed changed): configs/tmlr_extension/confirmation_amendment_A1.json sha256 a593a882777efbb637dd1b22838c5846b6d0f1061c4a9ec208127bf1f7cbe0ce.
 - [ ] Build streams, run confirmation, analyse (only after approval).
 - [ ] Stage 4 report. (HOLD: download approval)
 
