@@ -1,0 +1,80 @@
+#!/bin/sh
+# Build the anonymised code supplement for the TMLR submission from the committed tree (HEAD).
+# Output: dist/anon_supplement.zip (dist/ is gitignored). Fails if any identifying string remains.
+#   sh scripts/make_anon_supplement.sh
+set -eu
+cd "$(dirname "$0")/.."
+OUT=dist/anon_supplement
+rm -rf "$OUT" dist/anon_supplement.zip
+mkdir -p "$OUT"
+P=papers/paper3_cost_aware_adaptation/2026_programme
+git archive HEAD src scripts configs tests data outputs pyproject.toml "$P" paper/f3_tmlr | tar -x -C "$OUT"
+
+# Internal notes and files not needed to reproduce the paper
+rm -rf "$OUT/$P/lit_raw" "$OUT/paper/f3_tmlr/_pre_stage7" "$OUT/paper/f3_tmlr/main.pdf" \
+       "$OUT/paper/f3_tmlr/KILL_ARGUMENT.md" "$OUT/paper/f3_tmlr/KILL_ARGUMENT.json" \
+       "$OUT/paper/f3_tmlr/LITERATURE_REVIEW_2026-11-19.md" "$OUT/paper/f3_tmlr/LICENSE" \
+       "$OUT/scripts/make_anon_supplement.sh"
+find "$OUT/paper/f3_tmlr" -maxdepth 1 \( -name '*.aux' -o -name '*.log' -o -name '*.blg' -o -name '*.fls' -o -name '*.fdb_latexmk' -o -name '*.out' \) -delete
+
+# Absolute paths in the traceback fields of the build log of unbuildable streams
+sed -i.bak "s#$(pwd)#<repo>#g; s#/Users/[^/\"]*#<home>#g" "$OUT/data/confirmation_losses/stats.json" && rm "$OUT/data/confirmation_losses/stats.json.bak"
+
+cat > "$OUT/LICENSE" <<'EOF'
+MIT License (anonymised for review; the copyright holder is withheld).
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of
+the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+EOF
+
+cat > "$OUT/README.md" <<'EOF'
+# Supplement: A Pathwise Harm Budget for Reversible Model Promotion
+
+Anonymised code and data for the TMLR submission. CPU only; Python >= 3.10.
+
+## Setup
+    python -m venv .venv && . .venv/bin/activate
+    pip install -e ".[dev]"
+    pytest -q
+
+## Layout
+- `src/shiftlab/paper3/riskbudget/`: the shield, the selector, the comparators and the simulation harness.
+- `scripts/paper3/riskbudget/`: runners and analysis scripts (the paper's Appendix "Reproducibility and compute" names the script for each result).
+- `configs/`: frozen arm specifications, seed registry, regime design, calibrated comparators, and (`configs/tmlr_extension/`) the frozen method, the confirmation protocol and its amendment A1.
+- `papers/paper3_cost_aware_adaptation/2026_programme/`: protocols, run ledger (`ledger/`), result files read by the table generators (`results/`), and the progress log with every registered decision and its sha256.
+- `data/*_losses/`: cached per-row 0/1 losses of the model pairs (the inputs of every real-stream run). `data/confirmation_losses/stats.json` describes each confirmation stream-pair; absolute paths in its traceback fields are replaced by `<repo>` / `<home>` (this changes its sha256 from the one in the progress log; nothing else differs).
+- `outputs/`: run outputs read by the figures and screen tables.
+- `paper/f3_tmlr/`: LaTeX sources; `build.sh` regenerates every table and generated number from the committed result files and builds the PDF.
+
+## Reproducing
+- Tables and numbers of the paper from the committed results: `sh paper/f3_tmlr/build.sh`.
+- Independent confirmation (Section 6.5): `python scripts/paper3/riskbudget/build_confirmation.py` (needs the raw public files below), then `run_independent_validation.py --workers N` and `analyze_confirmation.py`. The cached losses in `data/confirmation_losses/` let you skip the build step.
+- Other studies: see the paper's appendix for the script of each table.
+
+## Public datasets (raw files are not redistributed)
+Confirmation streams (place under `data/raw/confirmation/<source>/`):
+- Steel industry energy consumption, UCI id 851.
+- MetroPT-3 air compressor, UCI id 791.
+- CTU-13 botnet captures 42, 50, 51 (`*.binetflow`, detailed bidirectional flow labels), Stratosphere Lab.
+- Amazon Reviews 2023 (McAuley lab): All_Beauty, Gift_Cards, Magazine_Subscriptions review files.
+- NYC TLC yellow taxi trip records, 2024-01 to 2024-03 (parquet).
+Provenance of the development streams: `data/atlas_v2_losses/README.md` and the protocols in `papers/.../2026_programme/`.
+EOF
+
+# Identity scan: any hit fails the build
+if grep -r -I -n -i -E "nl2992|nigel|lucasli|lucas li|@gmail|columbia|/Users/|github\.com/nl" "$OUT"; then
+  echo "identifying strings found; supplement not zipped" >&2; exit 1
+fi
+(cd dist && zip -qr anon_supplement.zip anon_supplement)
+echo "wrote dist/anon_supplement.zip ($(du -h dist/anon_supplement.zip | cut -f1)); identity scan clean"
