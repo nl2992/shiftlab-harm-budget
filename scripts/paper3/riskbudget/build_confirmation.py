@@ -29,7 +29,9 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 ROOT = Path(__file__).resolve().parents[3]
 RAW = ROOT / "data/raw/confirmation"
-OUT = ROOT / "data/confirmation_losses"
+import os
+
+OUT = Path(os.environ.get("CONF_OUT", ROOT / "data/confirmation_losses"))  # CONF_OUT: rebuild elsewhere to check reproducibility
 T_EP, MAX_EPS, MAX_ROWS = 2000, 20, 400_000
 
 
@@ -164,10 +166,12 @@ def build(stream, family, group, loader) -> list[dict]:
     starts = np.array([n50 + i * T_EP for i in range(k)], dtype=np.int64)
     out = []
     for p, (m0, m1) in pairs.items():
-        l0 = (m0.predict(xe) != ye).astype(np.int8).reshape(k, T_EP)
-        l1 = (m1.predict(xe) != ye).astype(np.int8).reshape(k, T_EP)
+        y0, y1 = m0.predict(xe), m1.predict(xe)
+        l0 = (y0 != ye).astype(np.int8).reshape(k, T_EP)
+        l1 = (y1 != ye).astype(np.int8).reshape(k, T_EP)
+        disagree = (y0 != y1).astype(np.int8).reshape(k, T_EP)  # label-free: predictions only (selector input)
         name = f"{stream}__{p}"
-        np.savez(OUT / f"{name}.npz", l0=l0, l1=l1, starts=starts)
+        np.savez(OUT / f"{name}.npz", l0=l0, l1=l1, starts=starts, disagree=disagree)
         adv = (l0.astype(float) - l1).mean(axis=1)
         out.append({"name": name, "stream": stream, "pair": p, "family": family, "group": group, "status": "built",
                     "delay": delay, "n_rows": n, "K": int(k), "pos_rate": float(y.mean()), **meta,
