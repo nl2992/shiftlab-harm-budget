@@ -3,15 +3,43 @@
  "created": "2026-12-12",
  "note": "Extends configs/paper3/seed_registry_v1.json. Blocks 5300-5303 are already consumed by the existing study (ledger riskbudget.jsonl: smoke 5300009xxx, dev 53010xxxxx-53010819xx, confirmation 53035xxxxx). New blocks below are disjoint from all of them.",
  "blocks": {
-  "ext_smoke":        [5304000000, 5304999999],
-  "ext_dev_screen":   [5305000000, 5305999999],
-  "ext_dev_validate": [5306000000, 5306999999],
-  "ext_stress_audit": [5307000000, 5307999999],
-  "ext_confirmation": [5309000000, 5309999999]
+  "ext_smoke": [
+   5304000000,
+   5304999999
+  ],
+  "ext_dev_screen": [
+   5305000000,
+   5305999999
+  ],
+  "ext_dev_validate": [
+   5306000000,
+   5306999999
+  ],
+  "ext_stress_audit": [
+   5307000000,
+   5307999999
+  ],
+  "ext_confirmation": [
+   5309000000,
+   5309999999
+  ],
+  "ext_wave3": [
+   5310000000,
+   5310999999
+  ],
+  "ext_natural_delay": [
+   5311000000,
+   5311999999
+  ],
+  "ext_risk_sens": [
+   5312000000,
+   5312999999
+  ]
  },
  "rules": [
   "ext_confirmation is sealed: used only by run_independent_validation.py and run_regime_confirmation.py after configs/tmlr_extension/frozen_method.json and confirmation_protocol.json are written and their sha256 recorded in the progress log.",
   "Development selection (Stages 1-3) uses ext_dev_screen then ext_dev_validate, on the existing 14 + 100 streams and synthetic regimes only.",
-  "Existing streams (atlas_v2, sprint_fresh, sprint_twin, screen100) are development data; the new streams of Stage 4 are confirmation data and may not be used for tuning."
+  "Existing streams (atlas_v2, sprint_fresh, sprint_twin, screen100) are development data; the new streams of Stage 4 are confirmation data and may not be used for tuning.",
+  "2026-12-13: ext_wave3, ext_natural_delay and ext_risk_sens added for the 8/10 programme (09_PROGRAMME_8OF10.md); each is used only after its protocol file is written and hashed. None was used before (ledger has no 531x seeds)."
  ]
 }
