@@ -14,7 +14,7 @@ Driven by a 10-minute loop; each tick does the next unchecked item, logs it belo
 ## Checklist
 ### Stage 0: freeze and literature
 - [x] 0a Wave-3 protocol `configs/tmlr_extension/confirmation_wave3_A3.json` (sources, order, labels, features, exclusions, model pairs A/B, split, delays, seeds 5310…, frozen arms, metrics list from plan 1.5, reporting); hash in log; commit before download.
-- [ ] 0b DISCERN (arXiv 2609.17560, Balachandran, v2 2026-12-09) read; related-work paragraph and contrast table (certified no-regression verdict vs realised cumulative harm with fees and pending feedback); soften any "repeated promotions are new" phrasing.
+- [x] 0b DISCERN (arXiv 2609.17560, Balachandran, v2 2026-12-09) read; related-work paragraph and contrast table (certified no-regression verdict vs realised cumulative harm with fees and pending feedback); soften any "repeated promotions are new" phrasing.
 ### Stage 1-3: wave 3 (independent sources)
 - [x] 1a Download gas sensor (UCI 270). Build pairs (native 6-class labels, 10 batches in order).
 - [ ] USER 1b CIC-IDS2017 GeneratedLabelledFlows: try official route; if form-gated -> USER (ask the user to download it and put it in data/raw/wave3/cic_ids2017/).
@@ -42,3 +42,4 @@ Driven by a 10-minute loop; each tick does the next unchecked item, logs it belo
 - 2026-12-13 1b: CIC-IDS2017 official route is a download form asking for name, email, organisation, job title and country -> USER (put the GeneratedLabelledFlows CSVs in data/raw/wave3/cic_ids2017/; the loader picks them up).
 - 2026-12-13 1c: UNSW-NB15 official SharePoint folder is anonymously readable; UNSW-NB15_1..4.csv (168,979,718 / 165,221,021 / 154,588,103 / 97,588,754 bytes) and NUSW-NB15_features.csv downloaded.
 - 2026-12-13 2a: wave 3 built (CONF_WAVE=3): gas_sensor_drift A/B (K = 3; errors 0.449/0.543 and 0.579/0.543), unsw_nb15 A/B (K = 20; 0.078/0.015 and 0.017/0.015), cic_ids2017 recorded as not obtained. stats.json sha256 1b722994…; committed before any arm runs. Runner takes CONF_SEED_BLOCK (ext_wave3).
+- 2026-12-13 0b: DISCERN (arXiv 2609.17560, Balachandran; abstract checked on arxiv.org) given its own related-work paragraph and Table tab:discern (verdict on the update vs realised cumulative harm with fees and pending feedback; complementary, a DISCERN verdict can be the shield's inner rule); Section 7 sentence reworded. The paper made no repeated-promotion novelty claim. PDF 56 pages, clean.
