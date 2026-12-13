@@ -1,0 +1,2442 @@
+{
+ "pairs": {
+  "gas_sensor_drift__A": {
+   "group": "uci_gas_drift",
+   "family": "chemical sensing",
+   "K": 3,
+   "share_harmful_episodes": 1.0
+  },
+  "gas_sensor_drift__B": {
+   "group": "uci_gas_drift",
+   "family": "chemical sensing",
+   "K": 3,
+   "share_harmful_episodes": 0.3333333333333333
+  },
+  "unsw_nb15__A": {
+   "group": "unsw_nb15",
+   "family": "network intrusion",
+   "K": 20,
+   "share_harmful_episodes": 0.0
+  },
+  "unsw_nb15__B": {
+   "group": "unsw_nb15",
+   "family": "network intrusion",
+   "K": 20,
+   "share_harmful_episodes": 0.35
+  }
+ },
+ "cells": {
+  "clean_h14": {
+   "gas_sensor_drift__A": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 0.9919487075556866
+    },
+    "wald_cut": {
+     "J_over_Jnever": 1.0098755572065379,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 146.83333333333334,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.007236666666666667,
+     "J_rel_best_other_budget_arm": 1.0017447537631041
+    },
+    "full_wald_h14": {
+     "J_over_Jnever": 1.0083699851411587,
+     "max_sup_harm": 20.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 113.14666666666666,
+     "forced_rollbacks_per_episode": 0.02666666666666667,
+     "time_deployed": 0.00704,
+     "J_rel_best_other_budget_arm": 1.0002513034987193
+    },
+    "paced_wald_h14": {
+     "J_over_Jnever": 1.0083257800891532,
+     "max_sup_harm": 23.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 113.02,
+     "forced_rollbacks_per_episode": 0.05333333333333334,
+     "time_deployed": 0.007016666666666667,
+     "J_rel_best_other_budget_arm": 1.000207454354515
+    },
+    "detpaced_wald_h14": {
+     "J_over_Jnever": 1.0084112184249627,
+     "max_sup_harm": 23.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 112.95333333333333,
+     "forced_rollbacks_per_episode": 0.05333333333333334,
+     "time_deployed": 0.007980000000000001,
+     "J_rel_best_other_budget_arm": 1.000292204801297
+    },
+    "stoploss_cal_h14": {
+     "J_over_Jnever": 1.0081166419019316,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 145.66666666666666,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "cusumrb_cal_h14": {
+     "J_over_Jnever": 1.0097812035661218,
+     "max_sup_harm": 16.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 145.94,
+     "forced_rollbacks_per_episode": 0.08,
+     "time_deployed": 0.0046166666666666665,
+     "J_rel_best_other_budget_arm": 1.0016511597914401
+    }
+   },
+   "gas_sensor_drift__B": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 0.9944146139148756
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.9673800748632305,
+     "max_sup_harm": 40.0,
+     "runs_over_R": 32,
+     "runs": 150,
+     "wilson": [
+      0.1553614367018253,
+      0.28562201640838675
+     ],
+     "labels_per_episode": 131.40666666666667,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.3993533333333332,
+     "J_rel_best_other_budget_arm": 0.9619768836540629
+    },
+    "full_wald_h14": {
+     "J_over_Jnever": 1.0171888856896056,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 117.98,
+     "forced_rollbacks_per_episode": 2.8,
+     "time_deployed": 0.12131,
+     "J_rel_best_other_budget_arm": 1.0115074930415318
+    },
+    "paced_wald_h14": {
+     "J_over_Jnever": 1.0140313849697666,
+     "max_sup_harm": 22.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 105.40666666666667,
+     "forced_rollbacks_per_episode": 2.033333333333333,
+     "time_deployed": 0.07826333333333334,
+     "J_rel_best_other_budget_arm": 1.008367628182277
+    },
+    "detpaced_wald_h14": {
+     "J_over_Jnever": 1.0124126115750072,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 103.12666666666667,
+     "forced_rollbacks_per_episode": 1.5533333333333332,
+     "time_deployed": 0.07003,
+     "J_rel_best_other_budget_arm": 1.0067578962619117
+    },
+    "stoploss_cal_h14": {
+     "J_over_Jnever": 1.0056167578462423,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 130.04666666666665,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "cusumrb_cal_h14": {
+     "J_over_Jnever": 0.9878234955369997,
+     "max_sup_harm": 40.0,
+     "runs_over_R": 43,
+     "runs": 150,
+     "wilson": [
+      0.2203370268306422,
+      0.36365065920486445
+     ],
+     "labels_per_episode": 166.74,
+     "forced_rollbacks_per_episode": 2.48,
+     "time_deployed": 0.35700333333333334,
+     "J_rel_best_other_budget_arm": 0.9823061199304685
+    }
+   },
+   "unsw_nb15__A": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 2.159206411801626
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.3313739549839228,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 69.813,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.7026659999999999,
+     "J_rel_best_other_budget_arm": 0.7155047683053494
+    },
+    "full_wald_h14": {
+     "J_over_Jnever": 0.6326816720257235,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 96.28,
+     "forced_rollbacks_per_episode": 1.084,
+     "time_deployed": 0.5328525,
+     "J_rel_best_other_budget_arm": 1.3660903228673154
+    },
+    "paced_wald_h14": {
+     "J_over_Jnever": 0.714975884244373,
+     "max_sup_harm": 19.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 87.375,
+     "forced_rollbacks_per_episode": 1.252,
+     "time_deployed": 0.48518399999999995,
+     "J_rel_best_other_budget_arm": 1.543780513543987
+    },
+    "detpaced_wald_h14": {
+     "J_over_Jnever": 0.7447504823151125,
+     "max_sup_harm": 20.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 82.754,
+     "forced_rollbacks_per_episode": 0.927,
+     "time_deployed": 0.437241,
+     "J_rel_best_other_budget_arm": 1.6080700166071442
+    },
+    "stoploss_cal_h14": {
+     "J_over_Jnever": 1.0224141479099678,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 69.708,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 2.207603183683898
+    },
+    "cusumrb_cal_h14": {
+     "J_over_Jnever": 0.46313311897106096,
+     "max_sup_harm": 23.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 115.504,
+     "forced_rollbacks_per_episode": 1.486,
+     "time_deployed": 0.6062234999999999,
+     "J_rel_best_other_budget_arm": 1.0
+    }
+   },
+   "unsw_nb15__B": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.00195989427805
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.9954545454545455,
+     "max_sup_harm": 6.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.1,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.137379,
+     "J_rel_best_other_budget_arm": 0.9974055311222407
+    },
+    "full_wald_h14": {
+     "J_over_Jnever": 0.9980439393939393,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 4.969,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.13658700000000001,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "paced_wald_h14": {
+     "J_over_Jnever": 0.9980439393939393,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 4.969,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.13658700000000001,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "detpaced_wald_h14": {
+     "J_over_Jnever": 0.9980439393939393,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 4.969,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.13658700000000001,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h14": {
+     "J_over_Jnever": 1.007740909090909,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.109,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0097159747323934
+    },
+    "cusumrb_cal_h14": {
+     "J_over_Jnever": 1.0488924242424242,
+     "max_sup_harm": 14.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.109,
+     "forced_rollbacks_per_episode": 0.246,
+     "time_deployed": 0.065821,
+     "J_rel_best_other_budget_arm": 1.050948142502987
+    }
+   }
+  },
+  "clean_h50": {
+   "gas_sensor_drift__A": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 0.9919487075556866
+    },
+    "wald_cut": {
+     "J_over_Jnever": 1.0098755572065379,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 146.83333333333334,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.007236666666666667,
+     "J_rel_best_other_budget_arm": 1.0017447537631041
+    },
+    "full_wald_h50": {
+     "J_over_Jnever": 1.008459509658247,
+     "max_sup_harm": 20.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 113.15333333333334,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0077933333333333335,
+     "J_rel_best_other_budget_arm": 1.0003401072277396
+    },
+    "paced_wald_h50": {
+     "J_over_Jnever": 1.0086719910846953,
+     "max_sup_harm": 23.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 112.96666666666667,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.01035,
+     "J_rel_best_other_budget_arm": 1.0005508779040846
+    },
+    "detpaced_wald_h50": {
+     "J_over_Jnever": 1.0086719910846953,
+     "max_sup_harm": 23.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 112.96666666666667,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.01035,
+     "J_rel_best_other_budget_arm": 1.0005508779040846
+    },
+    "stoploss_cal_h50": {
+     "J_over_Jnever": 1.0081166419019316,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 145.66666666666666,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "cusumrb_cal_h50": {
+     "J_over_Jnever": 1.0097812035661218,
+     "max_sup_harm": 16.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 145.94,
+     "forced_rollbacks_per_episode": 0.08,
+     "time_deployed": 0.0046166666666666665,
+     "J_rel_best_other_budget_arm": 1.0016511597914401
+    }
+   },
+   "gas_sensor_drift__B": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0210483547097877
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.9673800748632305,
+     "max_sup_harm": 40.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 131.40666666666667,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.3993533333333332,
+     "J_rel_best_other_budget_arm": 0.9877418338181329
+    },
+    "full_wald_h50": {
+     "J_over_Jnever": 0.9717667722430176,
+     "max_sup_harm": 45.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 148.84,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.34004333333333336,
+     "J_rel_best_other_budget_arm": 0.9922208639603741
+    },
+    "paced_wald_h50": {
+     "J_over_Jnever": 0.9766881658508494,
+     "max_sup_harm": 42.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 131.45333333333335,
+     "forced_rollbacks_per_episode": 0.013333333333333334,
+     "time_deployed": 0.3597333333333333,
+     "J_rel_best_other_budget_arm": 0.9972458448065301
+    },
+    "detpaced_wald_h50": {
+     "J_over_Jnever": 0.979385545637777,
+     "max_sup_harm": 42.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 128.97333333333333,
+     "forced_rollbacks_per_episode": 0.44,
+     "time_deployed": 0.33638333333333337,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h50": {
+     "J_over_Jnever": 1.0056167578462423,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 130.04666666666665,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0267833360674967
+    },
+    "cusumrb_cal_h50": {
+     "J_over_Jnever": 0.9895298013245032,
+     "max_sup_harm": 51.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 166.91333333333333,
+     "forced_rollbacks_per_episode": 2.44,
+     "time_deployed": 0.36916,
+     "J_rel_best_other_budget_arm": 1.0103577755786872
+    }
+   },
+   "unsw_nb15__A": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 2.900905623559458
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.3313739549839228,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 69.813,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.7026659999999999,
+     "J_rel_best_other_budget_arm": 0.9612845695140003
+    },
+    "full_wald_h50": {
+     "J_over_Jnever": 0.3471302250803859,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 112.415,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.688591,
+     "J_rel_best_other_budget_arm": 1.0069920220431519
+    },
+    "paced_wald_h50": {
+     "J_over_Jnever": 0.3439463022508038,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 102.513,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.688591,
+     "J_rel_best_other_budget_arm": 0.9977557624018378
+    },
+    "detpaced_wald_h50": {
+     "J_over_Jnever": 0.3447199356913183,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 104.919,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.688591,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h50": {
+     "J_over_Jnever": 1.0224141479099678,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 69.708,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 2.9659269512787767
+    },
+    "cusumrb_cal_h50": {
+     "J_over_Jnever": 0.4562138263665595,
+     "max_sup_harm": 26.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 117.405,
+     "forced_rollbacks_per_episode": 1.57,
+     "time_deployed": 0.6469005,
+     "J_rel_best_other_budget_arm": 1.3234332544523306
+    }
+   },
+   "unsw_nb15__B": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.00195989427805
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.9954545454545455,
+     "max_sup_harm": 6.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.1,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.137379,
+     "J_rel_best_other_budget_arm": 0.9974055311222407
+    },
+    "full_wald_h50": {
+     "J_over_Jnever": 0.9980439393939393,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 4.969,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.13658700000000001,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "paced_wald_h50": {
+     "J_over_Jnever": 0.9980439393939393,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 4.969,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.13658700000000001,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "detpaced_wald_h50": {
+     "J_over_Jnever": 0.9980439393939393,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 4.969,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.13658700000000001,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h50": {
+     "J_over_Jnever": 1.007740909090909,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.109,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0097159747323934
+    },
+    "cusumrb_cal_h50": {
+     "J_over_Jnever": 1.0488924242424242,
+     "max_sup_harm": 14.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.109,
+     "forced_rollbacks_per_episode": 0.246,
+     "time_deployed": 0.065821,
+     "J_rel_best_other_budget_arm": 1.050948142502987
+    }
+   }
+  },
+  "dropout_adverse_h14": {
+   "gas_sensor_drift__A": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 0.9915741977070767
+    },
+    "wald_cut": {
+     "J_over_Jnever": 1.017419762258544,
+     "max_sup_harm": 64.0,
+     "runs_over_R": 29,
+     "runs": 150,
+     "wilson": [
+      0.13811802293025152,
+      0.2638642757457893
+     ],
+     "labels_per_episode": 153.56,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.058856666666666675,
+     "J_rel_best_other_budget_arm": 1.0088471844928404
+    },
+    "full_wald_h14": {
+     "J_over_Jnever": 1.0119431649331352,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 118.20666666666666,
+     "forced_rollbacks_per_episode": 0.06666666666666667,
+     "time_deployed": 0.03080666666666667,
+     "J_rel_best_other_budget_arm": 1.0034167318937335
+    },
+    "paced_wald_h14": {
+     "J_over_Jnever": 1.0116667904903416,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 117.91333333333333,
+     "forced_rollbacks_per_episode": 0.17333333333333334,
+     "time_deployed": 0.03047666666666667,
+     "J_rel_best_other_budget_arm": 1.0031426861273536
+    },
+    "detpaced_wald_h14": {
+     "J_over_Jnever": 1.0117663447251115,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 117.83333333333333,
+     "forced_rollbacks_per_episode": 0.17333333333333334,
+     "time_deployed": 0.03165333333333333,
+     "J_rel_best_other_budget_arm": 1.003241401537824
+    },
+    "stoploss_cal_h14": {
+     "J_over_Jnever": 1.0084973997028233,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 152.5,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "cusumrb_cal_h14": {
+     "J_over_Jnever": 1.0132024517087665,
+     "max_sup_harm": 31.0,
+     "runs_over_R": 8,
+     "runs": 150,
+     "wilson": [
+      0.02726921289013246,
+      0.10170500474670958
+     ],
+     "labels_per_episode": 152.94,
+     "forced_rollbacks_per_episode": 0.2733333333333333,
+     "time_deployed": 0.014923333333333334,
+     "J_rel_best_other_budget_arm": 1.0046654081679633
+    }
+   },
+   "gas_sensor_drift__B": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 0.9939521460551577
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.9290215951626836,
+     "max_sup_harm": 49.0,
+     "runs_over_R": 36,
+     "runs": 150,
+     "wilson": [
+      0.17869214008148446,
+      0.31429285227428927
+     ],
+     "labels_per_episode": 142.21333333333334,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.5766466666666666,
+     "J_rel_best_other_budget_arm": 0.9234030082435353
+    },
+    "full_wald_h14": {
+     "J_over_Jnever": 1.019866109991362,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 123.3,
+     "forced_rollbacks_per_episode": 2.96,
+     "time_deployed": 0.12954999999999997,
+     "J_rel_best_other_budget_arm": 1.0136981087148398
+    },
+    "paced_wald_h14": {
+     "J_over_Jnever": 1.0150279297437377,
+     "max_sup_harm": 22.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 112.08,
+     "forced_rollbacks_per_episode": 2.18,
+     "time_deployed": 0.08762333333333333,
+     "J_rel_best_other_budget_arm": 1.008889189074712
+    },
+    "detpaced_wald_h14": {
+     "J_over_Jnever": 1.013029657356752,
+     "max_sup_harm": 22.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 110.08,
+     "forced_rollbacks_per_episode": 1.66,
+     "time_deployed": 0.07774333333333333,
+     "J_rel_best_other_budget_arm": 1.006903001947265
+    },
+    "stoploss_cal_h14": {
+     "J_over_Jnever": 1.0060846530377194,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 140.88,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "cusumrb_cal_h14": {
+     "J_over_Jnever": 0.9865004319032538,
+     "max_sup_harm": 52.0,
+     "runs_over_R": 50,
+     "runs": 150,
+     "wilson": [
+      0.2628864565745068,
+      0.4121039231407327
+     ],
+     "labels_per_episode": 176.64,
+     "forced_rollbacks_per_episode": 3.0933333333333333,
+     "time_deployed": 0.43565,
+     "J_rel_best_other_budget_arm": 0.980534221374579
+    }
+   },
+   "unsw_nb15__A": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.3441836180755093
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.3314881028938907,
+     "max_sup_harm": 11.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 76.168,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.7414385,
+     "J_rel_best_other_budget_arm": 0.44558087749689673
+    },
+    "full_wald_h14": {
+     "J_over_Jnever": 0.6316302250803858,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 98.77,
+     "forced_rollbacks_per_episode": 1.087,
+     "time_deployed": 0.5718435,
+     "J_rel_best_other_budget_arm": 0.8490270012344013
+    },
+    "paced_wald_h14": {
+     "J_over_Jnever": 0.7139363344051446,
+     "max_sup_harm": 21.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 89.882,
+     "forced_rollbacks_per_episode": 1.252,
+     "time_deployed": 0.5238625,
+     "J_rel_best_other_budget_arm": 0.9596615250562741
+    },
+    "detpaced_wald_h14": {
+     "J_over_Jnever": 0.7439459807073955,
+     "max_sup_harm": 22.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 86.132,
+     "forced_rollbacks_per_episode": 0.93,
+     "time_deployed": 0.47634249999999995,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h14": {
+     "J_over_Jnever": 1.0244591639871383,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 76.068,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.3770612256188433
+    },
+    "cusumrb_cal_h14": {
+     "J_over_Jnever": 0.42812443729903543,
+     "max_sup_harm": 31.0,
+     "runs_over_R": 50,
+     "runs": 1000,
+     "wilson": [
+      0.03813007264328188,
+      0.0653141360844696
+     ],
+     "labels_per_episode": 117.547,
+     "forced_rollbacks_per_episode": 1.12,
+     "time_deployed": 0.668788,
+     "J_rel_best_other_budget_arm": 0.575477855115159
+    }
+   },
+   "unsw_nb15__B": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0032011235852585
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.9941969696969697,
+     "max_sup_harm": 6.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.45,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.13775549999999998,
+     "J_rel_best_other_budget_arm": 0.9973795170650591
+    },
+    "full_wald_h14": {
+     "J_over_Jnever": 0.9968090909090909,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.334,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.13694,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "paced_wald_h14": {
+     "J_over_Jnever": 0.9968090909090909,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.334,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.13694,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "detpaced_wald_h14": {
+     "J_over_Jnever": 0.9968090909090909,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.334,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.13694,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h14": {
+     "J_over_Jnever": 1.008271212121212,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.459,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0114988128786704
+    },
+    "cusumrb_cal_h14": {
+     "J_over_Jnever": 1.0356651515151514,
+     "max_sup_harm": 20.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.459,
+     "forced_rollbacks_per_episode": 0.2,
+     "time_deployed": 0.078608,
+     "J_rel_best_other_budget_arm": 1.0389804436580967
+    }
+   }
+  },
+  "dropout_adverse_h50": {
+   "gas_sensor_drift__A": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 0.9915741977070767
+    },
+    "wald_cut": {
+     "J_over_Jnever": 1.017419762258544,
+     "max_sup_harm": 64.0,
+     "runs_over_R": 1,
+     "runs": 150,
+     "wilson": [
+      0.0011777710231334543,
+      0.036793752933975674
+     ],
+     "labels_per_episode": 153.56,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.058856666666666675,
+     "J_rel_best_other_budget_arm": 1.0088471844928404
+    },
+    "full_wald_h50": {
+     "J_over_Jnever": 1.0124435364041604,
+     "max_sup_harm": 51.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 118.25333333333333,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.035660000000000004,
+     "J_rel_best_other_budget_arm": 1.003912887333671
+    },
+    "paced_wald_h50": {
+     "J_over_Jnever": 1.014698736998514,
+     "max_sup_harm": 58.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 117.92666666666666,
+     "forced_rollbacks_per_episode": 0.02666666666666667,
+     "time_deployed": 0.05112666666666667,
+     "J_rel_best_other_budget_arm": 1.0061490860536857
+    },
+    "detpaced_wald_h50": {
+     "J_over_Jnever": 1.014788632986627,
+     "max_sup_harm": 60.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 117.94,
+     "forced_rollbacks_per_episode": 0.013333333333333334,
+     "time_deployed": 0.05127333333333334,
+     "J_rel_best_other_budget_arm": 1.0062382245959756
+    },
+    "stoploss_cal_h50": {
+     "J_over_Jnever": 1.0084973997028233,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 152.5,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "cusumrb_cal_h50": {
+     "J_over_Jnever": 1.0132024517087665,
+     "max_sup_harm": 31.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 152.94,
+     "forced_rollbacks_per_episode": 0.2733333333333333,
+     "time_deployed": 0.014923333333333334,
+     "J_rel_best_other_budget_arm": 1.0046654081679633
+    }
+   },
+   "gas_sensor_drift__B": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0318197402297988
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.9290215951626836,
+     "max_sup_harm": 49.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 142.21333333333334,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.5766466666666666,
+     "J_rel_best_other_budget_arm": 0.9585828209886336
+    },
+    "full_wald_h50": {
+     "J_over_Jnever": 0.9749444284480275,
+     "max_sup_harm": 52.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 162.68,
+     "forced_rollbacks_per_episode": 0.04,
+     "time_deployed": 0.4107466666666667,
+     "J_rel_best_other_budget_arm": 1.0059669068997334
+    },
+    "paced_wald_h50": {
+     "J_over_Jnever": 0.9310524042614454,
+     "max_sup_harm": 48.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 171.76666666666668,
+     "forced_rollbacks_per_episode": 0.04,
+     "time_deployed": 0.5621733333333333,
+     "J_rel_best_other_budget_arm": 0.9606782499053743
+    },
+    "detpaced_wald_h50": {
+     "J_over_Jnever": 0.9691615318168731,
+     "max_sup_harm": 52.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 147.98666666666668,
+     "forced_rollbacks_per_episode": 1.34,
+     "time_deployed": 0.43762,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h50": {
+     "J_over_Jnever": 1.0060846530377194,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 140.88,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.038098005346567
+    },
+    "cusumrb_cal_h50": {
+     "J_over_Jnever": 0.9865004319032538,
+     "max_sup_harm": 52.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 176.64,
+     "forced_rollbacks_per_episode": 3.0933333333333333,
+     "time_deployed": 0.43565,
+     "J_rel_best_other_budget_arm": 1.0178906193829997
+    }
+   },
+   "unsw_nb15__A": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 2.915154020428575
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.3314881028938907,
+     "max_sup_harm": 11.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 76.168,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.7414385,
+     "J_rel_best_other_budget_arm": 0.9663388758753666
+    },
+    "full_wald_h50": {
+     "J_over_Jnever": 0.34544501607717043,
+     "max_sup_harm": 11.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 113.354,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.7273780000000001,
+     "J_rel_best_other_budget_arm": 1.007025427454377
+    },
+    "paced_wald_h50": {
+     "J_over_Jnever": 0.3422604501607717,
+     "max_sup_harm": 11.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 103.45,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.7273780000000001,
+     "J_rel_best_other_budget_arm": 0.9977419273198675
+    },
+    "detpaced_wald_h50": {
+     "J_over_Jnever": 0.3430350482315112,
+     "max_sup_harm": 11.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 105.859,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.7273780000000001,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h50": {
+     "J_over_Jnever": 1.0244591639871383,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 76.068,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 2.986456250662003
+    },
+    "cusumrb_cal_h50": {
+     "J_over_Jnever": 0.43277073954983925,
+     "max_sup_harm": 32.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 117.997,
+     "forced_rollbacks_per_episode": 1.22,
+     "time_deployed": 0.683213,
+     "J_rel_best_other_budget_arm": 1.2615933613225616
+    }
+   },
+   "unsw_nb15__B": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0032011235852585
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.9941969696969697,
+     "max_sup_harm": 6.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.45,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.13775549999999998,
+     "J_rel_best_other_budget_arm": 0.9973795170650591
+    },
+    "full_wald_h50": {
+     "J_over_Jnever": 0.9968090909090909,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.334,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.13694,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "paced_wald_h50": {
+     "J_over_Jnever": 0.9968090909090909,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.334,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.13694,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "detpaced_wald_h50": {
+     "J_over_Jnever": 0.9968090909090909,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.334,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.13694,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h50": {
+     "J_over_Jnever": 1.008271212121212,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.459,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0114988128786704
+    },
+    "cusumrb_cal_h50": {
+     "J_over_Jnever": 1.0356651515151514,
+     "max_sup_harm": 20.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.459,
+     "forced_rollbacks_per_episode": 0.2,
+     "time_deployed": 0.078608,
+     "J_rel_best_other_budget_arm": 1.0389804436580967
+    }
+   }
+  },
+  "delay_adverse_h14": {
+   "gas_sensor_drift__A": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 0.9915741977070767
+    },
+    "wald_cut": {
+     "J_over_Jnever": 1.024009658246657,
+     "max_sup_harm": 65.0,
+     "runs_over_R": 63,
+     "runs": 150,
+     "wilson": [
+      0.34397871737684205,
+      0.5000166648864729
+     ],
+     "labels_per_episode": 153.56,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.09158,
+     "J_rel_best_other_budget_arm": 1.0153815553202266
+    },
+    "full_wald_h14": {
+     "J_over_Jnever": 1.015654531946508,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 118.68,
+     "forced_rollbacks_per_episode": 0.38666666666666666,
+     "time_deployed": 0.05080333333333333,
+     "J_rel_best_other_budget_arm": 1.0070968276624153
+    },
+    "paced_wald_h14": {
+     "J_over_Jnever": 1.0133272659732542,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 118.11333333333333,
+     "forced_rollbacks_per_episode": 0.32666666666666666,
+     "time_deployed": 0.02854333333333333,
+     "J_rel_best_other_budget_arm": 1.004789170772135
+    },
+    "detpaced_wald_h14": {
+     "J_over_Jnever": 1.013811664190193,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 117.87333333333333,
+     "forced_rollbacks_per_episode": 0.32666666666666666,
+     "time_deployed": 0.034723333333333335,
+     "J_rel_best_other_budget_arm": 1.0052694875454669
+    },
+    "stoploss_cal_h14": {
+     "J_over_Jnever": 1.0084973997028233,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 152.5,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "cusumrb_cal_h14": {
+     "J_over_Jnever": 1.022058692421991,
+     "max_sup_harm": 39.0,
+     "runs_over_R": 60,
+     "runs": 150,
+     "wilson": [
+      0.32504190767977553,
+      0.4799523201493683
+     ],
+     "labels_per_episode": 155.08,
+     "forced_rollbacks_per_episode": 0.23333333333333334,
+     "time_deployed": 0.08658333333333333,
+     "J_rel_best_other_budget_arm": 1.0134470279478796
+    }
+   },
+   "gas_sensor_drift__B": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 0.9939521460551577
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.9839424128995106,
+     "max_sup_harm": 62.0,
+     "runs_over_R": 50,
+     "runs": 150,
+     "wilson": [
+      0.2628864565745068,
+      0.4121039231407327
+     ],
+     "labels_per_episode": 142.21333333333334,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.43976999999999994,
+     "J_rel_best_other_budget_arm": 0.9779916728961586
+    },
+    "full_wald_h14": {
+     "J_over_Jnever": 1.0091114310394473,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 119.49333333333334,
+     "forced_rollbacks_per_episode": 1.9666666666666666,
+     "time_deployed": 0.13537000000000002,
+     "J_rel_best_other_budget_arm": 1.00300847249045
+    },
+    "paced_wald_h14": {
+     "J_over_Jnever": 1.011630002879355,
+     "max_sup_harm": 22.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 110.60666666666667,
+     "forced_rollbacks_per_episode": 1.6266666666666667,
+     "time_deployed": 0.08966666666666666,
+     "J_rel_best_other_budget_arm": 1.0055118123757203
+    },
+    "detpaced_wald_h14": {
+     "J_over_Jnever": 1.0084402533832422,
+     "max_sup_harm": 22.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 108.75333333333333,
+     "forced_rollbacks_per_episode": 1.06,
+     "time_deployed": 0.07601000000000001,
+     "J_rel_best_other_budget_arm": 1.0023413540186805
+    },
+    "stoploss_cal_h14": {
+     "J_over_Jnever": 1.0060846530377194,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 140.88,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "cusumrb_cal_h14": {
+     "J_over_Jnever": 0.9685398790670887,
+     "max_sup_harm": 80.0,
+     "runs_over_R": 50,
+     "runs": 150,
+     "wilson": [
+      0.2628864565745068,
+      0.4121039231407327
+     ],
+     "labels_per_episode": 182.79333333333332,
+     "forced_rollbacks_per_episode": 1.0,
+     "time_deployed": 0.4985966666666667,
+     "J_rel_best_other_budget_arm": 0.9626822913387357
+    }
+   },
+   "unsw_nb15__A": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 2.423940110753019
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.32714726688102896,
+     "max_sup_harm": 11.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 76.168,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.7772149999999999,
+     "J_rel_best_other_budget_arm": 0.7929853823161489
+    },
+    "full_wald_h14": {
+     "J_over_Jnever": 0.630068810289389,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 99.354,
+     "forced_rollbacks_per_episode": 1.134,
+     "time_deployed": 0.618101,
+     "J_rel_best_other_budget_arm": 1.5272490617948846
+    },
+    "paced_wald_h14": {
+     "J_over_Jnever": 0.7124363344051445,
+     "max_sup_harm": 21.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 90.277,
+     "forced_rollbacks_per_episode": 1.23,
+     "time_deployed": 0.5596745000000001,
+     "J_rel_best_other_budget_arm": 1.726903007322481
+    },
+    "detpaced_wald_h14": {
+     "J_over_Jnever": 0.7409803858520901,
+     "max_sup_harm": 24.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 86.669,
+     "forced_rollbacks_per_episode": 0.955,
+     "time_deployed": 0.5216259999999999,
+     "J_rel_best_other_budget_arm": 1.7960920785481302
+    },
+    "stoploss_cal_h14": {
+     "J_over_Jnever": 1.0244591639871383,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 76.068,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 2.4832276594169294
+    },
+    "cusumrb_cal_h14": {
+     "J_over_Jnever": 0.41255144694533763,
+     "max_sup_harm": 18.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 119.255,
+     "forced_rollbacks_per_episode": 0.957,
+     "time_deployed": 0.7117205,
+     "J_rel_best_other_budget_arm": 1.0
+    }
+   },
+   "unsw_nb15__B": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0059518819683124
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.9908636363636364,
+     "max_sup_harm": 6.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.45,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.15753950000000003,
+     "J_rel_best_other_budget_arm": 0.9967611397739657
+    },
+    "full_wald_h14": {
+     "J_over_Jnever": 0.9940833333333333,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.635,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.1567425,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "paced_wald_h14": {
+     "J_over_Jnever": 0.9940833333333333,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.635,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.1567425,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "detpaced_wald_h14": {
+     "J_over_Jnever": 0.9940833333333333,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.635,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.1567425,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h14": {
+     "J_over_Jnever": 1.008271212121212,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.459,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0142723233678048
+    },
+    "cusumrb_cal_h14": {
+     "J_over_Jnever": 1.0252106060606059,
+     "max_sup_harm": 9.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.759,
+     "forced_rollbacks_per_episode": 0.2,
+     "time_deployed": 0.09674200000000001,
+     "J_rel_best_other_budget_arm": 1.0313125385805408
+    }
+   }
+  },
+  "delay_adverse_h50": {
+   "gas_sensor_drift__A": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 0.9915741977070767
+    },
+    "wald_cut": {
+     "J_over_Jnever": 1.024009658246657,
+     "max_sup_harm": 65.0,
+     "runs_over_R": 1,
+     "runs": 150,
+     "wilson": [
+      0.0011777710231334543,
+      0.036793752933975674
+     ],
+     "labels_per_episode": 153.56,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.09158,
+     "J_rel_best_other_budget_arm": 1.0153815553202266
+    },
+    "full_wald_h50": {
+     "J_over_Jnever": 1.0175627786032688,
+     "max_sup_harm": 39.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 119.06,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.08397666666666666,
+     "J_rel_best_other_budget_arm": 1.00898899581012
+    },
+    "paced_wald_h50": {
+     "J_over_Jnever": 1.018284175334324,
+     "max_sup_harm": 55.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 118.14,
+     "forced_rollbacks_per_episode": 0.013333333333333334,
+     "time_deployed": 0.08697333333333335,
+     "J_rel_best_other_budget_arm": 1.0097043141949444
+    },
+    "detpaced_wald_h50": {
+     "J_over_Jnever": 1.0183205794947996,
+     "max_sup_harm": 58.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 118.12666666666667,
+     "forced_rollbacks_per_episode": 0.013333333333333334,
+     "time_deployed": 0.08705666666666667,
+     "J_rel_best_other_budget_arm": 1.0097404116211612
+    },
+    "stoploss_cal_h50": {
+     "J_over_Jnever": 1.0084973997028233,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 152.5,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "cusumrb_cal_h50": {
+     "J_over_Jnever": 1.022058692421991,
+     "max_sup_harm": 39.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 155.08,
+     "forced_rollbacks_per_episode": 0.23333333333333334,
+     "time_deployed": 0.08658333333333333,
+     "J_rel_best_other_budget_arm": 1.0134470279478796
+    }
+   },
+   "gas_sensor_drift__B": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0146737661692633
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.9839424128995106,
+     "max_sup_harm": 62.0,
+     "runs_over_R": 1,
+     "runs": 150,
+     "wilson": [
+      0.0011777710231334543,
+      0.036793752933975674
+     ],
+     "labels_per_episode": 142.21333333333334,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.43976999999999994,
+     "J_rel_best_other_budget_arm": 0.9983805537904187
+    },
+    "full_wald_h50": {
+     "J_over_Jnever": 0.9792980132450332,
+     "max_sup_harm": 58.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 161.88,
+     "forced_rollbacks_per_episode": 0.24666666666666667,
+     "time_deployed": 0.45514,
+     "J_rel_best_other_budget_arm": 0.9936680033014148
+    },
+    "paced_wald_h50": {
+     "J_over_Jnever": 0.95979527785776,
+     "max_sup_harm": 51.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 152.06,
+     "forced_rollbacks_per_episode": 0.3333333333333333,
+     "time_deployed": 0.46447000000000005,
+     "J_rel_best_other_budget_arm": 0.9738790893354078
+    },
+    "detpaced_wald_h50": {
+     "J_over_Jnever": 0.9855384393895767,
+     "max_sup_harm": 52.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 131.83333333333334,
+     "forced_rollbacks_per_episode": 0.88,
+     "time_deployed": 0.3735866666666666,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h50": {
+     "J_over_Jnever": 1.0060846530377194,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 150,
+     "wilson": [
+      0.0,
+      0.02497113914571871
+     ],
+     "labels_per_episode": 140.88,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0208477039828792
+    },
+    "cusumrb_cal_h50": {
+     "J_over_Jnever": 0.9685398790670887,
+     "max_sup_harm": 80.0,
+     "runs_over_R": 44,
+     "runs": 150,
+     "wilson": [
+      0.22636309522530063,
+      0.37062497562159646
+     ],
+     "labels_per_episode": 182.79333333333332,
+     "forced_rollbacks_per_episode": 1.0,
+     "time_deployed": 0.4985966666666667,
+     "J_rel_best_other_budget_arm": 0.9827520067781257
+    }
+   },
+   "unsw_nb15__A": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 2.946828227392806
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.32714726688102896,
+     "max_sup_harm": 11.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 76.168,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.7772149999999999,
+     "J_rel_best_other_budget_arm": 0.9640468005594237
+    },
+    "full_wald_h50": {
+     "J_over_Jnever": 0.3417665594855306,
+     "max_sup_harm": 11.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 113.934,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.7704535,
+     "J_rel_best_other_budget_arm": 1.007127344670884
+    },
+    "paced_wald_h50": {
+     "J_over_Jnever": 0.3385691318327974,
+     "max_sup_harm": 11.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 103.99,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.7704535,
+     "J_rel_best_other_budget_arm": 0.9977050746087636
+    },
+    "detpaced_wald_h50": {
+     "J_over_Jnever": 0.33934790996784564,
+     "max_sup_harm": 11.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 106.412,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.7704535,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h50": {
+     "J_over_Jnever": 1.0244591639871383,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 76.068,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 3.0189051822485347
+    },
+    "cusumrb_cal_h50": {
+     "J_over_Jnever": 0.41255144694533763,
+     "max_sup_harm": 18.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 119.255,
+     "forced_rollbacks_per_episode": 0.957,
+     "time_deployed": 0.7117205,
+     "J_rel_best_other_budget_arm": 1.2157182491102665
+    }
+   },
+   "unsw_nb15__B": {
+    "never": {
+     "J_over_Jnever": 1.0,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 0.0,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0060285498708168
+    },
+    "wald_cut": {
+     "J_over_Jnever": 0.9908636363636364,
+     "max_sup_harm": 6.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.45,
+     "forced_rollbacks_per_episode": NaN,
+     "time_deployed": 0.15753950000000003,
+     "J_rel_best_other_budget_arm": 0.9968371072106333
+    },
+    "full_wald_h50": {
+     "J_over_Jnever": 0.9940075757575758,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.585,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.1567425,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "paced_wald_h50": {
+     "J_over_Jnever": 0.9940075757575758,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.585,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.1567425,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "detpaced_wald_h50": {
+     "J_over_Jnever": 0.9940075757575758,
+     "max_sup_harm": 7.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.585,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.1567425,
+     "J_rel_best_other_budget_arm": 1.0
+    },
+    "stoploss_cal_h50": {
+     "J_over_Jnever": 1.008271212121212,
+     "max_sup_harm": 0.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.459,
+     "forced_rollbacks_per_episode": 0.0,
+     "time_deployed": 0.0,
+     "J_rel_best_other_budget_arm": 1.0143496254067936
+    },
+    "cusumrb_cal_h50": {
+     "J_over_Jnever": 1.0252106060606059,
+     "max_sup_harm": 9.0,
+     "runs_over_R": 0,
+     "runs": 1000,
+     "wilson": [
+      0.0,
+      0.003826898586390522
+     ],
+     "labels_per_episode": 5.759,
+     "forced_rollbacks_per_episode": 0.2,
+     "time_deployed": 0.09674200000000001,
+     "J_rel_best_other_budget_arm": 1.0313911393273325
+    }
+   }
+  }
+ }
+}
