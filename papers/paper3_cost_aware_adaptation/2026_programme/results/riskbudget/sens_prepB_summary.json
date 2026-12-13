@@ -1,0 +1,2332 @@
+{
+ "cells": {
+  "clean_h14": {
+   "rows": [
+    {
+     "name": "steel__B",
+     "gainful_registered": true,
+     "gainful_sensitivity": true,
+     "selector_normJ": [
+      0.6307567204301076,
+      0.6307567204301076
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      0.6307567204301076,
+      0.6307567204301076
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      0.6307405913978494,
+      0.6307405913978494
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      0.6220221774193548,
+      0.6220221774193548
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "metropt3__B",
+     "gainful_registered": true,
+     "gainful_sensitivity": true,
+     "selector_normJ": [
+      0.9759695437441204,
+      0.9899713231794383
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      0.9759695437441204,
+      0.9899713231794383
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0078012699905927,
+      1.0086382674916707
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      0.6616227657572907,
+      0.670367920038077
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ctu13_s9__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0004473237698597,
+      1.0004473237698597
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0004473237698597,
+      1.0004473237698597
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0004473237698597,
+      1.0004473237698597
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0004473237698597,
+      1.0004473237698597
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ctu13_s10__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.1612337662337662,
+      1.1612337662337662
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.1612337662337662,
+      1.1612337662337662
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.1612337662337662,
+      1.1612337662337662
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.1548831168831166,
+      1.1548831168831166
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_all_beauty__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.019008695652174,
+      1.0483891102257636
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.019008695652174,
+      1.0482451859229747
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.019008695652174,
+      1.0483891102257636
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0122665056360707,
+      1.0402088313413016
+     ],
+     "wald_cut_over": [
+      0,
+      24
+     ]
+    },
+    {
+     "name": "amazon_gift_cards__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.022667530970902,
+      1.0333879668049795
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.022667530970902,
+      1.0333879668049795
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.022667530970902,
+      1.0333879668049795
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0195355805243447,
+      1.0300628334321282
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_magazines__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0252051850210502,
+      1.0485788298347474
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0252051850210502,
+      1.0482123715944618
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0252051850210502,
+      1.0485788298347474
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0235036561045867,
+      1.03893032603841
+     ],
+     "wald_cut_over": [
+      0,
+      14
+     ]
+    },
+    {
+     "name": "tlc_2024_01__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0022454095656956,
+      1.0023406593406594
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0022454095656956,
+      1.0023406593406594
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0022454095656956,
+      1.0023406593406594
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0022191313908742,
+      1.0023241758241759
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_02__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.001214034339341,
+      1.0010544485881727
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.001214034339341,
+      1.0010544485881727
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.001214034339341,
+      1.0010544485881727
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.001159859230031,
+      1.001055514118274
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_03__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0001041449697978,
+      1.0001323682566132
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0001041449697978,
+      1.0001323682566132
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0001041449697978,
+      1.0001323682566132
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0001041449697978,
+      1.0001333055613415
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    }
+   ],
+   "shield_over_sensitivity": 0,
+   "wald_over": [
+    0,
+    38
+   ],
+   "n_gainful": [
+    2,
+    2
+   ],
+   "selector_beats_never_gainful": [
+    2,
+    2
+   ],
+   "max_abs_change_selector_normJ": 0.02938041457358964
+  },
+  "clean_h50": {
+   "rows": [
+    {
+     "name": "steel__B",
+     "gainful_registered": true,
+     "gainful_sensitivity": true,
+     "selector_normJ": [
+      0.6306370967741934,
+      0.6306370967741934
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      0.6306075268817204,
+      0.6306075268817204
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      0.6306370967741934,
+      0.6306370967741934
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      0.6220221774193548,
+      0.6220221774193548
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "metropt3__B",
+     "gainful_registered": true,
+     "gainful_sensitivity": true,
+     "selector_normJ": [
+      0.7658137347130763,
+      0.766582579723941
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      0.771194731890875,
+      0.7722679676344598
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      0.7174714252116651,
+      0.7140107091861019
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      0.6616227657572907,
+      0.670367920038077
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ctu13_s9__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0004473237698597,
+      1.0004473237698597
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0004473237698597,
+      1.0004473237698597
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0004473237698597,
+      1.0004473237698597
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0004473237698597,
+      1.0004473237698597
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ctu13_s10__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.1605844155844156,
+      1.1605844155844156
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.1605844155844156,
+      1.1605844155844156
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.1605844155844156,
+      1.1605844155844156
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.1548831168831166,
+      1.1548831168831166
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_all_beauty__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0149130434782607,
+      1.0416736387782204
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0149130434782607,
+      1.0416752988047808
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0149130434782607,
+      1.0416736387782204
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0122665056360707,
+      1.0402088313413016
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_gift_cards__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.022461250360127,
+      1.032039419087137
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.022461250360127,
+      1.032039419087137
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.022461250360127,
+      1.032039419087137
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0195355805243447,
+      1.0300628334321282
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_magazines__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0240261466873477,
+      1.0445437695399729
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0240261466873477,
+      1.0445330504689592
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0240261466873477,
+      1.0445437695399729
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0235036561045867,
+      1.03893032603841
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_01__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0022454095656956,
+      1.0023406593406594
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0022454095656956,
+      1.0023406593406594
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0022454095656956,
+      1.0023406593406594
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0022191313908742,
+      1.0023241758241759
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_02__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.001214034339341,
+      1.0010544485881727
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.001214034339341,
+      1.0010544485881727
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.001214034339341,
+      1.0010544485881727
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.001159859230031,
+      1.001055514118274
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_03__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0001041449697978,
+      1.0001323682566132
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0001041449697978,
+      1.0001323682566132
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0001041449697978,
+      1.0001323682566132
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0001041449697978,
+      1.0001333055613415
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    }
+   ],
+   "shield_over_sensitivity": 0,
+   "wald_over": [
+    0,
+    0
+   ],
+   "n_gainful": [
+    2,
+    2
+   ],
+   "selector_beats_never_gainful": [
+    2,
+    2
+   ],
+   "max_abs_change_selector_normJ": 0.026760595299959666
+  },
+  "dropout_adverse_h14": {
+   "rows": [
+    {
+     "name": "steel__B",
+     "gainful_registered": true,
+     "gainful_sensitivity": true,
+     "selector_normJ": [
+      0.6290403225806452,
+      0.6290403225806452
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      0.6290403225806452,
+      0.6290403225806452
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      0.629024193548387,
+      0.629024193548387
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      0.6203756720430107,
+      0.6203756720430107
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "metropt3__B",
+     "gainful_registered": true,
+     "gainful_sensitivity": true,
+     "selector_normJ": [
+      0.9761666274694262,
+      0.9902225130890051
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      0.9761666274694262,
+      0.9902225130890051
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0082188381937913,
+      1.0090757972394098
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      0.6622455315145814,
+      0.670969181342218
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ctu13_s9__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ctu13_s10__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.2307142857142856,
+      1.2307142857142856
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.2307142857142856,
+      1.2307142857142856
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.2307142857142856,
+      1.2307142857142856
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.2243636363636363,
+      1.2243636363636363
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_all_beauty__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0215658615136876,
+      1.0537546480743694
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0215658615136876,
+      1.0540874833997345
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0215658615136876,
+      1.0537546480743694
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.003194041867955,
+      1.0365883134130145
+     ],
+     "wald_cut_over": [
+      0,
+      41
+     ]
+    },
+    {
+     "name": "amazon_gift_cards__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0258326130798041,
+      1.0615097806757559
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0258326130798041,
+      1.0615097806757559
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0258326130798041,
+      1.0615097806757559
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0233846153846153,
+      1.0554718435091879
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_magazines__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0172745402171504,
+      1.0462996873604287
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0172745402171504,
+      1.0407594908441267
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0172745402171504,
+      1.0462996873604287
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0135568358076665,
+      1.0310116123269315
+     ],
+     "wald_cut_over": [
+      0,
+      98
+     ]
+    },
+    {
+     "name": "tlc_2024_01__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0035868059373283,
+      1.0030274725274726
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0035868059373283,
+      1.0030274725274726
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0035868059373283,
+      1.0030274725274726
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.003560527762507,
+      1.003010989010989
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_02__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0012193665351392,
+      1.001059776238679
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0012193665351392,
+      1.001059776238679
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0012193665351392,
+      1.001059776238679
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0011705236216275,
+      1.00106084176878
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_03__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0001197667152677,
+      1.0001375755051032
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0001197667152677,
+      1.0001375755051032
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0001197667152677,
+      1.0001375755051032
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0001197667152677,
+      1.0001385128098312
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    }
+   ],
+   "shield_over_sensitivity": 0,
+   "wald_over": [
+    0,
+    139
+   ],
+   "n_gainful": [
+    2,
+    2
+   ],
+   "selector_beats_never_gainful": [
+    2,
+    2
+   ],
+   "max_abs_change_selector_normJ": 0.03567716759595174
+  },
+  "dropout_adverse_h50": {
+   "rows": [
+    {
+     "name": "steel__B",
+     "gainful_registered": true,
+     "gainful_sensitivity": true,
+     "selector_normJ": [
+      0.6289569892473118,
+      0.6289569892473118
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      0.6289274193548386,
+      0.6289274193548386
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      0.6289569892473118,
+      0.6289569892473118
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      0.6203756720430107,
+      0.6203756720430107
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "metropt3__B",
+     "gainful_registered": true,
+     "gainful_sensitivity": true,
+     "selector_normJ": [
+      0.7658066792097837,
+      0.7665302237029986
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      0.7711876763875823,
+      0.7722156116135173
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      0.7174643697083725,
+      0.7138679200380771
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      0.6622455315145814,
+      0.670969181342218
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ctu13_s9__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ctu13_s10__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.230064935064935,
+      1.230064935064935
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.230064935064935,
+      1.230064935064935
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.230064935064935,
+      1.230064935064935
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.2243636363636363,
+      1.2243636363636363
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_all_beauty__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0062537842190016,
+      1.041104913678619
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0062537842190016,
+      1.0411065737051792
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0062537842190016,
+      1.041104913678619
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.003194041867955,
+      1.0365883134130145
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_gift_cards__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0256061653702102,
+      1.059646710136337
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0256061653702102,
+      1.059646710136337
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0256061653702102,
+      1.059646710136337
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0233846153846153,
+      1.0554718435091879
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_magazines__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0167101706182138,
+      1.037051585529254
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0167101706182138,
+      1.0370681107637336
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0167101706182138,
+      1.037051585529254
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0135568358076665,
+      1.0310116123269315
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_01__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0035868059373283,
+      1.0030274725274726
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0035868059373283,
+      1.0030274725274726
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0035868059373283,
+      1.0030274725274726
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.003560527762507,
+      1.003010989010989
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_02__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0012193665351392,
+      1.001059776238679
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0012193665351392,
+      1.001059776238679
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0012193665351392,
+      1.001059776238679
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0011705236216275,
+      1.00106084176878
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_03__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0001197667152677,
+      1.0001375755051032
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0001197667152677,
+      1.0001375755051032
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0001197667152677,
+      1.0001375755051032
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0001197667152677,
+      1.0001385128098312
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    }
+   ],
+   "shield_over_sensitivity": 0,
+   "wald_over": [
+    0,
+    0
+   ],
+   "n_gainful": [
+    2,
+    2
+   ],
+   "selector_beats_never_gainful": [
+    2,
+    2
+   ],
+   "max_abs_change_selector_normJ": 0.034851129459617436
+  },
+  "delay_adverse_h14": {
+   "rows": [
+    {
+     "name": "steel__B",
+     "gainful_registered": true,
+     "gainful_sensitivity": true,
+     "selector_normJ": [
+      0.6434959677419356,
+      0.6434959677419356
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      0.6434959677419356,
+      0.6434959677419356
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      0.6434798387096774,
+      0.6434798387096774
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      0.6351606182795698,
+      0.6351606182795698
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "metropt3__B",
+     "gainful_registered": true,
+     "gainful_sensitivity": true,
+     "selector_normJ": [
+      0.9761735653809972,
+      0.9902225130890051
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      0.9761735653809972,
+      0.9902225130890051
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0082164863593603,
+      1.0090757972394098
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      0.6622455315145814,
+      0.671061994288434
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ctu13_s9__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ctu13_s10__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.2307142857142856,
+      1.2307142857142856
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.2307142857142856,
+      1.2307142857142856
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.2307142857142856,
+      1.2307142857142856
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.2243636363636363,
+      1.2243636363636363
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_all_beauty__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.016255072463768,
+      1.0519397410358566
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.016255072463768,
+      1.0517647742363878
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.016255072463768,
+      1.0519397410358566
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0020700483091787,
+      1.0464654714475428
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_gift_cards__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.028601843849035,
+      1.064906046235922
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.028601843849035,
+      1.064906046235922
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.028601843849035,
+      1.064906046235922
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0248596946125037,
+      1.0591055127445168
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_magazines__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0202173720363392,
+      1.051690933452434
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0202173720363392,
+      1.0461558731576595
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0202173720363392,
+      1.051690933452434
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.014483048969643,
+      1.0355046895935685
+     ],
+     "wald_cut_over": [
+      0,
+      50
+     ]
+    },
+    {
+     "name": "tlc_2024_01__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0041365585486532,
+      1.0033571428571428
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0041365585486532,
+      1.0033571428571428
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0041365585486532,
+      1.0033571428571428
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.004110280373832,
+      1.0033406593406593
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_02__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0014990935267145,
+      1.0016141715503464
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0014990935267145,
+      1.0016141715503464
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0014990935267145,
+      1.0016141715503464
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0014904553695212,
+      1.0017001598295152
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_03__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0001197667152677,
+      1.000762445323891
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0001197667152677,
+      1.000762445323891
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0001197667152677,
+      1.000762445323891
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0001197667152677,
+      1.000763382628619
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    }
+   ],
+   "shield_over_sensitivity": 0,
+   "wald_over": [
+    0,
+    50
+   ],
+   "n_gainful": [
+    2,
+    2
+   ],
+   "selector_beats_never_gainful": [
+    2,
+    2
+   ],
+   "max_abs_change_selector_normJ": 0.03630420238688714
+  },
+  "delay_adverse_h50": {
+   "rows": [
+    {
+     "name": "steel__B",
+     "gainful_registered": true,
+     "gainful_sensitivity": true,
+     "selector_normJ": [
+      0.6433118279569892,
+      0.6433118279569892
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      0.6432822580645161,
+      0.6432822580645161
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      0.6433118279569892,
+      0.6433118279569892
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      0.6351606182795698,
+      0.6351606182795698
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "metropt3__B",
+     "gainful_registered": true,
+     "gainful_sensitivity": true,
+     "selector_normJ": [
+      0.7658043273753529,
+      0.7682127558305568
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      0.7711853245531515,
+      0.7738981437410757
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      0.7174620178739416,
+      0.7138679200380771
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      0.6622455315145814,
+      0.671061994288434
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ctu13_s9__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0004704612062318,
+      1.0004704612062318
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "ctu13_s10__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.230064935064935,
+      1.230064935064935
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.230064935064935,
+      1.230064935064935
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.230064935064935,
+      1.230064935064935
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.2243636363636363,
+      1.2243636363636363
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_all_beauty__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0055568438003222,
+      1.0440388446215139
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0055568438003222,
+      1.0440406706507304
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0055568438003222,
+      1.0440388446215139
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0020700483091787,
+      1.0464654714475428
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_gift_cards__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.028375396139441,
+      1.0633749259039715
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.028375396139441,
+      1.0633749259039715
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.028375396139441,
+      1.0633749259039715
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0248596946125037,
+      1.0591055127445168
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "amazon_magazines__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0174783957456235,
+      1.039265520321572
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0174783957456235,
+      1.0393919160339435
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0174783957456235,
+      1.039265520321572
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.014483048969643,
+      1.0355046895935685
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_01__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0041365585486532,
+      1.0033571428571428
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0041365585486532,
+      1.0033571428571428
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0041365585486532,
+      1.0033571428571428
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.004110280373832,
+      1.0033406593406593
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_02__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0014990935267145,
+      1.0016141715503464
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0014990935267145,
+      1.0016141715503464
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0014990935267145,
+      1.0016141715503464
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0014904553695212,
+      1.0017001598295152
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tlc_2024_03__B",
+     "gainful_registered": false,
+     "gainful_sensitivity": false,
+     "selector_normJ": [
+      1.0001197667152677,
+      1.000762445323891
+     ],
+     "selector_over": [
+      0,
+      0
+     ],
+     "full_wald_normJ": [
+      1.0001197667152677,
+      1.000762445323891
+     ],
+     "full_wald_over": [
+      0,
+      0
+     ],
+     "paced_wald_normJ": [
+      1.0001197667152677,
+      1.000762445323891
+     ],
+     "paced_wald_over": [
+      0,
+      0
+     ],
+     "wald_cut_normJ": [
+      1.0001197667152677,
+      1.000763382628619
+     ],
+     "wald_cut_over": [
+      0,
+      0
+     ]
+    }
+   ],
+   "shield_over_sensitivity": 0,
+   "wald_over": [
+    0,
+    0
+   ],
+   "n_gainful": [
+    2,
+    2
+   ],
+   "selector_beats_never_gainful": [
+    2,
+    2
+   ],
+   "max_abs_change_selector_normJ": 0.038482000821191686
+  }
+ }
+}

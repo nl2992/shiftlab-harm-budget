@@ -269,6 +269,12 @@ for s_ in CST:
 TABLES["tab_ext_confstreams"] = ("\\begin{tabular}{@{}l r r r >{\\raggedright\\arraybackslash}p{3.0cm} >{\\raggedright\\arraybackslash}p{5.6cm}@{}}\n\\toprule\n"
     "stream & rows (thinning) & episodes & $d$ & positive label & prediction time and features \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
 M["ConfDropP"], M["ConfExtraDelay"] = "0.6", "400"
+SB = json.loads((RESD / "sens_prepB_summary.json").read_text())["cells"]
+M["SensPrepShieldOver"] = str(sum(c["shield_over_sensitivity"] for c in SB.values()))
+M["SensPrepMaxChange"] = f3(max(c["max_abs_change_selector_normJ"] for c in SB.values()))
+M["SensPrepWaldOverMax"] = str(max(c["wald_over"][1] for c in SB.values()))
+M["SensPrepGainful"] = str(SB["clean_h50"]["n_gainful"][1])
+assert all(c["n_gainful"][0] == c["n_gainful"][1] == c["selector_beats_never_gainful"][1] for c in SB.values())
 
 import shutil  # noqa: E402
 
