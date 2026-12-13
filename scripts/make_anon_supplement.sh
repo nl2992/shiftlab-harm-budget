@@ -17,6 +17,16 @@ rm -rf "$OUT/$P/lit_raw" "$OUT/paper/f3_tmlr/_pre_stage7" "$OUT/paper/f3_tmlr/ma
        "$OUT/scripts/make_anon_supplement.sh"
 find "$OUT/paper/f3_tmlr" -maxdepth 1 \( -name '*.aux' -o -name '*.log' -o -name '*.blg' -o -name '*.fls' -o -name '*.fdb_latexmk' -o -name '*.out' \) -delete
 
+# Programme folder: keep only protocols, registrations, theory notes, ledger and results (not planning notes)
+KEEP="ledger results references.bib 03F_RISK_BUDGET_DESIGN.md 03F_V3_SELECTION.md 04F_F3_CONFIRMATION_REGISTRATION.md 04_BASELINE_FIDELITY_REGISTRY.md 04_EXPERIMENT_PROTOCOL.md 05F_F3_REAL_STREAM_PROTOCOL.md 05G_F3_REAL_SCREEN100_PROTOCOL.md 05H_F3_PENDING_ESTIMATE_PROTOCOL.md 06_PROOF_AUDIT_B.md 06_THEOREM_LEDGER.md 07_STAGE6_THEORY_NOTE.md 07_TMLR_EXTENSION_PROGRESS.md"
+for f in "$OUT/$P"/*; do b=$(basename "$f"); case " $KEEP " in *" $b "*) ;; *) rm -rf "$f";; esac; done
+rm -f "$OUT"/papers/paper3_cost_aware_adaptation/*.md 2>/dev/null || true
+# Mentions of the authors' other codebases
+sed -i.bak 's#(paper1-eqsdp-foundation@[0-9a-f]*)#(an earlier codebase of the authors, withheld for review)#' "$OUT/$P/04_BASELINE_FIDELITY_REGISTRY.md"
+sed -i.bak 's#in the `shiftlab-b3-plus-icml` session working directory#in an earlier working directory#' "$OUT/data/atlas_v2_losses/README.md"
+sed -i.bak 's#research/paper1-eqsdp-foundation-[0-9-]*@[0-9a-f]*#an earlier codebase of the authors (withheld for review)#' "$OUT/src/shiftlab/paper3/baselines.py"
+find "$OUT" -name '*.bak' -delete
+
 # Absolute paths in the traceback fields of the build log of unbuildable streams
 sed -i.bak "s#$(pwd)#<repo>#g; s#/Users/[^/\"]*#<home>#g" "$OUT/data/confirmation_losses/stats.json" && rm "$OUT/data/confirmation_losses/stats.json.bak"
 
@@ -73,7 +83,7 @@ Provenance of the development streams: `data/atlas_v2_losses/README.md` and the 
 EOF
 
 # Identity scan: any hit fails the build
-if grep -r -I -n -i -E "nl2992|nigel|lucasli|lucas li|@gmail|columbia|/Users/|github\.com/nl" "$OUT"; then
+if grep -r -I -n -i -E "nl2992|nigel|lucasli|lucas li|@gmail|columbia|/Users/|github\.com/nl|paper1-|-icml" "$OUT" --exclude=tmlr.bst; then
   echo "identifying strings found; supplement not zipped" >&2; exit 1
 fi
 (cd dist && zip -qr anon_supplement.zip anon_supplement)
