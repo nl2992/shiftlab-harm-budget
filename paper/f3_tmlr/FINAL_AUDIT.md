@@ -16,7 +16,7 @@
 ## Registered predictions and outcomes
 | prediction | outcome |
 |---|---|
-| P1 selector beats never on >= 70% of gainful pairs | supported (4/4), but 4 pairs from 2 sources in one family |
+| P1 primary method (selector_x0.5, frozen_method.json) beats never on >= 70% of gainful pairs | supported (4/4), but 4 pairs from 2 sources in one family |
 | P2 median share kept >= 0.6 for gainful pairs with x < 0.5 | supported (0.98), n = 2 |
 | P3 full 0 violations; paced Wilson lower bound <= 0.05 | supported: 0 runs above R for full, paced and selector in all 6 cells |
 | P4 Spearman(x, share kept) < 0 with CI below 0 | not supported (-0.60, [-0.60, 1.00]) |
@@ -24,7 +24,7 @@ Registered negatives kept elsewhere: H5 of the regime study; calibrated stop-los
 
 ## Deviations and gaps
 - Two of seven approved sources were not obtained: CIC-IDS2017 requires a registration form with personal details (left for the user); UNSW-NB15 is a SharePoint folder share. CTU-13 scenario 1 was unbuildable (one class in the first 15%). All three are reported in `stats.json` and in the paper.
-- Analysis fix after the run, before reading verdicts: `ctu13_s10__A` has J(never) = 0, so J/J(never) is undefined; it is excluded from ratio means and cannot be gainful. No threshold, arm or seed changed.
+- Analysis fix after the first analysis pass, which had already printed the P1-P4 verdicts: `ctu13_s10__A` has J(never) = 0, so J/J(never) is undefined (the first pass printed inf in the per-cell means). The fix excludes that pair from ratio means and makes it non-gainful. It touched only the ratio means and that row; P1-P4 were identical before and after (P1 1.00, P2 0.978, P3 0 runs above R, P4 -0.60). No threshold, arm or seed changed.
 - The planned independent-evaluation figure was not made: 16 of 20 pairs sit at J/J(never) ~ 1.00 and Table 13 carries the result; a figure would add nothing.
 - The confirmation is underpowered for utility (P1, P2, P4); the paper says so in Section 6.5, the Limitations and the abstract.
 
