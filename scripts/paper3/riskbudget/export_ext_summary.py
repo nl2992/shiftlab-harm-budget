@@ -359,6 +359,15 @@ M["NatNeverNyc"] = f"{100 * NDS['nyc_311_2024_03__A']['share_never_in_episode']:
 M["NatNeverUnfavMax"] = f"{100 * max(d['share_never_unfavourable'] for d in NDS.values()):.0f}"
 M["NatMedHotel"] = f"{NDS['hotel_bookings__A']['delay_q'][1]:,.0f}".replace(",", "{,}")
 M["NatMedNyc"] = f"{NDS['nyc_311_2024_03__A']['delay_q'][1]:,.0f}".replace(",", "{,}")
+# ---------------------------------------------------------------- sampling-width tightness (Stage 5a)
+WL = json.loads((RESD / "width_lower_bound.json").read_text())
+_r = [w["ratio"] for w in WL if w["delta"] <= 0.05]
+M["WidthRatioLo"], M["WidthRatioHi"] = f"{min(_r):.1f}", f"{max(_r):.1f}"
+M["WidthRatioOneLo"] = f"{min(w['ratio'] for w in WL if w['delta'] == 0.01):.1f}"
+M["WidthRatioOneHi"] = f"{max(w['ratio'] for w in WL if w['delta'] == 0.01):.1f}"
+TABLES["tab_width"] = ("\\begin{tabular}{rrrrrrr}\n\\toprule\n$\\pi$ & $\\delta$ & $n$ & $D_n$ (shield) & $L^*$ (any valid bound) & ratio & $2m_\\delta$ \\\\\n\\midrule\n"
+    + "\n".join(f"{w['pi']:.2f} & {w['delta']:.2f} & {w['n']} & {w['D_shield']:.1f} & {w['L_star']:.1f} & {w['ratio']:.2f} & {w['two_point_2m']} \\\\" for w in WL)
+    + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
 M["ConfDropP"], M["ConfExtraDelay"] = "0.6", "400"
 SB = json.loads((RESD / "sens_prepB_summary.json").read_text())["cells"]
 M["SensPrepShieldOver"] = str(sum(c["shield_over_sensitivity"] for c in SB.values()))
