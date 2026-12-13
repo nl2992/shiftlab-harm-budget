@@ -12,6 +12,7 @@ Writes outputs/paper3/riskbudget/tmlr_extension/confirmation/_summary.json and r
 
 import json
 import math
+import os
 
 import numpy as np
 from scipy.stats import spearmanr
@@ -21,6 +22,10 @@ from shiftlab.paper3.riskbudget.harness import ROOT
 D = ROOT / "outputs/paper3/riskbudget/tmlr_extension/confirmation"
 DATA = ROOT / "data/confirmation_losses"
 RESD = ROOT / "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget"
+# Wave 2 / pooled (amendment A2): CONF_SOURCES="data_dir:run_dir,data_dir:run_dir", CONF_SUMMARY_NAME, CONF_SUMMARY_DIR.
+# Unset: wave 1 exactly as registered.
+SOURCES = [tuple(ROOT / q for q in x.split(":")) for x in os.environ["CONF_SOURCES"].split(",")] if os.environ.get("CONF_SOURCES") else None
+SUMMARY_NAME = os.environ.get("CONF_SUMMARY_NAME", "confirmation_summary.json")
 RHO0, TAU = 0.118225, 0.5
 CONDS = ("clean", "dropout_adverse", "delay_adverse")
 rng = np.random.default_rng(5309)
@@ -41,6 +46,13 @@ def wilson_hi(k, n, z=1.96):
 
 
 def pair_table(cond, h):
+    rows = []
+    for data, run in SOURCES or [(DATA, D)]:
+        rows += _pair_table(cond, h, data, run)
+    return rows
+
+
+def _pair_table(cond, h, DATA, D):
     stats = {s["name"]: s for s in json.loads((DATA / "stats.json").read_text()) if s["status"] == "built"}
     rows = []
     for name, s in stats.items():
@@ -163,11 +175,13 @@ def main():
     S["primary"]["P4"]["ci"] = S["primary"]["P4"]["boot"]["ci"]
     ci4 = S["primary"]["P4"]["ci"]
     S["primary"]["P4"]["supported"] = ci4 is not None and ci4[1] < 0
-    (D / "_summary.json").write_text(json.dumps(S, indent=1))
+    out_dir = ROOT / os.environ["CONF_SUMMARY_DIR"] if os.environ.get("CONF_SUMMARY_DIR") else D
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "_summary.json").write_text(json.dumps(S, indent=1))
     compact = {"primary": S["primary"], "cells": {k: {kk: vv for kk, vv in v.items() if kk != "rows"} for k, v in S["cells"].items()},
                "pairs_primary": [{k: r[k] for k in ("name", "group", "family", "rho", "delay", "x", "wald_gain", "gainful", "frac_paced",
                                                     "selector_normJ", "full_wald_normJ", "paced_wald_normJ", "wald_cut_normJ", "selector_ret")} for r in rows]}  # fmt: skip
-    (RESD / "confirmation_summary.json").write_text(json.dumps(compact, indent=1))
+    (RESD / SUMMARY_NAME).write_text(json.dumps(compact, indent=1))
     print(json.dumps(S["primary"], indent=1))
     for k, c in S["cells"].items():
         print(f"{k:22s} gainful {c['n_gainful']:2d}/{c['n_pairs']} | sel {c['selector']['mean_normJ']:.3f} full {c['full_wald']['mean_normJ']:.3f} paced {c['paced_wald']['mean_normJ']:.3f} "
