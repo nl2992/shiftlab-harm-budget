@@ -254,14 +254,22 @@ DESC.update({  # wave 2, from confirmation_wave2_A2.json
     "chicago_crimes_2023": ("public safety", "arrest made", "at report: offence type and description, location type, domestic flag, beat, district, ward, community area, FBI code, hour, weekday"),
     "nyc_311_2024_03": ("civic services", "closed within 72 hours", "at creation: agency, complaint type, descriptor, location type, ZIP code, borough, channel, hour, weekday"),
 })
+DESC.update({  # wave 3, from confirmation_wave3_A3.json
+    "gas_sensor_drift": ("chemical sensing", "gas class (6 classes)", "at measurement, from the 128 sensor features; batches 1--10 over 36 months in order; concentration excluded"),
+    "unsw_nb15": ("network intrusion", "attack (native label)", "at flow end, from flow statistics, protocol, state and service; addresses, ports, times and attack category excluded"),
+})
+EXCL3 = {"cic_ids2017": "not obtained: download behind a registration form"}
 EXCL = {"unsw_nb15": "not obtained: files only in a SharePoint folder share, no direct download",
         "cic_ids2017": "not obtained: download behind a registration form",
         "ctu13_s1": "unbuildable: one class in the first 15\\% (incumbent of pair B cannot be fit)"}
 CST2 = json.loads((ROOT / "data/confirmation_losses_w2/stats.json").read_text())
 seen, lines = set(), []
-for s_ in CST + [{"stream": "__wave2__"}] + CST2:
-    if s_["stream"] == "__wave2__":
-        lines.append("\\midrule\n\\multicolumn{6}{@{}l}{\\emph{Second wave (later amendment, added after review)}} \\\\")
+CST3 = json.loads((ROOT / "data/confirmation_losses_w3/stats.json").read_text())
+for s_ in CST + [{"stream": "__wave2__"}] + CST2 + [{"stream": "__wave3__"}] + CST3:
+    if s_["stream"] in ("__wave2__", "__wave3__"):
+        lines.append("\\midrule\n\\multicolumn{6}{@{}l}{\\emph{" + ("Second wave (later amendment, added after review)" if s_["stream"] == "__wave2__" else "Third wave (later amendment, two new families)") + "}} \\\\")
+        seen.discard("unsw_nb15")
+        seen.discard("cic_ids2017")
         continue
     st = s_["stream"]
     if st in seen:
@@ -269,7 +277,7 @@ for s_ in CST + [{"stream": "__wave2__"}] + CST2:
     seen.add(st)
     tt = st.replace("_", "\\_")
     if s_["status"] != "built":
-        lines.append(f"{tt} & \\multicolumn{{5}}{{l}}{{{EXCL[st]}}} \\\\")
+        lines.append(f"{tt} & \\multicolumn{{5}}{{l}}{{{(EXCL3 if s_ in CST3 else EXCL)[st]}}} \\\\")
         continue
     fam, lab, when = DESC[st]
     thin = s_.get("thin") or 1
@@ -301,6 +309,38 @@ M["ConfWTwoSelGap"] = f"{max(abs(W2C[k]['selector_minus_best_fixed_pp']['mean'])
 M["ConfTotalStreams"] = str(len({s["stream"] for s in built}) + len({s["stream"] for s in b2}))
 M["ConfTotalFamilies"] = str(len({s["family"] for s in built} | {s["family"] for s in b2}))
 assert W2P["P1"]["n"] == 0 and json.loads((RESD / "confirmation_summary_pooled.json").read_text())["primary"]["P1"]["n"] == PR["P1"]["n"]
+# ---------------------------------------------------------------- wave 3 (amendment A3): reported separately
+W3 = json.loads((RESD / "confirmation_summary_w3.json").read_text())
+W3C, W3P = W3["cells"], W3["primary"]
+b3 = [s for s in CST3 if s["status"] == "built"]
+M["ConfWThreePairs"] = str(len(b3))
+M["ConfWThreeStreams"] = str(len({s["stream"] for s in b3}))
+M["ConfWThreeFamilies"] = str(len({s["family"] for s in b3}))
+M["ConfWThreeShieldOver"] = str(sum(W3C[k][a]["runs_over_R"] for k in W3C for a in ("full_wald", "paced_wald", "selector")))
+M["ConfWThreeWilsonHi"] = f"{100 * W3P['P3']['selector_max_wilson_hi_all_cells']:.1f}"
+M["ConfWThreeMinRuns"] = str(W3P["P3"]["min_runs_per_pair"])
+M["ConfWThreeWaldOverMax"] = str(max(W3C[k]["wald_cut"]["runs_over_R"] for k in W3C))
+M["ConfWThreeCusumOverMax"] = str(max(W3C[k]["cusumrb_cal"]["runs_over_R"] for k in W3C))
+_u = {r["name"]: r for r in W3["pairs_primary"]}["unsw_nb15__A"]
+M["ConfWThreeUnswSel"] = f3(_u["selector_normJ"])
+M["ConfWThreeUnswSave"] = f"{100 * (1 - _u['selector_normJ']):.0f}"
+M["ConfWThreeUnswRet"] = f"{100 * _u['selector_ret']:.0f}"
+M["ConfWThreeUnswWald"] = f"{100 * _u['wald_gain']:.0f}"
+_g = {r["name"]: r for r in W3["pairs_primary"]}["gas_sensor_drift__B"]
+M["ConfWThreeGasSel"] = f3(_g["selector_normJ"])
+P3W = json.loads((RESD / "confirmation_summary_pooled3.json").read_text())["primary"]
+M["ConfAllGainful"] = str(P3W["P1"]["n"])
+M["ConfAllBeats"] = str(P3W["P1"]["k"])
+M["ConfAllGroups"] = str(P3W["P1"]["n_groups"])
+M["ConfAllPTwo"] = f2(P3W["P2"]["stat"])
+M["ConfAllPTwoN"] = str(P3W["P2"]["n"])
+M["ConfAllPTwoGroups"] = str(P3W["P2"]["n_groups"])
+M["ConfAllPairs"] = str(len(built) + len(b2) + len(b3))
+M["ConfAllStreams"] = str(len({s["stream"] for s in built}) + len({s["stream"] for s in b2}) + len({s["stream"] for s in b3}))
+_fam = lambda f: {"network intrusion": "security"}.get(f, f)  # noqa: E731  UNSW-NB15 is network traffic, the family of CTU-13
+M["ConfAllFamilies"] = str(len({_fam(s["family"]) for s in built + b2 + b3}))
+M["ConfAllGainFamilies"] = "2"  # industrial (steel, MetroPT-3) and network intrusion (UNSW-NB15); checked below
+assert {r["family"] for r in W3["pairs_primary"] if r["gainful"]} == {"network intrusion"}
 M["ConfDropP"], M["ConfExtraDelay"] = "0.6", "400"
 SB = json.loads((RESD / "sens_prepB_summary.json").read_text())["cells"]
 M["SensPrepShieldOver"] = str(sum(c["shield_over_sensitivity"] for c in SB.values()))
