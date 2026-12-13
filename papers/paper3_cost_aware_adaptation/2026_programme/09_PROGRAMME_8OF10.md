@@ -13,7 +13,7 @@ Driven by a 10-minute loop; each tick does the next unchecked item, logs it belo
 
 ## Checklist
 ### Stage 0: freeze and literature
-- [ ] 0a Wave-3 protocol `configs/tmlr_extension/confirmation_wave3_A3.json` (sources, order, labels, features, exclusions, model pairs A/B, split, delays, seeds 5310…, frozen arms, metrics list from plan 1.5, reporting); hash in log; commit before download.
+- [x] 0a Wave-3 protocol `configs/tmlr_extension/confirmation_wave3_A3.json` (sources, order, labels, features, exclusions, model pairs A/B, split, delays, seeds 5310…, frozen arms, metrics list from plan 1.5, reporting); hash in log; commit before download.
 - [ ] 0b DISCERN (arXiv 2609.17560, Balachandran, v2 2026-12-09) read; related-work paragraph and contrast table (certified no-regression verdict vs realised cumulative harm with fees and pending feedback); soften any "repeated promotions are new" phrasing.
 ### Stage 1-3: wave 3 (independent sources)
 - [ ] 1a Download gas sensor (UCI 270). Build pairs (native 6-class labels, 10 batches in order).
@@ -37,3 +37,4 @@ Driven by a 10-minute loop; each tick does the next unchecked item, logs it belo
 - [ ] 7c Rebuild PDF, claims ledger, final audit, supplement; push.
 
 ## Log
+- 2026-12-13 0a: A3 written before any wave-3 download, sha256 3563ec30c89e194f37a3d8beebe626602f182ce0c069bc3d32fcfb24c6e10282.

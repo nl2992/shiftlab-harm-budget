@@ -27,3 +27,4 @@ outputs/paper3/riskbudget/*
 *.fdb_latexmk
 # raw downloads (never committed; loss caches under data/*_losses are)
 data/raw/
+data/raw/wave3/

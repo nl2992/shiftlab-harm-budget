@@ -1,0 +1,43 @@
+{
+ "version": "confirmation_wave3_amendment_A3",
+ "written": "2026-12-13, after the user approved the 8/10 programme ('run all of the above') and before any wave-3 file was downloaded",
+ "purpose": "Third validation wave: three further independent source groups in two application families outside the earlier waves (chemical sensing with genuine 36-month sensor drift; network intrusion detection on two independent testbeds), to test the shield's safety and utility across application families.",
+ "unchanged": "frozen_method.json v2 (be774cc3...), confirmation_protocol.json v2 (78b5c52b...) hypotheses P1-P4 and thresholds, primary cell (clean, h = 50, B = 200, k = 5, T = 2000, delta = 0.05), the 14 frozen arms, analysis code, and amendment A1's split and model pairs: models and preprocessing fitted on the first 30% (pair A logistic regression vs gradient boosting; pair B gradient boosting on the first 15% vs the first 30%; shared preprocessing as registered), rows 30-50% unused, last 50% replayed in episodes of 2000 rows (at most 20), thinning to every m-th row if n > 400,000.",
+ "seeds": "ext_wave3 block 5310000000-5310999999, offsets 0-49; same 50 seeds for every arm and episode. Not used before.",
+ "delay": "declared d = 100 rows for all wave-3 streams under clean feedback (event streams, as A1/A2); adverse dropout p = 0.6 and adverse extra delay 400 rows as registered.",
+ "loss": "0/1 loss of each model's predicted class; the selector's label-free input is prediction disagreement (y_hat0 != y_hat1), which for multi-class labels can differ from loss disagreement and is the registered input.",
+ "sources": {
+  "gas_sensor_drift": {
+   "family": "chemical sensing", "group": "uci_gas_drift",
+   "file": "UCI dataset 270, Gas sensor array drift dataset at different concentrations: https://archive.ics.uci.edu/static/public/270/gas+sensor+array+drift+dataset+at+different+concentrations.zip (batch1.dat ... batch10.dat)",
+   "order": "batch 1 to 10 (chronological, 36 months), file order within a batch",
+   "label": "native gas class (6 classes)",
+   "prediction_time": "at measurement",
+   "features": "the 128 sensor features (16 sensors x 8 features)",
+   "excluded_features": "concentration (a property of the delivered sample, not measured by the array), batch index"
+  },
+  "cic_ids2017": {
+   "family": "network intrusion", "group": "cic_ids2017",
+   "file": "CIC-IDS2017 GeneratedLabelledFlows (official UNB/CIC distribution), the eight per-day labelled flow CSVs, Monday-Friday",
+   "order": "flow Timestamp (day-first), stable within equal timestamps",
+   "label": "Label != BENIGN",
+   "prediction_time": "at flow end",
+   "features": "all numeric flow statistics and the protocol",
+   "excluded_features": "Flow ID, Source IP, Destination IP, Source Port, Destination Port, Timestamp, Label",
+   "cleaning": "infinite and missing values set to 0; duplicated header rows dropped"
+  },
+  "unsw_nb15": {
+   "family": "network intrusion", "group": "unsw_nb15",
+   "file": "UNSW-NB15 original files UNSW-NB15_1.csv ... UNSW-NB15_4.csv and NUSW-NB15_features.csv (column names), official UNSW distribution; not the pre-split training/testing sets",
+   "order": "stime, stable",
+   "label": "Label (0 normal, 1 attack)",
+   "prediction_time": "at flow end",
+   "features": "all flow features except those excluded",
+   "excluded_features": "srcip, sport, dstip, dsport, stime, ltime, attack_cat, Label",
+   "categorical": "proto, state, service",
+   "note": "normal traffic mixed with generated contemporary attack traffic (IXIA PerfectStorm testbed); described as such"
+  }
+ },
+ "contingency": {"ton_iot_network": "TON_IoT network dataset (UNSW), ordered by ts, label = label, excluded: src_ip, src_port, dst_ip, dst_port, ts, type, label. Used only if one primary source cannot be obtained or built; reported as a substitution."},
+ "reporting": "Every wave-3 entry is reported, obtained or not, built or not. Wave 3 alone: P1-P4 statistics (descriptive where source groups are too few), plus the extended metrics of the 8/10 programme (max harm, violation counts with Wilson intervals, J/J(never), J relative to the best budget-respecting comparator, promotions, rollbacks, labels purchased, share of episodes where the challenger is harmful, share of Wald's gain kept), clustered by source group. Pooled waves 1-3: descriptive. The paper states that wave 3 was added after waves 1-2 were known."
+}
