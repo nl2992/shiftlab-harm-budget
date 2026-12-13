@@ -341,6 +341,24 @@ _fam = lambda f: {"network intrusion": "security"}.get(f, f)  # noqa: E731  UNSW
 M["ConfAllFamilies"] = str(len({_fam(s["family"]) for s in built + b2 + b3}))
 M["ConfAllGainFamilies"] = "2"  # industrial (steel, MetroPT-3) and network intrusion (UNSW-NB15); checked below
 assert {r["family"] for r in W3["pairs_primary"] if r["gainful"]} == {"network intrusion"}
+# ---------------------------------------------------------------- natural label delays (natural_delay_ND1.json)
+ND = json.loads((RESD / "extended_natural_delay.json").read_text())["cells"]
+NDS = {d["name"]: d for d in json.loads((ROOT / "data/natural_delay/stats.json").read_text())}
+_sh = [v for c in ND.values() for per in c.values() for a, v in per.items() if a.startswith(("full_wald", "paced_wald"))]
+M["NatPairs"] = str(len(NDS))
+M["NatShieldOver"] = str(sum(v["runs_over_R"] for v in _sh))
+M["NatRunsPerPair"] = f"{_sh[0]['runs']:,}".replace(",", "{,}")
+M["NatShieldRuns"] = f"{sum(v['runs'] for v in _sh):,}".replace(",", "{,}")
+M["NatWilsonHi"] = f"{100 * max(v['wilson'][1] for v in _sh):.1f}"
+M["NatWaldOver"] = str(sum(per["wald_cut"]["runs_over_R"] for c in ND.values() for per in c.values()))
+M["NatCusumOver"] = str(sum(v["runs_over_R"] for c in ND.values() for per in c.values() for a, v in per.items() if a.startswith("cusumrb_cal")))
+M["NatShieldJLo"] = f3(min(v["J_over_Jnever"] for v in _sh))
+M["NatShieldJHi"] = f3(max(v["J_over_Jnever"] for v in _sh))
+M["NatNeverHotel"] = f"{100 * NDS['hotel_bookings__A']['share_never_in_episode']:.0f}"
+M["NatNeverNyc"] = f"{100 * NDS['nyc_311_2024_03__A']['share_never_in_episode']:.0f}"
+M["NatNeverUnfavMax"] = f"{100 * max(d['share_never_unfavourable'] for d in NDS.values()):.0f}"
+M["NatMedHotel"] = f"{NDS['hotel_bookings__A']['delay_q'][1]:,.0f}".replace(",", "{,}")
+M["NatMedNyc"] = f"{NDS['nyc_311_2024_03__A']['delay_q'][1]:,.0f}".replace(",", "{,}")
 M["ConfDropP"], M["ConfExtraDelay"] = "0.6", "400"
 SB = json.loads((RESD / "sens_prepB_summary.json").read_text())["cells"]
 M["SensPrepShieldOver"] = str(sum(c["shield_over_sensitivity"] for c in SB.values()))
