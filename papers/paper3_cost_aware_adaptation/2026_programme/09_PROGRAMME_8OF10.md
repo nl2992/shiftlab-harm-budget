@@ -27,7 +27,7 @@ Driven by a 10-minute loop; each tick does the next unchecked item, logs it belo
 - [ ] 4c Run the frozen arms (ext_natural_delay); harm-trajectory case study figure (budget line, pending exposure).
 ### Stage 5: theory (time-box)
 - [ ] 5a Sampling-width lower bound, constant propensity, all-adverse sequence: theorem if clean; else exact finite-horizon tightness diagnostic (ratio of our width to the minimal valid width).
-- [ ] 5b Worked numerical example of the reserve lower bound; explicit "what it guarantees / does not" box incl. exogeneity counterexample.
+- [x] 5b Worked numerical example of the reserve lower bound; explicit "what it guarantees / does not" box incl. exogeneity counterexample.
 ### Stage 6: risk-tolerance frontier
 - [x] 6a Protocol `configs/tmlr_extension/risk_sens_RS1.json`: delta in {0.01, 0.05, 0.10}, h in {14, 50}, regimes stable benefit / harmful reversal / adverse delay / adverse dropout, 2,000 seeds per cell; hash; commit.
 - [ ] 6b Run; frontier figure (mean cost vs high-quantile harm, all budget-respecting methods, intervals).
@@ -46,3 +46,4 @@ Driven by a 10-minute loop; each tick does the next unchecked item, logs it belo
 - 2026-12-13 4a: natural_delay_ND1.json written before any natural-delay run, sha256 6378abbe6bb8bb231bf4bdd4197c131f6dd478f13b33b0c7aeabc31baed3fb24 (reservation_status_date semantics checked against the source data dictionary).
 - 2026-12-13 4b: make_real_tape condition 'natural' with per-row delays (validated: one positive integer per row; required only there); runner takes CONF_CONDITIONS / CONF_NATURAL_DIR; loaders record per-row release delays (_row_delay); wave-2 rebuild after the loader change is identical (all 6 content_sha256). data/natural_delay built: hotels median delay 5,115 rows, 76% of labels never arrive within their episode; NYC 311 median 3,662 rows, 65% never arrive (83-88% of the unfavourable labels). tests/test_natural_delay.py (7 tests: validation, pass-through, row-delay rules, full shield within R under outcome-dependent, never-arriving, burst and delayed-negative delays) pass.
 - 2026-12-13 6a: risk_sens_RS1.json written before any run, sha256 6c08cb27716c30c26c3a26268a18bb2584ed086ae90742e3fb7006e80499b368.
+- 2026-12-13 5b: the worked example already exists (running example k = 3, R = 20, d = 5; Table tab:example; full-sampling shield holds exactly h = 14 unseen disagreements, matching Proposition 3's rollback branch). Added 'Scope of the guarantee' paragraph after the budget definition: what the budget guarantees, what it leaves to the inner rule, and an O1 counterexample (deployment that raises later losses makes harm after rollback unbounded for any controller).
