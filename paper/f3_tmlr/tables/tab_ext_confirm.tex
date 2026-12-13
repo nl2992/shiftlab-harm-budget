@@ -1,0 +1,17 @@
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{clean} & \multicolumn{4}{c}{adverse dropout} & \multicolumn{4}{c}{adverse delay} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+ & \multicolumn{2}{c}{$h=14$} & \multicolumn{2}{c}{$h=50$} & \multicolumn{2}{c}{$h=14$} & \multicolumn{2}{c}{$h=50$} & \multicolumn{2}{c}{$h=14$} & \multicolumn{2}{c}{$h=50$} \\
+arm & $J/J_{\rm never}$ & runs $>R$ & $J/J_{\rm never}$ & runs $>R$ & $J/J_{\rm never}$ & runs $>R$ & $J/J_{\rm never}$ & runs $>R$ & $J/J_{\rm never}$ & runs $>R$ & $J/J_{\rm never}$ & runs $>R$ \\
+\midrule
+shield, selector & 0.970 & 0 & 0.956 & 0 & 0.974 & 0 & 0.957 & 0 & 0.976 & 0 & 0.959 & 0 \\
+shield, full sampling & 0.970 & 0 & 0.956 & 0 & 0.974 & 0 & 0.958 & 0 & 0.976 & 0 & 0.959 & 0 \\
+shield, paced & 0.974 & 0 & 0.954 & 0 & 0.978 & 0 & 0.955 & 0 & 0.980 & 0 & 0.956 & 0 \\
+worst-case reserve & 0.975 & 0 & 0.964 & 0 & 0.980 & 0 & 0.967 & 0 & 0.982 & 0 & 0.968 & 0 \\
+stop-loss, told $R$ & 0.949 & 114 & 0.949 & 57 & 0.953 & 320 & 0.953 & 78 & 0.955 & 212 & 0.955 & 50 \\
+stop-loss, calibrated & 1.008 & 0 & 1.008 & 0 & 1.009 & 0 & 1.009 & 0 & 1.009 & 0 & 1.009 & 0 \\
+CUSUM rollback, calibrated & 0.981 & 207 & 0.986 & 109 & 0.996 & 2{,}288 & 1.018 & 1{,}349 & 0.987 & 676 & 0.988 & 50 \\
+Wald with cutoff (no budget) & 0.947 & 192 & 0.947 & 61 & 0.950 & 339 & 0.950 & 108 & 0.952 & 297 & 0.952 & 64 \\
+\bottomrule
+\end{tabular}
