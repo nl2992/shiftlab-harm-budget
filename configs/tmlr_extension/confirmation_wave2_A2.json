@@ -1,0 +1,40 @@
+{
+ "version": "confirmation_wave2_amendment_A2",
+ "written": "2026-12-13, after the user approved candidates 1-3 of wave2_candidates.md and before any wave-2 file was downloaded",
+ "purpose": "Second validation wave requested by the external review of 2026-12-13: reach >= 12 new streams overall (wave 1: 10) and add families outside industrial data. Wave 1 is complete and unchanged; wave 2 is reported separately, plus a pooled descriptive view.",
+ "unchanged": "frozen_method.json v2 (be774cc3...), confirmation_protocol.json v2 (78b5c52b...) hypotheses P1-P4, thresholds, primary cell (clean, h = 50, B = 200), arms, analysis code (analyze_confirmation.py as of the review corrections: P1/P2 reported descriptively, Wilson upper bound added), and amendment A1's split and model pairs: models and preprocessing fitted on the first 30% (pair B incumbent on the first 15%, shared preprocessing as registered), rows 30-50% unused, last 50% replayed in episodes of 2000 rows (at most 20), thinning if n > 400,000.",
+ "seeds": "ext_confirmation block, offsets 50-99 (5309000050-5309000099), not used before; same 50 seeds for every arm and episode.",
+ "delay": "declared d = 100 rows for all three streams (event streams, as A1).",
+ "sources": {
+  "hotel_bookings": {
+   "family": "hospitality", "group": "hotel_bookings",
+   "file": "hotels.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-02-11/hotels.csv (16.9 MB); original: Antonio, Almeida and Nunes, Data in Brief 2019, CC BY 4.0",
+   "order": "booking date = arrival date - lead_time days; ties kept in file order (stable sort)",
+   "label": "is_canceled == 1",
+   "prediction_time": "at booking",
+   "features": "hotel, lead_time, arrival month, arrival week number, arrival day of month, stays_in_weekend_nights, stays_in_week_nights, adults, children, babies, meal, country, market_segment, distribution_channel, is_repeated_guest, previous_cancellations, previous_bookings_not_canceled, reserved_room_type, deposit_type, agent, company, customer_type, adr",
+   "excluded_features": "reservation_status and reservation_status_date (outcome), assigned_room_type, booking_changes, days_in_waiting_list, required_car_parking_spaces, total_of_special_requests (recorded or updated after booking)",
+   "categorical": "hotel, arrival month, meal, country, market_segment, distribution_channel, reserved_room_type, deposit_type, agent, company, customer_type"
+  },
+  "chicago_crimes_2023": {
+   "family": "public safety", "group": "chicago_crimes",
+   "file": "City of Chicago open data, Crimes 2001-present (ijzp-q8t2), Socrata CSV query: $select=date,primary_type,description,location_description,arrest,domestic,beat,district,ward,community_area,fbi_code &$where=year=2023 &$order=date &$limit=400000",
+   "order": "date (report date)",
+   "label": "arrest == true",
+   "prediction_time": "at report",
+   "features": "primary_type, description, location_description, domestic, beat, district, ward, community_area, fbi_code, hour, weekday",
+   "categorical": "primary_type, description, location_description, beat, district, ward, community_area, fbi_code"
+  },
+  "nyc_311_2024_03": {
+   "family": "civic services", "group": "nyc_311",
+   "file": "NYC Open Data, 311 Service Requests from 2010 to Present (erm2-nwe9), Socrata CSV query: $select=created_date,closed_date,agency,complaint_type,descriptor,location_type,incident_zip,borough,open_data_channel_type &$where=created_date between '2024-03-01T00:00:00' and '2024-03-31T23:59:59' &$order=created_date &$limit=400000",
+   "order": "created_date",
+   "label": "closed within 72 hours of creation (closed_date - created_date <= 72 h; missing or earlier-than-created closed_date -> 0)",
+   "prediction_time": "at creation",
+   "features": "agency, complaint_type, descriptor, location_type, incident_zip, borough, open_data_channel_type, hour, weekday",
+   "categorical": "agency, complaint_type, descriptor, location_type, incident_zip, borough, open_data_channel_type"
+  }
+ },
+ "reporting": "Every wave-2 entry is reported, built or not. Wave 2 alone: the P1-P4 statistics, descriptive where clusters are too few. Pooled waves 1 + 2: descriptive only (not a registered test). The paper states that wave 2 was added after wave 1's results and the review were known.",
+ "fallback": "Austin Animal Center outcomes only if one of the three is ineligible after download (e.g. one class in the first 15%); not downloaded otherwise."
+}
