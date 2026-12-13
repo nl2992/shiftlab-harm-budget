@@ -1,0 +1,14 @@
+{
+ "version": "natural_delay_ND1",
+ "written": "2026-12-13, before any arm was run on natural delays (8/10 programme, Stage 4)",
+ "purpose": "Replay the frozen arms with each label released when it would actually become known, instead of after a declared fixed delay: variable, outcome-dependent delays, and labels that never arrive within the episode.",
+ "unchanged": "frozen_method.json v2, the 14 frozen arms, k = 5, B = 200, T = 2000, delta = 0.05, h in {14, 50}; the wave-2 stream-pairs, models, episodes and losses of data/confirmation_losses_w2 for the two sources below (amendment A2). Only the feedback timing changes.",
+ "seeds": "ext_natural_delay block 5311000000-5311999999, offsets 0-49.",
+ "condition": "natural: every label is released at its natural release time; the shield is not told any delay (informative-delay mode, as the adverse conditions).",
+ "release_times": {
+  "nyc_311_2024_03": "event = created_date; label = closed within 72 h; release = closed_date if the request closed within 72 h (label 1), else created_date + 72 h (label 0, known once the 72 h have passed). The extract (March 2024, downloaded 2026-12-13) is fully matured; no request is censored.",
+  "hotel_bookings": "event = booking date (arrival date - lead_time); label = is_canceled; release = reservation_status_date, which the source documents as the date the last status was set: the cancellation date for cancelled bookings, the check-out date for completed stays, the no-show date for no-shows. A release date before the booking date (data error) is set to the booking date. Dates have day resolution: a label released on day D becomes available from the first row whose booking date is after D."
+ },
+ "rows": "delay of row i, in rows = (first row index whose event time is at or after the release time) - i, at least 1; a label whose release falls after the end of its episode never arrives in that episode.",
+ "reporting": "Per pair and arm: runs above R, Wilson 95% upper bound, J/J(never), promotions, rollbacks, labels bought, share of labels that never arrive in-episode, delay quantiles; a harm-trajectory case study (sup harm, pending exposure, budget line) for one pre-specified pair: the pair with the largest share of labels that never arrive in-episode at the primary cell. Reported as a follow-up study added after waves 1-2, separate from the registered confirmation."
+}

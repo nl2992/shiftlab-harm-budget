@@ -22,7 +22,7 @@ Driven by a 10-minute loop; each tick does the next unchecked item, logs it belo
 - [ ] 2a Build stats.json + losses for every obtained source, committed before any arm runs.
 - [ ] 3a Run the frozen arms (seed block ext_wave3); analyse wave 3 alone + pooled; extended metrics (max harm, violation Wilson, J/J_never, vs best budget-aware comparator, promotions, rollbacks, labels bought, share of harmful episodes, retention). Cluster by source group.
 ### Stage 4: natural label delays
-- [ ] 4a Protocol `configs/tmlr_extension/natural_delay_ND1.json` (NYC 311 release = close time if closed <= 72 h else created + 72 h, censored at extraction; hotels: verify reservation_status_date semantics, release = status date for cancellations, checkout for stays); hash; commit.
+- [x] 4a Protocol `configs/tmlr_extension/natural_delay_ND1.json` (NYC 311 release = close time if closed <= 72 h else created + 72 h, censored at extraction; hotels: verify reservation_status_date semantics, release = status date for cancellations, checkout for stays); hash; commit.
 - [ ] 4b `make_real_tape` accepts per-event release times; tests: variable, outcome-dependent, never-arriving, multiple arrivals per round, delayed negatives, release independent of the query coin.
 - [ ] 4c Run the frozen arms (ext_natural_delay); harm-trajectory case study figure (budget line, pending exposure).
 ### Stage 5: theory (time-box)
@@ -43,3 +43,4 @@ Driven by a 10-minute loop; each tick does the next unchecked item, logs it belo
 - 2026-12-13 1c: UNSW-NB15 official SharePoint folder is anonymously readable; UNSW-NB15_1..4.csv (168,979,718 / 165,221,021 / 154,588,103 / 97,588,754 bytes) and NUSW-NB15_features.csv downloaded.
 - 2026-12-13 2a: wave 3 built (CONF_WAVE=3): gas_sensor_drift A/B (K = 3; errors 0.449/0.543 and 0.579/0.543), unsw_nb15 A/B (K = 20; 0.078/0.015 and 0.017/0.015), cic_ids2017 recorded as not obtained. stats.json sha256 1b722994…; committed before any arm runs. Runner takes CONF_SEED_BLOCK (ext_wave3).
 - 2026-12-13 0b: DISCERN (arXiv 2609.17560, Balachandran; abstract checked on arxiv.org) given its own related-work paragraph and Table tab:discern (verdict on the update vs realised cumulative harm with fees and pending feedback; complementary, a DISCERN verdict can be the shield's inner rule); Section 7 sentence reworded. The paper made no repeated-promotion novelty claim. PDF 56 pages, clean.
+- 2026-12-13 4a: natural_delay_ND1.json written before any natural-delay run, sha256 6378abbe6bb8bb231bf4bdd4197c131f6dd478f13b33b0c7aeabc31baed3fb24 (reservation_status_date semantics checked against the source data dictionary).
