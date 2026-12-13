@@ -236,6 +236,40 @@ TABLES["tab_ext_confirm"] = ("\\begin{tabular}{l" + "rr" * 6 + "}\n\\toprule\n"
     " & \\multicolumn{2}{c}{$h=14$} & \\multicolumn{2}{c}{$h=50$} & \\multicolumn{2}{c}{$h=14$} & \\multicolumn{2}{c}{$h=50$} & \\multicolumn{2}{c}{$h=14$} & \\multicolumn{2}{c}{$h=50$} \\\\\n"
     "arm" + " & $J/J_{\\rm never}$ & runs $>R$" * 6 + " \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
 
+# ---------------------------------------------------------------- confirmation streams (dataset audit, review 2026-12-13)
+DESC = {  # source definitions from confirmation_amendment_A1.json; prediction time = when the models predict
+    "steel": ("industrial", "load type is Light\\_Load", "each 15-min reading, from that reading's electrical measurements and calendar"),
+    "metropt3": ("industrial", "oil temperature above the median of the first 30\\%", "each 10-min window, from the other sensor means (oil temperature excluded)"),
+    "ctu13_s9": ("network flows", "flow label From-Botnet", "at flow end, from duration, packet and byte counts, protocol, direction, state"),
+    "ctu13_s10": ("network flows", "flow label From-Botnet", "as above"),
+    "amazon_all_beauty": ("product reviews", "rating at least 4", "at posting, from the review title and text"),
+    "amazon_gift_cards": ("product reviews", "rating at least 4", "as above"),
+    "amazon_magazines": ("product reviews", "rating at least 4", "as above"),
+    "tlc_2024_01": ("taxi trips", "tip above 20\\% of the fare", "at drop-off, before payment: metered fare, distance, passengers, rate code, zones, pickup hour and weekday; the tip is not yet recorded"),
+    "tlc_2024_02": ("taxi trips", "tip above 20\\% of the fare", "as above"),
+    "tlc_2024_03": ("taxi trips", "tip above 20\\% of the fare", "as above"),
+}
+EXCL = {"unsw_nb15": "not obtained: files only in a SharePoint folder share, no direct download",
+        "cic_ids2017": "not obtained: download behind a registration form",
+        "ctu13_s1": "unbuildable: one class in the first 15\\% (incumbent of pair B cannot be fit)"}
+seen, lines = set(), []
+for s_ in CST:
+    st = s_["stream"]
+    if st in seen:
+        continue
+    seen.add(st)
+    tt = st.replace("_", "\\_")
+    if s_["status"] != "built":
+        lines.append(f"{tt} & \\multicolumn{{5}}{{l}}{{{EXCL[st]}}} \\\\")
+        continue
+    fam, lab, when = DESC[st]
+    thin = s_.get("thin") or 1
+    nr = f"{s_['n_rows']:,}".replace(",", "{,}")
+    lines.append(f"{tt} & {nr} ({thin}) & {s_['K']} & {s_['delay']} & {lab} & {when} \\\\")
+TABLES["tab_ext_confstreams"] = ("\\begin{tabular}{@{}l r r r >{\\raggedright\\arraybackslash}p{3.0cm} >{\\raggedright\\arraybackslash}p{5.6cm}@{}}\n\\toprule\n"
+    "stream & rows (thinning) & episodes & $d$ & positive label & prediction time and features \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
+M["ConfDropP"], M["ConfExtraDelay"] = "0.6", "400"
+
 import shutil  # noqa: E402
 
 RESD.mkdir(parents=True, exist_ok=True)

@@ -27,9 +27,13 @@ from run_fair_comparators import FIELDS, arms, build, row  # noqa: E402
 from shiftlab.paper3.riskbudget.harness import ROOT  # noqa: E402
 from shiftlab.paper3.riskbudget.real_streams import corruption_rng, make_real_spec, make_real_tape  # noqa: E402
 
-DATA = ROOT / "data/confirmation_losses"
+import os  # noqa: E402
+
+DATA = Path(os.environ.get("CONF_DATA", ROOT / "data/confirmation_losses"))
 CFG = ROOT / "configs/tmlr_extension"
-OUT = ROOT / "outputs/paper3/riskbudget/tmlr_extension/confirmation"
+OUT = Path(os.environ.get("CONF_RUN_OUT", ROOT / "outputs/paper3/riskbudget/tmlr_extension/confirmation"))
+PAIRS = os.environ.get("CONF_PAIRS")  # e.g. "B": run only these model pairs (sensitivity runs)
+STAGE = os.environ.get("CONF_STAGE", "independent_confirmation")
 LEDGER = ROOT / "papers/paper3_cost_aware_adaptation/2026_programme/ledger/riskbudget.jsonl"
 FROZEN_ARMS = {"never", "wald_cut"} | {f"{a}_h{h}" for h in (14, 50) for a in ("full_wald", "paced_wald", "detpaced_wald", "stoploss", "stoploss_cal", "cusumrb_cal")}
 EXPECTED_SHA = {"frozen_method.json": "be774cc3c9326f15ecdd7c3ea5ffd3af0dcdcbf01b2868ebe7363b00b4fb9edf",
@@ -66,7 +70,7 @@ def main():
     assert {x["name"] for x in arm_list} == FROZEN_ARMS, sorted(FROZEN_ARMS - {x["name"] for x in arm_list})
     lo = json.loads((CFG / "seed_registry.json").read_text())["blocks"]["ext_confirmation"][0]
     seeds = list(range(lo, lo + 50))
-    stats = [s for s in json.loads((DATA / "stats.json").read_text()) if s["status"] == "built"]
+    stats = [s for s in json.loads((DATA / "stats.json").read_text()) if s["status"] == "built" and (PAIRS is None or s["pair"] in PAIRS)]
     tasks = [(c, s["name"], e, s["delay"]) for c in ("clean", "dropout_adverse", "delay_adverse") for s in stats for e in range(s["K"])]
     OUT.mkdir(parents=True, exist_ok=True)
     names = [x["name"] for x in arm_list]
@@ -86,7 +90,7 @@ def main():
         body = {"key": [c, n], "arms": names, "index": sorted(d), "fields": {f: arr[..., i].transpose(1, 0, 2).tolist() for i, f in enumerate(FIELDS)}}
         (OUT / f"{c}__{n}.json").write_text(json.dumps(body))
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    rec = {"timestamp": datetime.datetime.now(datetime.UTC).isoformat(), "git_sha": sha, "workstream": "F3_tmlr_ext", "stage": "independent_confirmation",
+    rec = {"timestamp": datetime.datetime.now(datetime.UTC).isoformat(), "git_sha": sha, "workstream": "F3_tmlr_ext", "stage": STAGE,
            "config": {"frozen_sha256": EXPECTED_SHA, "arms": names, "seeds": [seeds[0], seeds[-1]], "tasks": len(tasks),
                       "data_stats_sha256": hashlib.sha256((DATA / "stats.json").read_bytes()).hexdigest()},
            "wall_clock_s": time.time() - t0}  # fmt: skip

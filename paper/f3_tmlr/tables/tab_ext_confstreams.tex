@@ -1,0 +1,19 @@
+\begin{tabular}{@{}l r r r >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+stream & rows (thinning) & episodes & $d$ & positive label & prediction time and features \\
+\midrule
+steel & 35{,}040 (1) & 8 & 96 & load type is Light\_Load & each 15-min reading, from that reading's electrical measurements and calendar \\
+metropt3 & 25{,}521 (1) & 6 & 144 & oil temperature above the median of the first 30\% & each 10-min window, from the other sensor means (oil temperature excluded) \\
+unsw\_nb15 & \multicolumn{5}{l}{not obtained: files only in a SharePoint folder share, no direct download} \\
+cic\_ids2017 & \multicolumn{5}{l}{not obtained: download behind a registration form} \\
+ctu13\_s1 & \multicolumn{5}{l}{unbuildable: one class in the first 15\% (incumbent of pair B cannot be fit)} \\
+ctu13\_s9 & 347{,}918 (6) & 20 & 100 & flow label From-Botnet & at flow end, from duration, packet and byte counts, protocol, direction, state \\
+ctu13\_s10 & 327{,}448 (4) & 20 & 100 & flow label From-Botnet & as above \\
+amazon\_all\_beauty & 350{,}764 (2) & 20 & 100 & rating at least 4 & at posting, from the review title and text \\
+amazon\_gift\_cards & 152{,}410 (1) & 20 & 100 & rating at least 4 & as above \\
+amazon\_magazines & 71{,}497 (1) & 17 & 100 & rating at least 4 & as above \\
+tlc\_2024\_01 & 383{,}065 (6) & 20 & 100 & tip above 20\% of the fare & at drop-off, before payment: metered fare, distance, passengers, rate code, zones, pickup hour and weekday; the tip is not yet recorded \\
+tlc\_2024\_02 & 387{,}041 (6) & 20 & 100 & tip above 20\% of the fare & as above \\
+tlc\_2024\_03 & 367{,}977 (7) & 20 & 100 & tip above 20\% of the fare & as above \\
+\bottomrule
+\end{tabular}
