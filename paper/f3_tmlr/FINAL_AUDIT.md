@@ -30,7 +30,7 @@ Registered negatives kept elsewhere: H5 of the regime study; calibrated stop-los
 - The confirmation is underpowered for utility (P1, P2, P4); the paper says so in Section 6.5, the Limitations and the abstract.
 
 ## Build
-`paper/f3_tmlr/build.sh` -> main.pdf, 61 pages, no undefined references, no overfull boxes. Pre-Stage-7 backups of user-edited files: `paper/f3_tmlr/_pre_stage7/` (not committed).
+`paper/f3_tmlr/build.sh` -> main.pdf, 60 pages, no undefined references, no overfull boxes. Pre-Stage-7 backups of user-edited files: `paper/f3_tmlr/_pre_stage7/` (not committed).
 
 ## Not done / for the authors
 - Nothing has been pushed.
