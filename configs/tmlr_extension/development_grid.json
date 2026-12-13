@@ -1,0 +1,20 @@
+{
+ "version": "tmlr_ext_dev_grid_v1",
+ "written": "2026-12-12, before any Stage 2 run",
+ "stage": "Stage 2 (HALP), round 1",
+ "T": 2000, "k": 5.0, "hs": [14, 50],
+ "seed_block": "ext_dev_screen", "seed_offset": 0, "n_seeds_round1": 30,
+ "scenarios": {
+  "base": {"source": "configs/paper3/regimes_f3_scarce_v1.json", "r": [10, 25, 40], "d": [24, 100], "paths": ["benstrong", "benweak", "harmful", "reversal"], "B": 200},
+  "budget": {"from": ["sc_r25_d100_benstrong", "sc_r25_d100_benweak", "sc_r25_d100_reversal"], "B": [100, 500]},
+  "dropout": {"from": ["sc_r25_d100_benstrong", "sc_r25_d100_reversal"], "delay": {"kind": "dropout", "d": 100, "p_drop": 0.3}, "window": 100}
+ },
+ "arms_per_h": {
+  "references": ["full = f3_pi1 (frozen)", "paced = f3v2d (frozen, pi_min 0.5)", "v3 = frozen v3 (pi_min 0.25)"],
+  "halp_v1": {"bases": ["paced", "v3"], "m_high": [1.5, 2.0], "m_low": [0.5, 0.75], "tau_s": [0.15, 0.30], "tau_hi": [0.5, 0.75]},
+  "halp_v2": {"bases": ["paced", "v3"], "label_reserve_frac": [0.10, 0.20, 0.30], "note": "existing protected reserve; frozen value 0.25"}
+ },
+ "shared_arms": ["never", "wald_cut"],
+ "metrics": ["J/J_never", "labels used", "gain retention vs wald_cut where wald gains >= 5% of J_never", "forced rollbacks with labels exhausted", "violation rate (sup_harm > R)"],
+ "advance_rule": "Compare each HALP arm with its own base (paced or v3) at the same h, pooled over the 32 scenarios (equal weight, mean over seeds). A variant advances to round 2 if it has no scenario with violation rate above delta + 3 se and at least one of: (a) mean J/J_never within +0.002 of base and mean labels <= 0.90 x base; (b) mean J/J_never <= base - 0.01; (c) exhaustion rollbacks <= 0.85 x base with mean J/J_never within +0.002; (d) mean gain retention >= base + 5 pp. At most 3 variants per base advance, ranked by mean J/J_never. If none advances, HALP-v3 (pending-aware) is still tried once on the best-J v1 variant, and the existing pacing is retained if it also fails."
+}

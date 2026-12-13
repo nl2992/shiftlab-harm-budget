@@ -1,4 +1,4 @@
-\begin{thebibliography}{52}
+\begin{thebibliography}{54}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -118,6 +118,12 @@ Evrard Garcelon, Mohammad Ghavamzadeh, Alessandro Lazaric, and Matteo Pirotta.
 \newblock Conservative exploration in reinforcement learning.
 \newblock In \emph{International Conference on Artificial Intelligence and
   Statistics}, 2020.
+
+\bibitem[Guo et~al.(2022)Guo, Zhu, and Liu]{guo2022rectified}
+Hengquan Guo, Qi~Zhu, and Xin Liu.
+\newblock Rectified pessimistic-optimistic learning for stochastic
+  continuum-armed bandit with constraints, 2022.
+\newblock arXiv:2211.14720.
 
 \bibitem[Harries(1999)]{harries1999splice}
 Michael Harries.
@@ -339,6 +345,12 @@ Yifan Wu, Roshan Shariff, Tor Lattimore, and Csaba Szepesv{\'a}ri.
 \newblock Conservative bandits.
 \newblock In \emph{Proceedings of the 33rd International Conference on Machine
   Learning}, volume~48 of \emph{PMLR}, pp.\  1254--1262, 2016.
+
+\bibitem[Xu et~al.(2024)Xu, Karampatziakis, and Mineiro]{xu2024active}
+Ziyu Xu, Nikos Karampatziakis, and Paul Mineiro.
+\newblock Active, anytime-valid risk controlling prediction sets.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+\newblock arXiv:2406.10490.
 
 \bibitem[Zhao et~al.(2019)Zhao, Liu, and Deb]{zhao2019staged}
 Zhenyu Zhao, Mandie Liu, and Anirban Deb.

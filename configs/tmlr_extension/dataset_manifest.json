@@ -1,0 +1,2105 @@
+{
+ "version": "tmlr_ext_manifest_v1",
+ "base_commit": "ef30adc548c93d382213d0b7f218c844328981fd",
+ "note": "All existing streams are development data for the TMLR extension (may be tuned on). Confirmation streams (Stage 4) are added later with role 'confirmation' and must not overlap any source_group here.",
+ "episode_rules": {
+  "original14_and_screen100": "T = 2000 per episode; incumbent on first 15%, challenger + preprocessing on first 30% (fresh_real.py); at most 20 episodes",
+  "budgets": "R = 2k + h, k = 5, B = 200, c_q = 0.05 (real_streams.py)",
+  "conditions": [
+   "clean",
+   "dropout_adverse (p = 0.6)",
+   "delay_adverse (+400)"
+  ]
+ },
+ "streams": [
+  {
+   "name": "airlines",
+   "dir": "data/atlas_v2_losses",
+   "group": "atlas_v2",
+   "source_group": "airlines",
+   "delay": 100,
+   "shape_episodes_x_T": [
+    50,
+    2000
+   ],
+   "sha256": "fcf3a0058a3cc481a0b5a89a89229446edf5dec9ba143ee05e3a4c602f8c7e76",
+   "study": "original14",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "failure_atlas"
+   ]
+  },
+  {
+   "name": "bank",
+   "dir": "data/atlas_v2_losses",
+   "group": "atlas_v2",
+   "source_group": "bank",
+   "delay": 100,
+   "shape_episodes_x_T": [
+    8,
+    2000
+   ],
+   "sha256": "3a546964638e031c30c619b33f2b2d724295da80edead210ac1f29639572a164",
+   "study": "original14",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "failure_atlas"
+   ]
+  },
+  {
+   "name": "criteo",
+   "dir": "data/atlas_v2_losses",
+   "group": "atlas_v2",
+   "source_group": "criteo",
+   "delay": 100,
+   "shape_episodes_x_T": [
+    50,
+    2000
+   ],
+   "sha256": "bced87ae731827501c131592b6d1fb1da5e9408c92193d450c0fef1b4542417b",
+   "study": "original14",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "failure_atlas"
+   ]
+  },
+  {
+   "name": "elec2",
+   "dir": "data/atlas_v2_losses",
+   "group": "atlas_v2",
+   "source_group": "elec2",
+   "delay": 48,
+   "shape_episodes_x_T": [
+    4,
+    2000
+   ],
+   "sha256": "02c59a22e63dd226297cc39d429fbac5c04cad648d7791834dc8db0fdeabe4a5",
+   "study": "original14",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "failure_atlas"
+   ]
+  },
+  {
+   "name": "openml_ldpa",
+   "dir": "data/atlas_v2_losses",
+   "group": "atlas_v2",
+   "source_group": "openml_ldpa",
+   "delay": 100,
+   "shape_episodes_x_T": [
+    32,
+    2000
+   ],
+   "sha256": "016bf919209d8081ff1608eadc28ee470609d8c6b56a3bf24c767e5f057dd1e2",
+   "study": "original14",
+   "provenance_recorded": "recovered (see data/atlas_v2_losses/README.md)",
+   "role": "development",
+   "also_used_by": [
+    "label_cost",
+    "failure_atlas"
+   ]
+  },
+  {
+   "name": "rialto",
+   "dir": "data/atlas_v2_losses",
+   "group": "atlas_v2",
+   "source_group": "rialto",
+   "delay": 100,
+   "shape_episodes_x_T": [
+    16,
+    2000
+   ],
+   "sha256": "92f4cc16aa2168aea1e34952bc9f5ed208bd7dabc32728dcb28f2eb1ca69ba11",
+   "study": "original14",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost",
+    "failure_atlas"
+   ]
+  },
+  {
+   "name": "spam",
+   "dir": "data/atlas_v2_losses",
+   "group": "atlas_v2",
+   "source_group": "spam",
+   "delay": 50,
+   "shape_episodes_x_T": [
+    1,
+    2000
+   ],
+   "sha256": "aebede86f8e5135c45b3694874e01796710b7b714cebaf47ffc79e08bda7ea46",
+   "study": "original14",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost",
+    "failure_atlas"
+   ]
+  },
+  {
+   "name": "uci_occupancy",
+   "dir": "data/atlas_v2_losses",
+   "group": "atlas_v2",
+   "source_group": "uci_occupancy",
+   "delay": 100,
+   "shape_episodes_x_T": [
+    4,
+    2000
+   ],
+   "sha256": "dd7472f433e1081257c65833244a8ae2509b4e001a499fb4c2cb7b3f1c1aa88f",
+   "study": "original14",
+   "provenance_recorded": "recovered (see data/atlas_v2_losses/README.md)",
+   "role": "development",
+   "also_used_by": [
+    "failure_atlas"
+   ]
+  },
+  {
+   "name": "weather",
+   "dir": "data/atlas_v2_losses",
+   "group": "atlas_v2",
+   "source_group": "weather",
+   "delay": 1,
+   "shape_episodes_x_T": [
+    3,
+    2000
+   ],
+   "sha256": "d06e40a08902209ff48a3850c0d81b3b80ed85caba75670e90ff365d27e388d4",
+   "study": "original14",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "failure_atlas"
+   ]
+  },
+  {
+   "name": "appliances",
+   "dir": "data/sprint_fresh_losses",
+   "group": "sprint_fresh",
+   "source_group": "appliances",
+   "delay": 144,
+   "shape_episodes_x_T": [
+    6,
+    2000
+   ],
+   "sha256": "03e7a8b93a55a4efe5a6cef5af25b16aa88f3b73c03bde6c2444037a543af734",
+   "study": "original14",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "beijing_pm25",
+   "dir": "data/sprint_fresh_losses",
+   "group": "sprint_fresh",
+   "source_group": "beijing_pm25",
+   "delay": 24,
+   "shape_episodes_x_T": [
+    14,
+    2000
+   ],
+   "sha256": "b29ea4991e25abdd3160399e597d56ce08d786da7a6fd6a6439f4cdb5065a4aa",
+   "study": "original14",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "bike_hour",
+   "dir": "data/sprint_fresh_losses",
+   "group": "sprint_fresh",
+   "source_group": "bike_hour",
+   "delay": 24,
+   "shape_episodes_x_T": [
+    6,
+    2000
+   ],
+   "sha256": "6572177367e66927859e6a64e189ae41402bdc262d96f480490977f87c73fb66",
+   "study": "original14",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "household_power",
+   "dir": "data/sprint_fresh_losses",
+   "group": "sprint_fresh",
+   "source_group": "household_power",
+   "delay": 144,
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "e72049ab25102e9192b4c1ad43c73ee2fffb66e6dcba30da27a96eee72c6a582",
+   "study": "original14",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "metro",
+   "dir": "data/sprint_fresh_losses",
+   "group": "sprint_fresh",
+   "source_group": "metro",
+   "delay": 24,
+   "shape_episodes_x_T": [
+    16,
+    2000
+   ],
+   "sha256": "d2e44130d052f1e73a38c6e2b8d731d1c9bef5b955b0447c14c1a5998788bdb1",
+   "study": "original14",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "twin_appliances",
+   "dir": "data/sprint_twin_losses",
+   "group": "sprint_twin",
+   "source_group": "appliances",
+   "delay": 144,
+   "shape_episodes_x_T": [
+    120,
+    2000
+   ],
+   "sha256": "c6d3e5722739dbbbb1f1230b38ade02781e36d81a2965ce9f1313685f362c369",
+   "study": "twin_check",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "twin_beijing_pm25",
+   "dir": "data/sprint_twin_losses",
+   "group": "sprint_twin",
+   "source_group": "beijing_pm25",
+   "delay": 24,
+   "shape_episodes_x_T": [
+    280,
+    2000
+   ],
+   "sha256": "e2799f20db0bf25e2c40fdc546985799449de675d9515bb70ae4e3929835aaf2",
+   "study": "twin_check",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "twin_bike_hour",
+   "dir": "data/sprint_twin_losses",
+   "group": "sprint_twin",
+   "source_group": "bike_hour",
+   "delay": 24,
+   "shape_episodes_x_T": [
+    120,
+    2000
+   ],
+   "sha256": "0c8ef242b39ea5332c7ddf461c4dd7fd0b65578080c7f52fd67810cf2c21677c",
+   "study": "twin_check",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "twin_household_power",
+   "dir": "data/sprint_twin_losses",
+   "group": "sprint_twin",
+   "source_group": "household_power",
+   "delay": 144,
+   "shape_episodes_x_T": [
+    400,
+    2000
+   ],
+   "sha256": "eb5b278208b05875c4b1ca8184862c10fa753a982ec33fca8008c2d7e2a3df1f",
+   "study": "twin_check",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "twin_metro",
+   "dir": "data/sprint_twin_losses",
+   "group": "sprint_twin",
+   "source_group": "metro",
+   "delay": 24,
+   "shape_episodes_x_T": [
+    320,
+    2000
+   ],
+   "sha256": "fd87a72383d158eda6564321537ed088a54fe9d077073435d191f2166fc2fc2a",
+   "study": "twin_check",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_audcad-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "f71af95f82ef763a3b2e4a283246f3b77fb32ebd77e49aadebd7ed6753fbda15",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_audchf-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "b34eb9062e88c965c09742caf8537ece9931c43eed6dcc516abfa6831d34eec3",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_audjpy-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "106eacef51a13b95ecd8e8000a9c35841b900d8be2349413b34292d62ff8f630",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_audnzd-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "9b808b12f8167f38184933e3a08795849be4232dfd121cbdb6d414aadc83ff96",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_audsgd-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "aba5e693107bb756aad01d7d8cf80a33e22dac1da97085d60983330b88def33c",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_audusd-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "4fb0a60ee810929b3c972694748578720708b81f7568dfc0bde67a200ea16350",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_cadchf-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "eb2157069a771a1af410d0088e9bd98fcd55a95828484e69b4ef1afae2966361",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_cadjpy-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "2811ee7a52efd796aea6b8bae5f40299aeddfe51eba6b8fa3cea11c2c883f403",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_chfjpy-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "53358e0f43647c9d221c5365b31f4c5080c6a2593bfb2235a363187750e0d638",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_chfsgd-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "dc3364f731d587e0727e4d98e3a23b9957583a0f649ccbdd7c345fa408a9e3de",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_euraud-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "db4271d0ede63006a73f567eb9a9a7ecd551ac6a62bdab1663460d4fa9a14972",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurcad-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "60fa4d1fd778fb7845741a2567b36e642f3be46b576365d73cfc5468e182daec",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurchf-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "f8bbd1ccb46d224597b9676fb5d2578415982a96322e7a05aa4c792699699d2b",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurdkk-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "6698f438d2a7b5fdcb242643d42924dc26a7e9d97000c986979fb17c4fd5c8a5",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurgbp-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "89431491e60b90cb20fb80471dcfcbf601469c88ee455c7d016b6febcc9da4ac",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurhkd-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "1dd952b50f9a35961f296ee528cc973a5b6c99127b4517711ec1ff8bf63eb51b",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurhuf-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "07fcdb8f28342e57f6f187280393b6338badf1c3e6d442ea4b16c6d12a633be2",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurjpy-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "0a9dcc5ece15481e456cfc9f98077b079c83bb5836afdde66df48e2353ffdb66",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurnok-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "353958975531c2910a18e6072fcd9f3fae5d712fcd2dab15c78c2cf993fedb3a",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurnzd-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "36d4d50c4a578a726135847de5902e32b24a960832de6189bf877524d434c17e",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurpln-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "b0d618dd89eed8307febabcae81f5f9c9d5c9e02934e4fd6310abc609c5b4bb6",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurrub-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "73060597f099fdf651d75e7c4bda77ada93ef0f43d42114bebc71983720315cd",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eursek-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "ee70808fcd7b39666a8d848d920c9b2377b3ef89499c0a72bac59952c6df2245",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eursgd-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "01fdec1b59238416db6d53ca490ccc622396bee5e463c865ee35bd867171e6f8",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurtry-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "4f8fdc4ab3efa9b20dee430ae2d955b5ebc7e52154308de4dc1309b3e2455c6c",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_eurusd-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "a21b88521e2900ad4602aa1e6e891f86f9af628c4d705a1bd898583698d919ad",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_gbpusd-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "497db05a14fd7a111d640c4f6e8790c43f978972517991627a861f454d2f5d98",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_nzdusd-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "e654ec8440328a3d8baabe17d63e306dad923cc74347be7e25e1fb945d5dd541",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_usdcad-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "f9d5bb69097559758927a8be043db530f3d73915a0829eeea5f74bc1d7634f1a",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_usdchf-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "14edf0a9a0f5897ff00764fda64e3f55cb3070a0b8fbf4aa486aadba93615556",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_usddkk-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "420145241a876085dc60ff792110d7f88a26c86ed395f01d776d88d1d8117705",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "FOREX_usdjpy-hour-Close",
+   "dir": "data/screen100_losses",
+   "group": "forex",
+   "source_group": "forex",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "3363c5d79dcac736f4e1b31985096b7b1dca5b4efcfce2261addb4dae8b2f256",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "air_Aotizhongxin",
+   "dir": "data/screen100_losses",
+   "group": "air_multisite",
+   "source_group": "air_multisite",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    11,
+    2000
+   ],
+   "sha256": "248df8e11006964ad721e2e1c28c53880b96a99ff6a13f52856231050a5267e8",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "air_Changping",
+   "dir": "data/screen100_losses",
+   "group": "air_multisite",
+   "source_group": "air_multisite",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    12,
+    2000
+   ],
+   "sha256": "201730c44517fce7a440e739efb87ee04f6781353f4eaed52f2333e349bd62da",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "air_Dingling",
+   "dir": "data/screen100_losses",
+   "group": "air_multisite",
+   "source_group": "air_multisite",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    12,
+    2000
+   ],
+   "sha256": "6e9069e4f71c3399937727cc679da3133037361298cd6cc31ade8c7f73d000ad",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "air_Dongsi",
+   "dir": "data/screen100_losses",
+   "group": "air_multisite",
+   "source_group": "air_multisite",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    12,
+    2000
+   ],
+   "sha256": "7f5ad07fbaab7ffab4956898bb96d3c270c2045b7f1787778f888bbb234fe1c7",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "air_Guanyuan",
+   "dir": "data/screen100_losses",
+   "group": "air_multisite",
+   "source_group": "air_multisite",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    12,
+    2000
+   ],
+   "sha256": "8b989d06a98bd4756b80994f6b78a87baba4dcf8c6b3def1adfb2aa315d019d4",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "air_Gucheng",
+   "dir": "data/screen100_losses",
+   "group": "air_multisite",
+   "source_group": "air_multisite",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    12,
+    2000
+   ],
+   "sha256": "d34a836ed7fe4485a46d675cc3f03fc9737291f8db6d03c78476bedb102202d5",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "air_Huairou",
+   "dir": "data/screen100_losses",
+   "group": "air_multisite",
+   "source_group": "air_multisite",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    11,
+    2000
+   ],
+   "sha256": "9567195cc2df63066def01e6325d37495670efd95596f552b822751128373f63",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "air_Nongzhanguan",
+   "dir": "data/screen100_losses",
+   "group": "air_multisite",
+   "source_group": "air_multisite",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    12,
+    2000
+   ],
+   "sha256": "3979b3584c4a66d1c7bcef7af5e4b36997b2d44c16ccb5616384955f50e57e18",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "air_Shunyi",
+   "dir": "data/screen100_losses",
+   "group": "air_multisite",
+   "source_group": "air_multisite",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    11,
+    2000
+   ],
+   "sha256": "ff3dd1c4cb127acea4a7f014ab90a477c5086082d91aa4f969d2f425cab360f5",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "air_Tiantan",
+   "dir": "data/screen100_losses",
+   "group": "air_multisite",
+   "source_group": "air_multisite",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    12,
+    2000
+   ],
+   "sha256": "2a77ff3a2ad1dbf571cf39261c5a061222dbd700c1df115c66d1f5d1c9ab134e",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "air_Wanliu",
+   "dir": "data/screen100_losses",
+   "group": "air_multisite",
+   "source_group": "air_multisite",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    12,
+    2000
+   ],
+   "sha256": "0b196e9b721737c5aeb600d9a89ad5daae3f55a33780792983b93d2923566935",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "air_Wanshouxigong",
+   "dir": "data/screen100_losses",
+   "group": "air_multisite",
+   "source_group": "air_multisite",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    12,
+    2000
+   ],
+   "sha256": "2789d177a82ecdc3f738fed9f4a2daf384ba6434304a804da3774f0eb3961259",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "pm_Chengdu",
+   "dir": "data/screen100_losses",
+   "group": "air_cities",
+   "source_group": "pm_Chengdu",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    10,
+    2000
+   ],
+   "sha256": "8671519e2ea725b173ebb892985a06025a214a98f388b0d4f694294e74d34d23",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "pm_Guangzhou",
+   "dir": "data/screen100_losses",
+   "group": "air_cities",
+   "source_group": "pm_Guangzhou",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    11,
+    2000
+   ],
+   "sha256": "40a679183d24f80eb717bef740934242a7cae2011a1642b03f5e11678859ced6",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "pm_Shanghai",
+   "dir": "data/screen100_losses",
+   "group": "air_cities",
+   "source_group": "pm_Shanghai",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    11,
+    2000
+   ],
+   "sha256": "3d4ed156d42f3b83edc4bb7943b92d2105816a46dcb87aff11593f54aeedcf4c",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "pm_Shenyang",
+   "dir": "data/screen100_losses",
+   "group": "air_cities",
+   "source_group": "pm_Shenyang",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    7,
+    2000
+   ],
+   "sha256": "6cd767f30eee684255a8d64b74d01675f358cbdbb3a94efe39812e8d9ad4dde6",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "seoul_bike",
+   "dir": "data/screen100_losses",
+   "group": "seoul_bike",
+   "source_group": "seoul_bike",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    3,
+    2000
+   ],
+   "sha256": "88cb47b61539a63985101bbe65a361304f36fdcfd94c8f0da6dfca5d6dcb88b7",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "tetouan_z1",
+   "dir": "data/screen100_losses",
+   "group": "tetouan",
+   "source_group": "tetouan",
+   "delay": 144,
+   "status": "built",
+   "shape_episodes_x_T": [
+    18,
+    2000
+   ],
+   "sha256": "edc64754433c3b0b14823c26ff8e79589e34fb958b60d8305ab6750b9573bfb7",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "tetouan_z2",
+   "dir": "data/screen100_losses",
+   "group": "tetouan",
+   "source_group": "tetouan",
+   "delay": 144,
+   "status": "built",
+   "shape_episodes_x_T": [
+    18,
+    2000
+   ],
+   "sha256": "8372d7ba5f74c04d6ff8cb1f61e26de9d2ba5f71c77001404328845d7bc19010",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "tetouan_z3",
+   "dir": "data/screen100_losses",
+   "group": "tetouan",
+   "source_group": "tetouan",
+   "delay": 144,
+   "status": "built",
+   "shape_episodes_x_T": [
+    18,
+    2000
+   ],
+   "sha256": "f816dbfb0f646ef0fb3cd5295ad8606c14eae3e00ff5bef335f801d6fa86c392",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "air_quality_co",
+   "dir": "data/screen100_losses",
+   "group": "air_quality",
+   "source_group": "air_quality_co",
+   "delay": 24,
+   "status": "built",
+   "shape_episodes_x_T": [
+    2,
+    2000
+   ],
+   "sha256": "c28ff7ee15bd66f14d15e72b4475792f54a8758a380e39dd3e2a424fb638088a",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "creditcard",
+   "dir": "data/screen100_losses",
+   "group": "openml_events",
+   "source_group": "creditcard",
+   "delay": 100,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "845734e35cc52657c3e174be973b85921b9a51f4a95ff41e0b55388491e9284d",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "BitcoinHeist_Ransomware",
+   "dir": "data/screen100_losses",
+   "group": "openml_events",
+   "source_group": "BitcoinHeist_Ransomware",
+   "delay": 100,
+   "status": "built",
+   "shape_episodes_x_T": [
+    8,
+    2000
+   ],
+   "sha256": "86050aa5606481bd45a75c3c090f493967c87b4e62db07fd20ef1f1b12d3a8e4",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "Homesite_Quote_Conversion",
+   "dir": "data/screen100_losses",
+   "group": "openml_events",
+   "source_group": "Homesite_Quote_Conversion",
+   "delay": 100,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "e9708423f1a69009181fd047b6746895f3cc68a613491559acb6e8545bb5a66e",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "BAF_base",
+   "dir": "data/screen100_losses",
+   "group": "openml_events",
+   "source_group": "BAF_base",
+   "delay": 100,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "5ef97e8d7c800c3c71c9a7e094f4d69c707249198ef2fb341c3b6bbd8971a7d4",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_001",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "1a621cfc6238b62a885d66ce5e61d304bd24351f6e5ef1531df57e22b8dd8ab4",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_002",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "880d3db8280bc852469e64847e1c4ce63aa1a6c4cfbd6c5fa8959df1b4580eec",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "elec_MT_003",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "8d384de450b55d96cf75448e81abe6b1cc7ae22fcb2b9457167cceb4a642533f",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_004",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "4d41471276c0d12f2930b5dc4cced98aa85ca8076756a7bd7770e278ccc69da5",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_005",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "140c5ba0fb08de3dc0b4f5f50ec5909c4375a2c051803e1417a75faeab5af5c7",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_006",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "a20d24a998229255a4f925c6afb0b88cd28bfd8d07566d7ff000af75f8be7c87",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_007",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "ae5ac380684e84fe105b5a0d4dc8e5535397f7ef16a66364d795a23d4851155e",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_008",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "3f59974399fba0443094e79763a6e3281334a5026c7dd6812c0ac3cdd9b58406",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_009",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "64f79b22274cf4d26496017f4c06e668d88c26bda4b2dd1c1ebd0e97ba7d14e1",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "elec_MT_010",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "ea59698bef76b441b197dc3d91c9c814db1bdb33475f0b92d7e4b3738baab6e4",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "elec_MT_011",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "8a569f572c21d0f2c5edb3780cdedeb1d9b3071fd82fdbad66fbe147f3719430",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "elec_MT_012",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    16,
+    2000
+   ],
+   "sha256": "60829aefc87579946d9be1d7c503c641bd0caf36bb53eb9a561ad99959ee83f4",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_013",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "9aff57139c8c37639cfd4cd71a0417e0b89217b50540220b188e4a873ecc1e41",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_014",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "f3e90e3edf70936919cf03844aba55aceac1d1a7445004afafa9ba4ea35d9e7b",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "elec_MT_015",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    19,
+    2000
+   ],
+   "sha256": "3f44e35c8d19e79304034ac77c43bbca605019ed9cf776e01173f02a2bf32481",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_016",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "d44784400f7188b82ce314a16ba0964f556a76848bd8cceafaf411c79042efdd",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_017",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "b6b8f1c3232c81ca9d33fffd825f8c8ccc4837a3ddddcbd46b05a5dd7f4f4dd8",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_018",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "6ad30966ae63ad23646f1e47019592b340864e7a115d6153b9e1cf1249bd68b4",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_019",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "0a1352d74b46084c95c8a3f65778b2347128a535aaf5a2db7e8e05b0d6917856",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_020",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "8dd37504f5ed3e2a85262111e0f0ebbe37af053b49e15030a4a372caa2ed62d7",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_021",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "7562041855d10886b152be665f57558671680848cafbcee5a79e37787547f37f",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_022",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "1669d1a42767359bfa84ecae7f1fa0f52610f64d32040f39a75af8dc9b2335f0",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "elec_MT_023",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "f0caa816f531b9712a1c1f80be617784b6f29dc2e986ca1a12d822144c7ca356",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_024",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "c3de549dd24f83ce2aa985a44fffd9386a35e4ac7b6864825bd5e7ecaa76c943",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_025",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "7a41399e6a511f760b3263d6c181492f141d682330bb8c0316d4d2dfee0bb7cf",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_026",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "179a0584199280536ef391deedd77f1eba60d37668b061adbe2f5c0456972628",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_027",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "0c43de722d588fb4e1996126e93af1a8a08861bb0e2a05c2e3c80dc3ed8c1b2d",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "elec_MT_028",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "7aabe2c09ae342ed685906a40d2739ac9c0004e2fa736f1f778fec3d0617b146",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_029",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "d813d6b24a430409132c40a61a93445d5d45dcf8b25ad67e21175c92cbfeefc5",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_030",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    19,
+    2000
+   ],
+   "sha256": "7078334c0039b96945f9120003c565db5ccd3a6c70a02217a4639cb60e487d70",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_031",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "1635a407728edd7c7d25e8ef1022818b64f40c2784089279d890ca72668b2a41",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_032",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "4c709aae6b4aaa79c1d31c9a5eb3aff4917d7d26c0c36f6464980b233994cd0f",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_033",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "a376c4e0350a77c0132460bf1f89cdc38169d8242912740b3f198375992eeac6",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_034",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "9f8ec879104969aea88f80898b7b0553ad43356a0adbad9a07af522837d98c8c",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_035",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "f655c1242bd7bc2f4f7d0f6c032b2c9216c2005598f4862f8e53813ed8d8234a",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_036",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "e9c129ac916cf174e58525a59b0735c7c7044af3d61d0e8449feddbc4bdd48ef",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_037",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "89228a302591f75d4ce77e3ba387da3e45c8ef5080f34805e61d47250b95cf58",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_038",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "485cc8a4734d5f70109f954eb55e7cf889b3ca6384032255d26b1df85a5adedd",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_039",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "af8f2721ece4633967440e1533e8f1053467284933a7e391ef9618f68553b41e",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_040",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "5dca99ba50bd6fb25b0af5e5f9001e5a0bb369565156aa1cb0e68434f9519114",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_041",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    15,
+    2000
+   ],
+   "sha256": "5440aa91aa1621defca2a96eb8c9f3b011063f78787bd816324e36c024813e49",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  },
+  {
+   "name": "elec_MT_042",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "0a28d34f97bb38fd4714a0776cd954afd6b74f06240d2e5921c4ef74ab1996f6",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": []
+  },
+  {
+   "name": "elec_MT_043",
+   "dir": "data/screen100_losses",
+   "group": "electricity",
+   "source_group": "electricity",
+   "delay": 96,
+   "status": "built",
+   "shape_episodes_x_T": [
+    20,
+    2000
+   ],
+   "sha256": "3e207e8cb248f63ba56b995e062add97435e156e492cf5b4438069028889c97a",
+   "study": "screen100",
+   "provenance_recorded": true,
+   "role": "development",
+   "also_used_by": [
+    "label_cost"
+   ]
+  }
+ ],
+ "synthetic_regimes": {
+  "regimes_f3_v1.json": "6e2606e90c58cd7ced4deccaaa919c9fae4000b2f4c8d88d524a4b94d40b3473",
+  "regimes_f3_scarce_v1.json": "615b3f94fb350a27de7b622f4c6953b9fdd8d228a142e59f4f27865f4f351aba",
+  "regimes_v1.json": "478cb9912ff16037d954d59a1bf69c1354499e2a14452a7b315d89a2b4354b66"
+ },
+ "frozen_configs": {
+  "f3_v3_frozen.json": "319e949ae91825806942569665aaa91dedf1749bd62bdbead37db03edb119735",
+  "f3_confirmation_arms_v1.json": "ec3f8206dc5a37b8241c9155780a174671b7f1faa4b457a2dd79b1d5fce6196d",
+  "f3_calibrated_comparators_v1.json": "d9cad07fa3d0f88608b15588a873020b05141fdf2a3a4f90affa2f7624e6662e",
+  "seed_registry_v1.json": "0821aeb8d167faa4ef1390ca29758111197b8ed07cd1d68597f4876d231db114"
+ },
+ "reference_implementations": {
+  "src/shiftlab/paper3/riskbudget/__init__.py": "717bfe74da62e43df6e9544be9a4c82d235362c1488976a22ed2397b6128f174",
+  "src/shiftlab/paper3/riskbudget/bounds.py": "12ea5676e0abf9fd16084ccd20343b76595a375a81b3697afa92337795af7439",
+  "src/shiftlab/paper3/riskbudget/bounds_v2.py": "75f76f75ac00bd6fe6ac6e0b8feb104543e7a5da63f2ea69b8ccba2acf6ee284",
+  "src/shiftlab/paper3/riskbudget/comparators.py": "2fadded31cb028254d59472069b5a6774d5bbc474276670223ddb0a923432039",
+  "src/shiftlab/paper3/riskbudget/comparators_cal.py": "2d460311301018afebf272725bb1b98295f31809f47f2afcc3304c931b287e1c",
+  "src/shiftlab/paper3/riskbudget/comparators_pending.py": "51dd017a5af08cfc22d3ac6987949dcd57adfd3f29e4be45fcfdb7bca2b45ab1",
+  "src/shiftlab/paper3/riskbudget/harness.py": "1a2a9cfc123245461975730eec02bb2eb542027d5704152b71c8c416caa8dacd",
+  "src/shiftlab/paper3/riskbudget/harness_v2.py": "d2869829d0a6f8eb09c776d8674fd38b588edc848af51f3673dce20eae59a45c",
+  "src/shiftlab/paper3/riskbudget/harness_v3.py": "8f8c3fbd1d07c7c2c4eedb12b45e3717c1ca318d6c2b82e256f62c75f8e53e01",
+  "src/shiftlab/paper3/riskbudget/metrics.py": "de2a9bf6b47d0f1608ae2877c29df4b89f7fe6bc0915d1e63f14d70905aa6a2a",
+  "src/shiftlab/paper3/riskbudget/real_streams.py": "eb904ca1767d887ad5d6d74d4f36a424a6dde576fb1817264c1995ede99fed31",
+  "src/shiftlab/paper3/riskbudget/shield.py": "138db231679786f32a31dd35a3174b003b443c227c2bb4e3fb5b7eeea8bd4f67",
+  "src/shiftlab/paper3/riskbudget/shield_v2.py": "5d3eecd5fe41225c50568fba6def776c1f786b12a8917945daaf2d8848b1dc6d",
+  "src/shiftlab/paper3/simulation.py": "aab63501d515a740d6dd0a623530e0a26d016ee8d9d7d251a2562afea381504d",
+  "src/shiftlab/paper3/contracts.py": "f6606ebe02bc82aed06271a30fb3855b6f9b031bd45623c81c663b77bf490144",
+  "src/shiftlab/paper3/baselines.py": "5fb2785de532df384e2b26c2f4f35cca8b4a160d5a5f3fcf185fb77c8415bd83"
+ },
+ "seed_registry": "configs/tmlr_extension/seed_registry.json"
+}

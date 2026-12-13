@@ -1,0 +1,240 @@
+{
+ "steel_energy": {
+  "pattern": "steel",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "gas_sensor_drift": {
+  "pattern": "gas.?sensor|gas_drift|sensor.array.drift",
+  "development_manifest": [],
+  "other_files": [
+   "shiftlab-harm-monitoring:docs/adg_growth_prescreen_results.md",
+   "shiftlab-harm-monitoring:docs/anchored_gated_harm_monitor_development_protocol.md",
+   "shiftlab-harm-monitoring:papers/paper1_decision_drift/research_log.md",
+   "shiftlab-harm-monitoring:src/shiftlab/data/catalogue.py",
+   "shiftlab-harm-monitoring:src/shiftlab/data/real/adapters.py",
+   "shiftlab-harm-monitoring:src/shiftlab/data/tasks.py",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/make_ledger_phase10.py",
+   "shiftlab-rbdp:docs/paper4_continuation/rbdp/real_data/LEDGER_PHASE10.md",
+   "shiftlab-rbdp:scripts/paper4_continuation/rbdp/real_data/make_ledger_phase10.py"
+  ],
+  "n_other_files": 9,
+  "repos": [
+   "shiftlab-harm-monitoring",
+   "shiftlab-rbdp",
+   "shiftlab-rbdp-v2"
+  ]
+ },
+ "room_occupancy_estimation": {
+  "pattern": "room.occupancy|occupancy.estimation|occupancy",
+  "development_manifest": [
+   "uci_occupancy"
+  ],
+  "other_files": [
+   "shiftlab-harm-budget:research/b3_plus/dataset_discovery/dataset_registry.json",
+   "shiftlab-harm-budget:research/b3_plus/dataset_discovery/dataset_sources.py",
+   "shiftlab-harm-budget:research/b3_plus/dataset_discovery/registry.py",
+   "shiftlab-harm-budget:research/b3_plus/dataset_discovery/screening_summary.md",
+   "shiftlab-harm-budget:research/b3_plus/dataset_discovery/successful_cases.json",
+   "shiftlab-harm-budget:research/b3_plus/dataset_discovery/validate_case.py",
+   "shiftlab-harm-budget:scripts/paper3/riskbudget/build_tmlr_manifest.py",
+   "shiftlab-harm-budget:src/shiftlab/paper3/riskbudget/real_streams.py",
+   "shiftlab-rbdp-v2:docs/paper4_continuation/rbdp/real_data/PHASE7_SCOPE.md",
+   "shiftlab-rbdp-v2:docs/paper4_continuation/rbdp/real_data/results/phase8_summary.md",
+   "shiftlab-rbdp-v2:docs/paper4_continuation/theory_v2/PRIOR_ART_SOURCES.md",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/make_ledger_phase10.py",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/run_phase10.py",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/run_phase10_retry.py",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/run_phase7.py",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/run_phase8.py",
+   "shiftlab-rbdp:docs/paper4_continuation/rbdp/real_data/LEDGER_PHASE10.md",
+   "shiftlab-rbdp:docs/paper4_continuation/rbdp/real_data/PHASE7_SCOPE.md",
+   "shiftlab-rbdp:docs/paper4_continuation/rbdp/real_data/results/phase8_summary.md",
+   "shiftlab-rbdp:docs/paper4_continuation/theory_v2/PRIOR_ART_SOURCES.md"
+  ],
+  "n_other_files": 25,
+  "repos": [
+   "shiftlab-harm-budget",
+   "shiftlab-rbdp",
+   "shiftlab-rbdp-v2"
+  ]
+ },
+ "metropt3": {
+  "pattern": "metropt|air.compressor",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "unsw_nb15": {
+  "pattern": "unsw|nb15",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "cic_ids2017": {
+  "pattern": "cic.?ids|cicids",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "ctu13": {
+  "pattern": "ctu.?13|stratosphere",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "amazon_reviews_2023": {
+  "pattern": "amazon.review|amazon_review|mcauley",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "news_category": {
+  "pattern": "huffpost|news.category",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "arxiv_metadata": {
+  "pattern": "arxiv.metadata|arxiv_meta|arxiv.abstract",
+  "development_manifest": [],
+  "other_files": [
+   "shiftlab-rbdp-v2:docs/paper4_continuation/theory_v2/PRIOR_ART_SOURCES.md",
+   "shiftlab-rbdp:docs/paper4_continuation/theory_v2/PRIOR_ART_SOURCES.md"
+  ],
+  "n_other_files": 2,
+  "repos": [
+   "shiftlab-rbdp",
+   "shiftlab-rbdp-v2"
+  ]
+ },
+ "nyc_tlc_taxi": {
+  "pattern": "yellow.?taxi|nyc.?taxi|\\btlc\\b",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "chicago_taxi": {
+  "pattern": "chicago.?taxi",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "pems": {
+  "pattern": "\\bpems\\b|caltrans",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "weather_aus": {
+  "pattern": "weatheraus|rain.in.australia|raintomorrow",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "insects": {
+  "pattern": "insects",
+  "development_manifest": [],
+  "other_files": [
+   "shiftlab-harm-budget:research/b3_plus/dataset_discovery/dataset_registry.json",
+   "shiftlab-harm-budget:research/b3_plus/dataset_discovery/dataset_sources.py",
+   "shiftlab-harm-budget:research/b3_plus/dataset_discovery/discarded_cases.json",
+   "shiftlab-harm-budget:research/b3_plus/dataset_discovery/registry.py",
+   "shiftlab-harm-budget:research/b3_plus/dataset_discovery/screening_summary.md",
+   "shiftlab-rbdp-v2:docs/paper4_continuation/rbdp/real_data/PHASE7_SCOPE.md",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/make_ledger_phase10.py",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/run_phase10.py",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/run_phase10_retry.py",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/run_phase7.py",
+   "shiftlab-rbdp:docs/paper4_continuation/rbdp/real_data/LEDGER_PHASE10.md",
+   "shiftlab-rbdp:docs/paper4_continuation/rbdp/real_data/PHASE7_SCOPE.md",
+   "shiftlab-rbdp:scripts/paper4_continuation/rbdp/real_data/make_ledger_phase10.py",
+   "shiftlab-rbdp:scripts/paper4_continuation/rbdp/real_data/run_phase10.py",
+   "shiftlab-rbdp:scripts/paper4_continuation/rbdp/real_data/run_phase10_retry.py",
+   "shiftlab-rbdp:scripts/paper4_continuation/rbdp/real_data/run_phase7.py"
+  ],
+  "n_other_files": 16,
+  "repos": [
+   "shiftlab-harm-budget",
+   "shiftlab-rbdp",
+   "shiftlab-rbdp-v2"
+  ]
+ },
+ "intel_berkeley": {
+  "pattern": "intel.?(berkeley|lab|sensor)",
+  "development_manifest": [],
+  "other_files": [
+   "shiftlab-rbdp-v2:docs/paper4_continuation/rbdp/real_data/PHASE7_SCOPE.md",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/make_ledger_phase10.py",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/run_phase10.py",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/run_phase7.py",
+   "shiftlab-rbdp:docs/paper4_continuation/rbdp/real_data/LEDGER_PHASE10.md",
+   "shiftlab-rbdp:docs/paper4_continuation/rbdp/real_data/PHASE7_SCOPE.md",
+   "shiftlab-rbdp:scripts/paper4_continuation/rbdp/real_data/make_ledger_phase10.py",
+   "shiftlab-rbdp:scripts/paper4_continuation/rbdp/real_data/run_phase10.py",
+   "shiftlab-rbdp:scripts/paper4_continuation/rbdp/real_data/run_phase7.py"
+  ],
+  "n_other_files": 9,
+  "repos": [
+   "shiftlab-rbdp",
+   "shiftlab-rbdp-v2"
+  ]
+ },
+ "lending_club": {
+  "pattern": "lending.?club",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "ieee_cis_fraud": {
+  "pattern": "ieee.?cis|ieee_fraud",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ },
+ "binance": {
+  "pattern": "binance",
+  "development_manifest": [],
+  "other_files": [
+   "shiftlab-harm-monitoring:docs/agent_goal_sota_benchmark_supplement.md",
+   "shiftlab-harm-monitoring:docs/agent_goal_stratified_monitor_phase.md",
+   "shiftlab-harm-monitoring:docs/g1_deadline_aligned_acquisition_kill_v1.md",
+   "shiftlab-harm-monitoring:docs/g1_intersection_task_contract_screen_v1.md",
+   "shiftlab-harm-monitoring:src/shiftlab/data/catalogue.py",
+   "shiftlab-harm-monitoring:src/shiftlab/data/real/adapters.py",
+   "shiftlab-harm-monitoring:src/shiftlab/data/real/binance.py",
+   "shiftlab-harm-monitoring:src/shiftlab/data/tasks.py",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/fetch.py",
+   "shiftlab-rbdp-v2:scripts/paper4_continuation/rbdp/real_data/fetch_p.py",
+   "shiftlab-rbdp:scripts/paper4_continuation/rbdp/real_data/fetch.py",
+   "shiftlab-rbdp:scripts/paper4_continuation/rbdp/real_data/fetch_p.py"
+  ],
+  "n_other_files": 12,
+  "repos": [
+   "shiftlab-harm-monitoring",
+   "shiftlab-rbdp",
+   "shiftlab-rbdp-v2"
+  ]
+ },
+ "nyc_311": {
+  "pattern": "nyc.?311|311.service",
+  "development_manifest": [],
+  "other_files": [],
+  "n_other_files": 0,
+  "repos": []
+ }
+}

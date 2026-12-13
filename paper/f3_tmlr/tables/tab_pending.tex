@@ -1,0 +1,12 @@
+\begin{tabular}{@{}l rrr rr rr rr@{}}
+\toprule
+ & \multicolumn{3}{c}{Simulation, $R=20$} & \multicolumn{2}{c}{Clean, $h=14$} & \multicolumn{2}{c}{Adverse dropout, $h=14$} & \multicolumn{2}{c}{Adverse delay, $h=14$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Rule & gain & \% over & worst & gain & \% over & gain & \% over & gain & \% over \\
+\midrule
+Stop-loss (resolved harm only) & 2.74 & 4.2 & 84.1 & 178.1 & 6.8 & 183.0 & 19.3 & 150.4 & 21.3 \\
+Pending at mean estimate & 2.35 & 3.7 & 82.1 & 177.3 & 7.1 & 180.1 & 19.3 & 149.4 & 21.0 \\
+Pending at upper estimate & 2.27 & 3.6 & 82.1 & 175.9 & 6.1 & 182.0 & 19.2 & 153.6 & 21.1 \\
+Shield, full (pending at 1) & 2.10 & 0 & 0 & 75.1 & 0 & 76.1 & 0 & 73.7 & 0 \\
+\bottomrule
+\end{tabular}

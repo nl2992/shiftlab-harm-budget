@@ -1,0 +1,18 @@
+\begin{tabular}{llrrrrrrrr}
+\toprule
+ & & \multicolumn{4}{c}{$h=14$ ($R=24$)} & \multicolumn{4}{c}{$h=50$ ($R=60$)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+arm & guarantee & $J/J_{\rm never}$ & $<$never & \% $>R$ & worst \% & $J/J_{\rm never}$ & $<$never & \% $>R$ & worst \% \\
+\midrule
+Wald with cutoff (no budget) & none & 0.941 & 58 & 22.3 & 26.8 & 0.941 & 58 & 2.3 & 6.5 \\
+stop-loss, told $R$ & none & 0.954 & 53 & 10.4 & 26.2 & 0.951 & 54 & 1.0 & 5.7 \\
+stop-loss, calibrated margin & calibrated & 1.012 & 0 & 0.0 & 0.0 & 1.012 & 0 & 0.0 & 0.0 \\
+CUSUM rollback, calibrated & calibrated & 1.021 & 14 & 12.3 & 47.6 & 1.050 & 14 & 5.2 & 49.2 \\
+worst-case reserve, paced queries & $\delta$-guarantee & 1.009 & 20 & 0.0 & 0.0 & 0.977 & 52 & 0.0 & 0.0 \\
+shield, full sampling & $\delta$-guarantee & 0.999 & 30 & 0.0 & 0.0 & 0.969 & 55 & 0.0 & 0.0 \\
+shield, paced & $\delta$-guarantee & 1.009 & 19 & 0.0 & 0.0 & 0.963 & 55 & 0.0 & 0.0 \\
+shield, selector$^\dagger$ & $\delta$-guarantee & 1.001 & 28 & 0.0 & 0.0 & 0.963 & 56 & 0.0 & 0.0 \\
+shield around gated Wald, full & $\delta$-guarantee & 1.002 & 28 & 0.0 & 0.0 & 0.982 & 42 & 0.0 & 0.0 \\
+shield around CUSUM, full & $\delta$-guarantee & 1.015 & 24 & 0.0 & 0.0 & 0.996 & 35 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}

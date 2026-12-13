@@ -39,7 +39,7 @@ for k, (ax, (R, arms)) in enumerate(zip(axes, PANELS.items())):
         if lab: ax.annotate(lab, (d["sup_q99"], d["J"]), xytext=(dx, dy), textcoords="offset points", ha=ha, va="center", fontsize=7.5, color=COL[fam])
     ax.set_xlim(-2, 40); ax.set_ylim(68.2, 72.1)
     ax.set_xlabel("$q_{99}$ of sup-harm (loss units)")
-axes[0].set_ylabel("mean cost $J$ (per episode)")
+axes[0].set_ylabel("mean cost $J$ (per run)")
 for ax in axes[1:]: ax.tick_params(axis="y", left=False); ax.spines["left"].set_visible(False)
 axes[0].annotate("never\nswitch", (0, desc["never"]["J"]), xytext=(6, 0), textcoords="offset points", fontsize=7.5, color=P["grey"], va="center", ha="left")
 handles = [Line2D([], [], marker="s", color=P["blue_main"], lw=0, ms=6, label="shield"),

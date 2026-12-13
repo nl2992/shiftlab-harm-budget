@@ -117,6 +117,14 @@ for r in gainful:
     b = "lo" if r["x_h50"] < 0.5 else ("mid" if r["x_h50"] < 1 else "hi")
     keep[b].append(r["shield_gain_vs_never"] / r["wald_gain_vs_never"])
 assert all(r["shield_gain_vs_never"] > 0 for r in gainful)
+# each h = 50 arm on its own (no per-stream choice)
+for _a, _k in (("f3_pi1_h50", "ScreenFullAlone"), ("f3v2d_h50", "ScreenPacedAlone")):
+    _better = {}
+    for r in rows:
+        d = json.loads((O / "clean" / f"{r['name']}.json").read_text())
+        _better[r["name"]] = np.array(d["fields"]["J"][d["arms"].index(_a)], float).mean() < r["J_never"]
+    macros[_k] = sum(_better.values())
+    assert all(_better[r["name"]] for r in gainful), _a  # as the text says
 macros.update({
     "ScreenGainful": len(gainful),
     "ScreenGainfulShieldBeatsNever": sum(1 for r in gainful if r["shield_gain_vs_never"] > 0),

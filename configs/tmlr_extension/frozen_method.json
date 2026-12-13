@@ -1,0 +1,38 @@
+{
+ "version": "tmlr_ext_frozen_method_v2",
+ "frozen": "2026-12-12 (v2), before any confirmation stream exists; v1 in superseded/ (baseline list pointed at the k = 3 calibration)",
+ "primary": {
+  "name": "selector_x0.5",
+  "rule": "per episode, before it starts: x_hat = rho_hat * d / h with h = R - 2k; rho_hat = disagreement rate (l0 != l1, label-free) over the stream's earlier episodes, or rho_prior = 0.118225 when there are none; x_hat <= 0.5 -> paced shield, else full shield; h <= 0 -> full",
+  "module": "src/shiftlab/paper3/riskbudget/shield_selector.py (Selector kind=exposure, tau_x=0.5, low=paced, default=full, rho_prior=0.118225)",
+  "full_shield": "f3_pi1_R20 spec of configs/paper3/f3_confirmation_arms_v1.json with R = 2k + h (pi = 1, delta = 0, label_reserve 0.25)",
+  "paced_shield": "f3v2d_R20 spec (RiskBudgetShieldV2, delta 0.05, pi_min 0.5, label_reserve 0.25, window = declared delay) with R = 2k + h",
+  "inner": "wald_cut (frozen tuned Wald with cutoff, same file)"
+ },
+ "baselines": [
+  "never",
+  "wald_cut (unconstrained)",
+  "full shield alone",
+  "paced shield alone",
+  "detpaced (paced shield, deterministic=True)",
+  "stoploss (naive, told R)",
+  "stoploss_cal (c = 15 at h = 14, c = 51 at h = 50) and cusumrb_cal (threshold 0.5, standard not reached at either h), from configs/tmlr_extension/calibrated_comparators_ext.json (k = 5, T = 2000)"
+ ],
+ "not_adopted": {
+  "HALP": "Stage 2 negative result: no improvement over the paced shield",
+  "S4 learned selector": "not needed (Stage 1 targets met)"
+ },
+ "development_evidence": "07_TMLR_EXTENSION_PROGRESS.md Stages 1-3; outputs/paper3/riskbudget/tmlr_extension/development/",
+ "setting": {
+  "k": 5.0,
+  "R": "2k + h",
+  "h": [
+   14,
+   50
+  ],
+  "B": 200,
+  "T": 2000,
+  "c_q": 0.05,
+  "note": "identical to all Stage 1-3 development runs"
+ }
+}

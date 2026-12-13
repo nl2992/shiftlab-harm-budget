@@ -26,6 +26,12 @@ pytest -q
 
 Large raw data and most run outputs are not tracked. The exceptions are `outputs/paper3/riskbudget/{real,screen100}` (about 35 MB), which the paper's figures and screen tables read. Rebuild the paper with `paper/f3_tmlr/build.sh`. Provenance records for the cached real streams are described in `data/atlas_v2_losses/README.md`.
 
+## Colab (T4 GPU)
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nl2992/shiftlab-harm-budget/blob/main/colab/t4_setup.ipynb)
+
+`colab/t4_setup.ipynb` clones the repo, installs it on top of Colab's CUDA torch, runs the tests and copies `outputs/` and the ledgers to Drive. Only `scripts/paper3/joint/train_a4.py` uses the GPU. The other scripts are CPU multiprocessing jobs, and on Colab's 2 vCPUs they run slower than on a laptop: pass `--workers 2` (or `NW=2`).
+
 ## Related repositories
 
 The Python package `shiftlab` started as one shared codebase and is now split by paper. Each repository carries the part of it that the paper needs.

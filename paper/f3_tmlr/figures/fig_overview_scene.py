@@ -108,11 +108,12 @@ for yi, (lab, a, k), v in zip(yy, bars, vals):
     ax.text(v + 0.04, yi, f"{v:.3f}".lstrip("0") if v else "0", va="center", fontsize=6.5, color=col, fontweight="bold" if k == "b" else "normal")
 ax.set_yticks(yy); ax.set_yticklabels([b[0] for b in bars], fontsize=6.6)
 ax.set_xlim(0, 1.3); ax.set_ylim(-0.6, len(bars) - 0.4); ax.set_xticks([0, .5, 1])
+ax.set_xlabel("share of runs", fontsize=6.3, labelpad=1.5)
 ax.tick_params(axis="x", labelsize=6.3, length=2.5, pad=1.5); ax.tick_params(axis="y", length=0, pad=2)
 
 # ---- takeaway: thin rule and a plain sentence
 ov.plot([0.1, 6.4], [0.3, 0.3], color=BLUE, lw=0.6)
-rich(ov, 0.1, 0.16, [("The shield keeps the realised harm ", {}), ("inside the budget", kw(BLUE)), (" where heuristic controllers do not.", {})], fs=8)
+ov.text(0.1, 0.16, "The shield keeps the realised harm inside the budget where heuristic controllers do not.", fontsize=8, ha="left", va="center", color=P["dark"])
 
 fig.savefig(HERE / "fig_overview.pdf", dpi=300); fig.savefig(HERE / "fig_overview.png", dpi=300)
 plt.close(fig)

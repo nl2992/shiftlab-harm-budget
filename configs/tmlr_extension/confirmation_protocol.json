@@ -1,0 +1,42 @@
+{
+ "version": "tmlr_ext_confirmation_protocol_v2",
+ "written": "2026-12-12 (v2), before any confirmation stream is acquired or built; v1 in superseded/ (v1 used k = 3, all development evidence is at k = 5)",
+ "method": "configs/tmlr_extension/frozen_method.json (no change allowed after this file's sha256 is logged)",
+ "population": {
+  "streams": "new chronological classification streams, 12 minimum, 15-25 target, >= 3 application families; disjoint by source from the 119 development caches (configs/tmlr_extension/dataset_manifest.json) and from the datasets of the other ShiftLab projects",
+  "eligibility": "decided from provenance and data quality only, before any arm is run: genuine time order (timestamps or documented collection order), licence permits research use, label defined without future information, at least 2 x 2000 replay rows after the split, both models trainable. Every eligible stream is reported; none is dropped after results.",
+  "grouping": "streams from one source (same collection, subjects or overlapping time span) form one group for resampling; family = application domain",
+  "model_pairs": "up to 2 per stream: (A) incumbent logistic regression vs gradient-boosted challenger; (B) incumbent model trained on the first 15% vs the same model class retrained on the first 30% (the 'updated model' pair). Chronological split: models fit on the first 30%, then 20% held as an update window (for pair B the retrain uses rows up to 30%; nothing after 30% is used for fitting), the last 50% is the replay, cut into episodes of T = 2000 (at most 20 per stream, contiguous). Challenger need not be better."
+ },
+ "conditions": {
+  "h": [
+   14,
+   50
+  ],
+  "B_over_T": [
+   0.1
+  ],
+  "feedback": [
+   "clean (declared delay d of the stream)",
+   "dropout_adverse (unfavourable labels withheld w.p. 0.6)",
+   "delay_adverse (unfavourable labels +400 events)"
+  ],
+  "k": 5.0,
+  "R": "2k + h",
+  "c_q": 0.05,
+  "delta": 0.05,
+  "T": 2000,
+  "note": "feedback conditions reuse the corruption mechanics of src/shiftlab/paper3/riskbudget/real_streams.py; the roadmap's 'fixed delay' and 'delay with dropout' map to delay_adverse and dropout_adverse; B = 200 (B/T = 0.10) as in development; B/T = 0.25 dropped from the confirmation (label scarcity is studied in Stage 5 E2)"
+ },
+ "seeds": "50 paired policy seeds per episode from seed block ext_confirmation (configs/tmlr_extension/seed_registry.json), offset 0; identical across arms",
+ "primary_cell": "h = 50, B/T = 0.10, clean",
+ "hypotheses": {
+  "P1": "Primary cell. Among meaningfully gainful stream-pairs (wald_cut mean J at least 5% below never; retrospective subgroup only), the primary method's mean J is below never on at least 70% (strong: 85%). Development (screen100, k = 5): 1.00 at h = 50; 0.67-0.71 at h = 14.",
+  "P2": "Primary cell. Median retention of wald_cut's gain by the primary method among gainful stream-pairs with x = rho * d / h < 0.5 is at least 60% (strong: 80%). Development: 0.89-0.99 at h = 50; 0.22-0.32 at h = 14 (h = 14 reported, not tested).",
+  "P3": "Full shield: zero runs above R. Paced shield and primary method: violation rate consistent with delta = 0.05 in every stream-pair (Wilson lower bound <= 0.05).",
+  "P4 (secondary, directional)": "Primary cell. Spearman correlation between x and retention across gainful stream-pairs is negative, with the 95% group-bootstrap interval below 0. Development point estimates were weak (-0.10 to -0.23, intervals not computed), so failure is a plausible outcome; it is reported either way. The regime effect itself is tested in controlled simulation (Stage 5)."
+ },
+ "secondary": "all other cells; group-level comparisons with every baseline; selector vs best fixed arm (within 1 pp of J_never).",
+ "statistics": "aggregate seeds and episodes within stream-pair; stream-pair -> stream -> source group means; paired differences between arms; 5,000 bootstrap resamples over source groups preserving pairing; leave-one-family-out for P1, P2, P4; report every eligible stream-pair; seeds are never counted as independent evidence.",
+ "stopping": "one confirmation run; no re-tuning; failures reported with the development evidence they contradict"
+}
