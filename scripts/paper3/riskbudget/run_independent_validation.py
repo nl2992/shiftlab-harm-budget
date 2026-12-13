@@ -34,6 +34,8 @@ CFG = ROOT / "configs/tmlr_extension"
 OUT = Path(os.environ.get("CONF_RUN_OUT", ROOT / "outputs/paper3/riskbudget/tmlr_extension/confirmation"))
 PAIRS = os.environ.get("CONF_PAIRS")  # e.g. "B": run only these model pairs (sensitivity runs)
 STAGE = os.environ.get("CONF_STAGE", "independent_confirmation")
+CONDS = tuple(os.environ.get("CONF_CONDITIONS", "clean,dropout_adverse,delay_adverse").split(","))
+NATURAL = Path(os.environ.get("CONF_NATURAL_DIR", ROOT / "data/natural_delay"))  # natural_delay_ND1.json
 LEDGER = ROOT / "papers/paper3_cost_aware_adaptation/2026_programme/ledger/riskbudget.jsonl"
 FROZEN_ARMS = {"never", "wald_cut"} | {f"{a}_h{h}" for h in (14, 50) for a in ("full_wald", "paced_wald", "detpaced_wald", "stoploss", "stoploss_cal", "cusumrb_cal")}
 EXPECTED_SHA = {"frozen_method.json": "be774cc3c9326f15ecdd7c3ea5ffd3af0dcdcbf01b2868ebe7363b00b4fb9edf",
@@ -53,7 +55,8 @@ def _init(a, s):
 def _task(args):
     cond, name, ep, delay = args
     z = np.load(DATA / f"{name}.npz")
-    tape = make_real_tape(z["l0"][ep], z["l1"][ep], delay, cond, corruption_rng(name, ep, cond))
+    dn = np.load(NATURAL / f"{name}.npz")["dnat"][ep] if cond == "natural" else None
+    tape = make_real_tape(z["l0"][ep], z["l1"][ep], delay, cond, corruption_rng(name, ep, cond), delays=dn)
     spec = make_real_spec(delay, cond)
     return (cond, name, ep), [[row(build(a, 2000, delay), tape, spec, s) for s in _S] for a in _A]
 
@@ -72,7 +75,9 @@ def main():
     off = int(os.environ.get("CONF_SEED_OFFSET", "0"))  # wave 2 (amendment A2): 50
     seeds = list(range(lo + off, lo + off + 50))
     stats = [s for s in json.loads((DATA / "stats.json").read_text()) if s["status"] == "built" and (PAIRS is None or s["pair"] in PAIRS)]
-    tasks = [(c, s["name"], e, s["delay"]) for c in ("clean", "dropout_adverse", "delay_adverse") for s in stats for e in range(s["K"])]
+    if "natural" in CONDS:
+        stats = [s for s in stats if (NATURAL / f"{s['name']}.npz").exists()]
+    tasks = [(c, s["name"], e, s["delay"]) for c in CONDS for s in stats for e in range(s["K"])]
     OUT.mkdir(parents=True, exist_ok=True)
     names = [x["name"] for x in arm_list]
     (OUT / "_arms.json").write_text(json.dumps(arm_list, indent=1, default=float))
