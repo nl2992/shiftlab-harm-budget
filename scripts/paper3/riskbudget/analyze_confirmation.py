@@ -49,7 +49,7 @@ def pair_table(cond, h):
         J = np.array(b["fields"]["J"], float)  # (arm, episode, seed)
         sup = np.array(b["fields"]["sup_harm"], float)
         z = np.load(DATA / f"{name}.npz")
-        dis = (z["l0"] != z["l1"]).mean(axis=1)  # per episode, label-free
+        dis = z["disagree"].astype(bool).mean(axis=1)  # per episode, prediction disagreement (label-free)
         R = 10.0 + h
         pick = []
         for e in b["index"]:

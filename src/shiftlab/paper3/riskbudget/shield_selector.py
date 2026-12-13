@@ -45,15 +45,26 @@ class EpisodeFeatures:
         return self.B / max(self.rho_hat * self.T, 1.0)
 
 
-def episode_features(l0: np.ndarray, l1: np.ndarray, e: int, delay: int, h: float, B: int, T: int) -> EpisodeFeatures:
-    """Features for episode ``e`` of a stream with per-episode paired losses ``l0, l1`` (n_ep x T).
+def features_from_disagreement(disagree: np.ndarray, e: int, delay: int, h: float, B: int, T: int) -> EpisodeFeatures:
+    """Features for episode ``e`` from the prediction-disagreement indicator ``disagree[i, t] = 1{yhat0 != yhat1}``
+    (n_ep x T). This is the label-free input: only predictions of episodes ``< e`` are read."""
+    if e <= 0:
+        return EpisodeFeatures(None, int(delay), float(h), int(B), int(T))
+    return EpisodeFeatures(float(np.asarray(disagree[:e], dtype=bool).mean()), int(delay), float(h), int(B), int(T))
 
-    Only rows ``< e`` are read, and only through the label-free disagreement indicator ``l0 != l1``.
+
+def episode_features(l0: np.ndarray, l1: np.ndarray, e: int, delay: int, h: float, B: int, T: int) -> EpisodeFeatures:
+    """Features for episode ``e`` from paired per-row 0/1 losses ``l0, l1`` (n_ep x T), for caches that store no
+    predictions. For binary classification with 0/1 loss, ``1{l0 != l1} = 1{yhat0 != yhat1}`` (the two models
+    disagree exactly when one is right and the other wrong), so this equals the label-free disagreement. Other
+    losses are rejected: there the identity fails and the rate would depend on labels.
     """
     if e <= 0:
         return EpisodeFeatures(None, int(delay), float(h), int(B), int(T))
-    past = np.asarray(l0[:e]) != np.asarray(l1[:e])
-    return EpisodeFeatures(float(past.mean()), int(delay), float(h), int(B), int(T))
+    a, b = np.asarray(l0[:e]), np.asarray(l1[:e])
+    if not (np.isin(a, (0, 1)).all() and np.isin(b, (0, 1)).all()):
+        raise ValueError("episode_features needs 0/1 losses; pass prediction disagreement to features_from_disagreement")
+    return features_from_disagreement(a != b, e, delay, h, B, T)
 
 
 @dataclass(frozen=True)
