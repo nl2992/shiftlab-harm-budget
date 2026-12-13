@@ -1,0 +1,199 @@
+"""Stage 4: build the confirmation stream-pairs (confirmation_protocol.json v2 + amendment A1).
+
+Raw files under data/raw/confirmation/<source>/ (untrusted downloads; read only as data).
+Each stream gets two model pairs: A = LogisticRegression vs HistGradientBoosting, both on the first 30%;
+B = HistGradientBoosting on the first 15% vs on the first 30%. Replay = last 50% in time order, contiguous
+episodes of T = 2000 (at most 20). Writes data/confirmation_losses/<stream>__<pair>.npz and stats.json,
+including an entry for every stream that could not be built.
+
+    .venv/bin/python -I scripts/paper3/riskbudget/build_confirmation.py
+"""
+
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import math
+import sys
+import traceback
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.decomposition import TruncatedSVD
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+ROOT = Path(__file__).resolve().parents[3]
+RAW = ROOT / "data/raw/confirmation"
+OUT = ROOT / "data/confirmation_losses"
+T_EP, MAX_EPS, MAX_ROWS = 2000, 20, 400_000
+
+
+def thin(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    m = max(1, math.ceil(len(df) / MAX_ROWS))
+    return df.iloc[::m].reset_index(drop=True), m
+
+
+def cal(df, ts):
+    df["hour"], df["weekday"] = ts.dt.hour.to_numpy(), ts.dt.weekday.to_numpy()
+    return df
+
+
+# ---------------------------------------------------------------- loaders -> (X, y, cat cols, text col or None, delay, meta)
+def steel():
+    d = pd.read_csv(RAW / "steel/Steel_industry_data.csv", encoding="utf-8-sig")
+    ts = pd.to_datetime(d.pop("date"), format="%d/%m/%Y %H:%M")
+    d = d.iloc[np.argsort(ts.to_numpy(), kind="stable")].reset_index(drop=True)
+    ts = ts.sort_values(kind="stable").reset_index(drop=True)
+    y = (d.pop("Load_Type") == "Light_Load").astype(int).to_numpy()
+    return cal(d, ts), y, ["WeekStatus", "Day_of_week"], None, 96, {}
+
+
+def metropt3():
+    d = pd.read_csv(RAW / "metropt3/MetroPT3(AirCompressor).csv", index_col=0)
+    d["timestamp"] = pd.to_datetime(d["timestamp"])
+    d = d.set_index("timestamp").sort_index().resample("10min").mean().dropna().reset_index()
+    ts = d.pop("timestamp")
+    oil = d.pop("Oil_temperature").to_numpy()
+    thr = float(np.median(oil[: int(0.3 * len(oil))]))
+    return cal(d, ts), (oil > thr).astype(int), [], None, 144, {"threshold": thr}
+
+
+def ctu(scn):
+    def f():
+        d = pd.read_csv(RAW / f"ctu13/botnet{scn}.binetflow")
+        d["StartTime"] = pd.to_datetime(d["StartTime"], format="%Y/%m/%d %H:%M:%S.%f")
+        d = d.sort_values("StartTime", kind="stable").reset_index(drop=True)
+        d, m = thin(d)
+        y = d["Label"].str.contains("From-Botnet").astype(int).to_numpy()
+        x = d[["Dur", "TotPkts", "TotBytes", "SrcBytes", "sTos", "dTos", "Proto", "Dir", "State"]].copy()
+        x[["sTos", "dTos"]] = x[["sTos", "dTos"]].fillna(-1)
+        return cal(x, d["StartTime"]), y, ["Proto", "Dir", "State"], None, 100, {"thin": m}
+    return f
+
+
+def amazon(cat):
+    def f():
+        rows = []
+        with gzip.open(RAW / f"amazon/{cat}.jsonl.gz", "rt") as fh:
+            for line in fh:
+                r = json.loads(line)
+                rows.append((int(r["timestamp"]), float(r["rating"]), f"{r.get('title', '')} {r.get('text', '')}"))
+        d = pd.DataFrame(rows, columns=["ts", "rating", "text"]).sort_values("ts", kind="stable").reset_index(drop=True)
+        d, m = thin(d)
+        return d[["text"]].copy(), (d["rating"] >= 4).astype(int).to_numpy(), [], "text", 100, {"thin": m}
+    return f
+
+
+def tlc(month):
+    def f():
+        d = pd.read_parquet(RAW / f"nyc_tlc/yellow_tripdata_2024-{month}.parquet")
+        d = d[(d["payment_type"] == 1) & (d["fare_amount"] > 0) & (d["trip_distance"] > 0)]
+        d = d.sort_values("tpep_pickup_datetime", kind="stable").reset_index(drop=True)
+        d, m = thin(d)
+        y = (d["tip_amount"] / d["fare_amount"] > 0.2).astype(int).to_numpy()
+        x = d[["trip_distance", "passenger_count", "fare_amount", "RatecodeID", "PULocationID", "DOLocationID"]].copy()
+        x[["passenger_count", "RatecodeID"]] = x[["passenger_count", "RatecodeID"]].fillna(-1)
+        x["PULocationID"], x["DOLocationID"] = x["PULocationID"].astype(str), x["DOLocationID"].astype(str)
+        return cal(x, d["tpep_pickup_datetime"]), y, ["PULocationID", "DOLocationID"], None, 100, {"thin": m}
+    return f
+
+
+def unavailable(reason):
+    def f():
+        raise RuntimeError(reason)
+    return f
+
+
+POOL = [  # (stream, family, group, loader)
+    ("steel", "industrial", "steel", steel),
+    ("metropt3", "industrial", "metropt3", metropt3),
+    ("unsw_nb15", "security", "unsw_nb15", unavailable("not downloaded: the source is a SharePoint folder share that serves no direct file download")),
+    ("cic_ids2017", "security", "cic_ids2017", unavailable("not downloaded: the source requires a registration form with personal details (name, email, institution); left for the user")),
+    ("ctu13_s1", "security", "ctu13", ctu(42)), ("ctu13_s9", "security", "ctu13", ctu(50)), ("ctu13_s10", "security", "ctu13", ctu(51)),
+    ("amazon_all_beauty", "text", "amazon_reviews", amazon("All_Beauty")), ("amazon_gift_cards", "text", "amazon_reviews", amazon("Gift_Cards")),
+    ("amazon_magazines", "text", "amazon_reviews", amazon("Magazine_Subscriptions")),
+    ("tlc_2024_01", "transport", "nyc_tlc", tlc("01")), ("tlc_2024_02", "transport", "nyc_tlc", tlc("02")), ("tlc_2024_03", "transport", "nyc_tlc", tlc("03")),
+]  # fmt: skip
+
+
+def featuriser(x_fit: pd.DataFrame, cat: list[str], text: str | None):
+    if text is not None:
+        tf = TfidfVectorizer(max_features=20000, sublinear_tf=True).fit(x_fit[text])
+        svd = TruncatedSVD(64, random_state=0).fit(tf.transform(x_fit[text]))
+        return lambda a: svd.transform(tf.transform(a[text]))
+    num = [c for c in x_fit.columns if c not in cat]
+    med = x_fit[num].replace([np.inf, -np.inf], np.nan).median()
+    sc = StandardScaler().fit(x_fit[num].replace([np.inf, -np.inf], np.nan).fillna(med))
+    oh = OneHotEncoder(handle_unknown="ignore", min_frequency=20, sparse_output=False).fit(x_fit[cat].astype(str)) if cat else None
+
+    def f(a):
+        parts = [sc.transform(a[num].replace([np.inf, -np.inf], np.nan).fillna(med))]
+        if oh is not None:
+            parts.append(oh.transform(a[cat].astype(str)))
+        return np.hstack(parts)
+
+    return f
+
+
+def hgb():
+    return HistGradientBoostingClassifier(max_iter=100, max_depth=4, learning_rate=0.1, random_state=0)
+
+
+def build(stream, family, group, loader) -> list[dict]:
+    x, y, cat, text, delay, meta = loader()
+    n = len(x)
+    n15, n30, n50 = int(0.15 * n), int(0.30 * n), int(0.50 * n)
+    k = min(MAX_EPS, (n - n50) // T_EP)
+    if k < 1:
+        raise ValueError(f"fewer than one replay episode (n={n})")
+    for lo, hi, what in ((0, n15, "first 15%"), (0, n30, "first 30%")):
+        if len(np.unique(y[lo:hi])) < 2:
+            raise ValueError(f"one class in the {what}")
+    f = featuriser(x.iloc[:n30], cat, text)
+    x30, x15 = f(x.iloc[:n30]), None
+    x15 = x30[:n15]
+    end = n50 + k * T_EP
+    xe, ye = f(x.iloc[n50:end]), y[n50:end]
+    pairs = {"A": (LogisticRegression(max_iter=300).fit(x30, y[:n30]), hgb().fit(x30, y[:n30])),
+             "B": (hgb().fit(x15, y[:n15]), hgb().fit(x30, y[:n30]))}  # fmt: skip
+    starts = np.array([n50 + i * T_EP for i in range(k)], dtype=np.int64)
+    out = []
+    for p, (m0, m1) in pairs.items():
+        l0 = (m0.predict(xe) != ye).astype(np.int8).reshape(k, T_EP)
+        l1 = (m1.predict(xe) != ye).astype(np.int8).reshape(k, T_EP)
+        name = f"{stream}__{p}"
+        np.savez(OUT / f"{name}.npz", l0=l0, l1=l1, starts=starts)
+        adv = (l0.astype(float) - l1).mean(axis=1)
+        out.append({"name": name, "stream": stream, "pair": p, "family": family, "group": group, "status": "built",
+                    "delay": delay, "n_rows": n, "K": int(k), "pos_rate": float(y.mean()), **meta,
+                    "content_sha256": hashlib.sha256(l0.tobytes() + l1.tobytes() + starts.tobytes()).hexdigest(),
+                    "incumbent_err": float(l0.mean()), "challenger_err": float(l1.mean()),
+                    "disagreement": float((l0 != l1).mean()), "n_challenger_better": int((adv > 0).sum())})  # fmt: skip
+    return out
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    stats = []
+    for stream, family, group, loader in POOL:
+        try:
+            ss = build(stream, family, group, loader)
+        except Exception as e:  # recorded, never silently dropped
+            ss = [{"name": stream, "stream": stream, "family": family, "group": group, "status": "unbuildable",
+                   "reason": repr(e)[:300], "trace": traceback.format_exc()[-600:]}]  # fmt: skip
+        stats += ss
+        for s in ss:
+            print(f"{s['name']:26s} {s['status']:11s} " + (f"K={s['K']:2d} d={s['delay']} e0={s['incumbent_err']:.3f} e1={s['challenger_err']:.3f} dis={s['disagreement']:.3f}"
+                  if s["status"] == "built" else s["reason"][:110]), flush=True)  # fmt: skip
+    (OUT / "stats.json").write_text(json.dumps(stats, indent=1) + "\n")
+    print("stream-pairs built", sum(s["status"] == "built" for s in stats), "of entries", len(stats))
+    sys.stdout.flush()
+
+
+if __name__ == "__main__":
+    main()
