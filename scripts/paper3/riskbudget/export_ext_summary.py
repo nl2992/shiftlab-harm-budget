@@ -191,6 +191,44 @@ for _fb, _key in (("dropout30", "DropInd"), ("fixed", "Fixed")):
         M[f"Reg{_key}Dep{_ak}"] = f"{100 * np.nanmean(_g[..., _F.index('frac_time_deployed')]):.0f}"
         M[f"Reg{_key}Veto{_ak}"] = f"{np.nanmean(_g[..., _F.index('n_vetoed_promotions')]):.0f}"
 
+# ---------------------------------------------------------------- Stage 4: independent confirmation
+CS = json.loads((RESD / "confirmation_summary.json").read_text())
+CST = [s for s in json.loads((ROOT / "data/confirmation_losses/stats.json").read_text())]
+built = [s for s in CST if s["status"] == "built"]
+M["ConfPairs"] = str(len(built))
+M["ConfStreams"] = str(len({s["stream"] for s in built}))
+M["ConfGroups"] = str(len({s["group"] for s in built}))
+M["ConfFamilies"] = str(len({s["family"] for s in built}))
+M["ConfUnbuildable"] = str(sum(s["status"] != "built" for s in CST))
+PR = CS["primary"]
+M["ConfGainful"] = str(PR["P1"]["n"])
+M["ConfPOne"] = f"{100 * PR['P1']['stat']:.0f}"
+M["ConfPTwo"] = f2(PR["P2"]["stat"])
+M["ConfPTwoN"] = str(PR["P2"]["n"])
+M["ConfPFour"] = f2(PR["P4"]["stat"])
+M["ConfPFourLo"], M["ConfPFourHi"] = f2(PR["P4"]["ci"][0]), f2(PR["P4"]["ci"][1])
+CC = CS["cells"]
+M["ConfRunsPerCell"] = f"{sum(s['K'] for s in built) * 50:,}".replace(",", "{,}")  # episodes x 50 seeds
+M["ConfShieldOver"] = str(sum(CC[k][a]["runs_over_R"] for k in CC for a in ("full_wald", "paced_wald", "selector")))
+M["ConfWaldOverMin"] = str(min(CC[k]["wald_cut"]["runs_over_R"] for k in CC))
+M["ConfWaldOverMax"] = str(max(CC[k]["wald_cut"]["runs_over_R"] for k in CC))
+M["ConfCusumOverMax"] = f"{max(CC[k]['cusumrb_cal']['runs_over_R'] for k in CC):,}".replace(",", "{,}")
+M["ConfSelGap"] = f"{max(CC[k]['selector_minus_best_fixed_pp']['mean'] for k in CC):.2f}"
+M["ConfSelFifty"] = f3(CC["clean_h50"]["selector"]["mean_normJ"])
+M["ConfWaldFifty"] = f3(CC["clean_h50"]["wald_cut"]["mean_normJ"])
+M["ConfDetFifty"] = f3(CC["clean_h50"]["detpaced_wald"]["mean_normJ"])
+lab = {"selector": "shield, selector", "full_wald": "shield, full sampling", "paced_wald": "shield, paced", "detpaced_wald": "worst-case reserve",
+       "stoploss": "stop-loss, told $R$", "stoploss_cal": "stop-loss, calibrated", "cusumrb_cal": "CUSUM rollback, calibrated", "wald_cut": "Wald with cutoff (no budget)"}  # fmt: skip
+cols = [f"{c}_h{h}" for c in ("clean", "dropout_adverse", "delay_adverse") for h in (14, 50)]
+lines = []
+for a, l in lab.items():
+    lines.append(l + " & " + " & ".join(f"{f3(CC[k][a]['mean_normJ'])} & {CC[k][a]['runs_over_R']:,}".replace(",", "{,}") for k in cols) + " \\\\")
+TABLES["tab_ext_confirm"] = ("\\begin{tabular}{l" + "rr" * 6 + "}\n\\toprule\n"
+    " & \\multicolumn{4}{c}{clean} & \\multicolumn{4}{c}{adverse dropout} & \\multicolumn{4}{c}{adverse delay} \\\\\n"
+    "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}\\cmidrule(lr){10-13}\n"
+    " & \\multicolumn{2}{c}{$h=14$} & \\multicolumn{2}{c}{$h=50$} & \\multicolumn{2}{c}{$h=14$} & \\multicolumn{2}{c}{$h=50$} & \\multicolumn{2}{c}{$h=14$} & \\multicolumn{2}{c}{$h=50$} \\\\\n"
+    "arm" + " & $J/J_{\\rm never}$ & runs $>R$" * 6 + " \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
+
 import shutil  # noqa: E402
 
 RESD.mkdir(parents=True, exist_ok=True)
