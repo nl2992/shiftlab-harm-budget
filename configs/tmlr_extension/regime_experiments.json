@@ -1,0 +1,30 @@
+{
+ "version": "tmlr_ext_regime_experiments_v1",
+ "written": "2026-12-12, after freeze v2, before any Stage 5 run",
+ "method": "configs/tmlr_extension/frozen_method.json (v2): full shield, paced shield, frozen selector; references never, wald_cut",
+ "base": {"source": "configs/paper3/regimes_f3_scarce_v1.json defaults", "r": 0.25, "e_both": 0.1, "rho": 0.0, "x_scale": 1.0, "B": 200, "k": 5.0, "c_q": 0.05, "T": 2000,
+          "paths": {"benstrong": [[0, 0.75]], "benweak": [[0, 0.62]], "latebenefit": [[0, 0.5], [0.5, 0.78]], "reversal": [[0, 0.8], [0.4, 0.25]], "harmful": [[0, 0.35]]}},
+ "exposure": "x = r * d / h with h = R - 2k; d = max(1, round(x * h / r))",
+ "window": "paced shield settlement window = declared base delay d in every experiment",
+ "experiments": {
+  "E1": {"x": [0.1, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0], "h": [14, 50], "paths": ["benstrong", "benweak", "latebenefit", "reversal"]},
+  "E2": {"B": [100, 200, 400, 1000], "x": [0.25, 1.0, 2.0], "h": [14, 50], "paths": ["benstrong", "benweak", "reversal"]},
+  "E3": {"k": [1, 3, 5, 10], "x": [0.25, 1.0], "h": [14, 50], "paths": ["benstrong", "benweak", "reversal"]},
+  "E4": {"feedback": {"fixed": {"kind": "fixed"}, "dropout30": {"kind": "dropout", "p_drop": 0.3}, "dropout_adverse60": {"kind": "dropout_adverse", "p_drop": 0.6},
+                      "delay_favourable400": {"kind": "informative", "extra": 400}, "delay_adverse400": {"kind": "informative_adverse", "extra": 400}},
+         "x": [0.5], "h": [14, 50], "paths": ["benstrong", "benweak", "reversal", "harmful"]}
+ },
+ "seeds": "100 per scenario from ext_confirmation offset 500000 (disjoint from the stream confirmation, which uses offset 0-49); the same seeds and tape for every arm of a scenario",
+ "metrics": {"retention": "(J_never - J_arm) / (J_never - J_wald) with means over seeds, only on scenarios where wald_cut's mean gain is at least 5% of J_never (gainful)",
+             "also": ["J/J_never", "labels used", "fraction of time deployed", "forced rollbacks", "violation rate sup H > R"]},
+ "hypotheses": {
+  "H1 (primary)": "E1, paced shield: Spearman(x, retention) over gainful scenarios (pooled over h and paths) <= -0.4. Also reported for full and selector.",
+  "H2 (primary)": "E1, paced shield: median retention over gainful scenarios with x < 0.5 exceeds that with x >= 0.5 by at least 0.15.",
+  "H3": "E2: the scarcity penalty, retention(B = 1000) - retention(B = 100) per (h, path), differs between x = 0.25 and x = 2.0 by at least 0.10 in median (label scarcity moderates the exposure effect). Paced shield.",
+  "H4": "E3: at fixed h, the full shield's fraction of time deployed falls with k: median over (x, h, path) of Spearman(k, deployed) <= -0.4.",
+  "H5 (restated)": "HALP was not adopted (Stage 2). H5 tests the existing adaptive-rate (paced) shield: in E2, the scarcity penalty of the full shield exceeds that of the paced shield by at least 0.05 in median over (x, h, path).",
+  "safety": "Full shield: zero runs above R in every scenario. Paced shield: Wilson lower bound of the violation rate <= 0.05 in every scenario. Reported for every experiment."
+ },
+ "selector_in_simulation": "a single episode has no history, so the frozen selector uses rho_prior = 0.118225: x_hat = 0.118225 * d / h (not the true r). Reported as specified.",
+ "stopping": "one run; no change of design or thresholds after results"
+}

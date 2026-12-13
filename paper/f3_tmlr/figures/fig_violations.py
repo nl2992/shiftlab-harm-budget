@@ -56,7 +56,7 @@ x = np.arange(3); w = 0.135
 for i, a in enumerate(show):
     pct = 100 * np.array(cnt[a]) / np.array(tot)
     xs = x + (i - 2.5) * w
-    bx.bar(xs, pct, width=w * 0.92, color=lab[a][1], label=lab[a][0].replace("shield (full)", "shield"))
+    bx.bar(xs, pct, width=w * 0.92, color=lab[a][1], label=lab[a][0])
     if a.startswith("f3"):
         for xi, v in zip(xs, pct):
             bx.text(xi, v + 0.8, "0", ha="center", va="bottom", fontsize=7.5, color=lab[a][1])
