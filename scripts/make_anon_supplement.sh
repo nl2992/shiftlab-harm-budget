@@ -28,7 +28,9 @@ sed -i.bak 's#research/paper1-eqsdp-foundation-[0-9-]*@[0-9a-f]*#an earlier code
 find "$OUT" -name '*.bak' -delete
 
 # Absolute paths in the traceback fields of the build log of unbuildable streams
-sed -i.bak "s#$(pwd)#<repo>#g; s#/Users/[^/\"]*#<home>#g" "$OUT/data/confirmation_losses/stats.json" && rm "$OUT/data/confirmation_losses/stats.json.bak"
+for f in "$OUT"/data/confirmation_losses*/stats.json; do
+  sed -i.bak "s#$(pwd)#<repo>#g; s#/Users/[^/\"]*#<home>#g" "$f" && rm "$f.bak"
+done
 
 cat > "$OUT/LICENSE" <<'EOF'
 MIT License (anonymised for review; the copyright holder is withheld).
@@ -63,7 +65,7 @@ Anonymised code and data for the TMLR submission. CPU only; Python >= 3.10.
 - `scripts/paper3/riskbudget/`: runners and analysis scripts (the paper's Appendix "Reproducibility and compute" names the script for each result).
 - `configs/`: frozen arm specifications, seed registry, regime design, calibrated comparators, and (`configs/tmlr_extension/`) the frozen method, the confirmation protocol and its amendment A1.
 - `papers/paper3_cost_aware_adaptation/2026_programme/`: protocols, run ledger (`ledger/`), result files read by the table generators (`results/`), and the progress log with every registered decision and its sha256.
-- `data/*_losses/`: cached per-row 0/1 losses of the model pairs (the inputs of every real-stream run). `data/confirmation_losses/stats.json` describes each confirmation stream-pair; absolute paths in its traceback fields are replaced by `<repo>` / `<home>` (this changes its sha256 from the one in the progress log; nothing else differs).
+- `data/*_losses/`: cached per-row 0/1 losses of the model pairs (the inputs of every real-stream run). `data/confirmation_losses*/stats.json` describe each confirmation stream-pair; absolute paths in their traceback fields are replaced by `<repo>` / `<home>` (this changes their sha256 from the ones in the progress log; nothing else differs).
 - `outputs/`: run outputs read by the figures and screen tables.
 - `paper/f3_tmlr/`: LaTeX sources; `build.sh` regenerates every table and generated number from the committed result files and builds the PDF.
 
@@ -79,6 +81,10 @@ Confirmation streams (place under `data/raw/confirmation/<source>/`):
 - CTU-13 botnet captures 42, 50, 51 (`*.binetflow`, detailed bidirectional flow labels), Stratosphere Lab.
 - Amazon Reviews 2023 (McAuley lab): All_Beauty, Gift_Cards, Magazine_Subscriptions review files.
 - NYC TLC yellow taxi trip records, 2024-01 to 2024-03 (parquet).
+Second wave (place under `data/raw/confirmation_w2/<source>/`; files and queries in `configs/tmlr_extension/confirmation_wave2_A2.json`):
+- Hotel booking demand (Antonio, Almeida and Nunes, Data in Brief 2019, CC BY 4.0), `hotels.csv` from the TidyTuesday 2020-02-11 mirror.
+- City of Chicago open data, Crimes 2001 to present (ijzp-q8t2), year 2023.
+- NYC Open Data, 311 Service Requests (erm2-nwe9), March 2024.
 Provenance of the development streams: `data/atlas_v2_losses/README.md` and the protocols in `papers/.../2026_programme/`.
 EOF
 

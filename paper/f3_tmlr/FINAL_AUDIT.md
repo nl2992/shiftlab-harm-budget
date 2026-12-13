@@ -26,12 +26,11 @@ Registered negatives kept elsewhere: H5 of the regime study; calibrated stop-los
 - Two of seven approved sources were not obtained: CIC-IDS2017 requires a registration form with personal details (left for the user); UNSW-NB15 is a SharePoint folder share. CTU-13 scenario 1 was unbuildable (one class in the first 15%). All three are reported in `stats.json` and in the paper.
 - Analysis fix after the first analysis pass, which had already printed the P1-P4 verdicts: `ctu13_s10__A` has J(never) = 0, so J/J(never) is undefined (the first pass printed inf in the per-cell means). The fix excludes that pair from ratio means and makes it non-gainful. It touched only the ratio means and that row; P1-P4 were identical before and after (P1 1.00, P2 0.978, P3 0 runs above R, P4 -0.60). No threshold, arm or seed changed.
 - The planned independent-evaluation figure was not made: 16 of 20 pairs sit at J/J(never) ~ 1.00 and Table 13 carries the result; a figure would add nothing.
-- The protocol's minimum of 12 new streams was not reached (10 streams, 20 stream-pairs); the paper says so.
+- The protocol's minimum of 12 new streams was not reached in the registered first wave (10 streams, 20 stream-pairs); the paper says so. A second wave (amendment A2, written before download, after wave 1 and the external review) added 3 streams in 3 new families (13 streams, 7 families overall). It is reported separately: budget held (0 shield runs above R), 0 gainful pairs, so pooled utility statistics equal wave 1's.
 - The confirmation is underpowered for utility (P1, P2, P4); the paper says so in Section 6.5, the Limitations and the abstract.
 
 ## Build
-`paper/f3_tmlr/build.sh` -> main.pdf, 54 pages, no undefined references, no overfull boxes. Pre-Stage-7 backups of user-edited files: `paper/f3_tmlr/_pre_stage7/` (not committed).
+`paper/f3_tmlr/build.sh` -> main.pdf, 56 pages, no undefined references, no overfull boxes. Pre-Stage-7 backups of user-edited files: `paper/f3_tmlr/_pre_stage7/` (not committed).
 
 ## Not done / for the authors
-- Fetch CIC-IDS2017 and UNSW-NB15 if wanted (would be a reported late addition, not part of the registered confirmation).
 - Nothing has been pushed.
