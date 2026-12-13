@@ -1,0 +1,50 @@
+[
+ {
+  "name": "hotel_bookings__A",
+  "K": 20,
+  "delay_q": [
+   233.0,
+   5114.5,
+   28709.1
+  ],
+  "share_never_in_episode": 0.761525,
+  "share_never_unfavourable": 0.7604355716878403,
+  "sha256": "791ea23e4beb75d882a978f0eda57886245ddeded512d684cbe03ff68ada19ab"
+ },
+ {
+  "name": "hotel_bookings__B",
+  "K": 20,
+  "delay_q": [
+   233.0,
+   5114.5,
+   28709.1
+  ],
+  "share_never_in_episode": 0.761525,
+  "share_never_unfavourable": 0.7785714285714286,
+  "sha256": "791ea23e4beb75d882a978f0eda57886245ddeded512d684cbe03ff68ada19ab"
+ },
+ {
+  "name": "nyc_311_2024_03__A",
+  "K": 20,
+  "delay_q": [
+   99.0,
+   3661.5,
+   28874.0
+  ],
+  "share_never_in_episode": 0.64985,
+  "share_never_unfavourable": 0.8280757097791798,
+  "sha256": "d74b72a1e228c44c8859a6cad0417d37da88000cc990a7f28e723da7e0c43555"
+ },
+ {
+  "name": "nyc_311_2024_03__B",
+  "K": 20,
+  "delay_q": [
+   99.0,
+   3661.5,
+   28874.0
+  ],
+  "share_never_in_episode": 0.64985,
+  "share_never_unfavourable": 0.8761904761904762,
+  "sha256": "d74b72a1e228c44c8859a6cad0417d37da88000cc990a7f28e723da7e0c43555"
+ }
+]

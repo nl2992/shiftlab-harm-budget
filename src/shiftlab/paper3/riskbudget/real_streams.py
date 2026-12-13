@@ -22,7 +22,7 @@ from .metrics import harm_summary
 ARMS_FILE = CONFIG_DIR / "f3_confirmation_arms_v1.json"
 T, B, C_Q, K = 2000, 200, 0.05, 5.0
 HS = (6, 14, 24, 50, 100)
-CONDITIONS = ("clean", "dropout_adverse", "delay_adverse")
+CONDITIONS = ("clean", "dropout_adverse", "delay_adverse", "natural")  # natural: per-row release delays (natural_delay_ND1.json)
 P_DROP, EXTRA_DELAY = 0.6, 400
 ATLAS_DIR = ROOT / "data" / "atlas_v2_losses"
 SPRINT_DIR = ROOT / "data" / "sprint_fresh_losses"
@@ -82,10 +82,15 @@ def corruption_rng(stream: str, episode: int, condition: str) -> np.random.Gener
 
 
 def make_real_tape(
-    l0_row: np.ndarray, l1_row: np.ndarray, delay: int, condition: str, rng: np.random.Generator
+    l0_row: np.ndarray, l1_row: np.ndarray, delay: int, condition: str, rng: np.random.Generator,
+    delays: np.ndarray | None = None,
 ) -> Tape:
+    """delays: per-row delays in rounds, required for condition "natural" (variable, outcome-dependent;
+    a delay beyond the episode end means the label never arrives). Fixed before any policy coin is drawn."""
     if condition not in CONDITIONS:
         raise ValueError(f"unknown condition {condition}")
+    if (condition == "natural") != (delays is not None):
+        raise ValueError("delays is required for, and only for, condition 'natural'")
     l0, l1 = np.asarray(l0_row), np.asarray(l1_row)
     n = len(l0)
     unfav = l0 < l1  # challenger wrong, incumbent right
@@ -95,6 +100,10 @@ def make_real_tape(
         d = np.where(unfav & (u < P_DROP), n + 1, d)
     elif condition == "delay_adverse":
         d = d + EXTRA_DELAY * unfav.astype(int)
+    elif condition == "natural":
+        d = np.asarray(delays, dtype=int)
+        if d.shape != (n,) or (d < 1).any():
+            raise ValueError("natural delays must be one positive integer per row")
     return Tape(
         np.column_stack([l0, l1]).astype(float),
         l0 != l1,
