@@ -1,0 +1,658 @@
+{
+ "primary": {
+  "cell": "clean, h = 50, B = 200",
+  "P1": {
+   "stat": 1.0,
+   "n": 1,
+   "k": 1,
+   "n_groups": 1,
+   "ci": null,
+   "ci_note": "descriptive only: too few independent source groups with gainful pairs for a group-bootstrap interval; the bootstrap drops resamples without them",
+   "boot_conditional": {
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "n_valid": 3752,
+    "B": 5000
+   },
+   "threshold": 0.7,
+   "strong": 0.85,
+   "supported": true,
+   "strong_supported": true,
+   "lofo": {
+    "chemical sensing": 1.0,
+    "network intrusion": null
+   }
+  },
+  "P2": {
+   "stat": 0.9811967431412596,
+   "n": 1,
+   "n_groups": 1,
+   "ci": null,
+   "ci_note": "descriptive only: the qualifying pairs come from one source group",
+   "values": [
+    0.9811967431412596
+   ],
+   "boot_conditional": {
+    "ci": [
+     0.9811967431412596,
+     0.9811967431412596
+    ],
+    "n_valid": 3736,
+    "B": 5000
+   },
+   "threshold": 0.6,
+   "strong": 0.8,
+   "supported": true,
+   "strong_supported": true,
+   "lofo": {
+    "chemical sensing": 0.9811967431412596,
+    "network intrusion": null
+   }
+  },
+  "P3": {
+   "full_runs_over_R_all_cells": 0,
+   "paced_max_wilson_lo_all_cells": 0.0,
+   "selector_max_wilson_lo_all_cells": 0.0,
+   "paced_max_wilson_hi_all_cells": 0.02497113914571871,
+   "selector_max_wilson_hi_all_cells": 0.02497113914571871,
+   "min_runs_per_pair": 150,
+   "supported": true,
+   "upper_bound_check": true
+  },
+  "P4": {
+   "stat": null,
+   "n": 1,
+   "boot": {
+    "ci": null,
+    "n_valid": 0,
+    "B": 5000
+   },
+   "lofo": {
+    "chemical sensing": null,
+    "network intrusion": null
+   },
+   "ci": null,
+   "supported": false
+  }
+ },
+ "cells": {
+  "clean_h14": {
+   "n_pairs": 4,
+   "n_gainful": 1,
+   "n_gainful_low_x": 0,
+   "selector": {
+    "mean_normJ": 0.9272011848712884,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "full_wald": {
+    "mean_normJ": 0.9140711205626066,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "paced_wald": {
+    "mean_normJ": 0.933844247174308,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "detpaced_wald": {
+    "mean_normJ": 0.9409045629272554,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "stoploss": {
+    "mean_normJ": 0.8291480531800954,
+    "beats_never": 3,
+    "runs_over_R": 24,
+    "pairs_with_over": 1,
+    "max_wilson_lo": 0.10993931727556672,
+    "max_wilson_hi": 0.227041057343522,
+    "min_runs_per_pair": 150
+   },
+   "stoploss_cal": {
+    "mean_normJ": 1.0109721141872627,
+    "beats_never": 0,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "cusumrb_cal": {
+    "mean_normJ": 0.8774075605791517,
+    "beats_never": 2,
+    "runs_over_R": 43,
+    "pairs_with_over": 1,
+    "max_wilson_lo": 0.2203370268306422,
+    "max_wilson_hi": 0.36365065920486445,
+    "min_runs_per_pair": 150
+   },
+   "wald_cut": {
+    "mean_normJ": 0.8260210331270592,
+    "beats_never": 3,
+    "runs_over_R": 32,
+    "pairs_with_over": 1,
+    "max_wilson_lo": 0.1553614367018253,
+    "max_wilson_hi": 0.28562201640838675,
+    "min_runs_per_pair": 150
+   },
+   "n_pairs_ratio_undefined": 0,
+   "selector_minus_best_fixed_pp": {
+    "mean": 1.3930490751642821,
+    "max": 5.252025723472675
+   },
+   "P1": 1.0,
+   "P2": null,
+   "P4": null
+  },
+  "clean_h50": {
+   "n_pairs": 4,
+   "n_gainful": 1,
+   "n_gainful_low_x": 1,
+   "selector": {
+    "mean_normJ": 0.8305937182744989,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "full_wald": {
+    "mean_normJ": 0.8313501115938973,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "paced_wald": {
+    "mean_normJ": 0.831837599645072,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "detpaced_wald": {
+    "mean_normJ": 0.8327053529519324,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "stoploss": {
+    "mean_normJ": 0.8293753062754021,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "stoploss_cal": {
+    "mean_normJ": 1.0109721141872627,
+    "beats_never": 0,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "cusumrb_cal": {
+    "mean_normJ": 0.8761043138749022,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "wald_cut": {
+    "mean_normJ": 0.8260210331270592,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "n_pairs_ratio_undefined": 0,
+   "selector_minus_best_fixed_pp": {
+    "mean": 0.003958738799711425,
+    "max": 0.021248142644858525
+   },
+   "P1": 1.0,
+   "P2": 0.9811967431412596,
+   "P4": null
+  },
+  "dropout_adverse_h14": {
+   "n_pairs": 4,
+   "n_gainful": 2,
+   "n_gainful_low_x": 0,
+   "selector": {
+    "mean_normJ": 0.9281848165387827,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "full_wald": {
+    "mean_normJ": 0.9150621477284933,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "paced_wald": {
+    "mean_normJ": 0.9343600363870788,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "detpaced_wald": {
+    "mean_normJ": 0.9413877684245875,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "stoploss": {
+    "mean_normJ": 0.8299496936447528,
+    "beats_never": 3,
+    "runs_over_R": 44,
+    "pairs_with_over": 2,
+    "max_wilson_lo": 0.17282533850374257,
+    "max_wilson_hi": 0.3071592690406407,
+    "min_runs_per_pair": 150
+   },
+   "stoploss_cal": {
+    "mean_normJ": 1.011828107212223,
+    "beats_never": 0,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "cusumrb_cal": {
+    "mean_normJ": 0.8658731181065518,
+    "beats_never": 2,
+    "runs_over_R": 108,
+    "pairs_with_over": 3,
+    "max_wilson_lo": 0.2628864565745068,
+    "max_wilson_hi": 0.4121039231407327,
+    "min_runs_per_pair": 150
+   },
+   "wald_cut": {
+    "mean_normJ": 0.818031607503022,
+    "beats_never": 3,
+    "runs_over_R": 65,
+    "pairs_with_over": 2,
+    "max_wilson_lo": 0.17869214008148446,
+    "max_wilson_hi": 0.31429285227428927,
+    "min_runs_per_pair": 150
+   },
+   "n_pairs_ratio_undefined": 0,
+   "selector_minus_best_fixed_pp": {
+    "mean": 1.4401307482893726,
+    "max": 5.2490675241157465
+   },
+   "P1": 0.5,
+   "P2": null,
+   "P4": null
+  },
+  "dropout_adverse_h50": {
+   "n_pairs": 4,
+   "n_gainful": 2,
+   "n_gainful_low_x": 2,
+   "selector": {
+    "mean_normJ": 0.8320334890391212,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "full_wald": {
+    "mean_normJ": 0.8324105179596123,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "paced_wald": {
+    "mean_normJ": 0.8212051705824555,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "detpaced_wald": {
+    "mean_normJ": 0.8309485759860255,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "stoploss": {
+    "mean_normJ": 0.8299496936447528,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "stoploss_cal": {
+    "mean_normJ": 1.011828107212223,
+    "beats_never": 0,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "cusumrb_cal": {
+    "mean_normJ": 0.8670346936692528,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "wald_cut": {
+    "mean_normJ": 0.818031607503022,
+    "beats_never": 3,
+    "runs_over_R": 1,
+    "pairs_with_over": 1,
+    "max_wilson_lo": 0.0011777710231334543,
+    "max_wilson_hi": 0.036793752933975674,
+    "min_runs_per_pair": 150
+   },
+   "n_pairs_ratio_undefined": 0,
+   "selector_minus_best_fixed_pp": {
+    "mean": 1.1392118605254105,
+    "max": 4.331327382666272
+   },
+   "P1": 1.0,
+   "P2": 0.6725213579167374,
+   "P4": null
+  },
+  "delay_adverse_h14": {
+   "n_pairs": 4,
+   "n_gainful": 1,
+   "n_gainful_low_x": 0,
+   "selector": {
+    "mean_normJ": 0.9253521954624587,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "full_wald": {
+    "mean_normJ": 0.9122295266521693,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "paced_wald": {
+    "mean_normJ": 0.9328692341477718,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "detpaced_wald": {
+    "mean_normJ": 0.9393289091897147,
+    "beats_never": 2,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "stoploss": {
+    "mean_normJ": 0.8357400628721676,
+    "beats_never": 3,
+    "runs_over_R": 110,
+    "pairs_with_over": 2,
+    "max_wilson_lo": 0.32504190767977553,
+    "max_wilson_hi": 0.4799523201493683,
+    "min_runs_per_pair": 150
+   },
+   "stoploss_cal": {
+    "mean_normJ": 1.011828107212223,
+    "beats_never": 0,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "cusumrb_cal": {
+    "mean_normJ": 0.8570901561237558,
+    "beats_never": 2,
+    "runs_over_R": 110,
+    "pairs_with_over": 2,
+    "max_wilson_lo": 0.32504190767977553,
+    "max_wilson_hi": 0.4799523201493683,
+    "min_runs_per_pair": 150
+   },
+   "wald_cut": {
+    "mean_normJ": 0.8314907435977081,
+    "beats_never": 3,
+    "runs_over_R": 113,
+    "pairs_with_over": 2,
+    "max_wilson_lo": 0.34397871737684205,
+    "max_wilson_hi": 0.5000166648864729,
+    "min_runs_per_pair": 150
+   },
+   "n_pairs_ratio_undefined": 0,
+   "selector_minus_best_fixed_pp": {
+    "mean": 1.3704485303602882,
+    "max": 5.24906752411577
+   },
+   "P1": 1.0,
+   "P2": null,
+   "P4": null
+  },
+  "delay_adverse_h50": {
+   "n_pairs": 4,
+   "n_gainful": 1,
+   "n_gainful_low_x": 1,
+   "selector": {
+    "mean_normJ": 0.8312181649572544,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "full_wald": {
+    "mean_normJ": 0.833158731772852,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "paced_wald": {
+    "mean_normJ": 0.8276640401956142,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "detpaced_wald": {
+    "mean_normJ": 0.8343036261524494,
+    "beats_never": 3,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "stoploss": {
+    "mean_normJ": 0.8357400628721676,
+    "beats_never": 3,
+    "runs_over_R": 7,
+    "pairs_with_over": 1,
+    "max_wilson_lo": 0.022786258901877864,
+    "max_wilson_hi": 0.09318757392357377,
+    "min_runs_per_pair": 150
+   },
+   "stoploss_cal": {
+    "mean_normJ": 1.011828107212223,
+    "beats_never": 0,
+    "runs_over_R": 0,
+    "pairs_with_over": 0,
+    "max_wilson_lo": 0.0,
+    "max_wilson_hi": 0.02497113914571871,
+    "min_runs_per_pair": 150
+   },
+   "cusumrb_cal": {
+    "mean_normJ": 0.8570901561237558,
+    "beats_never": 2,
+    "runs_over_R": 44,
+    "pairs_with_over": 1,
+    "max_wilson_lo": 0.22636309522530063,
+    "max_wilson_hi": 0.37062497562159646,
+    "min_runs_per_pair": 150
+   },
+   "wald_cut": {
+    "mean_normJ": 0.8314907435977081,
+    "beats_never": 3,
+    "runs_over_R": 2,
+    "pairs_with_over": 2,
+    "max_wilson_lo": 0.0011777710231334543,
+    "max_wilson_hi": 0.036793752933975674,
+    "min_runs_per_pair": 150
+   },
+   "n_pairs_ratio_undefined": 0,
+   "selector_minus_best_fixed_pp": {
+    "mean": 0.3734473944404043,
+    "max": 1.421278433630857
+   },
+   "P1": 1.0,
+   "P2": 0.9830247179069583,
+   "P4": null
+  }
+ },
+ "pairs_primary": [
+  {
+   "name": "gas_sensor_drift__A",
+   "group": "uci_gas_drift",
+   "family": "chemical sensing",
+   "rho": 0.18133333333333335,
+   "delay": 100,
+   "x": 0.36266666666666664,
+   "wald_gain": -0.009875557206537903,
+   "gainful": false,
+   "frac_paced": 0.3333333333333333,
+   "selector_normJ": 1.0086719910846953,
+   "full_wald_normJ": 1.0084595096582467,
+   "paced_wald_normJ": 1.0086719910846953,
+   "wald_cut_normJ": 1.0098755572065379,
+   "selector_ret": null
+  },
+  {
+   "name": "gas_sensor_drift__B",
+   "group": "uci_gas_drift",
+   "family": "chemical sensing",
+   "rho": 0.16683333333333333,
+   "delay": 100,
+   "x": 0.33366666666666667,
+   "wald_gain": 0.032619925136769486,
+   "gainful": false,
+   "frac_paced": 0.3333333333333333,
+   "selector_normJ": 0.9717126403685573,
+   "full_wald_normJ": 0.9717667722430174,
+   "paced_wald_normJ": 0.9766881658508493,
+   "wald_cut_normJ": 0.9673800748632305,
+   "selector_ret": null
+  },
+  {
+   "name": "unsw_nb15__A",
+   "group": "unsw_nb15",
+   "family": "network intrusion",
+   "rho": 0.07055,
+   "delay": 100,
+   "x": 0.1411,
+   "wald_gain": 0.6686260450160771,
+   "gainful": true,
+   "frac_paced": 1.0,
+   "selector_normJ": 0.34394630225080386,
+   "full_wald_normJ": 0.3471302250803858,
+   "paced_wald_normJ": 0.34394630225080386,
+   "wald_cut_normJ": 0.3313739549839228,
+   "selector_ret": 0.9811967431412596
+  },
+  {
+   "name": "unsw_nb15__B",
+   "group": "unsw_nb15",
+   "family": "network intrusion",
+   "rho": 0.00415,
+   "delay": 100,
+   "x": 0.0083,
+   "wald_gain": 0.004545454545454503,
+   "gainful": false,
+   "frac_paced": 1.0,
+   "selector_normJ": 0.9980439393939393,
+   "full_wald_normJ": 0.9980439393939393,
+   "paced_wald_normJ": 0.9980439393939393,
+   "wald_cut_normJ": 0.9954545454545455,
+   "selector_ret": null
+  }
+ ]
+}
