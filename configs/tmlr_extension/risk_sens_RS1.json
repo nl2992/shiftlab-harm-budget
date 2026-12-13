@@ -1,0 +1,17 @@
+{
+ "version": "risk_sensitivity_RS1",
+ "written": "2026-12-13, before any run (8/10 programme, Stage 6)",
+ "purpose": "Show that the user's risk level delta sets a predictable safety-utility frontier for the paced shield, and place every budget-respecting method on the same frontier.",
+ "simulator": "regime simulator of configs/tmlr_extension/regime_experiments.json (base: r = .25, e_both = .1, k = 5, c_q = .05, B = 200, T = 2000); exposure x = .5 (as E4), d = max(1, round(x h / r)).",
+ "regimes": {
+  "stable_benefit": "path benstrong, fixed delay",
+  "harmful_reversal": "path reversal, fixed delay",
+  "adverse_delay": "path benweak, E4 feedback delay_adverse400 (unfavourable labels 400 rounds later; shield not told)",
+  "adverse_dropout": "path benweak, E4 feedback dropout_adverse60 (unfavourable labels lost with probability .6; shield not told)"
+ },
+ "h": [14, 50],
+ "arms": "never, wald_cut, full shield (delta = 0), paced shield with delta in {0.01, 0.05, 0.10} (otherwise the frozen paced_wald spec: pi_min .5, label_reserve .25, window = d), worst-case reserve (detpaced_wald), calibrated stop-loss and calibrated CUSUM rollback (calibrated_comparators_ext.json); R = 2k + h.",
+ "seeds": "ext_risk_sens block 5312000000-5312999999, offsets 0-1999 (2,000 per cell); the same seeds and tape for every arm of a cell.",
+ "metrics": "violation rate P(sup_t H_t > R) with Wilson 95% interval, mean J/J(never), 95th and 99th percentile of sup H, promotions (switches), forced rollbacks, labels used, fraction of time deployed.",
+ "expected": "paced violation rate <= delta for each delta (Theorem 1); mean cost non-increasing in delta in the benefit regimes. Reported as a follow-up study added after waves 1-2."
+}
