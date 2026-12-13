@@ -30,7 +30,15 @@ Registered negatives kept elsewhere: H5 of the regime study; calibrated stop-los
 - The confirmation is underpowered for utility (P1, P2, P4); the paper says so in Section 6.5, the Limitations and the abstract.
 
 ## Build
-`paper/f3_tmlr/build.sh` -> main.pdf, 56 pages, no undefined references, no overfull boxes. Pre-Stage-7 backups of user-edited files: `paper/f3_tmlr/_pre_stage7/` (not committed).
+`paper/f3_tmlr/build.sh` -> main.pdf, 61 pages, no undefined references, no overfull boxes. Pre-Stage-7 backups of user-edited files: `paper/f3_tmlr/_pre_stage7/` (not committed).
 
 ## Not done / for the authors
 - Nothing has been pushed.
+
+## 8/10 programme additions (2026-12-13, branch develop/tmlr-8of10)
+- Third wave (A3, before download): gas sensor drift and UNSW-NB15 built; CIC-IDS2017 behind a registration form (left for the user). 15 streams in 8 families over three waves (UNSW-NB15 counted in the network-flow family of CTU-13).
+- Natural-delay study (ND1): real release times for hotel bookings and NYC 311; shields within budget in every run.
+- Risk-tolerance frontier (RS1): 0 violations at delta .01-.10; monotone cost in delta.
+- Proposition prop:width with proof and exact lower-bound table; not claimed minimax-optimal (L* is fixed-horizon, the shield's width anytime).
+- DISCERN related-work paragraph and Table tab:discern; scope-of-guarantee paragraph with an O1 counterexample.
+- Each study has its own protocol (hashed and committed before downloads or runs) and seed block; all are labelled as added after waves 1-2.
