@@ -16,6 +16,15 @@ D = ROOT / "outputs" / "paper3" / "riskbudget" / "tmlr_extension" / "regime"
 RHO_PRIOR, TAU_X = 0.118225, 0.5
 
 
+def wilson_hi(k, n, z=1.96):
+    """Upper 95% Wilson bound (post hoc diagnostic, review of 2026-12-13); the registered check used the lower bound."""
+    if n == 0:
+        return 1.0
+    p = k / n
+    den = 1 + z * z / n
+    return (p + z * z / (2 * n) + z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / den
+
+
 def wilson_lo(k, n, z=1.96):
     if n == 0:
         return 0.0
@@ -103,8 +112,9 @@ def main():
         over = [r[f"{a}_n_over"] for r in rows]
         n = rows[0][f"{a}_n_runs"]
         saf[a] = {"total_over": int(sum(over)), "runs": n * len(rows), "scenarios_with_over": int(sum(o > 0 for o in over)),
-                  "max_rate": max(over) / n, "max_wilson_lo": max(wilson_lo(o, n) for o in over)}  # fmt: skip
-    S["safety"] = {**saf, "full_zero": bool(saf["full"]["total_over"] == 0), "paced_consistent": bool(saf["paced"]["max_wilson_lo"] <= 0.05)}
+                  "max_rate": max(over) / n, "max_wilson_lo": max(wilson_lo(o, n) for o in over), "max_wilson_hi": max(wilson_hi(o, n) for o in over), "runs_per_scenario": n}  # fmt: skip
+    S["safety"] = {**saf, "full_zero": bool(saf["full"]["total_over"] == 0), "paced_consistent": bool(saf["paced"]["max_wilson_lo"] <= 0.05),
+                   "paced_upper_bound_ok": bool(saf["paced"]["max_wilson_hi"] <= 0.05)}
     e4 = {}
     for r in rows:
         if r["exp"] == "E4":
