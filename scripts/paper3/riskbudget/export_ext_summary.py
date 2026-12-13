@@ -267,7 +267,7 @@ seen, lines = set(), []
 CST3 = json.loads((ROOT / "data/confirmation_losses_w3/stats.json").read_text())
 for s_ in CST + [{"stream": "__wave2__"}] + CST2 + [{"stream": "__wave3__"}] + CST3:
     if s_["stream"] in ("__wave2__", "__wave3__"):
-        lines.append("\\midrule\n\\multicolumn{6}{@{}l}{\\emph{" + ("Second wave (later amendment, added after review)" if s_["stream"] == "__wave2__" else "Third wave (later amendment, two new families)") + "}} \\\\")
+        lines.append("\\midrule\n\\multicolumn{6}{@{}l}{\\emph{" + ("Second wave (later amendment, added after review)" if s_["stream"] == "__wave2__" else "Third wave (later amendment, after waves 1--2)") + "}} \\\\")
         seen.discard("unsw_nb15")
         seen.discard("cic_ids2017")
         continue
@@ -339,6 +339,9 @@ M["ConfAllPairs"] = str(len(built) + len(b2) + len(b3))
 M["ConfAllStreams"] = str(len({s["stream"] for s in built}) + len({s["stream"] for s in b2}) + len({s["stream"] for s in b3}))
 _fam = lambda f: {"network intrusion": "security"}.get(f, f)  # noqa: E731  UNSW-NB15 is network traffic, the family of CTU-13
 M["ConfAllFamilies"] = str(len({_fam(s["family"]) for s in built + b2 + b3}))
+_pp = {r["name"]: r for r in json.loads((RESD / "confirmation_summary_pooled3.json").read_text())["pairs_primary"]}
+M["ConfMetroRetA"] = f"{100 * _pp['metropt3__A']['selector_ret']:.0f}"
+M["ConfMetroRetB"] = f"{100 * _pp['metropt3__B']['selector_ret']:.0f}"
 M["ConfAllGainFamilies"] = "2"  # industrial (steel, MetroPT-3) and network intrusion (UNSW-NB15); checked below
 assert {r["family"] for r in W3["pairs_primary"] if r["gainful"]} == {"network intrusion"}
 # ---------------------------------------------------------------- natural label delays (natural_delay_ND1.json)
@@ -357,8 +360,8 @@ M["NatShieldJHi"] = f3(max(v["J_over_Jnever"] for v in _sh))
 M["NatNeverHotel"] = f"{100 * NDS['hotel_bookings__A']['share_never_in_episode']:.0f}"
 M["NatNeverNyc"] = f"{100 * NDS['nyc_311_2024_03__A']['share_never_in_episode']:.0f}"
 M["NatNeverUnfavMax"] = f"{100 * max(d['share_never_unfavourable'] for d in NDS.values()):.0f}"
-M["NatMedHotel"] = f"{NDS['hotel_bookings__A']['delay_q'][1]:,.0f}".replace(",", "{,}")
-M["NatMedNyc"] = f"{NDS['nyc_311_2024_03__A']['delay_q'][1]:,.0f}".replace(",", "{,}")
+M["NatMedHotel"] = f"{int(NDS['hotel_bookings__A']['delay_q'][1] + 0.5):,}".replace(",", "{,}")
+M["NatMedNyc"] = f"{int(NDS['nyc_311_2024_03__A']['delay_q'][1] + 0.5):,}".replace(",", "{,}")
 # ---------------------------------------------------------------- sampling-width tightness (Stage 5a)
 WL = json.loads((RESD / "width_lower_bound.json").read_text())
 _r = [w["ratio"] for w in WL if w["delta"] <= 0.05]
@@ -380,6 +383,11 @@ M["RiskSbFiftyPaced"] = f3(RS1["stable_benefit_h50"]["paced_d0.05"]["J_over_Jnev
 M["RiskSbFiftyDet"] = f3(RS1["stable_benefit_h50"]["detpaced_wald"]["J_over_Jnever"])
 M["RiskSbFiftyWald"] = f3(RS1["stable_benefit_h50"]["wald_cut"]["J_over_Jnever"])
 M["RiskDetGapMax"] = f"{100 * max(RS1[c]['detpaced_wald']['J_over_Jnever'] - min(RS1[c][a]['J_over_Jnever'] for a in _pa + ('full_wald',)) for c in RS1):.0f}"
+M["RiskDetGapMin"] = f"{100 * min(RS1[c]['detpaced_wald']['J_over_Jnever'] - min(RS1[c][a]['J_over_Jnever'] for a in _pa + ('full_wald',)) for c in RS1):.0f}"
+M["RiskWaldViolMax"] = str(max(round(RS1[c]["wald_cut"]["viol"] * 2000) for c in RS1))
+M["RiskFullBestFourteen"] = str(sum(RS1[c]["full_wald"]["J_over_Jnever"] < min(RS1[c][a]["J_over_Jnever"] for a in _pa) for c in RS1 if c.endswith("h14")))
+M["RiskSbFourteenFull"] = f3(RS1["stable_benefit_h14"]["full_wald"]["J_over_Jnever"])
+M["RiskSbFiftyKeep"] = f"{100 * (1 - RS1['stable_benefit_h50']['paced_d0.05']['J_over_Jnever']) / (1 - RS1['stable_benefit_h50']['wald_cut']['J_over_Jnever']):.0f}"
 M["RiskStopMin"] = f3(min(RS1[c]["stoploss_cal"]["J_over_Jnever"] for c in RS1))
 M["RiskCusumViolMax"] = f"{100 * max(RS1[c]['cusumrb_cal']['viol'] for c in RS1):.0f}"
 M["ConfDropP"], M["ConfExtraDelay"] = "0.6", "400"
