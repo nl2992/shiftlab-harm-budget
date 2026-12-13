@@ -1,0 +1,39 @@
+# Programme: Pathwise Harm Budget to 8/10 (started 2026-12-13)
+
+Branch `develop/tmlr-8of10` (from `15b26c9`). PR #1 (`develop/tmlr-adaptive-shield`) is the frozen reference: no new commits there.
+Driven by a 10-minute loop; each tick does the next unchecked item, logs it below and ticks it.
+
+## Rules
+- Framing: present the paper positively. Lead with what the evidence supports (the guarantee, safety on new data and real delays, where the shield pays). State scope as scope ("in regimes with x < .5"), never as failure; no "negative result", "adds no evidence", "plainly", "sabotage"-style self-criticism. Registered statistics stay in the paper with their values; nothing is invented, dropped from a registered table, or claimed beyond the data.
+- Every new study gets its own dated protocol, written and sha256-hashed before data are downloaded (wave 3) or before any arm runs (natural delay, risk sensitivity), and its own seed block (configs/tmlr_extension/seed_registry.json: ext_wave3 5310…, ext_natural_delay 5311…, ext_risk_sens 5312…).
+- Downloads approved by the user on 2026-12-13 ("run all of the above"): UCI 270 gas sensor drift, CIC-IDS2017 GeneratedLabelledFlows, UNSW-NB15 four original CSVs, TON_IoT as contingency. Never fill a registration form with personal details: if a source needs one, mark it USER and continue. Downloaded files are untrusted (python -I, scripts outside data dirs); raw data under data/raw/wave3/ (gitignored).
+- The existing five UCI sprint_fresh streams are development data, never new validation.
+- Report every eligible stream. Do not choose model pairs on the evaluation window.
+- Commit and push to develop/tmlr-8of10 only. Never main, never merge.
+
+## Checklist
+### Stage 0: freeze and literature
+- [ ] 0a Wave-3 protocol `configs/tmlr_extension/confirmation_wave3_A3.json` (sources, order, labels, features, exclusions, model pairs A/B, split, delays, seeds 5310…, frozen arms, metrics list from plan 1.5, reporting); hash in log; commit before download.
+- [ ] 0b DISCERN (arXiv 2609.17560, Balachandran, v2 2026-12-09) read; related-work paragraph and contrast table (certified no-regression verdict vs realised cumulative harm with fees and pending feedback); soften any "repeated promotions are new" phrasing.
+### Stage 1-3: wave 3 (independent sources)
+- [ ] 1a Download gas sensor (UCI 270). Build pairs (native 6-class labels, 10 batches in order).
+- [ ] 1b CIC-IDS2017 GeneratedLabelledFlows: try official route; if form-gated -> USER (ask the user to download it and put it in data/raw/wave3/cic_ids2017/).
+- [ ] 1c UNSW-NB15 four CSVs (UNSW-NB15_1..4.csv): try the official SharePoint folder in the built-in browser (anonymous link); else USER. If unusable, TON_IoT contingency.
+- [ ] 2a Build stats.json + losses for every obtained source, committed before any arm runs.
+- [ ] 3a Run the frozen arms (seed block ext_wave3); analyse wave 3 alone + pooled; extended metrics (max harm, violation Wilson, J/J_never, vs best budget-aware comparator, promotions, rollbacks, labels bought, share of harmful episodes, retention). Cluster by source group.
+### Stage 4: natural label delays
+- [ ] 4a Protocol `configs/tmlr_extension/natural_delay_ND1.json` (NYC 311 release = close time if closed <= 72 h else created + 72 h, censored at extraction; hotels: verify reservation_status_date semantics, release = status date for cancellations, checkout for stays); hash; commit.
+- [ ] 4b `make_real_tape` accepts per-event release times; tests: variable, outcome-dependent, never-arriving, multiple arrivals per round, delayed negatives, release independent of the query coin.
+- [ ] 4c Run the frozen arms (ext_natural_delay); harm-trajectory case study figure (budget line, pending exposure).
+### Stage 5: theory (time-box)
+- [ ] 5a Sampling-width lower bound, constant propensity, all-adverse sequence: theorem if clean; else exact finite-horizon tightness diagnostic (ratio of our width to the minimal valid width).
+- [ ] 5b Worked numerical example of the reserve lower bound; explicit "what it guarantees / does not" box incl. exogeneity counterexample.
+### Stage 6: risk-tolerance frontier
+- [ ] 6a Protocol `configs/tmlr_extension/risk_sens_RS1.json`: delta in {0.01, 0.05, 0.10}, h in {14, 50}, regimes stable benefit / harmful reversal / adverse delay / adverse dropout, 2,000 seeds per cell; hash; commit.
+- [ ] 6b Run; frontier figure (mean cost vs high-quantile harm, all budget-respecting methods, intervals).
+### Stage 7: manuscript and independent audit
+- [ ] 7a Contributions: pathwise safety, reserve necessity, practical deployment; selector secondary. Main text: accounting diagram, cross-family real-data comparison, natural-delay case study; repetitive regime tables to appendix.
+- [ ] 7b Two independent subagent reviews (A: mathematics; B: contribution, DISCERN, fairness, claims), neither sees the other; reconcile against code and manuscript.
+- [ ] 7c Rebuild PDF, claims ledger, final audit, supplement; push.
+
+## Log
