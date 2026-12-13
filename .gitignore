@@ -25,3 +25,5 @@ outputs/paper3/riskbudget/*
 *.blg
 *.fls
 *.fdb_latexmk
+# raw downloads (never committed; loss caches under data/*_losses are)
+data/raw/

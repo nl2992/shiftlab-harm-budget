@@ -1,0 +1,76 @@
+{
+ "version": "tmlr_ext_confirmation_amendment_A1",
+ "written": "2026-12-12, after the user's download approval and BEFORE any confirmation file was downloaded or inspected",
+ "amends": "confirmation_protocol.json v2 (sha256 78b5c52b24cad954c90b96e20aedba0117f6a4db3a534204dec8dce0d106bd94); fills gaps the protocol left open, changes no hypothesis, threshold, arm or seed",
+ "split": "protocol v2 as written: both models of a pair are fit on the first 30% of rows in time order (pair B's incumbent on the first 15%); rows 30-50% are not used; the replay is the last 50%, cut into contiguous episodes of T = 2000 from its start, at most 20",
+ "model_pairs": {
+  "A": "incumbent LogisticRegression(max_iter=300) on the first 30% vs challenger HistGradientBoosting(max_iter=100, max_depth=4, lr=0.1, random_state=0) on the first 30%",
+  "B": "incumbent HistGradientBoosting (same settings) on the first 15% vs the same class on the first 30%",
+  "preprocessing": "fresh_real.prep fitted on the first 30% (standard scaling; one-hot for categoricals with min_frequency 20); text: TF-IDF (max 20000 terms, sublinear tf) + TruncatedSVD(64, random_state=0) fitted on the first 30%"
+ },
+ "declared_delay": "d = 100 events for event streams (network flows, reviews, taxi trips); for regular-interval sensor series d = rows per day (steel, 15-min: 96; MetroPT-3 aggregated to 10-min: 144). Same rule as the development screen.",
+ "thinning": "if a stream has more than 400,000 rows after filtering, keep every m-th row in time order, m = ceil(n / 400000) (systematic, chronology-preserving)",
+ "streams": {
+  "steel": {
+   "family": "industrial",
+   "group": "steel",
+   "file": "UCI 851 zip",
+   "label": "Load_Type == 'Light_Load'",
+   "features": "all other columns + hour, weekday; date dropped"
+  },
+  "metropt3": {
+   "family": "industrial",
+   "group": "metropt3",
+   "file": "UCI 791 zip",
+   "preprocessing": "10-minute means of all sensor columns",
+   "label": "Oil_temperature above its first-30% median",
+   "features": "all other sensors (Oil_temperature excluded) + hour, weekday"
+  },
+  "unsw_nb15": {
+   "family": "security",
+   "group": "unsw_nb15",
+   "file": "UNSW-NB15_1..4.csv + features CSV",
+   "order": "stime",
+   "label": "label column (attack = 1)",
+   "features": "numeric flow features; proto, service, state categorical; attack_cat, label, IPs, ports, stime, ltime excluded"
+  },
+  "cic_ids2017": {
+   "family": "security",
+   "group": "cic_ids2017",
+   "file": "GeneratedLabelledFlows.zip (has Timestamp; MachineLearningCSV lacks it, so it cannot give time order)",
+   "order": "Timestamp across the five days",
+   "label": "Label != 'BENIGN'",
+   "features": "numeric flow features; Flow ID, IPs, ports, Timestamp excluded; inf replaced by NaN then median-imputed from the first 30%"
+  },
+  "ctu13": {
+   "family": "security",
+   "group": "ctu13",
+   "file": "per-scenario *.binetflow for CTU-13 scenarios 1, 9 and 10 (captures CTU-Malware-Capture-Botnet-42, -50, -51), fixed here before download; not all 13 scenarios, to bound download size",
+   "streams": "one stream per scenario",
+   "order": "StartTime",
+   "label": "Label contains 'From-Botnet'",
+   "features": "Dur, TotPkts, TotBytes, SrcBytes, sTos, dTos; Proto, Dir, State categorical"
+  },
+  "amazon_reviews": {
+   "family": "text",
+   "group": "amazon_reviews",
+   "file": "All_Beauty, Gift_Cards, Magazine_Subscriptions review jsonl.gz",
+   "streams": "one stream per category",
+   "order": "timestamp",
+   "label": "rating >= 4",
+   "features": "title + text"
+  },
+  "nyc_tlc": {
+   "family": "transport",
+   "group": "nyc_tlc",
+   "file": "yellow_tripdata_2024-01/02/03.parquet",
+   "streams": "one stream per month",
+   "filter": "payment_type == 1, fare_amount > 0, trip_distance > 0",
+   "order": "tpep_pickup_datetime",
+   "label": "tip_amount / fare_amount > 0.2",
+   "features": "trip_distance, passenger_count, fare_amount, RatecodeID, PULocationID, DOLocationID (categorical), hour, weekday; tip and total excluded"
+  }
+ },
+ "eligibility": "as protocol v2; a stream that cannot be built (download fails, one class in a training window, fewer than one replay episode) is reported as unbuildable with its reason, never silently dropped",
+ "selector_history": "rho_hat for episode e is the label-free disagreement rate over the stream-pair's replay episodes before e; episode 0 uses rho_prior = 0.118225 (frozen)"
+}
