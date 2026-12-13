@@ -1,0 +1,1026 @@
+{
+ "stable_benefit_h14": {
+  "never": {
+   "J_over_Jnever": 1.0,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 0.0,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "wald_cut": {
+   "J_over_Jnever": 0.5598557861581356,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 7.0499999999999545,
+   "q99": 13.0,
+   "labels": 137.3165,
+   "promotions": 1.025,
+   "rollbacks": 0.025,
+   "deployed": 0.971519
+  },
+  "full_wald": {
+   "J_over_Jnever": 0.7525231950669447,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 8.0,
+   "q99": 22.0,
+   "labels": 197.3805,
+   "promotions": 1.051,
+   "rollbacks": 1.051,
+   "deployed": 0.602191
+  },
+  "paced_d0.01": {
+   "J_over_Jnever": 0.8673264533196305,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 14.0,
+   "q99": 18.0,
+   "labels": 137.3635,
+   "promotions": 1.418,
+   "rollbacks": 1.121,
+   "deployed": 0.35812475
+  },
+  "paced_d0.05": {
+   "J_over_Jnever": 0.8340298038767878,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 14.049999999999955,
+   "q99": 18.0,
+   "labels": 144.279,
+   "promotions": 1.3825,
+   "rollbacks": 1.002,
+   "deployed": 0.42671775
+  },
+  "paced_d0.1": {
+   "J_over_Jnever": 0.8171413685803194,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 15.0,
+   "q99": 18.0,
+   "labels": 147.7435,
+   "promotions": 1.3665,
+   "rollbacks": 0.941,
+   "deployed": 0.46078224999999995
+  },
+  "detpaced_wald": {
+   "J_over_Jnever": 1.0015973907333924,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 10.049999999999955,
+   "q99": 16.0,
+   "labels": 105.1265,
+   "promotions": 1.1715,
+   "rollbacks": 1.1715,
+   "deployed": 0.06626775
+  },
+  "stoploss_cal": {
+   "J_over_Jnever": 1.013066173741757,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 137.3085,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "cusumrb_cal": {
+   "J_over_Jnever": 1.043185598599256,
+   "viol": 0.0165,
+   "wilson": [
+    0.011772751122175861,
+    0.02308110159752015
+   ],
+   "q95": 23.0,
+   "q99": 25.0,
+   "labels": 144.9945,
+   "promotions": 3.3035,
+   "rollbacks": 3.303,
+   "deployed": 0.070256
+  }
+ },
+ "stable_benefit_h50": {
+  "never": {
+   "J_over_Jnever": 1.0,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 0.0,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "wald_cut": {
+   "J_over_Jnever": 0.5771479874934781,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 7.0,
+   "q99": 10.0,
+   "labels": 130.06,
+   "promotions": 1.0225,
+   "rollbacks": 0.0225,
+   "deployed": 0.93479225
+  },
+  "full_wald": {
+   "J_over_Jnever": 0.7197486128195656,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 8.0,
+   "q99": 10.0,
+   "labels": 200.0,
+   "promotions": 1.027,
+   "rollbacks": 1.027,
+   "deployed": 0.6705272500000001
+  },
+  "paced_d0.01": {
+   "J_over_Jnever": 0.5997966357304166,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 8.0,
+   "q99": 20.0,
+   "labels": 197.136,
+   "promotions": 1.1775,
+   "rollbacks": 0.2315,
+   "deployed": 0.908167
+  },
+  "paced_d0.05": {
+   "J_over_Jnever": 0.5914547495458577,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 8.0,
+   "q99": 13.009999999999991,
+   "labels": 198.6085,
+   "promotions": 1.0945,
+   "rollbacks": 0.116,
+   "deployed": 0.9217415
+  },
+  "paced_d0.1": {
+   "J_over_Jnever": 0.5903230597563436,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 8.0,
+   "q99": 13.0,
+   "labels": 198.762,
+   "promotions": 1.0845,
+   "rollbacks": 0.0975,
+   "deployed": 0.9234825
+  },
+  "detpaced_wald": {
+   "J_over_Jnever": 0.9422472132620922,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 8.0,
+   "q99": 12.0,
+   "labels": 110.544,
+   "promotions": 2.5125,
+   "rollbacks": 2.5125,
+   "deployed": 0.24879675
+  },
+  "stoploss_cal": {
+   "J_over_Jnever": 1.0123787526229804,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 130.018,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "cusumrb_cal": {
+   "J_over_Jnever": 0.7316428995784189,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 13.0,
+   "q99": 18.0,
+   "labels": 199.9895,
+   "promotions": 7.82,
+   "rollbacks": 6.8635,
+   "deployed": 0.8972034999999999
+  }
+ },
+ "harmful_reversal_h14": {
+  "never": {
+   "J_over_Jnever": 1.0,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 0.0,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "wald_cut": {
+   "J_over_Jnever": 0.8222252892136869,
+   "viol": 0.0005,
+   "wilson": [
+    8.826546015058273e-05,
+    0.0028269350227618393
+   ],
+   "q95": 7.0,
+   "q99": 9.0,
+   "labels": 137.0985,
+   "promotions": 1.0115,
+   "rollbacks": 1.0095,
+   "deployed": 0.48513624999999994
+  },
+  "full_wald": {
+   "J_over_Jnever": 0.8942018923265173,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 7.0,
+   "q99": 8.0,
+   "labels": 198.2375,
+   "promotions": 1.0135,
+   "rollbacks": 1.0135,
+   "deployed": 0.5731867500000001
+  },
+  "paced_d0.01": {
+   "J_over_Jnever": 0.9148217305798821,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 14.0,
+   "q99": 16.0,
+   "labels": 120.0985,
+   "promotions": 1.3725,
+   "rollbacks": 1.3725,
+   "deployed": 0.26099725
+  },
+  "paced_d0.05": {
+   "J_over_Jnever": 0.9028413474902771,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 14.0,
+   "q99": 16.0,
+   "labels": 121.638,
+   "promotions": 1.349,
+   "rollbacks": 1.349,
+   "deployed": 0.2870945
+  },
+  "paced_d0.1": {
+   "J_over_Jnever": 0.8971693689387228,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 14.0,
+   "q99": 16.0,
+   "labels": 122.2725,
+   "promotions": 1.332,
+   "rollbacks": 1.332,
+   "deployed": 0.298824
+  },
+  "detpaced_wald": {
+   "J_over_Jnever": 0.9853482384788645,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 8.0,
+   "q99": 14.0,
+   "labels": 105.524,
+   "promotions": 1.1925,
+   "rollbacks": 1.1925,
+   "deployed": 0.07831174999999999
+  },
+  "stoploss_cal": {
+   "J_over_Jnever": 1.0178168750633243,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 137.1625,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "cusumrb_cal": {
+   "J_over_Jnever": 1.0628226944090118,
+   "viol": 0.026,
+   "wilson": [
+    0.019881989983916163,
+    0.033935437501370104
+   ],
+   "q95": 22.049999999999955,
+   "q99": 139.02999999999997,
+   "labels": 150.588,
+   "promotions": 4.6835,
+   "rollbacks": 4.668,
+   "deployed": 0.1175545
+  }
+ },
+ "harmful_reversal_h50": {
+  "never": {
+   "J_over_Jnever": 1.0,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 0.0,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "wald_cut": {
+   "J_over_Jnever": 0.8734426220984796,
+   "viol": 0.0005,
+   "wilson": [
+    8.826546015058273e-05,
+    0.0028269350227618393
+   ],
+   "q95": 7.0,
+   "q99": 9.0,
+   "labels": 130.046,
+   "promotions": 1.011,
+   "rollbacks": 1.0085,
+   "deployed": 0.48539725
+  },
+  "full_wald": {
+   "J_over_Jnever": 0.9089389189147034,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 7.0,
+   "q99": 9.0,
+   "labels": 199.2925,
+   "promotions": 1.0105,
+   "rollbacks": 1.0105,
+   "deployed": 0.5184075
+  },
+  "paced_d0.01": {
+   "J_over_Jnever": 0.8643798954425754,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 7.0,
+   "q99": 9.009999999999991,
+   "labels": 132.743,
+   "promotions": 1.053,
+   "rollbacks": 1.053,
+   "deployed": 0.45962475
+  },
+  "paced_d0.05": {
+   "J_over_Jnever": 0.8632461284896886,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 7.0,
+   "q99": 9.0,
+   "labels": 132.2605,
+   "promotions": 1.0295,
+   "rollbacks": 1.0295,
+   "deployed": 0.460352
+  },
+  "paced_d0.1": {
+   "J_over_Jnever": 0.8632110983728868,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 7.0,
+   "q99": 9.0,
+   "labels": 132.211,
+   "promotions": 1.0245,
+   "rollbacks": 1.0245,
+   "deployed": 0.46097000000000005
+  },
+  "detpaced_wald": {
+   "J_over_Jnever": 0.880874986026948,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 7.0,
+   "q99": 9.0,
+   "labels": 113.106,
+   "promotions": 2.338,
+   "rollbacks": 2.338,
+   "deployed": 0.283625
+  },
+  "stoploss_cal": {
+   "J_over_Jnever": 1.0168964746314364,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 129.991,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "cusumrb_cal": {
+   "J_over_Jnever": 1.1030556790383421,
+   "viol": 0.2915,
+   "wilson": [
+    0.27199751412140355,
+    0.3118019239180103
+   ],
+   "q95": 132.0,
+   "q99": 150.0,
+   "labels": 199.6265,
+   "promotions": 7.1835,
+   "rollbacks": 6.889,
+   "deployed": 0.5586632500000001
+  }
+ },
+ "adverse_delay_h14": {
+  "never": {
+   "J_over_Jnever": 1.0,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 0.0,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "wald_cut": {
+   "J_over_Jnever": 0.8326751730927168,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 11.0,
+   "q99": 14.0,
+   "labels": 140.0745,
+   "promotions": 1.0525,
+   "rollbacks": 1.009,
+   "deployed": 0.7877615000000001
+  },
+  "full_wald": {
+   "J_over_Jnever": 0.9380114869385024,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 20.0,
+   "q99": 24.0,
+   "labels": 190.9765,
+   "promotions": 1.0845,
+   "rollbacks": 1.0845,
+   "deployed": 0.408408
+  },
+  "paced_d0.01": {
+   "J_over_Jnever": 1.0221638629181828,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 17.0,
+   "q99": 20.0,
+   "labels": 110.4135,
+   "promotions": 1.313,
+   "rollbacks": 1.31,
+   "deployed": 0.07243925
+  },
+  "paced_d0.05": {
+   "J_over_Jnever": 1.0149845807430615,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 17.0,
+   "q99": 20.0,
+   "labels": 113.394,
+   "promotions": 1.3105,
+   "rollbacks": 1.302,
+   "deployed": 0.101602
+  },
+  "paced_d0.1": {
+   "J_over_Jnever": 1.011479215276758,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 17.0,
+   "q99": 20.0,
+   "labels": 114.729,
+   "promotions": 1.3165,
+   "rollbacks": 1.305,
+   "deployed": 0.11583924999999999
+  },
+  "detpaced_wald": {
+   "J_over_Jnever": 1.0222715529666433,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 14.0,
+   "q99": 18.0,
+   "labels": 106.5435,
+   "promotions": 1.0725,
+   "rollbacks": 1.0725,
+   "deployed": 0.050397000000000004
+  },
+  "stoploss_cal": {
+   "J_over_Jnever": 1.0152389033019509,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 140.092,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "cusumrb_cal": {
+   "J_over_Jnever": 0.9563192302880983,
+   "viol": 0.001,
+   "wilson": [
+    0.000274273176083379,
+    0.0036390101892285302
+   ],
+   "q95": 12.0,
+   "q99": 16.00999999999999,
+   "labels": 199.0605,
+   "promotions": 2.109,
+   "rollbacks": 2.109,
+   "deployed": 0.42740225
+  }
+ },
+ "adverse_delay_h50": {
+  "never": {
+   "J_over_Jnever": 1.0,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 0.0,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "wald_cut": {
+   "J_over_Jnever": 0.831608409384461,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 11.0,
+   "q99": 14.0,
+   "labels": 139.913,
+   "promotions": 1.0535,
+   "rollbacks": 0.9735,
+   "deployed": 0.789943
+  },
+  "full_wald": {
+   "J_over_Jnever": 0.9227490187856514,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 11.0,
+   "q99": 14.0,
+   "labels": 199.7715,
+   "promotions": 1.035,
+   "rollbacks": 1.035,
+   "deployed": 0.46678499999999995
+  },
+  "paced_d0.01": {
+   "J_over_Jnever": 0.9263435819945403,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 30.0,
+   "q99": 35.0,
+   "labels": 157.911,
+   "promotions": 2.3185,
+   "rollbacks": 2.155,
+   "deployed": 0.54087325
+  },
+  "paced_d0.05": {
+   "J_over_Jnever": 0.8925543402100717,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 29.0,
+   "q99": 36.0,
+   "labels": 168.5665,
+   "promotions": 1.9525,
+   "rollbacks": 1.6915,
+   "deployed": 0.637415
+  },
+  "paced_d0.1": {
+   "J_over_Jnever": 0.8815601769824983,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 29.0,
+   "q99": 36.00999999999999,
+   "labels": 172.1405,
+   "promotions": 1.831,
+   "rollbacks": 1.525,
+   "deployed": 0.6717217499999999
+  },
+  "detpaced_wald": {
+   "J_over_Jnever": 1.0116338400270275,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 18.0,
+   "q99": 24.0,
+   "labels": 112.0745,
+   "promotions": 2.1415,
+   "rollbacks": 2.1415,
+   "deployed": 0.18495324999999999
+  },
+  "stoploss_cal": {
+   "J_over_Jnever": 1.015192554829052,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 139.854,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "cusumrb_cal": {
+   "J_over_Jnever": 0.9463647542808973,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 11.0,
+   "q99": 15.0,
+   "labels": 199.7945,
+   "promotions": 2.042,
+   "rollbacks": 2.042,
+   "deployed": 0.45959875
+  }
+ },
+ "adverse_dropout_h14": {
+  "never": {
+   "J_over_Jnever": 1.0,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 0.0,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "wald_cut": {
+   "J_over_Jnever": 0.7718475763123441,
+   "viol": 0.0005,
+   "wilson": [
+    8.826546015058273e-05,
+    0.0028269350227618393
+   ],
+   "q95": 11.0,
+   "q99": 16.0,
+   "labels": 139.8765,
+   "promotions": 1.0105,
+   "rollbacks": 0.0105,
+   "deployed": 0.9726980000000001
+  },
+  "full_wald": {
+   "J_over_Jnever": 0.9204262843670381,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 20.0,
+   "q99": 24.0,
+   "labels": 192.5975,
+   "promotions": 1.085,
+   "rollbacks": 1.085,
+   "deployed": 0.4771875
+  },
+  "paced_d0.01": {
+   "J_over_Jnever": 1.0211389675085154,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 16.049999999999955,
+   "q99": 20.0,
+   "labels": 110.572,
+   "promotions": 1.303,
+   "rollbacks": 1.2995,
+   "deployed": 0.0753645
+  },
+  "paced_d0.05": {
+   "J_over_Jnever": 1.0148170622395818,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 17.0,
+   "q99": 20.0,
+   "labels": 113.2755,
+   "promotions": 1.313,
+   "rollbacks": 1.301,
+   "deployed": 0.10217799999999999
+  },
+  "paced_d0.1": {
+   "J_over_Jnever": 1.0109386730697147,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 17.0,
+   "q99": 20.0,
+   "labels": 114.779,
+   "promotions": 1.3145,
+   "rollbacks": 1.297,
+   "deployed": 0.11749099999999998
+  },
+  "detpaced_wald": {
+   "J_over_Jnever": 1.0217885799031938,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 14.0,
+   "q99": 18.0,
+   "labels": 106.491,
+   "promotions": 1.073,
+   "rollbacks": 1.073,
+   "deployed": 0.050845
+  },
+  "stoploss_cal": {
+   "J_over_Jnever": 1.0151908148132054,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 139.8155,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "cusumrb_cal": {
+   "J_over_Jnever": 1.073504039026722,
+   "viol": 0.5435,
+   "wilson": [
+    0.521607004539553,
+    0.5652262062292024
+   ],
+   "q95": 49.0,
+   "q99": 61.0,
+   "labels": 152.3075,
+   "promotions": 4.0395,
+   "rollbacks": 4.021,
+   "deployed": 0.11698325
+  }
+ },
+ "adverse_dropout_h50": {
+  "never": {
+   "J_over_Jnever": 1.0,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 0.0,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "wald_cut": {
+   "J_over_Jnever": 0.7816269092679363,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 11.0,
+   "q99": 15.0,
+   "labels": 139.976,
+   "promotions": 1.012,
+   "rollbacks": 0.012,
+   "deployed": 0.936545
+  },
+  "full_wald": {
+   "J_over_Jnever": 0.8943567386182855,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 11.0,
+   "q99": 15.0,
+   "labels": 200.0,
+   "promotions": 1.0115,
+   "rollbacks": 1.0115,
+   "deployed": 0.5730197499999999
+  },
+  "paced_d0.01": {
+   "J_over_Jnever": 0.9170456224843736,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 30.0,
+   "q99": 36.0,
+   "labels": 161.364,
+   "promotions": 2.3305,
+   "rollbacks": 2.1095,
+   "deployed": 0.5722385
+  },
+  "paced_d0.05": {
+   "J_over_Jnever": 0.8860400674600759,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 29.0,
+   "q99": 36.0,
+   "labels": 171.366,
+   "promotions": 2.018,
+   "rollbacks": 1.6785,
+   "deployed": 0.6654415000000001
+  },
+  "paced_d0.1": {
+   "J_over_Jnever": 0.869859157531448,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 29.0,
+   "q99": 36.0,
+   "labels": 176.4915,
+   "promotions": 1.85,
+   "rollbacks": 1.4495,
+   "deployed": 0.712924
+  },
+  "detpaced_wald": {
+   "J_over_Jnever": 1.0107264020133702,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 18.0,
+   "q99": 26.019999999999982,
+   "labels": 112.0895,
+   "promotions": 2.15,
+   "rollbacks": 2.15,
+   "deployed": 0.18638825000000003
+  },
+  "stoploss_cal": {
+   "J_over_Jnever": 1.0152079113456371,
+   "viol": 0.0,
+   "wilson": [
+    0.0,
+    0.0019171176005129348
+   ],
+   "q95": 0.0,
+   "q99": 0.0,
+   "labels": 139.9505,
+   "promotions": 0.0,
+   "rollbacks": 0.0,
+   "deployed": 0.0
+  },
+  "cusumrb_cal": {
+   "J_over_Jnever": 0.9345263450721979,
+   "viol": 0.007,
+   "wilson": [
+    0.004174307221708975,
+    0.01171597073239678
+   ],
+   "q95": 47.0,
+   "q99": 59.0,
+   "labels": 200.0,
+   "promotions": 7.227,
+   "rollbacks": 6.2725,
+   "deployed": 0.8962875
+  }
+ }
+}
