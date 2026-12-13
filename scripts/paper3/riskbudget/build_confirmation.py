@@ -105,6 +105,54 @@ def tlc(month):
     return f
 
 
+# ---------------------------------------------------------------- wave 2 (amendment A2, confirmation_wave2_A2.json)
+RAW2 = ROOT / "data/raw/confirmation_w2"
+
+
+def hotels():
+    d = pd.read_csv(RAW2 / "hotel_bookings/hotels.csv")
+    arr = pd.to_datetime(d["arrival_date_year"].astype(str) + "-" + d["arrival_date_month"] + "-" + d["arrival_date_day_of_month"].astype(str), format="%Y-%B-%d")
+    booked = arr - pd.to_timedelta(d["lead_time"], unit="D")
+    d = d.iloc[np.argsort(booked.to_numpy(), kind="stable")].reset_index(drop=True)
+    y = (d["is_canceled"] == 1).astype(int).to_numpy()
+    cat = ["hotel", "arrival_date_month", "meal", "country", "market_segment", "distribution_channel", "reserved_room_type", "deposit_type", "agent", "company", "customer_type"]
+    num = ["lead_time", "arrival_date_week_number", "arrival_date_day_of_month", "stays_in_weekend_nights", "stays_in_week_nights", "adults", "children", "babies",
+           "is_repeated_guest", "previous_cancellations", "previous_bookings_not_canceled", "adr"]  # fmt: skip
+    x = d[num + cat].copy()
+    x["children"] = x["children"].fillna(0)
+    return x, y, cat, None, 100, {}
+
+
+def chicago():
+    d = pd.read_csv(RAW2 / "chicago_crimes/crimes_2023.csv")
+    d["date"] = pd.to_datetime(d["date"])
+    d = d.sort_values("date", kind="stable").reset_index(drop=True)
+    d, m = thin(d)
+    y = d["arrest"].astype(str).str.lower().eq("true").astype(int).to_numpy()
+    cat = ["primary_type", "description", "location_description", "beat", "district", "ward", "community_area", "fbi_code"]
+    x = d[cat].astype(str).copy()
+    x["domestic"] = d["domestic"].astype(str).str.lower().eq("true").astype(int)
+    return cal(x, d["date"]), y, cat, None, 100, {"thin": m}
+
+
+def nyc311():
+    d = pd.read_csv(RAW2 / "nyc_311/sr_2024_03.csv", dtype=str)
+    c0, c1 = pd.to_datetime(d["created_date"]), pd.to_datetime(d["closed_date"])
+    o = np.argsort(c0.to_numpy(), kind="stable")
+    d, c0, c1 = d.iloc[o].reset_index(drop=True), c0.iloc[o].reset_index(drop=True), c1.iloc[o].reset_index(drop=True)
+    dt = (c1 - c0).dt.total_seconds()
+    y = ((dt >= 0) & (dt <= 72 * 3600)).fillna(False).astype(int).to_numpy()
+    cat = ["agency", "complaint_type", "descriptor", "location_type", "incident_zip", "borough", "open_data_channel_type"]
+    x = d[cat].fillna("NA").copy()
+    x, m = thin(cal(x, c0))
+    y = y[:: m]
+    return x, y, cat, None, 100, {"thin": m}
+
+
+POOL_W2 = [("hotel_bookings", "hospitality", "hotel_bookings", hotels), ("chicago_crimes_2023", "public safety", "chicago_crimes", chicago),
+           ("nyc_311_2024_03", "civic services", "nyc_311", nyc311)]  # fmt: skip
+
+
 def unavailable(reason):
     def f():
         raise RuntimeError(reason)
@@ -188,7 +236,7 @@ def build(stream, family, group, loader) -> list[dict]:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     stats = []
-    for stream, family, group, loader in POOL:
+    for stream, family, group, loader in (POOL_W2 if os.environ.get("CONF_WAVE") == "2" else POOL):
         try:
             ss = build(stream, family, group, loader)
         except Exception as e:  # recorded, never silently dropped
