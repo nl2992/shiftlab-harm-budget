@@ -15,6 +15,7 @@ import gzip
 import hashlib
 import json
 import math
+import os
 import sys
 import traceback
 from pathlib import Path
@@ -29,10 +30,9 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 ROOT = Path(__file__).resolve().parents[3]
 RAW = ROOT / "data/raw/confirmation"
-import os
-
 OUT = Path(os.environ.get("CONF_OUT", ROOT / "data/confirmation_losses"))  # CONF_OUT: rebuild elsewhere to check reproducibility
 T_EP, MAX_EPS, MAX_ROWS = 2000, 20, 400_000
+SEPARATE_PREP_B = os.environ.get("CONF_SEPARATE_PREP_B") == "1"
 
 
 def thin(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
@@ -157,16 +157,20 @@ def build(stream, family, group, loader) -> list[dict]:
         if len(np.unique(y[lo:hi])) < 2:
             raise ValueError(f"one class in the {what}")
     f = featuriser(x.iloc[:n30], cat, text)
-    x30, x15 = f(x.iloc[:n30]), None
-    x15 = x30[:n15]
+    x30 = f(x.iloc[:n30])
     end = n50 + k * T_EP
     xe, ye = f(x.iloc[n50:end]), y[n50:end]
-    pairs = {"A": (LogisticRegression(max_iter=300).fit(x30, y[:n30]), hgb().fit(x30, y[:n30])),
-             "B": (hgb().fit(x15, y[:n15]), hgb().fit(x30, y[:n30]))}  # fmt: skip
+    if SEPARATE_PREP_B:  # sensitivity (review 2026-12-13): pair B's incumbent gets preprocessing fitted on its own 15%
+        f15 = featuriser(x.iloc[:n15], cat, text)
+        m15, xe15 = hgb().fit(f15(x.iloc[:n15]), y[:n15]), f15(x.iloc[n50:end])
+    else:  # registered (amendment A1): one preprocessing fitted on the first 30% (unlabelled covariates) for all models
+        m15, xe15 = hgb().fit(x30[:n15], y[:n15]), xe
+    m30 = hgb().fit(x30, y[:n30])
+    pairs = {"A": (LogisticRegression(max_iter=300).fit(x30, y[:n30]), m30, xe), "B": (m15, m30, xe15)}  # fmt: skip
     starts = np.array([n50 + i * T_EP for i in range(k)], dtype=np.int64)
     out = []
-    for p, (m0, m1) in pairs.items():
-        y0, y1 = m0.predict(xe), m1.predict(xe)
+    for p, (m0, m1, xe0) in pairs.items():
+        y0, y1 = m0.predict(xe0), m1.predict(xe)
         l0 = (y0 != ye).astype(np.int8).reshape(k, T_EP)
         l1 = (y1 != ye).astype(np.int8).reshape(k, T_EP)
         disagree = (y0 != y1).astype(np.int8).reshape(k, T_EP)  # label-free: predictions only (selector input)
