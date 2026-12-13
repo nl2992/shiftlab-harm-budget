@@ -1,6 +1,6 @@
 # Claims and evidence: TMLR extension (2026-12-12)
 
-This ledger covers only the claims the extension adds (Section 6.5 "A registered regime study and matched comparators", Appendix "Choosing an arm before each episode", and one Limitations paragraph). The claims of the original manuscript are covered by `KILL_ARGUMENT.md` and the appendix claims table.
+This ledger covers only the claims the extension adds (Section 6.5 "A registered regime study, matched comparators and an independent confirmation", Appendix "Choosing an arm before each episode", and one Limitations paragraph). The claims of the original manuscript are covered by `KILL_ARGUMENT.md` and the appendix claims table.
 Each manuscript number is a macro in `tables/ext_numbers.tex`. `scripts/paper3/riskbudget/export_ext_summary.py` (venv) computes the numbers from the outputs listed here into the committed file `results/riskbudget/ext_summary.json`; `make_ext_tables.py` (standard library only) writes the .tex files from it. Ledger: `papers/paper3_cost_aware_adaptation/2026_programme/ledger/riskbudget.jsonl`.
 
 Status: **E** = established by a run listed here. **D** = development evidence: data used to build the method. **N** = registered negative result. **H** = on hold.
