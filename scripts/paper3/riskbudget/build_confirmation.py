@@ -209,8 +209,8 @@ def unsw():
     return x, y, cat, None, 100, {"thin": m}
 
 
-def cic():
-    fs = sorted((RAW3 / "cic_ids2017").glob("*.csv"))
+def cic(raw=None, skip=()):
+    fs = sorted(f for f in (raw or RAW3 / "cic_ids2017").rglob("*.csv") if not any(f.name.startswith(k) for k in skip))
     if not fs:
         raise RuntimeError("not obtained: the official download requires a registration form with personal details; left for the user")
     d = pd.concat([pd.read_csv(f, encoding="latin-1", low_memory=False) for f in fs], ignore_index=True)
@@ -227,6 +227,11 @@ def cic():
 
 POOL_W3 = [("gas_sensor_drift", "chemical sensing", "uci_gas_drift", gas), ("cic_ids2017", "network intrusion", "cic_ids2017", cic),
            ("unsw_nb15", "network intrusion", "unsw_nb15", unsw)]  # fmt: skip
+
+
+# ---------------------------------------------------------------- wave 4 (amendment A4, confirmation_wave4_A4.json)
+RAW4 = ROOT / "data/raw/wave4/cic_ids2017/extracted"
+POOL_W4 = [("cic_ids2017", "network intrusion", "cic_ids2017", lambda: cic(RAW4, skip=("Monday",)))]  # amendment A4b: Monday is the benign-only baseline day
 
 
 def unavailable(reason):
@@ -312,7 +317,7 @@ def build(stream, family, group, loader) -> list[dict]:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     stats = []
-    for stream, family, group, loader in {"2": POOL_W2, "3": POOL_W3}.get(os.environ.get("CONF_WAVE", ""), POOL):
+    for stream, family, group, loader in {"2": POOL_W2, "3": POOL_W3, "4": POOL_W4}.get(os.environ.get("CONF_WAVE", ""), POOL):
         try:
             ss = build(stream, family, group, loader)
         except Exception as e:  # recorded, never silently dropped
