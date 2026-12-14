@@ -36,8 +36,8 @@ for ax, (src, title) in zip(axes, (("scarce", "Simulation (label-scarce family)"
     ax.text(0.71, 1.3, "$0.5\\leq x<1$", ha="center", va="center", fontsize=7.5, color=P["grey"])
     ax.set_xlabel("exposure ratio $x = rd/h$")
 axes[0].set_ylabel("share of Wald's gain given up, $L$")
-axes[0].text(0.017, 1.03, "none kept", fontsize=7.5, va="bottom", color=P["dark"])
-axes[0].text(0.017, 0.03, "all kept", fontsize=7.5, va="bottom", color=P["dark"])
+axes[0].text(0.017, 1.03, "0% of gain retained", fontsize=7.5, va="bottom", color=P["dark"])
+axes[0].text(11, 0.03, "100% of gain retained", fontsize=7.5, va="bottom", ha="right", color=P["dark"])
 axes[1].tick_params(axis="y", left=False); axes[1].spines["left"].set_visible(False)
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch

@@ -21,7 +21,7 @@ REGS = [("stable_benefit", "stable benefit"), ("harmful_reversal", "harmful reve
 # arm -> (label, face, marker, size, edge)
 ARMS = {
     "never": ("never switch", P["neutral"], "s", 26, "black"),
-    "wald_cut": ("Wald with cutoff (no budget)", P["red_strong"], "D", 22, "black"),
+    "wald_cut": ("Wald with cutoff (no pathwise guarantee)", P["red_strong"], "D", 22, "black"),
     "stoploss_cal": ("stop-loss, calibrated", P["red_2"], "v", 30, "black"),
     "cusumrb_cal": ("CUSUM rollback, calibrated", P["red_1"], "P", 34, P["red_strong"]),
     "detpaced_wald": ("worst-case reserve", P["violet"], "s", 26, "black"),

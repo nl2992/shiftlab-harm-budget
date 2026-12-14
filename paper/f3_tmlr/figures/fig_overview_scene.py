@@ -27,7 +27,7 @@ kw = lambda c: dict(weight="bold", color=c)
 ov.text(0.04, H - 0.14, "a", fontsize=15, fontweight="bold", va="center")
 ov.text(4.52, H - 0.14, "b", fontsize=15, fontweight="bold", va="center")
 ov.add_patch(FancyBboxPatch((0.4, 3.62), 3.75, 0.28, boxstyle="round,pad=0,rounding_size=0.07", fc="#F1F1F1", ec=OUTLINE, lw=0.9, ls=(0, (5, 2.5))))
-rich(ov, 2.275, 3.76, [("Labels arrive late, so part of the harm of a switch is ", {}), ("still unseen", kw(RED)), (".", {})], fs=8.4, ha="center")
+rich(ov, 2.275, 3.76, [("Labels arrive late: the shield books ", {}), ("pending feedback", kw(BLUE)), (" at its worst case.", {})], fs=8.4, ha="center")
 
 # ---- panel a: the round strip
 paste(ov, robot, 0.4, 3.0, 0.4)
@@ -98,22 +98,22 @@ bars = [("Wald cutoff", c3["wald_cut"], "r"), ("CUSUM", c3["cusum"], "r"), ("e-p
         ("shield, full", c1["f3_pi1_R20"], "b"), ("shield, paced", c2["f3v2d_R20"], "b")]
 vals = [max(r["rate"] for r in a["per_regime"].values()) for _, a, _ in bars]
 assert abs(vals[0] - float(M["WorstWald"])) < 1e-3 and abs(vals[4] - float(M["WorstStop"])) < 1e-3
-mono(ov, 4.62, 3.6, "budget exceedance", fs=7.6, weight="bold")
-ov.text(4.62, 3.38, "share of runs above R = 20,\nworst regime", fontsize=6.4, color=P["grey"], style="italic", va="center", linespacing=1.15)
+mono(ov, 4.62, 3.6, "runs within budget", fs=7.6, weight="bold")
+ov.text(4.62, 3.38, "share of runs within R = 20,\nworst regime (1 − exceedance)", fontsize=6.4, color=P["grey"], style="italic", va="center", linespacing=1.15)
 ax = fig.add_axes([5.35 / W, 0.62 / H, 1.05 / W, 2.2 / H]); ax.patch.set_alpha(0)
 yy = list(range(len(bars)))[::-1]
 for yi, (lab, a, k), v in zip(yy, bars, vals):
     col = RED if k == "r" else BLUE
+    v = 1.0 - v  # share within budget, exactly 1 - exceedance rate
     ax.barh(yi, v, color=col, height=0.62, edgecolor=OUTLINE, linewidth=0.5)
-    ax.text(v + 0.04, yi, f"{v:.3f}".lstrip("0") if v else "0", va="center", fontsize=6.5, color=col, fontweight="bold" if k == "b" else "normal")
+    ax.text(v + 0.04, yi, (f"{v:.3f}".lstrip("0") if v < 1 else "1"), va="center", fontsize=6.5, color=col, fontweight="bold" if k == "b" else "normal")
 ax.set_yticks(yy); ax.set_yticklabels([b[0] for b in bars], fontsize=6.6)
 ax.set_xlim(0, 1.3); ax.set_ylim(-0.6, len(bars) - 0.4); ax.set_xticks([0, .5, 1])
 ax.set_xlabel("share of runs", fontsize=6.3, labelpad=1.5)
 ax.tick_params(axis="x", labelsize=6.3, length=2.5, pad=1.5); ax.tick_params(axis="y", length=0, pad=2)
 
 # ---- takeaway: thin rule and a plain sentence
-takeaway_arrow(ov, 0.1, 0.03, 6.3, 0.32, [("The shield keeps the realised harm ", {}), ("inside the budget", kw(BLUE)),
-                                           (" where heuristic controllers do not.", {})], fs=8.2)
+takeaway_arrow(ov, 0.1, 0.03, 6.3, 0.32, [("Controlled model promotion: the shield keeps the realised harm ", {}), ("inside a pathwise budget", kw(BLUE)), (".", {})], fs=8.2)
 
 fig.savefig(HERE / "fig_overview.pdf", dpi=300); fig.savefig(HERE / "fig_overview.png", dpi=300)
 plt.close(fig)

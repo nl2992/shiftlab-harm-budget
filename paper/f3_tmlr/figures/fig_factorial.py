@@ -35,7 +35,7 @@ for r, m in rm.items():
     ax.scatter([], [], c="white", marker=m, edgecolors="k", linewidths=0.6, s=16, label=f"r = {r:g}")
 ax.legend(frameon=False, fontsize=6.2, loc="upper left", bbox_to_anchor=(0.0, 0.93), handletextpad=0.1, labelspacing=0.15, ncol=3, columnspacing=0.6)
 panel_label(ax, "a")
-ax.set_title("fixed delay, r x d x h crossed", fontsize=7.6, loc="left", pad=8, x=0.06)
+ax.set_title("fixed delay, r × d × h crossed", fontsize=7.6, loc="left", pad=8, x=0.08)
 
 # b: (x, eta) map of median paced retention
 ax = fig.add_subplot(gs[1])
@@ -47,12 +47,14 @@ ax.imshow(M, cmap=cmap, vmin=-1, vmax=1, aspect="auto")
 for i in range(2):
     for j in range(3):
         ax.text(j, i, f"{M[i, j]:.0%}\nn={N[i, j]}", ha="center", va="center", fontsize=6.8, fontweight="bold" if M[i, j] > 0.5 else "normal")
-ax.set_xticks(range(3), ["x < .5", ".5-1", "x >= 1"], fontsize=6.8)
+ax.set_xticks(range(3), ["x < .5", ".5–1", "x ≥ 1"], fontsize=6.8)
+ax.set_xlabel("exposure ratio x", fontsize=7.2, labelpad=2)
+ax.set_ylabel("feedback availability η", fontsize=7.2, labelpad=2)
 ax.set_yticks(range(2), ["η ≥ .8", "η < .8"], fontsize=6.8)
 for sp in ax.spines.values():
     sp.set_visible(False)
 ax.tick_params(length=0)
-ax.set_title("paced: median share kept", fontsize=7.6, loc="left", pad=8)
+ax.set_title("operating map (x, η)", fontsize=7.6, loc="left", pad=8)
 panel_label(ax, "b", dx=-0.25)
 
 # c: by feedback mechanism, median share kept on gainful cells

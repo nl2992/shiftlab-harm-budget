@@ -35,12 +35,14 @@ for r, k in enumerate(keys):
     ax.plot([v.mean()] * 2, [y - 0.32, y + 0.32], color=P["dark"], lw=1.6, zorder=5)
     j = int(np.argmax(v))
     if v[j] >= 0.1 or k.startswith("f3"):
-        ax.text(v[j] + 0.03, y, f"{v[j]:.2f}".lstrip("0") if v[j] > 0.0095 else ("max .001" if v[j] > 0 else "none"), va="center", fontsize=7, color=COLOR[k])
+        ax.text(v[j] * 1.18 + 0.004, y, f"{v[j]:.2f}".lstrip("0") if v[j] > 0.0095 else ("max .001" if v[j] > 0 else "none"), va="center", fontsize=7, color=COLOR[k])
 ax.set_yticks(range(ny)); ax.set_yticklabels([NAMES[k] for k in keys][::-1])
 for t, k in zip(ax.get_yticklabels(), keys[::-1]):
     t.set_color(COLOR[k] if not k.startswith("f3") else P["blue_main"])
-ax.set_ylim(-0.6, ny - 0.4); ax.set_xlim(-0.03, 1.12)
-ax.set_xlabel("exceedance rate of $R$=20 (one dot per regime)")
+ax.set_ylim(-0.6, ny - 0.4)
+ax.set_xscale("symlog", linthresh=0.01, linscale=0.6); ax.set_xlim(-0.0015, 2.2)
+ax.set_xticks([0, 0.01, 0.1, 1]); ax.set_xticklabels(["0", ".01", ".1", "1"])
+ax.set_xlabel("exceedance rate of $R$=20, one dot per regime (symlog)")
 ax.tick_params(axis="y", length=0)
 ax.spines["left"].set_visible(False)
 ax.plot([], [], color=P["dark"], lw=1.6, label="mean over regimes")

@@ -30,7 +30,7 @@ from shiftlab.paper3.simulation import run_policy  # noqa: E402
 
 RUN = ROOT / "outputs/paper3/riskbudget/tmlr_extension/natural_delay"
 H, R = 14, 24.0
-SHOW = {"wald_cut": ("Wald with cutoff (no budget)", P["red_strong"], "-", 1.2, 3),
+SHOW = {"wald_cut": ("Wald with cutoff (no pathwise guarantee)", P["red_strong"], "-", 1.2, 3),
         f"paced_wald_h{H}": ("shield, paced", "#79A6D8", (0, (3, 1.6)), 1.5, 5),
         f"full_wald_h{H}": ("shield, full sampling", P["blue_main"], "-", 2.0, 4)}
 
@@ -58,7 +58,7 @@ for k, (ax, name) in enumerate(zip(axes, ("hotel_bookings__A", "hotel_bookings__
         ax.plot(hp, color=col, ls=ls, lw=lw, label=lab, zorder=zo)
     never = (dn[ep] >= 2000 - np.arange(2000)).mean()
     ax.set_title(f"hotel bookings, pair {name[-1]}", fontsize=8.2, family=MONO, fontweight="bold", loc="left", pad=12)
-    ax.text(0, 1.035, f"episode {ep}; {100 * never:.0f}% of labels never return in the episode", transform=ax.transAxes,
+    ax.text(0, 1.035, f"episode {ep}; {100 * never:.0f}% of labels pending at episode end", transform=ax.transAxes,
             fontsize=6.6, color=P["grey"], style="italic", va="bottom")
     ax.set_xlabel("round $t$", labelpad=1.5)
     ax.set_xlim(0, 2000); ax.set_ylim(-1.5, 33)
