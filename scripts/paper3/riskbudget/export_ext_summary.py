@@ -265,6 +265,7 @@ EXCL = {"unsw_nb15": "not obtained: files only in a SharePoint folder share, no 
 CST2 = json.loads((ROOT / "data/confirmation_losses_w2/stats.json").read_text())
 seen, lines = set(), []
 CST3 = json.loads((ROOT / "data/confirmation_losses_w3/stats.json").read_text())
+CST4 = json.loads((ROOT / "data/confirmation_losses_w4/stats.json").read_text())
 for s_ in CST + [{"stream": "__wave2__"}] + CST2 + [{"stream": "__wave3__"}] + CST3:
     if s_["stream"] in ("__wave2__", "__wave3__"):
         lines.append("\\midrule\n\\multicolumn{6}{@{}l}{\\emph{" + ("Second wave (later amendment, added after review)" if s_["stream"] == "__wave2__" else "Third wave (later amendment, after waves 1--2)") + "}} \\\\")
@@ -328,25 +329,38 @@ M["ConfWThreeUnswRet"] = f"{100 * _u['selector_ret']:.0f}"
 M["ConfWThreeUnswWald"] = f"{100 * _u['wald_gain']:.0f}"
 _g = {r["name"]: r for r in W3["pairs_primary"]}["gas_sensor_drift__B"]
 M["ConfWThreeGasSel"] = f3(_g["selector_normJ"])
-P3W = json.loads((RESD / "confirmation_summary_pooled3.json").read_text())["primary"]
+# ---------------------------------------------------------------- wave 4 (amendment A4/A4b): CIC-IDS2017, reported separately
+W4 = json.loads((RESD / "confirmation_summary_w4.json").read_text())
+W4C, W4P = W4["cells"], W4["primary"]
+b4 = [s for s in CST4 if s["status"] == "built"]
+M["ConfWFourPairs"] = str(len(b4))
+M["ConfWFourShieldOver"] = str(sum(W4C[k][a]["runs_over_R"] for k in W4C for a in ("full_wald", "paced_wald", "selector")))
+M["ConfWFourWilsonHi"] = f"{100 * W4P['P3']['selector_max_wilson_hi_all_cells']:.1f}"
+M["ConfWFourRunsPerCell"] = f"{W4P['P3']['min_runs_per_pair']:,}".replace(",", "{,}")
+_ci = {r["name"]: r for r in W4["pairs_primary"]}["cic_ids2017__A"]
+M["ConfWFourCicSel"] = f3(_ci["selector_normJ"])
+M["ConfWFourCicSave"] = f"{100 * (1 - _ci['selector_normJ']):.0f}"
+M["ConfWFourCicRet"] = f"{100 * _ci['selector_ret']:.0f}"
+M["ConfWFourCicWald"] = f"{100 * _ci['wald_gain']:.0f}"
+P3W = json.loads((RESD / "confirmation_summary_pooled4.json").read_text())["primary"]
 M["ConfAllGainful"] = str(P3W["P1"]["n"])
 M["ConfAllBeats"] = str(P3W["P1"]["k"])
 M["ConfAllGroups"] = str(P3W["P1"]["n_groups"])
 M["ConfAllPTwo"] = f2(P3W["P2"]["stat"])
 M["ConfAllPTwoN"] = str(P3W["P2"]["n"])
 M["ConfAllPTwoGroups"] = str(P3W["P2"]["n_groups"])
-M["ConfAllPairs"] = str(len(built) + len(b2) + len(b3))
-M["ConfAllStreams"] = str(len({s["stream"] for s in built}) + len({s["stream"] for s in b2}) + len({s["stream"] for s in b3}))
+M["ConfAllPairs"] = str(len(built) + len(b2) + len(b3) + len(b4))
+M["ConfAllStreams"] = str(len({s["stream"] for s in built}) + len({s["stream"] for s in b2}) + len({s["stream"] for s in b3}) + len({s["stream"] for s in b4}))
 _fam = lambda f: {"network intrusion": "security"}.get(f, f)  # noqa: E731  UNSW-NB15 is network traffic, the family of CTU-13
-M["ConfAllFamilies"] = str(len({_fam(s["family"]) for s in built + b2 + b3}))
-_pp = {r["name"]: r for r in json.loads((RESD / "confirmation_summary_pooled3.json").read_text())["pairs_primary"]}
+M["ConfAllFamilies"] = str(len({_fam(s["family"]) for s in built + b2 + b3 + b4}))
+_pp = {r["name"]: r for r in json.loads((RESD / "confirmation_summary_pooled4.json").read_text())["pairs_primary"]}
 M["ConfMetroRetA"] = f"{100 * _pp['metropt3__A']['selector_ret']:.0f}"
 M["ConfMetroRetB"] = f"{100 * _pp['metropt3__B']['selector_ret']:.0f}"
-_c3 = json.loads((RESD / "confirmation_summary_pooled3.json").read_text())["cells"]
+_c3 = json.loads((RESD / "confirmation_summary_pooled4.json").read_text())["cells"]
 _tot = lambda a: sum(c[a]["runs_over_R"] for c in _c3.values())
 M["ConfAllShieldRuns"] = f"{_tot('selector') + _tot('full_wald') + _tot('paced_wald'):,}"
 M["ConfAllWaldRuns"], M["ConfAllStopRuns"], M["ConfAllCusumRuns"] = (f"{_tot(a):,}".replace(",", "{,}") for a in ("wald_cut", "stoploss", "cusumrb_cal"))
-M["ConfAllGainful"] = M.get("ConfAllGainful", "5")
+M["ConfAllPFour"] = f2(P3W["P4"]["stat"])
 M["ConfAllGainFamilies"] = "2"  # industrial (steel, MetroPT-3) and network intrusion (UNSW-NB15); checked below
 assert {r["family"] for r in W3["pairs_primary"] if r["gainful"]} == {"network intrusion"}
 # ---------------------------------------------------------------- natural label delays (natural_delay_ND1.json)
