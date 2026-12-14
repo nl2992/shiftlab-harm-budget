@@ -69,3 +69,4 @@ pushes.
   ext_credit, ext_wave4 registered. CIC-IDS2017 root https://cicresearch.ca/CICDataset/CIC-IDS-2017/ is the personal-details form
   (USER).
 - 2026-12-13 M5a: selector v2 eta_min = 0.8 chosen on the 40 E4 scenarios (mean J/J(never) gain over v1: 0.5 -> 0, 0.6 -> -0.0013, 0.7 -> 0.0114, 0.8 -> 0.0137, 0.9 -> 0.0122, 1.0 -> 0.0097); mean eta by feedback: fixed .968, dropout30 .679, dropout_adverse60 .706, delay_adverse400 .867, delay_favourable400 .870. configs/tmlr_extension/selector_v2.json sha256 082916b46e597e8baf0a7664998a05b22f7c6f15dc9701e560f3b9920af3f2f6, committed before any FX1 run.
+- 2026-12-13 M5b: FX1 launched in background (scripts/paper3/riskbudget/run_factorial.py, 324 cells x 100 seeds, ext_factorial 5313000000-5313000099; log outputs/paper3/riskbudget/tmlr_extension/factorial_run.log). Arms for h = 100 use the h = 50 specs with R = 110, as registered.
