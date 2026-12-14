@@ -142,6 +142,7 @@ M["RegHOneRho"] = f2(S["H1"]["stat"])
 M["RegHOneRhoFull"] = f2(S["E1_full"]["spearman_x_ret"])
 M["RegGainful"] = str(S["E1_paced"]["n_gainful"])
 M["RegHTwoLo"] = f2(S["E1_paced"]["median_ret_x_lt_0.5"])
+M["RegHTwoLoPct"] = f"{100*S["E1_paced"]["median_ret_x_lt_0.5"]:.0f}"
 M["RegHTwoHi"] = f2(S["E1_paced"]["median_ret_x_ge_0.5"])
 M["RegHTwoFullLo"] = f2(S["E1_full"]["median_ret_x_lt_0.5"])
 M["RegHTwoFullHi"] = f2(S["E1_full"]["median_ret_x_ge_0.5"])
