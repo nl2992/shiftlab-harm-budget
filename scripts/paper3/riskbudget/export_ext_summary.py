@@ -235,7 +235,7 @@ TABLES["tab_ext_confirm"] = ("\\begin{tabular}{l" + "rr" * 6 + "}\n\\toprule\n"
     " & \\multicolumn{4}{c}{clean} & \\multicolumn{4}{c}{adverse dropout} & \\multicolumn{4}{c}{adverse delay} \\\\\n"
     "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}\\cmidrule(lr){10-13}\n"
     " & \\multicolumn{2}{c}{$h=14$} & \\multicolumn{2}{c}{$h=50$} & \\multicolumn{2}{c}{$h=14$} & \\multicolumn{2}{c}{$h=50$} & \\multicolumn{2}{c}{$h=14$} & \\multicolumn{2}{c}{$h=50$} \\\\\n"
-    "arm" + " & $J/J_{\\rm never}$ & runs $>R$" * 6 + " \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
+    "arm" + " & ratio & $>R$" * 6 + " \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
 
 # ---------------------------------------------------------------- confirmation streams (dataset audit, review 2026-12-13)
 DESC = {  # source definitions from confirmation_amendment_A1.json; prediction time = when the models predict

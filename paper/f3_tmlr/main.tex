@@ -8,6 +8,8 @@
 \let\AND\relax
 \usepackage{algorithmic}
 \usepackage{array,longtable,placeins,dsfont}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother % float-only pages start at the top
+\setlength{\LTcapwidth}{\textwidth} % longtable captions span the text width
 \input{tables/numbers.tex}
 \input{tables/screen_numbers.tex}
 \input{tables/ext_numbers.tex}
@@ -40,7 +42,7 @@
 A team replacing a deployed model with a challenger must decide when to switch while labels arrive late, are purchased for only some rounds, or are still pending when the rollout ends. We bound the cumulative harm of the switch: its excess loss against never switching, plus switching fees. For a budget $R$ and level $\delta$, a shield wrapped around any promotion rule keeps this harm at most $R$ at every round with probability at least $1-\delta$, for every fixed loss sequence and admissible delay rule. It books feedback in transit at its worst case, holds the rollback fee from promotion and bounds unsampled harm with a time-uniform width; lower bounds show that these reserves are needed and that the width is within a small factor of the smallest possible. The cost of the guarantee is predicted by the exposure ratio $x$, the expected disagreements in one delay window relative to the headroom, with feedback availability as the complementary axis: in a factorial study of \FxCells{} cells the paced shield kept a median \FxKeepLo\% of the unconstrained rule's gain where $x<.5$ and labels return, with no budget violation in \FxRuns{} runs per arm. In four sequential validation studies on \ConfAllPairs{} new stream-pairs from \ConfAllFamilies{} application families, and under real, outcome-dependent label-release times, no shield arm exceeded its budget, and the shield cost less than never switching on every pair where switching pays.
 \end{abstract}
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}
 A team that has trained a challenger model must decide when to let it replace the production model, and it must decide while feedback is slow and partial: labels arrive late, only a purchased subset of rounds is labelled, and some labels are still pending when the rollout ends. The switch is reversible, but each promotion and each rollback has a cost, and while the challenger is live its errors accumulate before they can be seen.
 
 We give the team a budget on what the switch costs. Realised harm is the excess loss of the deployed model against never switching, plus the switching fees paid. For a chosen budget $R$ and level $\delta$, the shield keeps this harm at most $R$ at every round of the rollout with probability at least $1-\delta$ (Section~\ref{sec:setting}). The budget is an operational quantity: the team fixes in advance how much worse than the status quo it will accept, in units of loss, and because the guarantee holds at every round it also covers a rollout that is stopped early. It complements the tools teams already use. Sequential tests and change detectors~\citep{johari2022always,podkopaev2022tracking} decide whether the challenger is better; the budget bounds what deploying it costs while that question is still open. This matters because a certificate that the switch will repay its cost is unavailable from delayed feedback without restricting the future: two environments can agree on every visible label while the challenger's advantage persists in one and reverses in the other (Proposition~\ref{prop:nocert}).
@@ -501,9 +503,9 @@ These utility results are thin. Only \ConfGainful{} of the \ConfPairs{} pairs ar
 \end{figure}
 
 \begin{table}[!htbp]
-\caption{Wave 1 (registered confirmation) on \ConfPairs{} new stream-pairs ($k=5$, $B=200$, 50 seeds per episode, \ConfRunsPerCell{} runs per arm and cell). $J/J_{\rm never}$ is the mean over pairs with $J_{\rm never}>0$; ``runs $>R$'' counts runs above $R=2k+h$. Unconstrained Wald is scored against the same $R$.}\label{tab:ext_confirm}
-\centering\scriptsize
-\resizebox{\linewidth}{!}{\input{tables/tab_ext_confirm.tex}}
+\caption{Wave 1 (registered confirmation) on \ConfPairs{} new stream-pairs ($k=5$, $B=200$, 50 seeds per episode, \ConfRunsPerCell{} runs per arm and cell). ``Ratio'' is $J/J_{\rm never}$, the mean over pairs with $J_{\rm never}>0$; ``$>R$'' counts runs above $R=2k+h$. Unconstrained Wald is scored against the same $R$.}\label{tab:ext_confirm}
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\input{tables/tab_ext_confirm.tex}
 \end{table}
 
 \paragraph{Natural label delays.} The confirmation streams above simulate feedback from a declared delay. Two of the wave-2 sources record when each outcome became known, so we replayed them with their real release times under a further protocol fixed before any run (Appendix~\ref{app:confstreams}). For NYC 311 the label (closed within 72 hours) is released at closing, or at 72 hours if the request is still open; for hotel bookings the cancellation label is released on the cancellation date, or on the check-out date for completed stays. The delays are variable and outcome-dependent: the median is \NatMedHotel{} rows for hotels and \NatMedNyc{} for NYC 311, \NatNeverHotel\% and \NatNeverNyc\% of labels remain pending at episode end, and up to \NatNeverUnfavMax\% of the unfavourable ones. This is the setting Theorem~\ref{thm:main} is built for, and the shield is not told the delays, so the study checks that its accounting stays valid under real release times. Over the \NatPairs{} stream-pairs, both headrooms and \NatRunsPerPair{} runs per pair and cell, the full-sampling and paced arms exceeded $R$ in \NatShieldOver{} of \NatShieldRuns{} runs (Wilson upper bound \NatWilsonHi\% per pair and cell), while Wald with cutoff exceeded it in \NatWaldOver{} runs and the recalibrated CUSUM in \NatCusumOver. With most labels still in transit the shield books the pending exposure at its worst case and holds its harm below $R$ (Figure~\ref{fig:natural}); its cost stayed between \NatShieldJLo{} and \NatShieldJHi{} of never switching on these streams, where the two models rarely disagree.
@@ -885,19 +887,18 @@ Per-regime exceedance rates are plotted in Figure~\ref{fig:violations_full}(a); 
 \begin{table}[!htbp]\caption{Real streams under adverse delay, pooled over 14 streams. Costs are equal-stream means; exceedance counts aggregate runs at comparator thresholds $R=24$ and $R=60$, and violations use each budget arm's own budget.}\label{tab:alldelay}\centering\scriptsize\resizebox{\linewidth}{!}{\input{tables/app_real_delay.tex}}\end{table}
 \begin{table}[!htbp]\caption{Mean cost $J$ per stream on clean feedback, at $h=50$ ($R=60$) and, in the last two columns, the shield at $h=14$ ($R=24$); each row averages the available episodes for that stream.}\label{tab:perstream}\centering\scriptsize\input{tables/app_stream.tex}\end{table}
 
-\label{app:claims}
+\section{Contributions and supporting evidence}\label{app:claims}
 \begin{table}[!htbp]
-\caption{Contributions, supporting results and scope.}\label{tab:claims}
+\caption{The four contributions of Section~\ref{sec:intro}, their supporting results and their scope.}\label{tab:claims}
 \centering\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{6.7cm}@{}}
 \toprule
 Contribution & Support & Scope \\
 \midrule
-Target and impossibility of unrestricted payback certification & Proposition~\ref{prop:nocert} & Labels arrive at least $d\ge1$ rounds after requests; two tapes are indistinguishable through the decision round \\
-Pathwise harm budget with pending-feedback and rollback reserves & Theorem~\ref{thm:main}; Tables~\ref{tab:confirm}, \ref{tab:real} & Every fixed loss and disagreement sequence and admissible delay rule under O1--O4; empirical results cover the registered simulation, 14 cached real streams and a screen of \ScreenPool{} public streams \\
-Exposure lower bound and first-spell risk & Propositions~\ref{prop:reserves}, \ref{prop:price}; Tables~\ref{tab:ablation}, \ref{tab:prop3}, \ref{tab:prop4} & Lower bound applies to first-promotion events with probability greater than $\delta$; ruin bound assumes positive conditional gain and fixed delay \\
-Safety and retained utility in evaluated settings & Tables~\ref{tab:sim}, \ref{tab:split}, \ref{tab:calib}, \ref{tab:real}, \ref{tab:regime} & Five heuristics (three tuned, two rollback rules around tuned Wald) are in-house comparators or documented adapters; the exposure-ratio result is correlational \\
-Sequential validation studies on new streams & Section~\ref{sec:ext}; Table~\ref{tab:ext_confirm} & \ConfPairs{} stream-pairs from \ConfGroups{} source groups, built after the method was fixed; budget held in every run; second to fourth waves (\ConfWTwoPairs{}, \ConfWThreePairs{} and \ConfWFourPairs{} pairs) held the budget; selector cheaper than never on all \ConfAllGainful{} gainful pairs, \ConfAllGroups{} source groups, two families \\
+Pathwise harm-budget guarantee & Theorem~\ref{thm:main}; Lemmas~\ref{lem:bennett} and~\ref{lem:coin}; Tables~\ref{tab:confirm}, \ref{tab:real} & Every fixed loss and disagreement sequence and admissible delay rule under Assumption~(L) and O1--O4; deterministic with full sampling \\
+Necessary reserves and lower bounds & Propositions~\ref{prop:nocert}, \ref{prop:reserves}, \ref{prop:price} and~\ref{prop:width}; Tables~\ref{tab:ablation}, \ref{tab:prop3}, \ref{tab:prop4} & Payback certification is impossible without restricting the future; the $R-2k$ limit applies to first-promotion events with probability above $\delta$ when the rollback branch binds; the ruin bound assumes positive conditional gain and fixed delay \\
+Exposure and feedback operating map & Sections~\ref{sec:regimemap} and~\ref{sec:ext}; Figures~\ref{fig:ext_regime}, \ref{fig:factorial}; Tables~\ref{tab:regime}, \ref{tab:ext_regime} & Registered regime and factorial studies in simulation; on the real streams the exposure-ratio result is correlational \\
+Empirical validation & Tables~\ref{tab:sim}, \ref{tab:calib}, \ref{tab:real}, \ref{tab:ext_confirm}; Figures~\ref{fig:crossfamily}, \ref{fig:natural} & Registered simulation, 14 cached real streams, a screen of \ScreenPool{} public streams, and four sequential validation studies on \ConfAllPairs{} new stream-pairs in \ConfAllFamilies{} families (budget held in every run; selector cheaper than never on all \ConfAllGainful{} gainful pairs, from \ConfAllGroups{} source groups in two families); comparators are in-house heuristics or documented adapters \\
 \bottomrule
 \end{tabular}
 \end{table}

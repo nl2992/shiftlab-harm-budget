@@ -1,3 +1,4 @@
+import matplotlib.patheffects as pe
 """Cross-family real-data comparison over the four validation waves (results/riskbudget/confirmation_summary_pooled4.json).
 
 (a) Cost relative to never switching for every stream-pair at the primary cell (clean feedback, h = 50, B = 200), grouped
@@ -54,7 +55,7 @@ for p in pairs:
     ax.scatter(xx, s, marker="o", s=22, fc=P["blue_main"], ec="black", lw=0.5, zorder=4)
     if p["gainful"]:
         lab = p["name"].replace("__", " ").replace("_", "-").replace("unsw-nb15", "UNSW-NB15").replace("metropt3", "MetroPT-3").replace("cic-ids2017", "CIC-IDS2017")
-        ax.text(xx + 0.16, s, lab, fontsize=5.6, va="center", ha="left", color=P["blue_main"])
+        ax.text(xx + 0.32, s - (0.035 if "MetroPT-3 A" in lab else 0), lab, fontsize=5.6, va="center", ha="left", color=P["blue_main"], path_effects=[pe.withStroke(linewidth=2, foreground="white")])
 ax.set_xticks([t for t, _ in ticks]); ax.set_xticklabels([NAME.get(f, f) for _, f in ticks], fontsize=6.3)
 ax.tick_params(axis="x", length=0, pad=3); ax.tick_params(axis="y", length=2.5, pad=1.5)
 ax.set_xlim(0, x)
@@ -86,7 +87,7 @@ bx.set_yticks(ys); bx.set_yticklabels([l for _, l, _ in ARMS], fontsize=6.6)
 bx.set_xlim(0, 1.65 * vmax); bx.set_xticks([0, 4000, 8000]); bx.set_xticklabels(["0", "4k", "8k"])
 bx.tick_params(axis="y", length=0, pad=2); bx.tick_params(axis="x", length=2.5, pad=1.5)
 bx.set_xlabel("runs above $R$, six cells", labelpad=1.5)
-bx.set_title(f"budget compliance, all {len(pairs)} pairs", fontsize=7.8, loc="left", pad=6)
+bx.set_title(f"budget compliance, all {len(pairs)} pairs", fontsize=7.8, loc="left", pad=16)
 panel_label(bx, "b", dx=-0.62, dy=1.02)
 save(fig, "cross_family")
 print("cross_family ok; undefined at primary cell:", undefined, {a: tot[a] for a in tot})
