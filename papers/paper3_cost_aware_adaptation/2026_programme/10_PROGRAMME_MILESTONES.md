@@ -45,9 +45,9 @@ pushes.
 - [x] M5c Analyse FX1 (F1-F5, (x, eta) map, selector v1 vs v2); figure; paper section. Branch: x predictive -> keep guidance;
   only under fixed delay -> restrict; eta matters -> two-axis map, selector v2 if it helps, else Route B (guidance, no selector
   contribution).
-- [ ] M6a Credit maturation CM1: download FM Data.zip (Mendeley, CC BY 4.0), check the feasibility gate (origination date and
+- [x] M6a Credit maturation CM1: download FM Data.zip (Mendeley, CC BY 4.0), check the feasibility gate (origination date and
   default timing). If infeasible: log it, keep hotel/NYC 311, list the official Freddie Mac files as USER.
-- [ ] M6b If feasible: build streams and release times, run, analyse, add to the natural-delay paragraph and figure.
+- [x] M6b (not applicable: infeasible) If feasible: build streams and release times, run, analyse, add to the natural-delay paragraph and figure.
 ### Manuscript
 - [ ] M7 Related work: Conformal Policy Control (ICML 2026; fetch and read the proceedings page first) as complementary; a
   conformal policy controller can be the shield's inner rule.
@@ -79,3 +79,4 @@ pushes.
 - 2026-12-13 wave 4 done: 120 tasks, 233 s (ext_wave4). CIC-IDS2017 A: Wald gains 61% of J(never); selector 0.395 at the primary cell, keeps 99%; 0 shield runs over R in all cells (Wilson U95 0.4%). Pooled waves 1-4 (confirmation_summary_pooled4.json): P1 6/6 from 4 groups, P2 0.98 on 4 pairs from 3 groups, P4 -0.77 (n = 6, descriptive), totals over R unchanged (shield 0). Paper: 'Fourth validation wave' paragraph; abstract (four sequential validation studies; FX1 sentence), limitations, exclusions, claims row, fig_cross_family on pooled4 (32 pairs). Claims rows 27-30.
 - 2026-12-13 M3: 12-stream view leads Section 6.3 ('Primary view' paragraph; macros Sens* from results/riskbudget/sensitivity_12streams, same runs and seeds): never 602.19, Wald 422.60 (gain 180, 456 runs over R = 24); shield 0 runs over its budget; full keeps 46% (h14) / 56% (h50), paced 51% / 82% / 89% (h100). Registered 14-stream table kept as 'Registered analysis'. Intro and limitations updated; review's 82 / 75 / 46% / 39% / 82% checked. FM Data.zip not yet in data/raw/credit_cm1/.
 - 2026-12-13 M1b: 'Each part of the accounting is necessary' paragraph at the end of the theory section: pending exposure (prop:nocert, prop:reserves; no-pending ablation 0.940; pending-estimate rules exceed R in simulation), rollback fee (prop:reserves; 0.862), width (prop:width; 0.341). tab:pending moved to 'Further tables' (main text references Appendix Table). PDF 63 pages, 0 overfull, 0 undefined.
+- 2026-12-13 M6a: FM Data.zip supplied by the user (Downloads), sha256 2839d786...a64 matches CM1. Feasibility gate FAILED: 80 columns = Loanref (encodes origination quarter), origination-time features, DFlag (binary default within window); no default month or months-to-default. FM12/FM36/FM60 OOT samples are disjoint vintages (2018/2016/2015; 0 shared loans), so timing cannot be reconstructed across windows. Per protocol: recorded infeasible, not run, no dates synthesised. One sentence in the appendix (Delays paragraph) with citation. M6b not applicable. Official Freddie Mac monthly files (account + terms) remain an optional USER item.
