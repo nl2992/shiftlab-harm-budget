@@ -7,7 +7,7 @@
    "k": 6,
    "n_groups": 4,
    "ci": null,
-   "ci_note": "descriptive only: too few independent source groups with gainful pairs for a group-bootstrap interval; the bootstrap drops resamples without them",
+   "ci_note": "descriptive only: 6 qualifying pairs from 4 independent source groups, too few for a group-bootstrap interval; the bootstrap drops resamples without them",
    "boot_conditional": {
     "ci": [
      1.0,
@@ -37,7 +37,7 @@
    "n": 4,
    "n_groups": 3,
    "ci": null,
-   "ci_note": "descriptive only: the qualifying pairs come from one source group",
+   "ci_note": "descriptive only: 4 qualifying pairs from 3 independent source groups, too few for a group-bootstrap interval; the bootstrap drops resamples without them",
    "values": [
     0.9772078708321554,
     0.9791290019086474,
