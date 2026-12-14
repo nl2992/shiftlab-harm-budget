@@ -1,0 +1,20 @@
+# Final submission checklist (TMLR, anonymous initial submission)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Anonymity: author block | Pass | "Anonymous authors / Paper under double-blind review" (TMLR template, review mode) |
+| Anonymity: PDF metadata | Pass | `pdfinfo`: empty Author and Title; no name, email or username in `strings main.pdf` |
+| Anonymity: supplement | Pass | `dist/anon_supplement.zip` built by `scripts/make_anon_supplement.sh` from the committed tree; scanned for names, email, username, repository owner and home paths: none |
+| Supplement size | Pass | 19.8 MB (limit 100 MB) |
+| PDF and supplement from the same commit | Pass | both built from the final commit of `develop/tmlr-8of10` (see FINAL_WRAPUP_REPORT.md) |
+| Clean compilation | Pass | 0 undefined references, 0 multiply defined labels, 0 overfull boxes, all bibliography entries resolved; 65 pages |
+| Figures present | Pass | all 11 main-text figures and the appendix figures render; checked page by page |
+| Tables and macros regenerated | Pass | `build.sh` regenerates `tables/*.tex` from committed results; regeneration changed no number |
+| Funding disclosure | Pass | "This work received no specific funding." |
+| Competing interests | Pass | "The authors declare no competing interests." |
+| Ethics statement | Pass | public datasets only, no human participants |
+| Broader impact statement | Pass | rewritten (Section "Broader impact statement") |
+| LLM disclosure | **Author action** | placeholder kept at `main.tex` lines 36–37 at the author's request; the authors complete it before upload |
+| OpenReview metadata | **Author action** | title, abstract (paste from the PDF), keywords, author OpenReview profiles, and TMLR's conflict and policy declarations are entered by the authors in the submission form |
+| Accepted-paper fields (`MM`, `YYYY`, OpenReview URL) | Not applicable | template fields for accepted papers; not required for the anonymous initial submission |
+| Tests | Pass | full suite, 0 failures (see FINAL_WRAPUP_REPORT.md) |
