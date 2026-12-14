@@ -40,7 +40,7 @@ pushes.
 - [ ] M4 Validation waves presented as "Sequential validation studies": wave 1 is the confirmation; waves 2-3 are separately
   protocolised follow-ups; pooled counts descriptive. CUSUM's k = 30 > R regime reported separately from the headline range.
 ### New studies
-- [ ] M5a Selector v2: choose eta_min on E4 by the FX1 rule; write configs/tmlr_extension/selector_v2.json; log; commit before FX1.
+- [x] M5a Selector v2: choose eta_min on E4 by the FX1 rule; write configs/tmlr_extension/selector_v2.json; log; commit before FX1.
 - [ ] M5b Run FX1 (factorial r x d x h x feedback x path, 100 seeds; ext_factorial) in the background.
 - [ ] M5c Analyse FX1 (F1-F5, (x, eta) map, selector v1 vs v2); figure; paper section. Branch: x predictive -> keep guidance;
   only under fixed delay -> restrict; eta matters -> two-axis map, selector v2 if it helps, else Route B (guidance, no selector
@@ -68,3 +68,4 @@ pushes.
   c760b778b1676dac53835a3d8a62d273bd51aedf924a10c7edc834136588d9ae (both before any download or run); seed blocks ext_factorial,
   ext_credit, ext_wave4 registered. CIC-IDS2017 root https://cicresearch.ca/CICDataset/CIC-IDS-2017/ is the personal-details form
   (USER).
+- 2026-12-13 M5a: selector v2 eta_min = 0.8 chosen on the 40 E4 scenarios (mean J/J(never) gain over v1: 0.5 -> 0, 0.6 -> -0.0013, 0.7 -> 0.0114, 0.8 -> 0.0137, 0.9 -> 0.0122, 1.0 -> 0.0097); mean eta by feedback: fixed .968, dropout30 .679, dropout_adverse60 .706, delay_adverse400 .867, delay_favourable400 .870. configs/tmlr_extension/selector_v2.json sha256 082916b46e597e8baf0a7664998a05b22f7c6f15dc9701e560f3b9920af3f2f6, committed before any FX1 run.
