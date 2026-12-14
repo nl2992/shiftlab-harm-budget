@@ -32,7 +32,7 @@ pushes.
 - [ ] M1b Necessity passage in the main text tying together prop:reserves, the C6 ablations (no pending reserve / no rollback
   reserve / no width), the pending-estimate rules (told R, still exceed it) and prop:width; pending-estimate table to the appendix.
 ### Existing evidence, re-analysed
-- [ ] M2 100-stream screen at source-group level: group-weighted means, bootstrap over the 8 source groups, full and paced arms
+- [x] M2 100-stream screen at source-group level: group-weighted means, bootstrap over the 8 source groups, full and paced arms
   separately, gainful-stream composition by group; best-of-two 57/100 kept as exploratory.
 - [ ] M3 Cached real streams: the 12-stream analysis (two outcome-selected streams excluded) becomes the primary cached-stream
   result, recomputed from the same runs; the registered 14-stream numbers stay as the sensitivity check; described as development
@@ -71,3 +71,4 @@ pushes.
 - 2026-12-13 M5a: selector v2 eta_min = 0.8 chosen on the 40 E4 scenarios (mean J/J(never) gain over v1: 0.5 -> 0, 0.6 -> -0.0013, 0.7 -> 0.0114, 0.8 -> 0.0137, 0.9 -> 0.0122, 1.0 -> 0.0097); mean eta by feedback: fixed .968, dropout30 .679, dropout_adverse60 .706, delay_adverse400 .867, delay_favourable400 .870. configs/tmlr_extension/selector_v2.json sha256 082916b46e597e8baf0a7664998a05b22f7c6f15dc9701e560f3b9920af3f2f6, committed before any FX1 run.
 - 2026-12-13 M5b: FX1 launched in background (scripts/paper3/riskbudget/run_factorial.py, 324 cells x 100 seeds, ext_factorial 5313000000-5313000099; log outputs/paper3/riskbudget/tmlr_extension/factorial_run.log). Arms for h = 100 use the h = 50 specs with R = 110, as registered.
 - 2026-12-13 M1: exact floor-adjusted slack (width_floor_adjusted.py; worst sequence chi = -1 proved by coupling and checked by enumeration for n <= 25). Floor term at most 0.012 on all 18 settings; ratios unchanged to two decimals (largest change 4.567 -> 4.568); WidthRatio macros and tab_width now use the adjusted slack, with a floor-term column. Text states the comparison is at fixed horizon and constant propensity; near-optimality claim kept (it applies directly). Tail: FX1 running.
+- 2026-12-13 M2: screen100_groups.py. Clean, h = 50, 8 groups weighted equally, bootstrap over groups: full 0.940 (0.864-0.987), paced 0.934 (0.859-0.982), Wald 0.919 (0.842-0.974); each below 1 in 7/8 groups (forex the exception, Wald 1.015 there). 37 gainful streams from 6 groups (23 electricity); group-weighted share of Wald's gain kept: full 74%, paced 82% (h = 14: 41%, 22%). Shield violations: 2 paced runs at h = 14 (within delta, already reported). Paper: 'By source group' paragraph; best-of-two labelled exploratory. Review's 55/56/37 checked against repo (ScreenFullAlone/PacedAlone/Gainful).

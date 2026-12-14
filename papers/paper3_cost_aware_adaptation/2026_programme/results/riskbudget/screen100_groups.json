@@ -1,0 +1,193 @@
+{
+ "n_streams": 100,
+ "groups": {
+  "air_cities": {
+   "n": 4,
+   "n_gainful": 3,
+   "wald": 0.9067732120403627,
+   "full_h14": 0.9990558416804396,
+   "paced_h14": 1.0109675150984818,
+   "full_h50": 0.9756254327119186,
+   "paced_h50": 0.9661621990618272,
+   "full_h14_beats_never": 2,
+   "paced_h14_beats_never": 1,
+   "full_h50_beats_never": 4,
+   "paced_h50_beats_never": 4
+  },
+  "air_multisite": {
+   "n": 12,
+   "n_gainful": 7,
+   "wald": 0.9315958332425024,
+   "full_h14": 0.990948764217049,
+   "paced_h14": 0.9978868871948534,
+   "full_h50": 0.962723993865842,
+   "paced_h50": 0.9467332706875281,
+   "full_h14_beats_never": 7,
+   "paced_h14_beats_never": 4,
+   "full_h50_beats_never": 10,
+   "paced_h50_beats_never": 11
+  },
+  "air_quality": {
+   "n": 1,
+   "n_gainful": 1,
+   "wald": 0.6838470319634704,
+   "full_h14": 0.6950342465753424,
+   "paced_h14": 0.6939383561643837,
+   "full_h50": 0.6948173515981736,
+   "paced_h50": 0.6936073059360731,
+   "full_h14_beats_never": 1,
+   "paced_h14_beats_never": 1,
+   "full_h50_beats_never": 1,
+   "paced_h50_beats_never": 1
+  },
+  "electricity": {
+   "n": 43,
+   "n_gainful": 23,
+   "wald": 0.8924501656322484,
+   "full_h14": 0.9937185932730251,
+   "paced_h14": 1.012152469797049,
+   "full_h50": 0.939930919575571,
+   "paced_h50": 0.9312755834022397,
+   "full_h14_beats_never": 19,
+   "paced_h14_beats_never": 9,
+   "full_h50_beats_never": 35,
+   "paced_h50_beats_never": 34
+  },
+  "forex": {
+   "n": 32,
+   "n_gainful": 0,
+   "wald": 1.0145645548243367,
+   "full_h14": 1.017369403312026,
+   "paced_h14": 1.0146579384887062,
+   "full_h50": 1.018619765246584,
+   "paced_h50": 1.0173442459225175,
+   "full_h14_beats_never": 1,
+   "paced_h14_beats_never": 1,
+   "full_h50_beats_never": 1,
+   "paced_h50_beats_never": 2
+  },
+  "openml_events": {
+   "n": 4,
+   "n_gainful": 2,
+   "wald": 0.9436793435130416,
+   "full_h14": 1.003879686718025,
+   "paced_h14": 1.0168272254137876,
+   "full_h50": 0.959409171966085,
+   "paced_h50": 0.9463452288044509,
+   "full_h14_beats_never": 2,
+   "paced_h14_beats_never": 1,
+   "full_h50_beats_never": 2,
+   "paced_h50_beats_never": 2
+  },
+  "seoul_bike": {
+   "n": 1,
+   "n_gainful": 0,
+   "wald": 0.9919016393442622,
+   "full_h14": 0.9810601092896176,
+   "paced_h14": 1.015704918032787,
+   "full_h50": 0.977016393442623,
+   "paced_h50": 0.9814316939890712,
+   "full_h14_beats_never": 1,
+   "paced_h14_beats_never": 0,
+   "full_h50_beats_never": 1,
+   "paced_h50_beats_never": 1
+  },
+  "tetouan": {
+   "n": 3,
+   "n_gainful": 1,
+   "wald": 0.9847076415906765,
+   "full_h14": 1.008699620339191,
+   "paced_h14": 1.0362765897619723,
+   "full_h50": 0.9896400250738359,
+   "paced_h50": 0.9880817897409949,
+   "full_h14_beats_never": 1,
+   "paced_h14_beats_never": 0,
+   "full_h50_beats_never": 1,
+   "paced_h50_beats_never": 1
+  }
+ },
+ "group_weighted": {
+  "wald": {
+   "mean": 0.9186899277688626,
+   "ci95": [
+    0.8415330420088678,
+    0.9742414543395482
+   ],
+   "groups_below_1": 7
+  },
+  "full_h14": {
+   "mean": 0.9612207831755895,
+   "ci95": [
+    0.8827397753863463,
+    1.0050715207251957
+   ],
+   "groups_below_1": 5
+  },
+  "paced_h14": {
+   "mean": 0.9748014874940027,
+   "ci95": [
+    0.8920595489263888,
+    1.020422611894846
+   ],
+   "groups_below_1": 2
+  },
+  "full_h50": {
+   "mean": 0.9397228816850791,
+   "ci95": [
+    0.8641465698398096,
+    0.9868261743158833
+   ],
+   "groups_below_1": 7
+  },
+  "paced_h50": {
+   "mean": 0.9338726646930877,
+   "ci95": [
+    0.8587039822685605,
+    0.9824874413226368
+   ],
+   "groups_below_1": 7
+  }
+ },
+ "stream_weighted": {
+  "wald": {
+   "mean": 0.9405225469376886,
+   "beats_never": 57
+  },
+  "full_h14": {
+   "mean": 0.9989104091780586,
+   "beats_never": 34
+  },
+  "paced_h14": {
+   "mean": 1.008959048847821,
+   "beats_never": 17
+  },
+  "full_h50": {
+   "mean": 0.9694644219500463,
+   "beats_never": 55
+  },
+  "paced_h50": {
+   "mean": 0.9624997928468046,
+   "beats_never": 56
+  }
+ },
+ "gainful": {
+  "n": 37,
+  "by_group": {
+   "air_multisite": 7,
+   "air_cities": 3,
+   "tetouan": 1,
+   "air_quality": 1,
+   "openml_events": 2,
+   "electricity": 23
+  },
+  "full_h50_beats_never": 37,
+  "paced_h50_beats_never": 37,
+  "group_weighted_retention": {
+   "full_h14": 0.41090876268407756,
+   "paced_h14": 0.21950338910293613,
+   "full_h50": 0.7425034969270775,
+   "paced_h50": 0.8236920398341939
+  }
+ },
+ "shield_violations": 2
+}
