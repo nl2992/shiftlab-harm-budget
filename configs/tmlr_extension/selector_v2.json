@@ -1,0 +1,337 @@
+{
+ "version": "selector_v2",
+ "written": "2026-12-13, before any FX1 run",
+ "rule": "paced iff x_hat <= .5 and eta_hat >= eta_min, else full",
+ "eta_min": 0.8,
+ "selection": "factorial_FX1.json selector.v2 on E4 scenarios of the regime study",
+ "improvement_over_v1_by_eta_min": {
+  "0.5": 0.0,
+  "0.6": -0.0012935521235523106,
+  "0.7": 0.011443592744565523,
+  "0.8": 0.013664209056685417,
+  "0.9": 0.012210593739704345,
+  "1.0": 0.009744213409333069
+ },
+ "e4_scenarios": [
+  {
+   "id": "E4_x0.5_h14_benstrong_B200_k5_fixed",
+   "x": 0.5,
+   "feedback": "fixed",
+   "eta": 0.9865962307799242,
+   "full_normJ": 0.7506496723060508,
+   "paced_normJ": 0.8673763526901388
+  },
+  {
+   "id": "E4_x0.5_h14_benweak_B200_k5_fixed",
+   "x": 0.5,
+   "feedback": "fixed",
+   "eta": 0.9861640398120142,
+   "full_normJ": 0.9436350977960533,
+   "paced_normJ": 1.0296749559428238
+  },
+  {
+   "id": "E4_x0.5_h14_reversal_B200_k5_fixed",
+   "x": 0.5,
+   "feedback": "fixed",
+   "eta": 0.9847420981505833,
+   "full_normJ": 0.8957528756571074,
+   "paced_normJ": 0.8952623223858843
+  },
+  {
+   "id": "E4_x0.5_h14_harmful_B200_k5_fixed",
+   "x": 0.5,
+   "feedback": "fixed",
+   "eta": 0.9864304294346435,
+   "full_normJ": 1.0373567433758135,
+   "paced_normJ": 1.0349485040188258
+  },
+  {
+   "id": "E4_x0.5_h50_benstrong_B200_k5_fixed",
+   "x": 0.5,
+   "feedback": "fixed",
+   "eta": 0.9510176719171504,
+   "full_normJ": 0.7116284377496293,
+   "paced_normJ": 0.5960002282323406
+  },
+  {
+   "id": "E4_x0.5_h50_benweak_B200_k5_fixed",
+   "x": 0.5,
+   "feedback": "fixed",
+   "eta": 0.9497272932840619,
+   "full_normJ": 0.9115606372602144,
+   "paced_normJ": 0.9047794516094073
+  },
+  {
+   "id": "E4_x0.5_h50_reversal_B200_k5_fixed",
+   "x": 0.5,
+   "feedback": "fixed",
+   "eta": 0.9502417937291411,
+   "full_normJ": 0.9001992547355347,
+   "paced_normJ": 0.8658640409895457
+  },
+  {
+   "id": "E4_x0.5_h50_harmful_B200_k5_fixed",
+   "x": 0.5,
+   "feedback": "fixed",
+   "eta": 0.9500695448795037,
+   "full_normJ": 1.046601485523723,
+   "paced_normJ": 1.0460057601940274
+  },
+  {
+   "id": "E4_x0.5_h14_benstrong_B200_k5_dropout30",
+   "x": 0.5,
+   "feedback": "dropout30",
+   "eta": 0.6904562388462463,
+   "full_normJ": 0.9214065403551789,
+   "paced_normJ": 1.0135893407919692
+  },
+  {
+   "id": "E4_x0.5_h14_benweak_B200_k5_dropout30",
+   "x": 0.5,
+   "feedback": "dropout30",
+   "eta": 0.6899271909504163,
+   "full_normJ": 1.0179055291102161,
+   "paced_normJ": 1.026531974928382
+  },
+  {
+   "id": "E4_x0.5_h14_reversal_B200_k5_dropout30",
+   "x": 0.5,
+   "feedback": "dropout30",
+   "eta": 0.691517296874714,
+   "full_normJ": 0.8583721778078696,
+   "paced_normJ": 1.0124567068565924
+  },
+  {
+   "id": "E4_x0.5_h14_harmful_B200_k5_dropout30",
+   "x": 0.5,
+   "feedback": "dropout30",
+   "eta": 0.6945485570309251,
+   "full_normJ": 1.0386920687640309,
+   "paced_normJ": 1.0362933234923268
+  },
+  {
+   "id": "E4_x0.5_h50_benstrong_B200_k5_dropout30",
+   "x": 0.5,
+   "feedback": "dropout30",
+   "eta": 0.6645451208531847,
+   "full_normJ": 0.8069332320258333,
+   "paced_normJ": 0.9335473454269161
+  },
+  {
+   "id": "E4_x0.5_h50_benweak_B200_k5_dropout30",
+   "x": 0.5,
+   "feedback": "dropout30",
+   "eta": 0.6638872868762824,
+   "full_normJ": 0.9731190031693656,
+   "paced_normJ": 1.021728606781574
+  },
+  {
+   "id": "E4_x0.5_h50_reversal_B200_k5_dropout30",
+   "x": 0.5,
+   "feedback": "dropout30",
+   "eta": 0.6700624044919519,
+   "full_normJ": 0.8855673712877709,
+   "paced_normJ": 0.9207534690701596
+  },
+  {
+   "id": "E4_x0.5_h50_harmful_B200_k5_dropout30",
+   "x": 0.5,
+   "feedback": "dropout30",
+   "eta": 0.6642209793569512,
+   "full_normJ": 1.0515136038629398,
+   "paced_normJ": 1.0510787135914816
+  },
+  {
+   "id": "E4_x0.5_h14_benstrong_B200_k5_dropout_adverse60",
+   "x": 0.5,
+   "feedback": "dropout_adverse60",
+   "eta": 0.8386417964249882,
+   "full_normJ": 0.7513351160347628,
+   "paced_normJ": 0.8168312482093403
+  },
+  {
+   "id": "E4_x0.5_h14_benweak_B200_k5_dropout_adverse60",
+   "x": 0.5,
+   "feedback": "dropout_adverse60",
+   "eta": 0.7586597448474178,
+   "full_normJ": 0.9073664339962247,
+   "paced_normJ": 1.0117772948768604
+  },
+  {
+   "id": "E4_x0.5_h14_reversal_B200_k5_dropout_adverse60",
+   "x": 0.5,
+   "feedback": "dropout_adverse60",
+   "eta": 0.6765460208895862,
+   "full_normJ": 0.9233740311584623,
+   "paced_normJ": 0.9901417943334112
+  },
+  {
+   "id": "E4_x0.5_h14_harmful_B200_k5_dropout_adverse60",
+   "x": 0.5,
+   "feedback": "dropout_adverse60",
+   "eta": 0.6021299533416071,
+   "full_normJ": 1.0770397842211732,
+   "paced_normJ": 1.0609851039048612
+  },
+  {
+   "id": "E4_x0.5_h50_benstrong_B200_k5_dropout_adverse60",
+   "x": 0.5,
+   "feedback": "dropout_adverse60",
+   "eta": 0.8050521756527711,
+   "full_normJ": 0.7134636637323272,
+   "paced_normJ": 0.5907349186387714
+  },
+  {
+   "id": "E4_x0.5_h50_benweak_B200_k5_dropout_adverse60",
+   "x": 0.5,
+   "feedback": "dropout_adverse60",
+   "eta": 0.7360100104521275,
+   "full_normJ": 0.8943455292506358,
+   "paced_normJ": 0.8787593208548012
+  },
+  {
+   "id": "E4_x0.5_h50_reversal_B200_k5_dropout_adverse60",
+   "x": 0.5,
+   "feedback": "dropout_adverse60",
+   "eta": 0.6550150252367388,
+   "full_normJ": 1.0016897961309137,
+   "paced_normJ": 0.9979925534407793
+  },
+  {
+   "id": "E4_x0.5_h50_harmful_B200_k5_dropout_adverse60",
+   "x": 0.5,
+   "feedback": "dropout_adverse60",
+   "eta": 0.5751224712905058,
+   "full_normJ": 1.175473359073359,
+   "paced_normJ": 1.1237312741312744
+  },
+  {
+   "id": "E4_x0.5_h14_benstrong_B200_k5_delay_favourable400",
+   "x": 0.5,
+   "feedback": "delay_favourable400",
+   "eta": 0.8358898754308357,
+   "full_normJ": 1.0476241053316495,
+   "paced_normJ": 1.0328357637692807
+  },
+  {
+   "id": "E4_x0.5_h14_benweak_B200_k5_delay_favourable400",
+   "x": 0.5,
+   "feedback": "delay_favourable400",
+   "eta": 0.8654449557929336,
+   "full_normJ": 1.0544726097683457,
+   "paced_normJ": 1.0400919193904063
+  },
+  {
+   "id": "E4_x0.5_h14_reversal_B200_k5_delay_favourable400",
+   "x": 0.5,
+   "feedback": "delay_favourable400",
+   "eta": 0.9344863976040166,
+   "full_normJ": 1.065725701494091,
+   "paced_normJ": 1.0472148472070382
+  },
+  {
+   "id": "E4_x0.5_h14_harmful_B200_k5_delay_favourable400",
+   "x": 0.5,
+   "feedback": "delay_favourable400",
+   "eta": 0.9155557589967315,
+   "full_normJ": 1.0482335712978221,
+   "paced_normJ": 1.0473457807065716
+  },
+  {
+   "id": "E4_x0.5_h50_benstrong_B200_k5_delay_favourable400",
+   "x": 0.5,
+   "feedback": "delay_favourable400",
+   "eta": 0.8002468015987568,
+   "full_normJ": 0.9829549976314543,
+   "paced_normJ": 0.9914902889625767
+  },
+  {
+   "id": "E4_x0.5_h50_benweak_B200_k5_delay_favourable400",
+   "x": 0.5,
+   "feedback": "delay_favourable400",
+   "eta": 0.8293474941718363,
+   "full_normJ": 1.0567430744160782,
+   "paced_normJ": 1.0456252036936449
+  },
+  {
+   "id": "E4_x0.5_h50_reversal_B200_k5_delay_favourable400",
+   "x": 0.5,
+   "feedback": "delay_favourable400",
+   "eta": 0.8995520879964976,
+   "full_normJ": 1.126725428894202,
+   "paced_normJ": 1.0804245592832935
+  },
+  {
+   "id": "E4_x0.5_h50_harmful_B200_k5_delay_favourable400",
+   "x": 0.5,
+   "feedback": "delay_favourable400",
+   "eta": 0.8817469024265714,
+   "full_normJ": 1.0594815362801309,
+   "paced_normJ": 1.0596325750570246
+  },
+  {
+   "id": "E4_x0.5_h14_benstrong_B200_k5_delay_adverse400",
+   "x": 0.5,
+   "feedback": "delay_adverse400",
+   "eta": 0.93632913890446,
+   "full_normJ": 0.8079448830853325,
+   "paced_normJ": 0.8156031733981173
+  },
+  {
+   "id": "E4_x0.5_h14_benweak_B200_k5_delay_adverse400",
+   "x": 0.5,
+   "feedback": "delay_adverse400",
+   "eta": 0.9125695150899973,
+   "full_normJ": 0.9491812393702849,
+   "paced_normJ": 1.020356722340936
+  },
+  {
+   "id": "E4_x0.5_h14_reversal_B200_k5_delay_adverse400",
+   "x": 0.5,
+   "feedback": "delay_adverse400",
+   "eta": 0.8348261389885159,
+   "full_normJ": 0.8396341940022407,
+   "paced_normJ": 0.9539694119486205
+  },
+  {
+   "id": "E4_x0.5_h14_harmful_B200_k5_delay_adverse400",
+   "x": 0.5,
+   "feedback": "delay_adverse400",
+   "eta": 0.8570533530756893,
+   "full_normJ": 1.0794644778505331,
+   "paced_normJ": 1.063160564419441
+  },
+  {
+   "id": "E4_x0.5_h50_benstrong_B200_k5_delay_adverse400",
+   "x": 0.5,
+   "feedback": "delay_adverse400",
+   "eta": 0.9008064903083713,
+   "full_normJ": 0.7955901919787113,
+   "paced_normJ": 0.5949724386998669
+  },
+  {
+   "id": "E4_x0.5_h50_benweak_B200_k5_delay_adverse400",
+   "x": 0.5,
+   "feedback": "delay_adverse400",
+   "eta": 0.8723938010801392,
+   "full_normJ": 0.922986264569522,
+   "paced_normJ": 0.881648901598856
+  },
+  {
+   "id": "E4_x0.5_h50_reversal_B200_k5_delay_adverse400",
+   "x": 0.5,
+   "feedback": "delay_adverse400",
+   "eta": 0.8031143057542565,
+   "full_normJ": 0.8895939741010164,
+   "paced_normJ": 0.9654233090852806
+  },
+  {
+   "id": "E4_x0.5_h50_harmful_B200_k5_delay_adverse400",
+   "x": 0.5,
+   "feedback": "delay_adverse400",
+   "eta": 0.8221646661944101,
+   "full_normJ": 1.1806138784557605,
+   "paced_normJ": 1.1250800443322455
+  }
+ ]
+}
