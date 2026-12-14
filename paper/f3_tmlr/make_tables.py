@@ -355,6 +355,14 @@ t12 = real12[("clean", "all12")]
 vn12 = abs(float(rowdict(t12, "f3_pi1_h14")["dJ vs never"]))
 wg12 = float(rowdict(t12, "never")["J"]) - float(rowdict(t12, "wald_cut")["J"])
 mac("SensPiVsNeverFourteen", f"{vn12:.0f}"); mac("SensWaldGain", f"{wg12:.0f}"); mac("SensPiShareFourteen", f"{100 * vn12 / wg12:.0f}")
+# M3: the 12 streams of recorded provenance as the primary cached-stream view (same runs and seeds; registered 14-stream table kept)
+mac("SensJNever", rowdict(t12, "never")["J"]); mac("SensJWald", rowdict(t12, "wald_cut")["J"])
+for _a, _n in (("f3_pi1_h14", "FullFourteen"), ("f3_pi1_h50", "FullFifty"), ("f3v2d_h14", "PacedFourteen"), ("f3v2d_h50", "PacedFifty"), ("f3v2d_h100", "PacedHundred")):
+    _g = abs(float(rowdict(t12, _a)["dJ vs never"]))
+    mac(f"Sens{_n}Gain", f"{_g:.0f}"); mac(f"Sens{_n}Share", f"{100 * _g / wg12:.0f}")
+_v12 = sum(exceed(rowdict(real12[(c, "all12")], _a)["violations (own R) or exceed"]) for c, _ in CONDS for _a in ("f3_pi1_h14", "f3_pi1_h50", "f3v2d_h14", "f3v2d_h50", "f3v2d_h100"))
+mac("SensShieldViol", str(_v12))
+mac("SensWaldExceed", thousands(exceed(rowdict(t12, "wald_cut")["violations (own R) or exceed"])))
 mac("RealMaxExceed", thousands(max(exceed(rowdict(pooled(c), "wald_cut")["violations (own R) or exceed"]) for c, _ in CONDS)))
 # fraction of the two harmful streams under corrupted feedback
 hv = {}
