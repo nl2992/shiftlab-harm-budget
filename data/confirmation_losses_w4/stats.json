@@ -1,0 +1,38 @@
+[
+ {
+  "name": "cic_ids2017__A",
+  "stream": "cic_ids2017",
+  "pair": "A",
+  "family": "network intrusion",
+  "group": "cic_ids2017",
+  "status": "built",
+  "delay": 100,
+  "n_rows": 369919,
+  "K": 20,
+  "pos_rate": 0.3265633827946118,
+  "thin": 7,
+  "content_sha256": "3c4ebf7b0170f2081be78b21cb9df10297b149813d6fdd8cd3571fb18a59ad37",
+  "incumbent_err": 0.034175,
+  "challenger_err": 0.007575,
+  "disagreement": 0.0269,
+  "n_challenger_better": 20
+ },
+ {
+  "name": "cic_ids2017__B",
+  "stream": "cic_ids2017",
+  "pair": "B",
+  "family": "network intrusion",
+  "group": "cic_ids2017",
+  "status": "built",
+  "delay": 100,
+  "n_rows": 369919,
+  "K": 20,
+  "pos_rate": 0.3265633827946118,
+  "thin": 7,
+  "content_sha256": "88222f7ae21858facc36de7615fa91685043ba19518ce40fa6592bbedc379365",
+  "incumbent_err": 0.0071,
+  "challenger_err": 0.007575,
+  "disagreement": 0.000475,
+  "n_challenger_better": 0
+ }
+]
