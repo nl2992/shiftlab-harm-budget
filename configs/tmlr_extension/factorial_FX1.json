@@ -1,0 +1,60 @@
+{
+ "version": "factorial_exposure_FX1",
+ "written": "2026-12-13, before any run (milestone programme, M5)",
+ "purpose": "Test, with disagreement rate r, delay d and headroom h crossed independently, whether the exposure ratio x = r d / h predicts the cost of the guarantee, and whether feedback availability eta (share of requested labels that return within the episode) is a second axis.",
+ "simulator": "regime simulator of configs/tmlr_extension/regime_experiments.json; base e_both .1, rho 0, x_scale 1, k = 5, c_q = .05, T = 2000.",
+ "factors": {
+  "r": [
+   0.1,
+   0.25,
+   0.5
+  ],
+  "d": [
+   10,
+   25,
+   50,
+   100
+  ],
+  "h": [
+   14,
+   50,
+   100
+  ],
+  "feedback": {
+   "fixed": {
+    "kind": "fixed"
+   },
+   "dropout30": {
+    "kind": "dropout",
+    "p_drop": 0.3
+   },
+   "dropout_adverse60": {
+    "kind": "dropout_adverse",
+    "p_drop": 0.6
+   }
+  },
+  "path": {
+   "persistent_benefit": "benstrong",
+   "harmful_reversal": "reversal",
+   "late_benefit": "latebenefit"
+  }
+ },
+ "label_budget": "B = round(0.4 r T) (80, 200, 400): labels per expected disagreement held fixed (B = 200 at r = .25 as in the base).",
+ "arms": "never, wald_cut, full shield (delta = 0), paced shield (frozen paced_wald spec, delta = .05, window = d), worst-case reserve (detpaced_wald); R = 2k + h. Arms for h = 100 are the h = 50 specs with R = 110. Calibrated comparators are not run (calibrated only for h in {14, 50}; this study is about the cost of the guarantee). The selector (frozen v1 and v2 below) is computed in analysis from the full and paced arms.",
+ "seeds": "ext_factorial block 5313000000-5313999999, offsets 0-99 per cell; the same seeds and tape for every arm of a cell. 324 cells x 100 seeds = 32,400 tapes.",
+ "eta": "per tape, the share of disagreement rounds whose label would be released within the episode if requested (release round <= T); per cell, the mean over seeds.",
+ "metrics": "J/J(never); share of Wald's gain kept, ret = (J_never - J_arm)/(J_never - J_wald), on gainful cells (Wald gain >= 5% of J_never); L = 1 - ret; violation rate sup H > R with Wilson 95%; labels used; time deployed; promotions; rollbacks.",
+ "hypotheses": {
+  "F1 (primary)": "fixed feedback, paced shield, gainful cells: Spearman(x, L) >= 0.4, with a 95% bootstrap interval over (r, d, h) cells excluding 0.",
+  "F2 (primary)": "fixed feedback, paced shield: median ret over gainful cells with x < .5 is at least 0.60, and exceeds that with x >= 1 by at least 0.25.",
+  "F3 (sufficiency)": "fixed feedback, paced shield: in the regression of L on log x, adding log r and log d raises R^2 by less than 0.10 (x carries most of the explainable variation).",
+  "F4 (feedback availability)": "across feedback mechanisms at matched (r, d, h), the paced-minus-full difference in J/J(never) increases as eta falls (Spearman >= 0.3 over matched cells).",
+  "F5 (safety)": "full shield: 0 violations; paced shield: violation rate <= .05 in every cell (Wilson lower bound below .05)."
+ },
+ "selector": {
+  "v1": "frozen rule (frozen_method.json): paced iff x_hat <= .5, else full.",
+  "v2": "paced iff x_hat <= .5 and eta_hat >= eta_min, else full. eta_min is chosen on development data before this study runs: the value in {0.5, 0.6, 0.7, 0.8, 0.9, 1.0} that maximises the mean over E4 scenarios (regime study, existing outputs) of the selected arm's J/J(never) improvement over v1, ties to the larger eta_min; the chosen value is written to the programme log and to configs/tmlr_extension/selector_v2.json before any FX1 run. FX1 and the stream confirmations are its evaluation.",
+  "comparison": "mean J/J(never) of v1 and v2 over all cells, and share of cells where v2 picks the cheaper arm."
+ },
+ "reporting": "all cells and hypotheses reported with values; a follow-up study added after waves 1-3."
+}

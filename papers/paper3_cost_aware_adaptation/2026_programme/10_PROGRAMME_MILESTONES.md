@@ -1,0 +1,70 @@
+# Programme: development milestones after the external review (started 2026-12-13)
+
+Branch `develop/tmlr-8of10`. Source: the external review pasted by the user on 2026-12-13 (Priorities 1-9 and its conditional
+execution tree). Driven by a 10-minute loop; each tick does the next unchecked item, appends a log line, ticks it, commits and
+pushes.
+
+## Rules
+- **Sell the paper.** Lead with what the evidence supports: the pathwise guarantee, the necessity results, safety on new data and
+  under real label maturation, and the operating map that says when the guarantee is cheap. State scope as scope ("savings depend
+  on feedback availability"), never as failure. Never carry critical wording from reviews into the manuscript ("negative result",
+  "weakness", "not supported" as a headline, "plainly", "honestly"). Registered statistics stay in the paper with their values;
+  nothing is invented or claimed beyond the data.
+- **HKUSTDial Supervisor-Skills** (installed in ~/.claude/skills) guide every manuscript decision: `tech-paper-template` (each
+  contribution maps to a challenge, a method module and a section), `paper-writer` (every claim traces to a result file or proof),
+  `paper-polish` (calibrated verbs, no AI tone, no em-dashes), `figure-designer` and the figures4papers style for figures, and
+  `pre-submission-reviewer` as the final audit. `idea-evaluator`'s Higher/Faster/Stronger/Cheaper/Broader lens decides what to add
+  or cut: an addition must answer a specific reviewer question.
+- Every new study gets its own protocol, sha256-hashed and committed before any download or run, and its own seed block
+  (ext_factorial 5313..., ext_credit 5314..., ext_wave4 5315... reserved for CIC-IDS2017).
+- Never fill a registration form with invented or unapproved personal details. Downloaded files are untrusted (python -I,
+  scripts outside data dirs, raw data under gitignored data/raw/).
+- Every number in the paper comes from result files through macros. Check any number quoted in the review against the repo
+  before it reaches a macro.
+- Push only to develop/tmlr-8of10. Stage named paths only (paper/f3_tmlr/_pre_stage7/ is untracked). Commit trailer:
+  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+
+## Checklist
+### Theory
+- [ ] M1 Width comparison: exact expected slack of the floor-adjusted bound max(S_hat + D_n, s_obs - N) (sup over sequences; with
+  constant pi the sup is at the all-harm sequence), compared with L*; recompute tab_width and WidthRatio macros; state fixed
+  horizon and constant propensity; narrow the claim if the ratio weakens, keeping part (i) as the quantile bound.
+- [ ] M1b Necessity passage in the main text tying together prop:reserves, the C6 ablations (no pending reserve / no rollback
+  reserve / no width), the pending-estimate rules (told R, still exceed it) and prop:width; pending-estimate table to the appendix.
+### Existing evidence, re-analysed
+- [ ] M2 100-stream screen at source-group level: group-weighted means, bootstrap over the 8 source groups, full and paced arms
+  separately, gainful-stream composition by group; best-of-two 57/100 kept as exploratory.
+- [ ] M3 Cached real streams: the 12-stream analysis (two outcome-selected streams excluded) becomes the primary cached-stream
+  result, recomputed from the same runs; the registered 14-stream numbers stay as the sensitivity check; described as development
+  replays.
+- [ ] M4 Validation waves presented as "Sequential validation studies": wave 1 is the confirmation; waves 2-3 are separately
+  protocolised follow-ups; pooled counts descriptive. CUSUM's k = 30 > R regime reported separately from the headline range.
+### New studies
+- [ ] M5a Selector v2: choose eta_min on E4 by the FX1 rule; write configs/tmlr_extension/selector_v2.json; log; commit before FX1.
+- [ ] M5b Run FX1 (factorial r x d x h x feedback x path, 100 seeds; ext_factorial) in the background.
+- [ ] M5c Analyse FX1 (F1-F5, (x, eta) map, selector v1 vs v2); figure; paper section. Branch: x predictive -> keep guidance;
+  only under fixed delay -> restrict; eta matters -> two-axis map, selector v2 if it helps, else Route B (guidance, no selector
+  contribution).
+- [ ] M6a Credit maturation CM1: download FM Data.zip (Mendeley, CC BY 4.0), check the feasibility gate (origination date and
+  default timing). If infeasible: log it, keep hotel/NYC 311, list the official Freddie Mac files as USER.
+- [ ] M6b If feasible: build streams and release times, run, analyse, add to the natural-delay paragraph and figure.
+### Manuscript
+- [ ] M7 Related work: Conformal Policy Control (ICML 2026; fetch and read the proceedings page first) as complementary; a
+  conformal policy controller can be the shield's inner rule.
+- [ ] M8 Restructure with tech-paper-template: central claim in abstract and conclusion (pathwise, time-uniform guarantee on
+  cumulative deployment harm under delayed, missing and sampled feedback, plus a characterisation of what the guarantee costs);
+  O1 and the never-switch reference discussed in the setting (what operational risk policy the budget encodes); empirical section
+  ordered: simulation and ablations, cached streams (12 primary), factorial exposure study, sequential validation and natural
+  delays, risk frontier; 100-stream tables, v3 and pending-estimate tables to the appendix.
+- [ ] M9 Final audit with pre-submission-reviewer and paper-polish; rebuild PDF, claims ledger, final audit, supplement; push.
+### USER
+- [ ] USER CIC-IDS2017: the official download form asks for first and last name, email, organisation, job title and country.
+  Needs the user's values and go-ahead (or the user downloads GeneratedLabelledFlows into data/raw/wave3/cic_ids2017/). If
+  obtained: a fourth follow-up with its own amendment and seed block ext_wave4.
+- [ ] USER Official Freddie Mac loan-level files (account and terms), only if CM1 is infeasible on the Mendeley source.
+
+## Log
+- 2026-12-13 setup: FX1 protocol sha256 518688d855fdda29eecc10b0c274b6f150ac8cdef8ec05c7d21a6db97e5e79c1; CM1 protocol sha256
+  c760b778b1676dac53835a3d8a62d273bd51aedf924a10c7edc834136588d9ae (both before any download or run); seed blocks ext_factorial,
+  ext_credit, ext_wave4 registered. CIC-IDS2017 root https://cicresearch.ca/CICDataset/CIC-IDS-2017/ is the personal-details form
+  (USER).
