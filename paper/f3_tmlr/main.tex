@@ -340,12 +340,6 @@ We evaluate 14 cached streams of paired 0/1 losses (\NStreamEpisodes{} episodes,
 \paragraph{What the policy seeds randomise.}
 Only the controllers' coins: the shield's query coins $q_t$ (assumption O2) and the paced-acquisition coins of the inner rule and the comparators. In the real-stream study the tape of an episode (losses, flags, delays and corruptions) is fixed, so its 20 policy seeds change nothing but these coins. Runs of one episode are therefore not independent evidence about the stream. In the simulation each tape gets one run, so changing the seed varies the tape and the controllers' coins together. All arms see the same tape.
 
-\begin{table}[!htbp]
-\caption{Simulation, $R=20$, pooled over \NRegimes{} regimes. $J$ is mean cost; ``vs never'' is the relative difference in $J$; harm quantiles are of $\sup_tH_t$. The exceedance columns report the mean of per-regime rates pooled across regimes and the rate in the worst regime, respectively. Full sampling has no violations; paced sampling has rare exceedances, while each heuristic comparator has a higher pooled rate.}\label{tab:sim}
-\centering\small
-\input{tables/tab_sim.tex}
-\end{table}
-
 \subsection{Budget exceedance and utility}
 We first ask whether each controller stays within the budget in simulation, and then what the shield gives up to do so.
 
@@ -355,6 +349,12 @@ Table~\ref{tab:confirm} gives the six registered outcomes. The full-sampling shi
 \caption{Registered confirmation C1--C6 (simulation, \NRunsPerArm{} runs per arm). C4 compares the $R=20$ shield with Wald using a 3\% cost tolerance and with never switching using a zero-cost tolerance.}\label{tab:confirm}
 \centering\small
 \resizebox{\linewidth}{!}{\input{tables/tab_confirm.tex}}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Simulation, $R=20$, pooled over \NRegimes{} regimes. $J$ is mean cost; ``vs never'' is the relative difference in $J$; harm quantiles are of $\sup_tH_t$. The exceedance columns report the mean of per-regime rates pooled across regimes and the rate in the worst regime, respectively. Full sampling has no violations; paced sampling has rare exceedances, while each heuristic comparator has a higher pooled rate.}\label{tab:sim}
+\centering\small
+\input{tables/tab_sim.tex}
 \end{table}
 
 Table~\ref{tab:sim} compares the arms at $R=20$. Each comparator exceeds the budget in most runs of its worst regime: Wald with cutoff \WorstWald, CUSUM \WorstCusum, gate \WorstGate, CUSUM rollback \WorstCusumRb{} and stop-loss \WorstStop. For four comparators the worst regime is adverse dropout. CUSUM's registered worst case is the high-switch-fee regime, where one promotion and rollback already cost more than the budget ($k=30>R=20$) and it exceeds $R$ in \CusumExpensive\% of runs; we report that regime separately, since it measures the fee rather than the feedback. Under adverse dropout CUSUM exceeds $R$ in \CusumWorstExK\% of runs, so across the five comparators the adverse-dropout range is \CThreeMinWorstExK--\CThreeMaxWorstExK\%. The high-switch-fee regime overrides the default $k=3$ (Appendix Table~\ref{tab:regimes_app}).
@@ -383,11 +383,6 @@ Can budget-aware comparators reach the shield's nominal $.05$ per-regime violati
 \paragraph{Primary view: twelve streams of recorded provenance.} The cached streams are development replays from earlier work, and two of them (openml\_ldpa, uci\_occupancy) were kept there by a screen that saw outcomes on the replayed episodes (Section~\ref{sec:limits}). We therefore lead with the other 12 streams, computed from the same runs and seeds. On clean feedback, never switching costs \SensJNever{} per episode and unconstrained Wald with cutoff \SensJWald, a gain of \SensWaldGain{} that comes with \SensWaldExceed{} runs above $R=24$. The shield keeps a growing share of that gain as the headroom grows, with \SensShieldViol{} runs above its own budget in any arm, headroom or condition: full sampling saves \SensFullFourteenGain{} units at $h=14$ (\SensFullFourteenShare\% of Wald's gain) and \SensFullFiftyGain{} at $h=50$ (\SensFullFiftyShare\%), and the paced shield \SensPacedFourteenGain{} (\SensPacedFourteenShare\%), \SensPacedFiftyGain{} (\SensPacedFiftyShare\%) and \SensPacedHundredGain{} at $h=100$ (\SensPacedHundredShare\%). These shares are higher than on all 14 streams (full sampling at $h=14$: \RealPiShareFourteen\%), so the two screened streams do not drive the result.
 
 \paragraph{Registered analysis on all 14 streams.} Table~\ref{tab:real} gives the pooled results of the registered protocol. The shield had \RealShieldViolClean{} violations of its own budget in every arm, headroom and condition (\RealRunsPerArm{} runs each). Theorem~\ref{thm:main} implies this for full sampling and allows the paced arms a probability of at most $\delta$ per run. With simulated delays and policy seeds that share a tape, this is a consistency check, not independent evidence.
-\begin{table}[!htbp]
-\caption{Real streams, pooled over 14 streams (equal weight), \RealRunsPerArm{} runs per arm and condition. $J$ is mean cost per episode, ``vs never'' the difference in $J$, ``viol.'' the number of runs above the budget: $R=24$ for the comparators, the arm's own $R$ ($24$, $60$ or $110$) for the shield and stop-loss.}\label{tab:real}
-\centering\scriptsize
-\resizebox{\linewidth}{!}{\input{tables/tab_real.tex}}
-\end{table}
 Tuned Wald with cutoff exceeded $R=24$ in \RealWaldExceedClean{} clean runs, \RealWaldExceedDropout{} runs under adverse dropout and \RealWaldExceedDelay{} under adverse delay, with largest harms of \RealWaldMaxClean, \RealWaldMaxDropout{} and \RealWaldMaxDelay{} against a budget of 24. The stop-loss broke its own $R=24$ in \RealStopExceedClean, \RealStopExceedDropout{} and \RealStopExceedDelay{} runs.
 Pooled over streams, with full sampling at $h=14$ to $100$ on clean feedback, the shield improves on never switching by \RealPiVsNeverCleanHfourteen{} to \RealPiVsNeverCleanHhundred{} cost units per episode, and by more with paced sampling at large headroom. Appendix Tables~\ref{tab:allclean}, \ref{tab:alldrop} and~\ref{tab:alldelay} list every arm in each condition, including the blind-round variant. At $h=6$ the shield may expose at most six rounds before returned labels or gains can change its check, and its pooled cost differs from never switching by only \RealSixVsNever{} units (it varies by stream).
 
@@ -407,6 +402,12 @@ Calibrating its margin until it keeps the budget blocks every promotion, and it 
 \caption{What the guarantee costs. ``Gain'' is cost saved against never switching (higher is better), pooled over regimes or streams; ``\% over'' is the share of runs whose harm exceeded the budget; ``max'' is the largest harm in any run. Simulation figures are per run of the registered regimes, real streams per episode with clean feedback. The calibrated stop-loss was run on separate seeds, and on the real streams only at $R=24$ among the budgets shown.}\label{tab:price}
 \centering\scriptsize
 \resizebox{\linewidth}{!}{\input{tables/tab_price.tex}}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Real streams, pooled over 14 streams (equal weight), \RealRunsPerArm{} runs per arm and condition. $J$ is mean cost per episode, ``vs never'' the difference in $J$, ``viol.'' the number of runs above the budget: $R=24$ for the comparators, the arm's own $R$ ($24$, $60$ or $110$) for the shield and stop-loss.}\label{tab:real}
+\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{tables/tab_real.tex}}
 \end{table}
 
 \paragraph{Estimating the unseen rounds instead.}
