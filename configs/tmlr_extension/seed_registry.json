@@ -34,12 +34,25 @@
   "ext_risk_sens": [
    5312000000,
    5312999999
+  ],
+  "ext_factorial": [
+   5313000000,
+   5313999999
+  ],
+  "ext_credit": [
+   5314000000,
+   5314999999
+  ],
+  "ext_wave4": [
+   5315000000,
+   5315999999
   ]
  },
  "rules": [
   "ext_confirmation is sealed: used only by run_independent_validation.py and run_regime_confirmation.py after configs/tmlr_extension/frozen_method.json and confirmation_protocol.json are written and their sha256 recorded in the progress log.",
   "Development selection (Stages 1-3) uses ext_dev_screen then ext_dev_validate, on the existing 14 + 100 streams and synthetic regimes only.",
   "Existing streams (atlas_v2, sprint_fresh, sprint_twin, screen100) are development data; the new streams of Stage 4 are confirmation data and may not be used for tuning.",
-  "2026-12-13: ext_wave3, ext_natural_delay and ext_risk_sens added for the 8/10 programme (09_PROGRAMME_8OF10.md); each is used only after its protocol file is written and hashed. None was used before (ledger has no 531x seeds)."
+  "2026-12-13: ext_wave3, ext_natural_delay and ext_risk_sens added for the 8/10 programme (09_PROGRAMME_8OF10.md); each is used only after its protocol file is written and hashed. None was used before (ledger has no 531x seeds).",
+  "2026-12-13: ext_factorial (FX1), ext_credit (CM1) and ext_wave4 (reserved for a CIC-IDS2017 follow-up, if obtained) added for the milestone programme (10_PROGRAMME_MILESTONES.md); each is used only after its protocol is written and hashed. None was used before."
  ]
 }

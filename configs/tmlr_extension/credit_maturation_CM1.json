@@ -1,0 +1,13 @@
+{
+ "version": "credit_maturation_CM1",
+ "written": "2026-12-13, before any download (milestone programme, M6)",
+ "purpose": "A natural-delay application where label maturation is the problem itself: mortgage default within a performance window, passive shadow monitoring of a model update (no intervention on borrowers, so O1 holds).",
+ "source": "Mendeley Data 10.17632/bzr2rxttvz.3 (CC BY 4.0), 'Credit scoring with class imbalance data: an out-of-sample and out-of-time perspective', built from the Freddie Mac Single-Family Loan-Level Dataset; files FM Data.zip (sha256 2839d786...) first. The official Freddie Mac loan-level files need an account and are a USER item.",
+ "feasibility_gate": "The study runs only if each loan carries its origination date (or month) and either its default month or months-to-default. Then: event order = origination date; label = default within 12 months; release of a positive label = default month (third missed payment as recorded) relative to origination; release of a negative label = origination + 12 months. If default timing is absent the study is recorded as infeasible on this source and not run; no dates are synthesised.",
+ "features": "origination-time variables only, as provided in the common feature set; any performance, delinquency or post-origination field is excluded.",
+ "models": "pair A: logistic regression (incumbent) vs gradient boosting (challenger), both trained on the training sample; pair B: logistic regression trained on the older half of the training sample (incumbent) vs on all of it (challenger). Test stream: the out-of-time sample, in origination order.",
+ "episodes": "blocks of 2,000 consecutive loans; delays in rounds from the release dates (the number of later loans originated before release, at least 1; never-released within the episode = n + 1), as for hotel and NYC 311 (natural_delay_ND1.json).",
+ "arms": "the frozen arms of the natural-delay study (k = 5, B = 200, h in {14, 50}, delta = .05): never, wald_cut, full and paced shield, worst-case reserve, stop-loss, calibrated stop-loss and CUSUM rollback.",
+ "seeds": "ext_credit block 5314000000-5314999999, offsets 0-49 per episode.",
+ "metrics": "as natural_delay_ND1.json: runs over R with Wilson 95%, J/J(never), delay distribution, share of labels not returned in the episode."
+}
