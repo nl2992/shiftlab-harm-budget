@@ -89,7 +89,10 @@ def test_end_to_end(cond):
     arms = build_real_arms()
     for harmful in (False, True):
         l0, l1 = synth(1, harmful)
-        tape = make_real_tape(l0, l1, 24, cond, corruption_rng("syn", 0, cond))
+        delays = natural_delays(l0, l1) if cond == "natural" else None
+        tape = make_real_tape(l0, l1, 24, cond, corruption_rng("syn", 0, cond), delays=delays)
+        if delays is not None:
+            np.testing.assert_array_equal(tape.delay, delays)
         spec = make_real_spec(24, cond)
         for arm in arms:
             row = run_arm_row(arm, tape, spec, 24, 60001)
@@ -97,3 +100,27 @@ def test_end_to_end(cond):
                 assert row["sup_harm"] == 0 and row["J"] == l0.sum()
             if arm["name"].startswith("f3_pi1_h") or "blind8" in arm["name"]:
                 assert row["sup_harm"] <= arm["R"] + 1e-9, (arm["name"], row)
+
+def natural_delays(l0, l1):
+    """Deterministic natural-delay vector for the synthetic fixture: variable and outcome-dependent
+    (unfavourable rows wait longer), every seventh row still pending at the episode end. It depends
+    only on the fixed losses, so it is fixed before, and independently of, any query coin."""
+    n = len(l0)
+    unfav = l0 < l1
+    d = 24 + (np.arange(n) % 5) + 30 * unfav.astype(int)
+    d[np.arange(n) % 7 == 3] = n + 1
+    return d.astype(int)
+
+
+def test_natural_requires_delays_and_keeps_them():
+    l0, l1 = synth(1, True)
+    with pytest.raises(ValueError):
+        make_real_tape(l0, l1, 24, "natural", corruption_rng("syn", 0, "natural"))
+    with pytest.raises(ValueError):
+        make_real_tape(l0, l1, 24, "clean", corruption_rng("syn", 0, "clean"), delays=natural_delays(l0, l1))
+    d = natural_delays(l0, l1)
+    t1 = make_real_tape(l0, l1, 24, "natural", corruption_rng("syn", 0, "natural"), delays=d)
+    t2 = make_real_tape(l0, l1, 24, "natural", corruption_rng("syn", 1, "natural"), delays=d)
+    # the delay vector is the one supplied, whatever the coin stream
+    np.testing.assert_array_equal(t1.delay, d)
+    np.testing.assert_array_equal(t2.delay, d)

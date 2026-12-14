@@ -125,6 +125,14 @@ def p4(rows):
     return float(spearmanr([r["x"] for r in g], [r["selector_ret"] for r in g])[0])
 
 
+def group_ci_note(n_pairs, n_grp):
+    """Explanatory note for a descriptive statistic; derived from the computed counts so it cannot go stale."""
+    if n_grp <= 1:
+        return f"descriptive only: the {n_pairs} qualifying pair(s) come from one source group"
+    return (f"descriptive only: {n_pairs} qualifying pairs from {n_grp} independent source groups, too few for a "
+            "group-bootstrap interval; the bootstrap drops resamples without them")
+
+
 def main():
     S = {"cells": {}}
     for cond in CONDS:
@@ -150,12 +158,12 @@ def main():
         "cell": "clean, h = 50, B = 200",
         "P1": {"stat": prim["P1"], "n": prim["n_gainful"], "k": int(sum(r["selector_beats_never"] for r in rows if r["gainful"])),
                "n_groups": n_groups(rows, lambda r: r["gainful"]), "ci": None,
-               "ci_note": "descriptive only: too few independent source groups with gainful pairs for a group-bootstrap interval; the bootstrap drops resamples without them",
+               "ci_note": group_ci_note(prim["n_gainful"], n_groups(rows, lambda r: r["gainful"])),
                "boot_conditional": boot(rows, p1), "threshold": 0.70, "strong": 0.85,
                "supported": prim["P1"] is not None and prim["P1"] >= 0.70, "strong_supported": prim["P1"] is not None and prim["P1"] >= 0.85,
                "lofo": {f: p1([r for r in rows if r["family"] != f]) for f in fams}},
         "P2": {"stat": prim["P2"], "n": prim["n_gainful_low_x"], "n_groups": n_groups(rows, lambda r: r["gainful"] and r["x"] < 0.5), "ci": None,
-               "ci_note": "descriptive only: the qualifying pairs come from one source group",
+               "ci_note": group_ci_note(prim["n_gainful_low_x"], n_groups(rows, lambda r: r["gainful"] and r["x"] < 0.5)),
                "values": sorted(r["selector_ret"] for r in rows if r["gainful"] and r["x"] < 0.5),
                "boot_conditional": boot(rows, p2), "threshold": 0.60, "strong": 0.80,
                "supported": prim["P2"] is not None and prim["P2"] >= 0.60, "strong_supported": prim["P2"] is not None and prim["P2"] >= 0.80,
