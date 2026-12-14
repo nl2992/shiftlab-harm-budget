@@ -89,14 +89,20 @@ def frame(ax, x, y, w, h, color=None, lw=1.5, r=0.09, zorder=7):
                                 ec=color or P["red_strong"], lw=lw, zorder=zorder))
 
 
-def zoom_cone(ax, src, dst, color=None, alpha=0.2, zorder=1.5):
-    """Translucent cone from a small rectangle src=(x0,y0,x1,y1) to a larger one dst, as in the sphere zoom."""
+def zoom_cone(ax, src, dst, color=None, alpha=0.2, zorder=1.5, fade=True):
+    """Translucent cone from a small rectangle src=(x0,y0,x1,y1) to a larger one dst, as in the sphere zoom of the
+    Dispersion composites: strongest at the source and fading towards the magnified object."""
+    from matplotlib.colors import to_rgba
     (a0, b0, a1, b1), (c0, d0, c1, d1) = src, dst
-    if b0 >= d1:  # dst below src
-        pts = [(a0, b0), (a1, b0), (c1, d1), (c0, d1)]
-    else:
-        pts = [(a0, b1), (a1, b1), (c1, d0), (c0, d0)]
-    ax.add_patch(Polygon(pts, closed=True, fc=color or P["blue_secondary"], ec="none", alpha=alpha, zorder=zorder))
+    down = b0 >= d1
+    pts = [(a0, b0), (a1, b0), (c1, d1), (c0, d1)] if down else [(a0, b1), (a1, b1), (c1, d0), (c0, d0)]
+    c = color or P["blue_secondary"]
+    if not fade:
+        ax.add_patch(Polygon(pts, closed=True, fc=c, ec="none", alpha=alpha, zorder=zorder))
+        return
+    strong, weak = to_rgba(c, alpha * 1.5), to_rgba(c, alpha * 0.15)
+    gradient_patch(ax, Polygon(pts, closed=True, fc="none", ec="none"), weak if down else strong, strong if down else weak,
+                   vertical=True, zorder=zorder)
 
 
 def block_arrow(ax, x, y, w, h, c0=BLUE_LIGHT, c1=P["blue_secondary"], head=0.34, zorder=2):
@@ -106,6 +112,24 @@ def block_arrow(ax, x, y, w, h, c0=BLUE_LIGHT, c1=P["blue_secondary"], head=0.34
     pts = [(x, yc - b / 2), (x + w - head, yc - b / 2), (x + w - head, y), (x + w, yc), (x + w - head, y + h),
            (x + w - head, yc + b / 2), (x, yc + b / 2)]
     gradient_patch(ax, Polygon(pts, closed=True, fc="none", ec="none"), c0, c1, vertical=False, zorder=zorder)
+
+
+def fade_arrow(ax, x, y, w, h, color=None, head=None, body=0.5, lw=0.6, zorder=3):
+    """Fat block arrow pointing right, filled with a white-to-colour gradient and a thin dark outline, as the module-to-
+    module arrows of the ImmunoStruct and VIGIL composites. (x, y) is the tail's centre; w, h are length and head height."""
+    head = head or 0.4 * w
+    b = h * body
+    pts = [(x, y - b / 2), (x + w - head, y - b / 2), (x + w - head, y - h / 2), (x + w, y), (x + w - head, y + h / 2),
+           (x + w - head, y + b / 2), (x, y + b / 2)]
+    gradient_patch(ax, Polygon(pts, closed=True, fc="none", ec="none"), "#FFFFFF", color or "#9DB9DE", vertical=False, zorder=zorder)
+    ax.add_patch(Polygon(pts, closed=True, fc="none", ec=OUTLINE, lw=lw, zorder=zorder + 0.1, joinstyle="miter"))
+
+
+def takeaway_arrow(ax, x, y, w, h, parts, fs=8.2, c1="#A9C8E6"):
+    """Full-width gradient block arrow carrying the takeaway sentence (Dispersion_observation): white at the tail,
+    light blue at the head, no outline, text in dark grey with bold coloured keywords."""
+    block_arrow(ax, x, y, w, h, c0="#FFFFFF", c1=c1, head=0.22 * h / 0.3 if h < 0.3 else 0.22, zorder=1.2)
+    rich(ax, x + (w - 0.22) / 2, y + h / 2, parts, fs=fs, ha="center")
 
 
 def arrow(ax, p, q, color=None, lw=1.2, rad=0.0, ms=7, ls="-", zorder=4, style="-|>"):

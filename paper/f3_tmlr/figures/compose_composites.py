@@ -3,6 +3,9 @@ prompts in assets_raw/*_prompt.txt) and the data panels, drawn in Python by fig_
 areas. Writes fig_overview.{png,pdf} and fig_pipeline.{png,pdf}."""
 from pathlib import Path
 
+raise SystemExit("superseded: fig_overview and fig_pipeline are drawn as vector scenes by fig_overview_scene.py and "
+                 "fig_pipeline_scene.py; running this would overwrite them with full-page rasters")
+
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent

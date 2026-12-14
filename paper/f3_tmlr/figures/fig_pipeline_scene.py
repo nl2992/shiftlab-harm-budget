@@ -12,14 +12,14 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, to_hex
 from matplotlib.patches import Circle, FancyBboxPatch, Polygon
 from matplotlib.patches import Polygon as _Poly
-from schematic import MONO, OUTLINE, gradient_patch, cut_sheet, macros, mono, paste, rich
+from schematic import MONO, OUTLINE, fade_arrow, gradient_patch, cut_sheet, macros, mono, paste, rich, takeaway_arrow
 from shiftlab.paper3.riskbudget.real_streams import STREAMS
 from style import CONFIGS, OUT, PALETTE as P, RES, apply_style, load_json
 
 HERE = Path(__file__).resolve().parent
 M = macros(HERE.parent / "tables/numbers.tex", HERE.parent / "tables/screen_numbers.tex")
 apply_style(8)
-W, H = 6.5, 2.3
+W, H = 6.5, 2.45
 fig = plt.figure(figsize=(W, H), dpi=300)
 ov = fig.add_axes([0, 0, 1, 1]); ov.set_xlim(0, W); ov.set_ylim(0, H); ov.axis("off")
 robot, envelope, shield, stop = cut_sheet(HERE / "assets_raw" / "icons2_sheet.png", rows=1, cols=4)
@@ -32,8 +32,13 @@ DK = '#444444'
 
 conf = load_json(RES / "confirm_summary.json"); c3 = conf["C3"]["arms"]
 titles = ["1  simulation", "2  calibration", "3  real streams", "4  public screen"]
-for ox, t, ic in zip(OX, titles, (robot, None, envelope, shield)):
-    mono(ov, ox, 2.1, t, fs=7.6, weight="bold")
+CARD = ["#EEF3FA", "#FBEFEE", "#EEF6EE", "#F3EFF7"]   # pale module tints (blue, red, green, violet), as the ImmunoStruct modules
+TITLE_C = [BLUE, RED, "#3F7F3B", P["violet"]]
+for ox, cf in zip(OX, CARD):
+    ov.add_patch(FancyBboxPatch((ox - 0.05, 0.34), SW + 0.1, 2.02, boxstyle="round,pad=0,rounding_size=0.08", fc=cf, ec=OUTLINE,
+                                lw=0.7, zorder=0.5))
+for ox, t, ic, tc in zip(OX, titles, (robot, None, envelope, shield), TITLE_C):
+    mono(ov, ox + 0.02, 2.1, t, fs=7.6, weight="bold", color=tc)
     if ic is not None:
         paste(ov, ic, ox + SW - 0.12, 2.1, 0.27)
 
@@ -47,7 +52,7 @@ def oarrow(x, y, w=0.17, h=0.12, head=0.06):
 
 
 for i in range(3):
-    oarrow(OX[i] + SW + 0.0, 1.35)
+    fade_arrow(ov, OX[i] + SW + 0.04, 1.35, STEP - SW - 0.08, 0.19, color="#9DB9DE")
 
 
 mx = lambda ox, u: ox + u * S                         # motif x in inches
@@ -110,7 +115,7 @@ assert NS == len(STREAMS)
 bxn0, bxn1 = mx(OX[2], bx0 + (NS - nneg) * (bw_ + bg_)), mx(OX[2], bx0 + NS * bw_ + (NS - 1) * bg_)
 yb = my(by0 - 0.5 * abs(min(g for g, _ in gains)) / gm) - 0.05
 ov.plot([bxn0, bxn0, bxn1, bxn1], [yb + 0.03, yb, yb, yb + 0.03], color=RED, lw=0.7)
-ov.text((bxn0 + bxn1) / 2, yb - 0.08, f"{nneg} of {NS} worse than never", fontsize=6.2, color=RED, ha="center", va="center")
+ov.text(OX[2] + SW, yb - 0.08, f"{nneg} of {NS} worse than never", fontsize=6.2, color=RED, ha="right", va="center")
 
 # 4: 100 dots, S2 met vs not
 tally = json.loads((OUT / "screen100/tally.json").read_text())["rows"]
@@ -140,10 +145,9 @@ cap = [
     ([("100 public streams", kw(BLUE)), (":", {})], [("S1 on 99, S2 on ", {}), ("57", kw(BLUE))]),
 ]
 for ox, (l1, l2) in zip(OX, cap):
-    rich(ov, ox, 0.58, l1, fs=6.9); rich(ov, ox, 0.43, l2, fs=6.9)
+    rich(ov, ox + 0.02, 0.6, l1, fs=6.9); rich(ov, ox + 0.02, 0.45, l2, fs=6.9)
 
-ov.plot([0.08, 6.42], [0.29, 0.29], color=BLUE, lw=0.6)
-rich(ov, 0.08, 0.15, [("The same ", {}), ("frozen arms", kw(BLUE)), (" are run from synthetic stress to public streams.", {})], fs=7.8)
+takeaway_arrow(ov, 0.03, 0.0, 6.44, 0.29, [("The same ", {}), ("frozen arms", kw(BLUE)), (" are run from synthetic stress to public streams.", {})], fs=7.8)
 
 fig.savefig(HERE / "fig_pipeline.pdf", dpi=300); fig.savefig(HERE / "fig_pipeline.png", dpi=300)
 plt.close(fig)

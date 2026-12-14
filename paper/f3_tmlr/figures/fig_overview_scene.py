@@ -10,7 +10,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
-from schematic import CALLOUT, MONO, OUTLINE, bubble, cell, cut_sheet, frame, icon_coin, macros, mono, paste, rich, zoom_cone
+from schematic import CALLOUT, MONO, OUTLINE, bubble, cell, cut_sheet, frame, icon_coin, macros, mono, paste, rich, takeaway_arrow, zoom_cone
 from style import PALETTE as P, RES, apply_style, load_json
 
 HERE = Path(__file__).resolve().parent
@@ -71,7 +71,7 @@ ov.text(nowx + 0.05, 2.1, "now", fontsize=7, style="italic", color=RED, fontweig
 # ---- zoom into the shield's check
 PX0, PY0, PW_, PH_ = 0.1, 0.42, 4.3, 1.28
 segx = PX0 + 0.22 + 0.42 + 0.55 + 0.58
-zoom_cone(ov, (xL(8), 2.0, xR(10), 2.04), (segx, PY0, segx + 0.98, PY0 + 0.62 + 0.27 + 0.01), color=P["blue_secondary"], alpha=0.22, zorder=2.5)
+zoom_cone(ov, (xL(8), 2.0, xR(10), 2.04), (segx, PY0, segx + 0.98, PY0 + 0.62 + 0.27 + 0.01), color=P["blue_secondary"], alpha=0.3, zorder=2.5)
 ov.add_patch(FancyBboxPatch((PX0, PY0), PW_, PH_, boxstyle="round,pad=0,rounding_size=0.08", fc="white", ec=OUTLINE, lw=0.9, zorder=2))
 paste(ov, shield, PX0 + 0.22, PY0 + PH_ - 0.2, 0.26)
 rich(ov, PX0 + 0.45, PY0 + PH_ - 0.2, [("the shield's check ", {}), ("$W_t$", dict(weight="bold")), (", made before each round", {})], fs=7)
@@ -112,8 +112,8 @@ ax.set_xlabel("share of runs", fontsize=6.3, labelpad=1.5)
 ax.tick_params(axis="x", labelsize=6.3, length=2.5, pad=1.5); ax.tick_params(axis="y", length=0, pad=2)
 
 # ---- takeaway: thin rule and a plain sentence
-ov.plot([0.1, 6.4], [0.3, 0.3], color=BLUE, lw=0.6)
-ov.text(0.1, 0.16, "The shield keeps the realised harm inside the budget where heuristic controllers do not.", fontsize=8, ha="left", va="center", color=P["dark"])
+takeaway_arrow(ov, 0.1, 0.03, 6.3, 0.32, [("The shield keeps the realised harm ", {}), ("inside the budget", kw(BLUE)),
+                                           (" where heuristic controllers do not.", {})], fs=8.2)
 
 fig.savefig(HERE / "fig_overview.pdf", dpi=300); fig.savefig(HERE / "fig_overview.png", dpi=300)
 plt.close(fig)

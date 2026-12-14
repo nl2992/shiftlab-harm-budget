@@ -25,3 +25,20 @@ How we apply it
   dots = streams), not drawn freehand.
 - Helpers in `schematic.py`: gradient rounded cells, zoom cone, block arrow, rich text with bold coloured keywords, callouts,
   small flat icons (shield, clock, coin).
+
+## Update 2026-12-13: second pass over the reference set
+
+Re-read `scientific-figure-making/` (SKILL.md, design-theory.md, api.md, common-patterns.md), the `figure_*` scripts
+(MACL `plot_exp_sub.py`, VIGIL `plot_posttraining.py`) and all ten "Miscellaneous" composites, including the result
+composites (ImmunoStruct_results_IEDB, Dispersion_observation, RNAGenScape_teaser). Traits added on this pass:
+- **Fat block arrows between modules**: white-to-colour gradient fill with a thin dark outline (`fade_arrow`).
+- **Module cards**: pale tinted rounded boxes with a thin dark outline and a bold coloured title per module (pipeline stages).
+- **Zoom cones fade**: strongest at the source and nearly transparent at the magnified object (`zoom_cone(fade=True)`).
+- **Takeaway as a full-width block arrow**: a light-to-blue gradient arrow carrying one sentence with a bold coloured keyword
+  (`takeaway_arrow`; replaces the thin rule and plain sentence).
+- **Results panels with in-plot annotation**: bold coloured phrases set on the data, a dark-red frame on the key event,
+  monospace bold panel titles, a grey italic subtitle (natural-delay case study).
+- **Data plots**: semantic palette (shield = blues with a light-to-dark ramp for an ablation over delta, comparators = reds,
+  neutral reference), black marker edges, a dedicated legend panel, tightened axes with out-of-range points drawn at the
+  edge with their value (risk frontier).
+Sizes follow the printed size, not the repo's literal 24 pt / 3 pt values, which are meant for 9-45 in canvases.
