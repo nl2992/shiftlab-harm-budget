@@ -137,6 +137,13 @@ for a, v in conf["C3"]["arms"].items():
     mac(f"WorstLo{key}", r3(v["worst_stats"]["lo"])); mac(f"WorstHi{key}", r3(v["worst_stats"]["hi"]))
     mac(f"Pooled{key}", f"{100*v['pooled']:.1f}")
 mac("CThreeMinLo", r3(min(v["worst_stats"]["lo"] for v in conf["C3"]["arms"].values())))
+# M4: the expensive-switch regime (k = 30 > R = 20: one promotion and rollback alone exceed R) reported separately
+_ex = {a: max((x for g, x in v["per_regime"].items() if g != "expensive_switch"), key=lambda x: x["rate"]) for a, v in conf["C3"]["arms"].items()}
+_exw = {a: max((g for g in v["per_regime"] if g != "expensive_switch"), key=lambda g: v["per_regime"][g]["rate"]) for a, v in conf["C3"]["arms"].items()}
+assert set(_exw.values()) == {"dropout_adverse"}
+mac("CThreeMinWorstExK", f"{100*min(x['rate'] for x in _ex.values()):.0f}"); mac("CThreeMaxWorstExK", f"{100*max(x['rate'] for x in _ex.values()):.0f}")
+mac("CusumExpensive", f"{100*conf['C3']['arms']['cusum']['per_regime']['expensive_switch']['rate']:.1f}")
+mac("CusumWorstExK", f"{100*_ex['cusum']['rate']:.1f}")
 for a, key in [("f3_pi1_R12_nopending", "NoPending"), ("f3_pi1_R12_norollback", "NoRollback"), ("f3_pi25_R12_noconf", "NoConf")]:
     v = conf["C6"]["arms"][a]["worst_stats"]
     mac(f"Abl{key}", r3(v["rate"])); mac(f"AblLo{key}", r3(v["lo"])); mac(f"AblHi{key}", r3(v["hi"]))
