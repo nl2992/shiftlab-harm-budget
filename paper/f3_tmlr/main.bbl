@@ -126,8 +126,7 @@ Jean Feng, Alexej Gossmann, Berkman Sahiner, and Romain Pirracchio.
 Evrard Garcelon, Mohammad Ghavamzadeh, Alessandro Lazaric, and Matteo Pirotta.
 \newblock Conservative exploration in reinforcement learning.
 \newblock In \emph{Proceedings of the 23rd International Conference on
-  Artificial Intelligence and Statistics}, volume 108 of \emph{Proceedings of
-  Machine Learning Research}, 2020.
+  Artificial Intelligence and Statistics}, volume 108 of \emph{PMLR}, 2020.
 
 \bibitem[Guo et~al.(2022)Guo, Zhu, and Liu]{guo2022rectified}
 Hengquan Guo, Qi~Zhu, and Xin Liu.
@@ -304,8 +303,7 @@ Drew Prinster, Clara Fannjiang, Ji~Won Park, Kyunghyun Cho, Anqi Liu, Suchi
   Saria, and Samuel~Don Stanton.
 \newblock Conformal policy control.
 \newblock In \emph{Proceedings of the 43rd International Conference on Machine
-  Learning}, volume 306 of \emph{Proceedings of Machine Learning Research},
-  pp.\  99772--99824. PMLR, 2026.
+  Learning}, volume 306 of \emph{PMLR}, pp.\  99772--99824, 2026.
 
 \bibitem[Ramdas et~al.(2023)Ramdas, Gr{\"u}nwald, Vovk, and
   Shafer]{ramdas2023savi}
