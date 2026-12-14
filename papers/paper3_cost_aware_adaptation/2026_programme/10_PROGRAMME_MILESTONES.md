@@ -26,7 +26,7 @@ pushes.
 
 ## Checklist
 ### Theory
-- [ ] M1 Width comparison: exact expected slack of the floor-adjusted bound max(S_hat + D_n, s_obs - N) (sup over sequences; with
+- [x] M1 Width comparison: exact expected slack of the floor-adjusted bound max(S_hat + D_n, s_obs - N) (sup over sequences; with
   constant pi the sup is at the all-harm sequence), compared with L*; recompute tab_width and WidthRatio macros; state fixed
   horizon and constant propensity; narrow the claim if the ratio weakens, keeping part (i) as the quantile bound.
 - [ ] M1b Necessity passage in the main text tying together prop:reserves, the C6 ablations (no pending reserve / no rollback
@@ -70,3 +70,4 @@ pushes.
   (USER).
 - 2026-12-13 M5a: selector v2 eta_min = 0.8 chosen on the 40 E4 scenarios (mean J/J(never) gain over v1: 0.5 -> 0, 0.6 -> -0.0013, 0.7 -> 0.0114, 0.8 -> 0.0137, 0.9 -> 0.0122, 1.0 -> 0.0097); mean eta by feedback: fixed .968, dropout30 .679, dropout_adverse60 .706, delay_adverse400 .867, delay_favourable400 .870. configs/tmlr_extension/selector_v2.json sha256 082916b46e597e8baf0a7664998a05b22f7c6f15dc9701e560f3b9920af3f2f6, committed before any FX1 run.
 - 2026-12-13 M5b: FX1 launched in background (scripts/paper3/riskbudget/run_factorial.py, 324 cells x 100 seeds, ext_factorial 5313000000-5313000099; log outputs/paper3/riskbudget/tmlr_extension/factorial_run.log). Arms for h = 100 use the h = 50 specs with R = 110, as registered.
+- 2026-12-13 M1: exact floor-adjusted slack (width_floor_adjusted.py; worst sequence chi = -1 proved by coupling and checked by enumeration for n <= 25). Floor term at most 0.012 on all 18 settings; ratios unchanged to two decimals (largest change 4.567 -> 4.568); WidthRatio macros and tab_width now use the adjusted slack, with a floor-term column. Text states the comparison is at fixed horizon and constant propensity; near-optimality claim kept (it applies directly). Tail: FX1 running.
