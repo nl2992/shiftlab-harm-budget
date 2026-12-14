@@ -31,7 +31,7 @@ OY = 0.84
 DK = '#444444'
 
 conf = load_json(RES / "confirm_summary.json"); c3 = conf["C3"]["arms"]
-titles = ["1  simulation", "2  calibration", "3  real streams", "4  public screen"]
+titles = ["1  simulation", "2  calibration", "3  real streams", "4  dev. screen"]
 CARD = ["#EEF3FA", "#FBEFEE", "#EEF6EE", "#F3EFF7"]   # pale module tints (blue, red, green, violet), as the ImmunoStruct modules
 TITLE_C = [BLUE, RED, "#3F7F3B", P["violet"]]
 for ox, cf in zip(OX, CARD):
@@ -86,7 +86,7 @@ hh = 0.1 * S
 ov.add_patch(FancyBboxPatch((fx(0), my(ly) - hh), fx(Rv - 2 * kv) - fx(0), 2 * hh, boxstyle="round,pad=0,rounding_size=0.0", fc="#E3F1E1", ec=OUTLINE, lw=0.7))
 ov.add_patch(FancyBboxPatch((fx(Rv - 2 * kv), my(ly) - hh), fx(Rv) - fx(Rv - 2 * kv), 2 * hh, boxstyle="round,pad=0,rounding_size=0.0", fc="#F6D5D2", ec=OUTLINE, lw=0.7))
 ov.text((fx(0) + fx(Rv - 2 * kv)) / 2, my(ly), "can promote", fontsize=6.4, ha="center", va="center", color="#3F7F3B", fontweight="bold")
-ov.text((fx(Rv - 2 * kv) + fx(Rv)) / 2, my(ly), "blocked", fontsize=6.4, ha="center", va="center", color=RED, fontweight="bold")
+ov.text((fx(Rv - 2 * kv) + fx(Rv)) / 2, my(ly), "reserve", fontsize=6.4, ha="center", va="center", color=RED, fontweight="bold")
 for c, lab in ((0, "0"), (Rv - 2 * kv, "R$-$2k"), (Rv, "R")):
     ov.plot([fx(c)] * 2, [my(ly) - hh, my(ly) - hh - 0.05], color=OUTLINE, lw=0.7)
     ov.text(fx(c), my(ly) - hh - 0.13, lab, fontsize=6.6, ha="center", va="center")
@@ -114,8 +114,7 @@ nneg = sum(1 for g, _ in gains if g < 0)
 assert NS == len(STREAMS)
 bxn0, bxn1 = mx(OX[2], bx0 + (NS - nneg) * (bw_ + bg_)), mx(OX[2], bx0 + NS * bw_ + (NS - 1) * bg_)
 yb = my(by0 - 0.5 * abs(min(g for g, _ in gains)) / gm) - 0.05
-ov.plot([bxn0, bxn0, bxn1, bxn1], [yb + 0.03, yb, yb, yb + 0.03], color=RED, lw=0.7)
-ov.text(OX[2] + SW, yb - 0.08, f"{nneg} of {NS} worse than never", fontsize=6.2, color=RED, ha="right", va="center")
+ov.text(OX[2] + SW, yb - 0.08, f"savings on {NS - nneg} of {NS}", fontsize=6.4, color=BLUE, ha="right", va="center", fontweight="bold")
 
 # 4: 100 dots, S2 met vs not
 tally = json.loads((OUT / "screen100/tally.json").read_text())["rows"]
@@ -132,17 +131,18 @@ for i, r in enumerate(sup + non):
 ky4 = 0.8
 kxs = OX[3] + 0.08
 ov.add_patch(Circle((kxs, ky4), 0.03, fc="#4A82C4", ec=OUTLINE, lw=0.5, zorder=3)); ov.text(kxs + 0.05, ky4, "S2 met", fontsize=6.2, va="center", color=DK)
-ov.add_patch(Circle((kxs + 0.43, ky4), 0.03, fc="#E6E6E6", ec="#BDBDBD", lw=0.5, zorder=3)); ov.text(kxs + 0.48, ky4, "not", fontsize=6.2, va="center", color=DK)
-ov.add_patch(Circle((kxs + 0.78, ky4), 0.03, fc="#E6E6E6", ec=RED, lw=1.1, zorder=3)); ov.text(kxs + 0.83, ky4, "S1 failed", fontsize=6.2, va="center", color=DK)
+ov.add_patch(Circle((kxs + 0.43, ky4), 0.03, fc="#E6E6E6", ec="#BDBDBD", lw=0.5, zorder=3)); ov.text(kxs + 0.48, ky4, "S1 only", fontsize=6.2, va="center", color=DK)
+ov.add_patch(Circle((kxs + 0.88, ky4), 0.03, fc="#E6E6E6", ec=RED, lw=1.1, zorder=3)); ov.text(kxs + 0.93, ky4, "within δ", fontsize=6.2, va="center", color=DK)
 
 # captions (counts from the macros)
 for k, key in (("NRegimes", "30"), ("ScreenPool", "100"), ("ScreenSOne", "99"), ("ScreenSupported", "57"), ("NStreamEpisodes", "230")):
     assert M[k].replace("{,}", "") == key, (k, M[k])
+assert NS - nneg == 9 and NS == 14  # caption text below
 cap = [
     ([("30 regimes", kw(BLUE)), (", 1,000 seeds each;", {})], [("shield: ", {}), ("0 violations", kw(BLUE)), (" (full)", {})]),
-    ([("stop-loss meets the target", {})], [("only by ", {}), ("blocking promotion", kw(RED))]),
-    ([(f"{len(STREAMS)} real streams", kw(BLUE)), (", 230 episodes;", {})], [("shield: ", {}), ("0 violations", kw(BLUE))]),
-    ([("100 public streams", kw(BLUE)), (":", {})], [("S1 on 99, S2 on ", {}), ("57", kw(BLUE))]),
+    ([("stop-loss: conservative", {})], [("calibration; ", {}), ("budget kept", kw(RED))]),
+    ([(f"{len(STREAMS)} real streams", kw(BLUE)), (", 230 episodes;", {})], [("savings on 9; ", {}), ("all 14 in budget", kw(BLUE))]),
+    ([("100 public streams", kw(BLUE)), (":", {})], [("S1 on 99/100, S2 on ", {}), ("57/100", kw(BLUE))]),
 ]
 for ox, (l1, l2) in zip(OX, cap):
     rich(ov, ox + 0.02, 0.6, l1, fs=6.9); rich(ov, ox + 0.02, 0.45, l2, fs=6.9)

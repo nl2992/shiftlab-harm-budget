@@ -62,7 +62,7 @@ ax.set_ylabel("cost relative to never, $J/J_{\\rm never}$", labelpad=2)
 ax.set_ylim(0.28, 1.22)
 
 ax.legend(handles=[Line2D([], [], ls="", marker="o", ms=4.6, mfc=P["blue_main"], mec="black", mew=0.5, label="shield (label-free selector)"),
-                   Line2D([], [], ls="", marker="D", ms=4, mfc=P["red_strong"], mec="black", mew=0.5, label="Wald with cutoff (no budget)")],
+                   Line2D([], [], ls="", marker="D", ms=4, mfc=P["red_strong"], mec="black", mew=0.5, label="Wald with cutoff (no pathwise guarantee)")],
           loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=2, fontsize=6.5, handletextpad=0.3, columnspacing=1.0, borderaxespad=0.1)
 panel_label(ax, "a", dx=-0.1, dy=1.02)
 
@@ -86,7 +86,7 @@ bx.set_yticks(ys); bx.set_yticklabels([l for _, l, _ in ARMS], fontsize=6.6)
 bx.set_xlim(0, 1.65 * vmax); bx.set_xticks([0, 4000, 8000]); bx.set_xticklabels(["0", "4k", "8k"])
 bx.tick_params(axis="y", length=0, pad=2); bx.tick_params(axis="x", length=2.5, pad=1.5)
 bx.set_xlabel("runs above $R$, six cells", labelpad=1.5)
-bx.set_title(f"safety on all {len(pairs)} pairs", fontsize=7.8, loc="left", pad=6)
+bx.set_title(f"budget compliance, all {len(pairs)} pairs", fontsize=7.8, loc="left", pad=6)
 panel_label(bx, "b", dx=-0.62, dy=1.02)
 save(fig, "cross_family")
 print("cross_family ok; undefined at primary cell:", undefined, {a: tot[a] for a in tot})

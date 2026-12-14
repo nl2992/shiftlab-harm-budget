@@ -17,7 +17,7 @@ ax.axvline(R, color=P["dark"], lw=1.0)
 ax.text(R - 0.7, 71.95, "$q_{99}\\leq R$", ha="right", va="top", fontsize=7.5, color="#3E5A2A")
 for a in OTHER:
     ax.scatter(desc[a]["sup_q99"], desc[a]["J"], s=26, marker="o", facecolor="none", edgecolor=P["red_2"], linewidths=1.1, zorder=2)
-ax.text(33.0, 71.62, "other comparators\n(no budget)", fontsize=7.5, color=P["red_strong"], ha="center", va="top", alpha=0.9)
+ax.text(33.0, 71.62, "other comparators\n(no pathwise guarantee)", fontsize=7.5, color=P["red_strong"], ha="center", va="top", alpha=0.9)
 ax.scatter(0, desc["never"]["J"], s=44, marker="X", color=P["grey"], zorder=3)
 ax.annotate("never switch", (0, desc["never"]["J"]), xytext=(7, 0), textcoords="offset points", fontsize=7.5, color=P["grey"], va="center")
 for a, lab, dx, dy, ha in (("f3_pi1_R20", "shield (full)", 7, 5, "left"), ("f3v2d_R20", "paced", -7, 6, "right"), ("f3v2_R20_blind8", "blind-8", -7, -6, "right")):
