@@ -20,5 +20,11 @@
  "seeds": "ext_wave4 block 5315000000-5315999999, offsets 0-49; same 50 seeds for every arm and episode. Not used before.",
  "delay": "declared d = 100 rows for all wave-3 streams under clean feedback (event streams, as A1/A2); adverse dropout p = 0.6 and adverse extra delay 400 rows as registered.",
  "loss": "0/1 loss of each model's predicted class; the selector's label-free input is prediction disagreement (y_hat0 != y_hat1), which for multi-class labels can differ from loss disagreement and is the registered input.",
- "reporting": "Every entry reported. Wave 4 alone: the A3 metrics, descriptive (one source group). Pooled waves 1-4: descriptive. The paper states that wave 4 was added after waves 1-3 were known and that the files come from a pinned public mirror of the official archive."
+ "reporting": "Every entry reported. Wave 4 alone: the A3 metrics, descriptive (one source group). Pooled waves 1-4: descriptive. The paper states that wave 4 was added after waves 1-3 were known and that the files come from a pinned public mirror of the official archive.",
+ "amendment_A4b": {
+  "written": "2026-12-13, after the A4 build failed and before any arm ran on wave 4",
+  "observed": "Under A3/A4 the stream is unbuildable: ordered by timestamp, the first 15% of flows (pair B's training window) are all Monday, which contains only benign traffic, so pair B's incumbent sees one class (build error 'one class in the first 15%'). Recorded as such.",
+  "change": "Drop the Monday capture (Monday-WorkingHours.pcap_ISCX.csv), which the CIC documentation describes as the attack-free baseline day; the stream runs Tuesday-Friday. Everything else in A3/A4 unchanged (order, label, features, exclusions, split, pairs, thinning, delay, seeds).",
+  "reporting": "The paper reports the unbuildable registered version and this amendment."
+ }
 }
