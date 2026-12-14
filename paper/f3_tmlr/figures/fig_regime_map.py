@@ -43,5 +43,5 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 hs = [Line2D([], [], color=c, marker=m, mfc="white", mew=1.4, lw=1.6, ms=5, label=l) for l, c, m in ARM_STYLE.values()]
 hs.append(Patch(color=ARM_STYLE["f3v2d"][1], alpha=0.25, label="paced, interquartile range"))
-axes[1].legend(handles=hs, loc="lower right", bbox_to_anchor=(1.0, 0.085), fontsize=6.9, handlelength=1.3, borderaxespad=0.3, labelspacing=0.3)
+axes[1].legend(handles=hs, loc="upper left", bbox_to_anchor=(0.0, 0.93), fontsize=6.9, handlelength=1.3, borderaxespad=0.3, labelspacing=0.3)
 save(fig, "regime_map")
