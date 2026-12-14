@@ -41,8 +41,8 @@ pushes.
   protocolised follow-ups; pooled counts descriptive. CUSUM's k = 30 > R regime reported separately from the headline range.
 ### New studies
 - [x] M5a Selector v2: choose eta_min on E4 by the FX1 rule; write configs/tmlr_extension/selector_v2.json; log; commit before FX1.
-- [ ] M5b Run FX1 (factorial r x d x h x feedback x path, 100 seeds; ext_factorial) in the background.
-- [ ] M5c Analyse FX1 (F1-F5, (x, eta) map, selector v1 vs v2); figure; paper section. Branch: x predictive -> keep guidance;
+- [x] M5b Run FX1 (factorial r x d x h x feedback x path, 100 seeds; ext_factorial) in the background.
+- [x] M5c Analyse FX1 (F1-F5, (x, eta) map, selector v1 vs v2); figure; paper section. Branch: x predictive -> keep guidance;
   only under fixed delay -> restrict; eta matters -> two-axis map, selector v2 if it helps, else Route B (guidance, no selector
   contribution).
 - [ ] M6a Credit maturation CM1: download FM Data.zip (Mendeley, CC BY 4.0), check the feasibility gate (origination date and
@@ -74,3 +74,4 @@ pushes.
 - 2026-12-13 M2: screen100_groups.py. Clean, h = 50, 8 groups weighted equally, bootstrap over groups: full 0.940 (0.864-0.987), paced 0.934 (0.859-0.982), Wald 0.919 (0.842-0.974); each below 1 in 7/8 groups (forex the exception, Wald 1.015 there). 37 gainful streams from 6 groups (23 electricity); group-weighted share of Wald's gain kept: full 74%, paced 82% (h = 14: 41%, 22%). Shield violations: 2 paced runs at h = 14 (within delta, already reported). Paper: 'By source group' paragraph; best-of-two labelled exploratory. Review's 55/56/37 checked against repo (ScreenFullAlone/PacedAlone/Gainful).
 - 2026-12-13 USER items, per user 'just do it': CIC-IDS2017 via amendment A4 (configs/tmlr_extension/confirmation_wave4_A4.json, sha256 a5782774a513d4deb357af9c326b38574b20479ecc4b141ee33a266aaced2f5b, before download): public Hugging Face mirror bencorn/CICIDS2017 pinned at 811c007f, no personal details entered. CM1 Mendeley file: Cloudflare bot check on download (403 challenge); not bypassed.
 - 2026-12-13 wave 4: GeneratedLabelledFlows.zip downloaded, size and sha256 7bdbef28...a27a match the pin; eight official per-day CSVs. Registered build unbuildable (first 15% all Monday, benign only). Amendment A4b (drop the benign-only Monday baseline day) written before any arm ran; A4 file sha256 now b3ebdc983f2f341867f339a7dadc32ff758394e61b1fe55af39716f7d5673bc3.
+- 2026-12-13 M5b/M5c: FX1 done (739 s; ledger stage factorial_FX1). analyze_factorial.py -> factorial_summary.json. F1 met: Spearman(x, L) paced 0.55 (0.38-0.69), full 0.40. F2 met: paced median kept 91% at x < .5 (n = 67) vs -11% at x >= 1 (n = 12). F3 not met: R^2 log x 0.42 -> 0.62 with log r, log d (margin 0.10). F4 below threshold: 0.27 (0.3). F5 met: 0 shield runs over R in 32,400 per arm; Wald 1,788 runs over in 83 cells. Selector v2 (eta_min .8) 0.883 vs v1 0.876 -> Route B: v1 stays, guidance is the (x, eta/mechanism) map (x < .5 & eta >= .8: paced keeps 97%; adverse dropout 74%; independent dropout: full 37% > paced 14%). Paper: 'Factorial exposure study' paragraphs + fig_factorial (house style).
