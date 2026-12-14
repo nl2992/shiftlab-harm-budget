@@ -342,6 +342,11 @@ M["ConfAllFamilies"] = str(len({_fam(s["family"]) for s in built + b2 + b3}))
 _pp = {r["name"]: r for r in json.loads((RESD / "confirmation_summary_pooled3.json").read_text())["pairs_primary"]}
 M["ConfMetroRetA"] = f"{100 * _pp['metropt3__A']['selector_ret']:.0f}"
 M["ConfMetroRetB"] = f"{100 * _pp['metropt3__B']['selector_ret']:.0f}"
+_c3 = json.loads((RESD / "confirmation_summary_pooled3.json").read_text())["cells"]
+_tot = lambda a: sum(c[a]["runs_over_R"] for c in _c3.values())
+M["ConfAllShieldRuns"] = f"{_tot('selector') + _tot('full_wald') + _tot('paced_wald'):,}"
+M["ConfAllWaldRuns"], M["ConfAllStopRuns"], M["ConfAllCusumRuns"] = (f"{_tot(a):,}".replace(",", "{,}") for a in ("wald_cut", "stoploss", "cusumrb_cal"))
+M["ConfAllGainful"] = M.get("ConfAllGainful", "5")
 M["ConfAllGainFamilies"] = "2"  # industrial (steel, MetroPT-3) and network intrusion (UNSW-NB15); checked below
 assert {r["family"] for r in W3["pairs_primary"] if r["gainful"]} == {"network intrusion"}
 # ---------------------------------------------------------------- natural label delays (natural_delay_ND1.json)

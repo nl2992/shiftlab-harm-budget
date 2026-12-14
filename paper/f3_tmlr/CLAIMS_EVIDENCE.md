@@ -38,5 +38,6 @@ Status: **E** = established by a run listed here. **D** = development evidence: 
 | 23 | Risk-tolerance frontier (RS1, before any run): delta in {.01,.05,.10}, 0 violations, cost monotone in delta in 8/8 cells; up to 35 pp cheaper than the worst-case reserve | E | `results/riskbudget/risk_sens_summary.json` | `run_risk_sens.py`, `analyze_risk_sens.py` | risk_sens_RS1.json | ext_risk_sens 5312000000-1999 |
 | 24 | Proposition prop:width: two-point and exact Bayes lower bounds on the sampling width; exact-coin width within 2.0-3.1x of L* (delta <= .05) | T + numerical | `results/riskbudget/width_lower_bound.json` | `width_lower_bound.py` | n/a | n/a |
 | 25 | DISCERN positioned as complementary (Table tab:discern) | positioning | arXiv 2609.17560 abstract | n/a | n/a | n/a |
+| 26 | Across 30 validation pairs in 8 families, shield arms 0 runs above R over six cells (Wald 2,028; stop-loss 1,670; calibrated CUSUM rollback 7,927); shield cost close to Wald's in every family (Figure fig:crossfamily) | E | `results/riskbudget/confirmation_summary_pooled3.json` | `paper/f3_tmlr/figures/fig_cross_family.py` | A1-A3 | ext_confirmation, ext_wave3 |
 
 Not claimed anywhere in the manuscript: HALP (Stage 2 negative result, kept in the progress log only); within-episode switching of the accounting process; real-data evidence for the selector beyond development streams.
