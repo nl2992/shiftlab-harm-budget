@@ -9,7 +9,7 @@ from style import PALETTE as P, WIDTH, apply_style, panel_label, save
 from mech_data import *
 
 apply_style(8.5)
-fig, (ax, ax2) = plt.subplots(2, 1, figsize=(WIDTH, 4.5), sharex=True, gridspec_kw=dict(height_ratios=[2.6, 1.0], hspace=0.12))
+fig, (ax, ax2) = plt.subplots(2, 1, figsize=(WIDTH, 4.5), sharex=True, gridspec_kw=dict(height_ratios=[2.6, 1.0], hspace=0.12, left=0.11, right=0.83))
 ax.axhspan(R - K, R, color=P["red_1"], alpha=0.8, lw=0)
 ax.axhline(R, color=P["red_strong"], lw=1.1)
 ax.axhline(R - K, color=P["red_strong"], lw=0.8, ls=(0, (3, 2)))
@@ -37,7 +37,7 @@ ax.legend(handles=[
     Line2D([], [], color=P["blue_secondary"], lw=1.1, ls=(0, (1, 1.2)), label="shield's check $W_t$ (fees, reserves,\nresolved and pending harm)"),
     Line2D([], [], color=P["red_strong"], lw=1.8, ls=(0, (5, 1.8)), label=f"naive stop-loss: harm peaks at\n{Hl.max():.0f} > $R$, rolled back at $t$={roll_l}"),
 ], loc="lower right", fontsize=6.8, bbox_to_anchor=(1.0, 0.02), handlelength=2.6, borderaxespad=0.2, labelspacing=0.7)
-panel_label(ax, "(a)", -0.07, 1.0)
+panel_label(ax, "a", -0.07, 1.0)
 
 # bottom: labels in transit and deployed action
 ax2.step(t, res["shield"]["pend"], where="post", color=P["blue_main"], lw=1.8)
@@ -52,7 +52,7 @@ ax2.set_ylim(-3.8, 6.2); ax2.set_yticks([0, 2, 4])
 ax2.set_ylabel("labels in\ntransit $P_t$")
 ax2.set_xlabel("round $t$")
 ax2.text(46.0, 3.9, f"$d$={D}: up to {int(res['shield']['pend'].max())}\nlabels in transit\n(pending reserve $P_t$)", fontsize=7.5, color=P["blue_main"], va="center")
-panel_label(ax2, "(b)", -0.07, 0.96)
+panel_label(ax2, "b", -0.07, 0.96)
 fig.align_ylabels([ax, ax2])
 save(fig, "mechanism_full")
 print("shield peak", Hs.max(), "rollback", roll_s, "| stoploss peak", Hl.max(), "rollback", roll_l,

@@ -3,7 +3,7 @@ per regime (columns) and headroom (rows), every budget-respecting method plus Wa
 
 figures4papers house style: shield arms in blues (full sampling blue_main; paced delta = .01/.05/.10 as a light-to-dark
 blue ramp, the repo's alpha-ablation pattern), comparators in reds, worst-case reserve violet, never neutral; black marker
-edges; the region inside the budget shaded green_1; a dedicated legend panel. Points beyond 1.3 R are drawn at the axis
+edges; the region inside the budget shaded green_1; one figure legend under the grid. Points beyond 1.3 R are drawn at the axis
 edge as a right-pointing marker with their value. Data: results/riskbudget/risk_sens_summary.json (analyze_risk_sens.py).
 """
 import sys
@@ -31,8 +31,8 @@ ARMS = {
     "full_wald": ("shield, full sampling (δ = 0)", P["blue_main"], "o", 32, "black"),
 }
 
-fig = plt.figure(figsize=(WIDTH, 3.55))
-gs = fig.add_gridspec(2, 5, width_ratios=[1, 1, 1, 1, 0.95], wspace=0.32, hspace=0.42, left=0.105, right=0.995, top=0.9, bottom=0.12)
+fig = plt.figure(figsize=(WIDTH, 4.1))
+gs = fig.add_gridspec(2, 4, wspace=0.18, hspace=0.32, left=0.115, right=0.975, top=0.93, bottom=0.28)
 for r, h in enumerate((14, 50)):
     R = 10 + h
     xmax = 1.3 * R
@@ -47,7 +47,7 @@ for r, h in enumerate((14, 50)):
             x, y = d[a]["q99"], d[a]["J_over_Jnever"]
             if x > xmax:
                 ax.scatter(xmax, y, marker=">", s=sz, fc=fc, ec=ec, lw=0.6, zorder=4, clip_on=False)
-                ax.text(xmax - 0.04 * R, y + 0.035 * (yhi - ylo), f"{x:.0f}", ha="right", va="bottom", fontsize=6.2, color=P["red_strong"])
+                ax.text(xmax - 0.07 * R, y, f"{x:.0f}", ha="right", va="center", fontsize=6.5, color=P["red_strong"])
             else:
                 ax.scatter(x, y, marker=mk, s=sz, fc=fc, ec=ec, lw=0.6, zorder=4 if a != "full_wald" else 5)
         ax.set_xlim(-0.04 * R, xmax)
@@ -59,18 +59,17 @@ for r, h in enumerate((14, 50)):
             ax.set_ylabel("J / J(never)", labelpad=2)
         else:
             ax.set_yticklabels([])
-        if r == 1:
-            ax.set_xlabel("99th pct. of peak harm", labelpad=1.5)
         if c == 3:
             ax.text(R * 0.97, ylo + 0.04 * (yhi - ylo), f"R = {R}", ha="right", va="bottom", fontsize=6.4)
-    fig.axes[-4].text(-0.6, 0.5, f"h = {h}", transform=fig.axes[-4].transAxes, rotation=90, va="center", ha="center",
+    fig.axes[-4].text(-0.5, 0.5, f"h = {h}", transform=fig.axes[-4].transAxes, rotation=90, va="center", ha="center",
                       fontsize=8.2, fontweight="bold")
-    panel_label(fig.axes[-4], "ab"[r], dx=-0.66, dy=1.02)
+    panel_label(fig.axes[-4], "ab"[r], dx=-0.55, dy=1.02)
 
-lax = fig.add_subplot(gs[:, 4]); lax.set_axis_off()
+fig.text(0.545, 0.21, "99th percentile of the run's peak harm", ha="center", va="center", fontsize=7.5)
 hs = [Line2D([], [], ls="", marker=mk, ms=5.2, mfc=fc, mec=ec, mew=0.6, label=lab) for a, (lab, fc, mk, sz, ec) in reversed(list(ARMS.items()))]
 hs.append(Line2D([], [], color="black", lw=0.9, ls=(0, (4, 2)), label="budget R = 2k + h"))
 hs.append(plt.Rectangle((0, 0), 1, 1, fc=P["green_1"], ec="none", label="inside the budget"))
-lax.legend(handles=hs, loc="center left", fontsize=6.6, handletextpad=0.5, labelspacing=0.75, borderaxespad=0)
+fig.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.53, 0.18), ncol=4, fontsize=6.8, handletextpad=0.4,
+           labelspacing=0.5, columnspacing=1.2, borderaxespad=0, frameon=False)
 save(fig, "risk_frontier")
 print("risk_frontier ok")

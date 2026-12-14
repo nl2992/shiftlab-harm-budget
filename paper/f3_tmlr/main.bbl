@@ -32,7 +32,7 @@ Ashwinkumar Badanidiyuru, Robert Kleinberg, and Aleksandrs Slivkins.
 Vishnu~Bindu Balachandran.
 \newblock Pay only for disagreement: Certified no-regression verdicts for model
   updates with matching label-complexity bounds.
-\newblock \emph{arXiv preprint arXiv:2609.17560}, 2026.
+\newblock arXiv preprint arXiv:2609.17560, 2026.
 
 \bibitem[Candanedo(2016)]{uci_occupancy}
 Luis Candanedo.
@@ -48,7 +48,7 @@ Luis Candanedo.
   Feldheim]{candanedo2016occupancy}
 Luis~M. Candanedo and V{\'e}ronique Feldheim.
 \newblock Accurate occupancy detection of an office room from light,
-  temperature, humidity and {CO2} measurements using statistical learning
+  temperature, humidity and {{CO$_2$}} measurements using statistical learning
   models.
 \newblock \emph{Energy and Buildings}, 112:\penalty0 28--39, 2016.
 \newblock \doi{10.1016/j.enbuild.2015.11.071}.
@@ -57,8 +57,8 @@ Luis~M. Candanedo and V{\'e}ronique Feldheim.
   Shamir]{cesabianchi2013switching}
 Nicol{\`o} Cesa-Bianchi, Ofer Dekel, and Ohad Shamir.
 \newblock Online learning with switching costs and other adaptive adversaries.
-\newblock In \emph{Advances in Neural Information Processing Systems 26}, pp.\
-  1160--1168, 2013.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~26, pp.\  1160--1168, 2013.
 
 \bibitem[Chen(2017)]{uci_beijing}
 Song Chen.
@@ -93,7 +93,7 @@ Vassilis Digalakis, Jr., Christophe P{\'e}rignon, S{\'e}bastien Saurin, and
   Flore Sentenac.
 \newblock The challenger: When do new data sources justify switching machine
   learning models?
-\newblock arXiv:2512.18390, 2025.
+\newblock arXiv preprint arXiv:2512.18390, 2025.
 
 \bibitem[Du et~al.(2021)Du, Wang, and Huang]{du2020conservative}
 Yihan Du, Siwei Wang, and Longbo Huang.
@@ -125,14 +125,15 @@ Jean Feng, Alexej Gossmann, Berkman Sahiner, and Romain Pirracchio.
   Pirotta]{garcelon2020conservative}
 Evrard Garcelon, Mohammad Ghavamzadeh, Alessandro Lazaric, and Matteo Pirotta.
 \newblock Conservative exploration in reinforcement learning.
-\newblock In \emph{International Conference on Artificial Intelligence and
-  Statistics}, 2020.
+\newblock In \emph{Proceedings of the 23rd International Conference on
+  Artificial Intelligence and Statistics}, volume 108 of \emph{Proceedings of
+  Machine Learning Research}, 2020.
 
 \bibitem[Guo et~al.(2022)Guo, Zhu, and Liu]{guo2022rectified}
 Hengquan Guo, Qi~Zhu, and Xin Liu.
 \newblock Rectified pessimistic-optimistic learning for stochastic
-  continuum-armed bandit with constraints, 2022.
-\newblock arXiv:2211.14720.
+  continuum-armed bandit with constraints.
+\newblock arXiv preprint arXiv:2211.14720, 2022.
 
 \bibitem[Harries(1999)]{harries1999splice}
 Michael Harries.
@@ -158,7 +159,7 @@ Steven~R. Howard, Aaditya Ramdas, Jon McAuliffe, and Jasjeet Sekhon.
 
 \bibitem[Hu et~al.(2026)Hu, Cai, and Vlatakis-Gkaragkounis]{hu2026prudent}
 Ting Hu, Luanda Cai, and Emmanouil-Vasileios Vlatakis-Gkaragkounis.
-\newblock Prudent-banker: No extra fees for baseline safety in adversarial
+\newblock {Prudent-Banker}: No extra fees for baseline safety in adversarial
   bandits with and without delays.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2026.
 
@@ -223,7 +224,8 @@ Sumeet Katariya, Branislav Kveton, Zheng Wen, and Vamsi~K. Potluru.
 Abbas Kazerouni, Mohammad Ghavamzadeh, Yasin Abbasi-Yadkori, and Benjamin
   Van~Roy.
 \newblock Conservative contextual linear bandits.
-\newblock In \emph{Advances in Neural Information Processing Systems 30}, 2017.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, 2017.
 
 \bibitem[Lamaakal et~al.(2026)Lamaakal, Yahyati, El~Makkaoui, Ouahbi, and
   Maleh]{lamaakal2026drift2act}
@@ -231,7 +233,8 @@ Ismail Lamaakal, Chaymae Yahyati, Khalid El~Makkaoui, Ibrahim Ouahbi, and
   Yassine Maleh.
 \newblock Drift-to-action controllers: Budgeted interventions with online risk
   certificates.
-\newblock arXiv:2603.08578; ICLR 2026 CAO Workshop, 2026.
+\newblock arXiv preprint arXiv:2603.08578, 2026.
+\newblock ICLR 2026 CAO Workshop.
 
 \bibitem[Laroche et~al.(2019)Laroche, Trichelair, and Tachet~des
   Combes]{laroche2019spibb}
@@ -243,13 +246,13 @@ Romain Laroche, Paul Trichelair, and R{\'e}mi Tachet~des Combes.
 \bibitem[Li et~al.(2023)Li, Mao, and Bojinov]{li2023phased}
 Yufan Li, Jialiang Mao, and Iavor Bojinov.
 \newblock Balancing risk and reward: An automated phased release strategy.
-\newblock \emph{arXiv preprint arXiv:2305.09626}, 2023.
+\newblock arXiv preprint arXiv:2305.09626, 2023.
 
 \bibitem[Lindon \& Kallus(2026)Lindon and Kallus]{lindon2026design}
 Michael Lindon and Nathan Kallus.
 \newblock Design-based anytime-valid inference for randomized experiments with
   delayed outcomes and staggered entry.
-\newblock arXiv:2603.25971, 2026.
+\newblock arXiv preprint arXiv:2603.25971, 2026.
 
 \bibitem[Lindon et~al.(2022)Lindon, Sanden, and Shirikian]{lindon2022canary}
 Michael Lindon, Chris Sanden, and Vach{\'e} Shirikian.
@@ -261,7 +264,7 @@ Michael Lindon, Chris Sanden, and Vach{\'e} Shirikian.
 \bibitem[Liu et~al.(2022)Liu, Xia, Stevens, and Chen]{liu2024cams}
 Xuefeng Liu, Fangfang Xia, Rick~L. Stevens, and Yuxin Chen.
 \newblock Contextual active model selection.
-\newblock arXiv:2207.06030, 2022.
+\newblock arXiv preprint arXiv:2207.06030, 2022.
 
 \bibitem[Losing et~al.(2016)Losing, Hammer, and Wersing]{losing2016knn}
 Viktor Losing, Barbara Hammer, and Heiko Wersing.
@@ -303,7 +306,6 @@ Drew Prinster, Clara Fannjiang, Ji~Won Park, Kyunghyun Cho, Anqi Liu, Suchi
 \newblock In \emph{Proceedings of the 43rd International Conference on Machine
   Learning}, volume 306 of \emph{Proceedings of Machine Learning Research},
   pp.\  99772--99824. PMLR, 2026.
-\newblock URL \url{https://proceedings.mlr.press/v306/prinster26a.html}.
 
 \bibitem[Ramdas et~al.(2023)Ramdas, Gr{\"u}nwald, Vovk, and
   Shafer]{ramdas2023savi}
@@ -316,7 +318,7 @@ Aaditya Ramdas, Peter Gr{\"u}nwald, Vladimir Vovk, and Glenn Shafer.
 Ali Sadeghian, Alireza Shafaei, Hamid Hadibeik, and Babak~Hossein Khalaj.
 \newblock Retrain, alert, or rollback? {A} three-response decision framework
   for production {ML} under concept drift.
-\newblock arXiv:2611.02251, 2026.
+\newblock arXiv preprint arXiv:2611.02251, 2026.
 
 \bibitem[Sani et~al.(2014)Sani, Neu, and Lazaric]{sani2014easy}
 Amir Sani, Gergely Neu, and Alessandro Lazaric.
@@ -328,7 +330,7 @@ Amir Sani, Gergely Neu, and Alessandro Lazaric.
   Syrgkanis]{sawarni2025abstention}
 Ayush Sawarni, Jikai Jin, Justin Whitehouse, and Vasilis Syrgkanis.
 \newblock Policy learning with abstention.
-\newblock arXiv:2510.19672, 2025.
+\newblock arXiv preprint arXiv:2510.19672, 2025.
 
 \bibitem[Thomas et~al.(2015{\natexlab{a}})Thomas, Theocharous, and
   Ghavamzadeh]{thomas2015hcope}
@@ -375,18 +377,18 @@ Yifan Wu, Roshan Shariff, Tor Lattimore, and Csaba Szepesv{\'a}ri.
 \bibitem[Xu et~al.(2024)Xu, Karampatziakis, and Mineiro]{xu2024active}
 Ziyu Xu, Nikos Karampatziakis, and Paul Mineiro.
 \newblock Active, anytime-valid risk controlling prediction sets.
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
-\newblock arXiv:2406.10490.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~37, 2024.
 
 \bibitem[Zhao et~al.(2019)Zhao, Liu, and Deb]{zhao2019staged}
 Zhenyu Zhao, Mandie Liu, and Anirban Deb.
 \newblock Safely and quickly deploying new features with a staged rollout
   framework using sequential test and adaptive experimental design.
-\newblock \emph{arXiv preprint arXiv:1905.10493}, 2019.
+\newblock arXiv preprint arXiv:1905.10493, 2019.
 
 \bibitem[Zhou et~al.(2026)Zhou, Li, and Zhu]{zhou2026metapolicy}
 Wenbin Zhou, Michael~Lingzhi Li, and Shixiang Zhu.
 \newblock Safe meta-policy design with risk control.
-\newblock arXiv:2610.10393, 2026.
+\newblock arXiv preprint arXiv:2610.10393, 2026.
 
 \end{thebibliography}

@@ -10,7 +10,7 @@ from viol_data import *
 
 apply_style(8)
 fig = plt.figure(figsize=(WIDTH, 5.3))
-gs = fig.add_gridspec(1, 2, width_ratios=[1.25, 1], wspace=0.42, left=0.14, right=0.985, top=0.93, bottom=0.17)
+gs = fig.add_gridspec(1, 2, width_ratios=[1.35, 1], wspace=0.3, left=0.2, right=0.965, top=0.905, bottom=0.17)
 ax = fig.add_subplot(gs[0]); bx = fig.add_subplot(gs[1])
 cmap = LinearSegmentedColormap.from_list("w2r", ["#FFFFFF", P["red_1"], P["red_strong"], "#5E1B1A"])
 im = ax.pcolormesh(np.arange(M.shape[1] + 1) - 0.5, np.arange(M.shape[0] + 1) - 0.5, M, cmap=cmap, vmin=0, vmax=1, edgecolors="face", linewidth=0.3, rasterized=False)
@@ -31,10 +31,9 @@ for i in range(M.shape[0]):
         v = M[i, j]
         if v >= 0.1: ax.text(j, i, f"{v:.2f}".lstrip("0"), ha="center", va="center", fontsize=6.5, color="white" if v > 0.45 else P["dark"])
         elif j >= 5: ax.text(j, i, f"{v:.3f}".lstrip("0") if v > 0 else "0", ha="center", va="center", fontsize=6.5, color=P["dark"])
-cax = fig.add_axes([0.14, 0.07, 0.3, 0.012])
+cax = fig.add_axes([0.2, 0.07, 0.28, 0.012])
 cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.set_label("exceedance rate of $R$=20 (runs above $R$ / 1,000)", fontsize=7)
 cb.outline.set_visible(False); cb.solids.set_rasterized(False); cb.solids.set_edgecolor("face"); cb.ax.tick_params(labelsize=6.5, length=2)
-panel_label(ax, "(a)", -0.55, 1.08)
 ax.text(0.5, -0.045, "", transform=ax.transAxes)
 
 # (b)
@@ -43,15 +42,18 @@ for i, (a, lbl, col, mk) in enumerate(rarms):
     xs = x + (i - 3) * w
     bx.vlines(xs, 0, cnt[a], color=col, lw=1.2)
     bx.scatter(xs, cnt[a], color=col, marker=mk, s=26, zorder=3, label=lbl)
-    for xi, v in zip(xs, cnt[a]):
-        if not v: bx.text(xi, 55, "0", ha="center", va="bottom", fontsize=7.5, color=col)
+for k in range(len(conds)):  # one shared label over the two shield arms when both are zero
+    if not cnt["f3_pi1_h14"][k] and not cnt["f3v2d_h14"][k]:
+        bx.text(x[k] + 2.5 * w, 40, "both 0", ha="center", va="bottom", rotation=90, fontsize=7, color=P["blue_main"])
 bx.set_xticks(x); bx.set_xticklabels(["clean", "adverse\ndropout", "adverse\ndelay"])
 bx.set_ylabel(f"runs with harm above $R$=24 (of {tot[0]:,})")
-bx.set_ylim(0, 1500); bx.set_yticks(range(0, 1201, 200)); bx.set_xlim(-0.55, 2.55)
-bx.legend(loc="upper left", ncol=2, fontsize=7, bbox_to_anchor=(-0.02, 1.0), columnspacing=0.8, handletextpad=0.2, borderaxespad=0)
-panel_label(bx, "(b)", -0.28, 1.06)
-bx.set_title("Real streams ($R$=24)", loc="center", fontsize=8, y=1.0, pad=6)
-ax.text(0.5, 1.07, "Simulation, registered run ($R$=20)", transform=ax.transAxes, ha="center", fontsize=8)
+bx.set_ylim(0, 1250); bx.set_yticks(range(0, 1201, 200)); bx.set_xlim(-0.55, 2.55)
+bx.legend(loc="upper center", ncol=2, fontsize=7, bbox_to_anchor=(0.45, -0.14), columnspacing=0.8, handletextpad=0.2, borderaxespad=0)
+TY = 0.975  # one baseline for both panel letters and titles
+for axx, letter, title, dx in ((ax, "a", "simulation, registered run ($R$=20)", 0.13), (bx, "b", "real streams ($R$=24)", 0.09)):
+    x0 = axx.get_position().x0 - dx
+    fig.text(x0, TY, letter, fontsize=10, fontweight="bold", va="baseline", ha="left")
+    fig.text(x0 + 0.03, TY, title, fontsize=8, va="baseline", ha="left")
 save(fig, "violations_full")
 print("tot runs", tot); print({a: v for a, v in cnt.items()})
 print("worst per col", dict(zip([c[0] for c in cols], M.max(0).round(3))), "pooled", dict(zip([c[0] for c in cols], M.mean(0).round(4))))

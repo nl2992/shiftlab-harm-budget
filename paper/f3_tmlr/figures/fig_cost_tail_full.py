@@ -11,7 +11,7 @@ from style import PALETTE as P, RES, WIDTH, apply_style, load_json, save
 desc = load_json(RES / "confirm_summary.json")["descriptive"]
 # arm -> (label, family, (dx, dy, ha)) ; family: sh shield, st stop-loss, abl ablation
 PANELS = {
-    12: {"f3_pi1_R12": ("full", "sh", (-6, 5, "right")), "stoploss_R12": ("stop-loss", "st", (0, 13, "center")),
+    12: {"f3_pi1_R12": ("full", "sh", (-6, 5, "right")), "stoploss_R12": ("stop-loss", "st", (-9, 0, "right")),
          "f3_pi1_R12_nopending": ("no pending", "abl", (-6, 7, "right")), "f3_pi1_R12_norollback": ("no rollback", "abl", (7, -4, "left")),
          "f3_pi25_R12_noconf": ("no width", "abl", (0, -10, "center"))},
     20: {"f3_pi1_R20": ("full", "sh", (6, 4, "left")), "f3v2d_R20": ("paced", "sh", (-6, 6, "right")),

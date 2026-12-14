@@ -100,15 +100,15 @@ vals = [max(r["rate"] for r in a["per_regime"].values()) for _, a, _ in bars]
 assert abs(vals[0] - float(M["WorstWald"])) < 1e-3 and abs(vals[4] - float(M["WorstStop"])) < 1e-3
 mono(ov, 4.62, 3.6, "runs within budget", fs=7.6, weight="bold")
 ov.text(4.62, 3.38, "share of runs within R = 20,\nworst regime (1 − exceedance)", fontsize=6.4, color=P["grey"], style="italic", va="center", linespacing=1.15)
-ax = fig.add_axes([5.35 / W, 0.62 / H, 1.05 / W, 2.2 / H]); ax.patch.set_alpha(0)
+ax = fig.add_axes([5.35 / W, 0.62 / H, 1.0 / W, 2.52 / H]); ax.patch.set_alpha(0)
 yy = list(range(len(bars)))[::-1]
 for yi, (lab, a, k), v in zip(yy, bars, vals):
     col = RED if k == "r" else BLUE
     v = 1.0 - v  # share within budget, exactly 1 - exceedance rate
     ax.barh(yi, v, color=col, height=0.62, edgecolor=OUTLINE, linewidth=0.5)
-    ax.text(v + 0.04, yi, (f"{v:.3f}".lstrip("0") if v < 1 else "1"), va="center", fontsize=6.5, color=col, fontweight="bold" if k == "b" else "normal")
+    ax.text(v + 0.04, yi, (f"{v:.3f}".lstrip("0") if v < 1 else f"{v:.3f}"), va="center", fontsize=6.5, color=col, fontweight="bold" if k == "b" else "normal")
 ax.set_yticks(yy); ax.set_yticklabels([b[0] for b in bars], fontsize=6.6)
-ax.set_xlim(0, 1.3); ax.set_ylim(-0.6, len(bars) - 0.4); ax.set_xticks([0, .5, 1])
+ax.set_xlim(0, 1.38); ax.set_ylim(-0.6, len(bars) - 0.4); ax.set_xticks([0, .5, 1])
 ax.set_xlabel("share of runs", fontsize=6.3, labelpad=1.5)
 ax.tick_params(axis="x", labelsize=6.3, length=2.5, pad=1.5); ax.tick_params(axis="y", length=0, pad=2)
 
