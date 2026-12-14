@@ -1,6 +1,7 @@
 {
  "macros": {
   "ConfAllBeats": "5",
+  "ConfAllCusumRuns": "7{,}927",
   "ConfAllFamilies": "8",
   "ConfAllGainFamilies": "2",
   "ConfAllGainful": "5",
@@ -9,7 +10,10 @@
   "ConfAllPTwoGroups": "2",
   "ConfAllPTwoN": "3",
   "ConfAllPairs": "30",
+  "ConfAllShieldRuns": "0",
+  "ConfAllStopRuns": "1{,}670",
   "ConfAllStreams": "15",
+  "ConfAllWaldRuns": "2{,}028",
   "ConfCusumOverMax": "2{,}288",
   "ConfDetFifty": "0.964",
   "ConfDropP": "0.6",
