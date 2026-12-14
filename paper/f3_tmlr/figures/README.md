@@ -45,3 +45,13 @@ Main-text figures now carry one message each; full-detail versions are appendix 
 - `fig_violations`: strip plot (one dot per regime) plus real-stream percentages; `fig_violations_full.py` keeps the heatmap and five-arm counts (data in `viol_data.py`).
 - `fig_cost_tail`: R=20 panel only; `fig_cost_tail_full.py` keeps R=12 (ablations) and R=30.
 - `fig_regime_map`: bin medians plus paced IQR; `fig_regime_map_full.py` keeps every point.
+
+## Update 2026-12-13 (8/10 programme)
+
+| Figure | Script | Data |
+|---|---|---|
+| risk_frontier (Sec. 6.5) | `fig_risk_frontier.py` | `results/riskbudget/risk_sens_summary.json` (written by `scripts/paper3/riskbudget/analyze_risk_sens.py`) |
+| natural_delay (Sec. 6.5) | `fig_natural_delay.py` | re-runs the three arms on the stored hotel-booking run with the largest Wald harm (`outputs/.../natural_delay/`, `data/natural_delay/`) and asserts each arm's peak harm equals the stored value |
+
+Process figures were given the second-pass traits in `STYLE_SPEC.md` (outlined fade arrows, stage cards, fading zoom cone,
+takeaway arrow). `compose_composites.py` is superseded and now exits immediately.
