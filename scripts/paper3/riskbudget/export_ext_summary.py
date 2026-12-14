@@ -368,13 +368,14 @@ M["NatNeverUnfavMax"] = f"{100 * max(d['share_never_unfavourable'] for d in NDS.
 M["NatMedHotel"] = f"{int(NDS['hotel_bookings__A']['delay_q'][1] + 0.5):,}".replace(",", "{,}")
 M["NatMedNyc"] = f"{int(NDS['nyc_311_2024_03__A']['delay_q'][1] + 0.5):,}".replace(",", "{,}")
 # ---------------------------------------------------------------- sampling-width tightness (Stage 5a)
-WL = json.loads((RESD / "width_lower_bound.json").read_text())
-_r = [w["ratio"] for w in WL if w["delta"] <= 0.05]
+WL = json.loads((RESD / "width_floor_adjusted.json").read_text())  # width_floor_adjusted.py: slack of max(U, s_obs - N)
+_r = [w["ratio_adjusted"] for w in WL if w["delta"] <= 0.05]
 M["WidthRatioLo"], M["WidthRatioHi"] = f"{min(_r):.1f}", f"{max(_r):.1f}"
-M["WidthRatioOneLo"] = f"{min(w['ratio'] for w in WL if w['delta'] == 0.01):.1f}"
-M["WidthRatioOneHi"] = f"{max(w['ratio'] for w in WL if w['delta'] == 0.01):.1f}"
-TABLES["tab_width"] = ("\\begin{tabular}{rrrrrrr}\n\\toprule\n$\\pi$ & $\\delta$ & $n$ & $D_n$ (shield) & $L^*$ (any valid bound) & ratio & $2m_\\delta$ \\\\\n\\midrule\n"
-    + "\n".join(f"{w['pi']:.2f} & {w['delta']:.2f} & {w['n']} & {w['D_shield']:.1f} & {w['L_star']:.1f} & {w['ratio']:.2f} & {w['two_point_2m']} \\\\" for w in WL)
+M["WidthRatioOneLo"] = f"{min(w['ratio_adjusted'] for w in WL if w['delta'] == 0.01):.1f}"
+M["WidthRatioOneHi"] = f"{max(w['ratio_adjusted'] for w in WL if w['delta'] == 0.01):.1f}"
+M["WidthFloorExcessMax"] = f"{max(w['floor_excess'] for w in WL):.3f}"
+TABLES["tab_width"] = ("\\begin{tabular}{rrrrrrrr}\n\\toprule\n$\\pi$ & $\\delta$ & $n$ & $D_n$ & floor term & $L^*$ (any valid bound) & ratio & $2m_\\delta$ \\\\\n\\midrule\n"
+    + "\n".join(f"{w['pi']:.2f} & {w['delta']:.2f} & {w['n']} & {w['D_shield']:.1f} & {w['floor_excess']:.3f} & {w['L_star']:.1f} & {w['ratio_adjusted']:.2f} & {w['two_point_2m']} \\\\" for w in WL)
     + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
 # ---------------------------------------------------------------- risk-tolerance frontier (risk_sens_RS1.json)
 RS1 = json.loads((RESD / "risk_sens_summary.json").read_text())
