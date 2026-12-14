@@ -390,6 +390,36 @@ M["ScreenGainElec"] = str(SG["gainful"]["by_group"]["electricity"])
 M["ScreenGWKeepFull"] = f"{100 * SG['gainful']['group_weighted_retention']['full_h50']:.0f}"
 M["ScreenGWKeepPaced"] = f"{100 * SG['gainful']['group_weighted_retention']['paced_h50']:.0f}"
 M["ScreenForexWald"] = f3(SG["groups"]["forex"]["wald"])
+# ---------------------------------------------------------------- factorial exposure study FX1 (analyze_factorial.py)
+FX = json.loads((RESD / "factorial_summary.json").read_text())
+_p, _f, _s = FX["F_paced"], FX["F_full"], FX["selector"]
+M["FxCells"] = str(FX["n_cells"])
+M["FxRuns"] = f"{FX['n_runs_per_arm']:,}".replace(",", "{,}")
+M["FxGainFixed"] = str(FX["n_gainful_fixed"])
+M["FxRho"], M["FxRhoLo"], M["FxRhoHi"] = f"{_p['spearman_x_L']:.2f}", f"{_p['ci95'][0]:.2f}", f"{_p['ci95'][1]:.2f}"
+M["FxRhoFull"] = f"{_f['spearman_x_L']:.2f}"
+M["FxKeepLo"] = f"{100 * _p['median_ret_x_lt_05']:.0f}"
+M["FxKeepMid"] = f"{100 * _p['median_ret_05_1']:.0f}"
+M["FxKeepHi"] = f"{100 * _p['median_ret_x_ge_1']:.0f}"
+M["FxKeepLoFull"] = f"{100 * _f['median_ret_x_lt_05']:.0f}"
+M["FxNLo"], M["FxNHi"] = str(_p["n_lt_05"]), str(_p["n_ge_1"])
+M["FxRtwoX"], M["FxRtwoAll"] = f"{_p['R2_logx']:.2f}", f"{_p['R2_logx_logr_logd']:.2f}"
+M["FxFourRho"] = f"{FX['F4']['spearman_eta_paced_minus_full']:.2f}"
+M["FxShieldOver"] = str(FX["F5"]["full_over"] + FX["F5"]["paced_over"] + FX["F5"]["detpaced_over"])
+M["FxWaldOver"] = f"{FX['F5']['wald_over']:,}".replace(",", "{,}")
+M["FxWaldCells"] = str(FX["F5"]["wald_cells_with_over"])
+_bf = FX["by_feedback"]
+for _k, _n in (("fixed", "Fixed"), ("dropout30", "Drop"), ("dropout_adverse60", "Adv")):
+    M[f"FxEta{_n}"] = f"{_bf[_k]['eta']:.2f}"
+    M[f"FxPacedKeep{_n}"] = f"{100 * _bf[_k]['paced_ret_med_gainful']:.0f}"
+    M[f"FxFullKeep{_n}"] = f"{100 * _bf[_k]['full_ret_med_gainful']:.0f}"
+    M[f"FxDetKeep{_n}"] = f"{100 * _bf[_k]['detpaced_ret_med_gainful']:.0f}"
+_m = FX["map"]
+M["FxMapHiEta"] = f"{100 * _m['x<.5|eta>=.8']['paced_ret_med']:.0f}"
+M["FxMapLoEta"] = f"{100 * _m['x<.5|eta<.8']['paced_ret_med']:.0f}"
+M["FxSelOne"], M["FxSelTwo"] = f3(_s["v1"]["mean_normJ"]), f3(_s["v2"]["mean_normJ"])
+M["FxSelOracle"], M["FxSelFull"], M["FxSelPaced"] = f3(_s["oracle_mean_normJ"]), f3(_s["full_mean_normJ"]), f3(_s["paced_mean_normJ"])
+M["FxEtaMin"] = f"{_s['eta_min']:.1f}"
 # ---------------------------------------------------------------- risk-tolerance frontier (risk_sens_RS1.json)
 RS1 = json.loads((RESD / "risk_sens_summary.json").read_text())
 _pa = ("paced_d0.01", "paced_d0.05", "paced_d0.1")
