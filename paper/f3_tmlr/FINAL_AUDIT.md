@@ -1,3 +1,23 @@
+# Final audit: 8/10 programme (2026-12-13)
+
+Milestones M1-M9 of `papers/paper3_cost_aware_adaptation/2026_programme/10_PROGRAMME_MILESTONES.md`, each with a log line and its own commit on `develop/tmlr-8of10`.
+
+| item | result in the manuscript | evidence |
+|---|---|---|
+| M1 width comparison | floor-adjusted bound; ratios 2.0-3.1 at delta <= .05 (fixed horizon, constant pi); floor term <= 0.012 | `width_floor_adjusted.py`, claims row 27 |
+| M1b necessity | one passage ties prop:nocert, prop:reserves, prop:width to the C6 ablations; pending-estimate table in the appendix | row 33 |
+| M2 100-stream screen | group-weighted J/J(never) 0.940 (full), 0.934 (paced), each < 1 in 7/8 groups; better-of-two labelled exploratory | `screen100_groups.py`, row 28 |
+| M3 12-stream primary view | 46% / 82% of Wald's gain (full h14 / paced h50), 0 violations; registered 14-stream table kept | row 31 |
+| M4 sequential validation | four waves; wave 1 registered, waves 2-4 by amendment before download; pooled counts descriptive; k=30>R regime separate (64-85%) | row 32 |
+| M5 factorial FX1 | 324 cells, 32,400 runs per arm, 0 shield violations; F1, F2, F5 met; F3, F4 reported as registered; selector v1 kept | `factorial_summary.json`, row 29 |
+| Wave 4 CIC-IDS2017 | 0 shield runs over R; selector keeps 99% of Wald's gain | row 30 |
+| M6 credit CM1 | feasibility gate not met (no default timing); recorded, not run, no dates synthesised | row 34 |
+| M7 related work | Conformal Policy Control (ICML 2026) as complementary and composable | proceedings page read |
+| M8 restructure | central claim in abstract and conclusion; risk-policy and O1 scope in the setting; empirical order: simulation and ablations, real streams, exposure ratio (regime map, regime study, FX1), sequential validation and natural delays, risk level; matched comparators to the appendix | commits 78d6a4c, 3bf8950, 1b28ea0 |
+| M9 audit | banned-word and dash scan clean; float numbering follows first reference; 0 undefined references, 0 overfull boxes | this commit |
+
+Registered statistics are reported as registered throughout (C1-C6, P1-P4, H1-H5, F1-F5); post hoc and exploratory analyses are labelled where they appear.
+
 # Final audit: TMLR extension (2026-12-12)
 
 ## What the extension adds to the manuscript
