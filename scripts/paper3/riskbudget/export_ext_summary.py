@@ -348,6 +348,7 @@ M["ConfAllGainful"] = str(P3W["P1"]["n"])
 M["ConfAllBeats"] = str(P3W["P1"]["k"])
 M["ConfAllGroups"] = str(P3W["P1"]["n_groups"])
 M["ConfAllPTwo"] = f2(P3W["P2"]["stat"])
+M["ConfAllPTwoPct"] = f"{100*P3W["P2"]["stat"]:.0f}"
 M["ConfAllPTwoN"] = str(P3W["P2"]["n"])
 M["ConfAllPTwoGroups"] = str(P3W["P2"]["n_groups"])
 M["ConfAllPairs"] = str(len(built) + len(b2) + len(b3) + len(b4))
