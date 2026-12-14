@@ -377,6 +377,19 @@ M["WidthFloorExcessMax"] = f"{max(w['floor_excess'] for w in WL):.3f}"
 TABLES["tab_width"] = ("\\begin{tabular}{rrrrrrrr}\n\\toprule\n$\\pi$ & $\\delta$ & $n$ & $D_n$ & floor term & $L^*$ (any valid bound) & ratio & $2m_\\delta$ \\\\\n\\midrule\n"
     + "\n".join(f"{w['pi']:.2f} & {w['delta']:.2f} & {w['n']} & {w['D_shield']:.1f} & {w['floor_excess']:.3f} & {w['L_star']:.1f} & {w['ratio_adjusted']:.2f} & {w['two_point_2m']} \\\\" for w in WL)
     + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
+# ---------------------------------------------------------------- 100-stream screen by source group (M2, screen100_groups.py)
+SG = json.loads((RESD / "screen100_groups.json").read_text())
+_gw = SG["group_weighted"]
+M["ScreenNGroups"] = str(len(SG["groups"]))
+for _k, _n in (("full_h50", "Full"), ("paced_h50", "Paced"), ("wald", "Wald")):
+    M[f"ScreenGW{_n}"] = f3(_gw[_k]["mean"])
+    M[f"ScreenGW{_n}Lo"], M[f"ScreenGW{_n}Hi"] = f3(_gw[_k]["ci95"][0]), f3(_gw[_k]["ci95"][1])
+    M[f"ScreenGW{_n}Groups"] = str(_gw[_k]["groups_below_1"])
+M["ScreenGainGroups"] = str(len(SG["gainful"]["by_group"]))
+M["ScreenGainElec"] = str(SG["gainful"]["by_group"]["electricity"])
+M["ScreenGWKeepFull"] = f"{100 * SG['gainful']['group_weighted_retention']['full_h50']:.0f}"
+M["ScreenGWKeepPaced"] = f"{100 * SG['gainful']['group_weighted_retention']['paced_h50']:.0f}"
+M["ScreenForexWald"] = f3(SG["groups"]["forex"]["wald"])
 # ---------------------------------------------------------------- risk-tolerance frontier (risk_sens_RS1.json)
 RS1 = json.loads((RESD / "risk_sens_summary.json").read_text())
 _pa = ("paced_d0.01", "paced_d0.05", "paced_d0.1")
