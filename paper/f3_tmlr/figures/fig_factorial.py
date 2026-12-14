@@ -7,7 +7,7 @@ from style import PALETTE as P, RES, WIDTH, apply_style, load_json, panel_label,
 apply_style(8)
 S = load_json(RES / "factorial_summary.json")
 C = [c for c in S["cells"] if c["gainful"]]
-fig = plt.figure(figsize=(WIDTH, 2.35))
+fig = plt.figure(figsize=(WIDTH, 2.5))
 gs = fig.add_gridspec(1, 3, width_ratios=[1.35, 0.95, 1.1], wspace=0.42)
 
 # a: paced retention vs x, fixed feedback; colour by h, marker by r
@@ -23,19 +23,17 @@ ax.axhline(0, color=P["grey"], lw=0.7, ls=":")
 ax.axvline(0.5, color=P["dark"], lw=0.7, ls="--")
 ax.set_xscale("log")
 ax.set_xlim(0.009, 4)
-ax.set_ylim(-0.65, 1.95)
+ax.set_ylim(-0.65, 1.3)
 ax.set_yticks([-0.5, 0, 0.5, 1])
 ax.set_xlabel("exposure ratio x = rd/h")
 ax.set_ylabel("share of Wald's gain kept (paced)")
-ax.text(0.011, 1.88, f"x < .5: median {S['F_paced']['median_ret_x_lt_05']:.0%}", fontsize=7, color=P["blue_main"], fontweight="bold", va="top")
+ax.text(0.011, 1.27, f"x < .5: median {S['F_paced']['median_ret_x_lt_05']:.0%}", fontsize=7, color=P["blue_main"], fontweight="bold", va="top")
 ax.text(0.011, -0.55, f"Spearman = {S['F_paced']['spearman_x_L']:.2f}", fontsize=6.6, color=P["dark"])
-for h, col in hc.items():
-    ax.scatter([], [], c=col, marker="o", edgecolors="k", linewidths=0.35, s=16, label=f"h = {h}")
-for r, m in rm.items():
-    ax.scatter([], [], c="white", marker=m, edgecolors="k", linewidths=0.6, s=16, label=f"r = {r:g}")
-ax.legend(frameon=False, fontsize=6.2, loc="upper left", bbox_to_anchor=(0.0, 0.92), handletextpad=0.1, labelspacing=0.15, ncol=3, columnspacing=0.6)
-panel_label(ax, "a")
-ax.set_title("fixed delay, r × d × h crossed", fontsize=7.6, loc="left", pad=8, x=0.08)
+hh = [ax.scatter([], [], c=col, marker="o", edgecolors="k", linewidths=0.35, s=16, label=f"h = {h}") for h, col in hc.items()]
+rh = [ax.scatter([], [], c="white", marker=m, edgecolors="k", linewidths=0.6, s=16, label=f"r = {r:g}") for r, m in rm.items()]
+ax.legend(handles=[v for p in zip(hh, rh) for v in p], frameon=False, fontsize=6.6, loc="upper center", bbox_to_anchor=(0.45, -0.2), handletextpad=0.1, labelspacing=0.2, ncol=3, columnspacing=0.8)
+panel_label(ax, "a", dx=-0.12)
+ax.set_title("fixed delay, r × d × h crossed", fontsize=7.6, loc="left", pad=8)
 
 # b: (x, eta) map of median paced retention
 ax = fig.add_subplot(gs[1])
