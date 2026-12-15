@@ -61,6 +61,7 @@ M["HoN"] = str(pp["n"])
 M["HoRho"] = num(pp["spearman_x_L"])
 M["HoRhoLo"], M["HoRhoHi"] = num(pp["spearman_ci95"][0]), num(pp["spearman_ci95"][1])
 M["HoRetLow"], M["HoRetHigh"] = num(pp["median_ret_low_x"]), num(pp["median_ret_high_x"])
+M["HoRetLowPct"] = f"{100 * pp['median_ret_low_x']:.0f}"
 M["HoNLow"], M["HoNHigh"] = str(pp["n_low"]), str(pp["n_high"])
 M["HoMaeX"], M["HoMaeXEta"], M["HoMaeInvH"] = (num(pp["mae"][k], 3) for k in ("x", "x+eta", "1/h"))
 M["HoXvsSimple"] = num(-100 * pp["mae_gain_x_vs_best_simple"], 0)
