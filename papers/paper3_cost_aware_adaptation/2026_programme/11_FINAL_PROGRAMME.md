@@ -37,7 +37,7 @@ Status ledger is the table below; the loop updates it after every iteration.
 | H1 | Figure checks (count reconcile, CIs, n, >=6.2pt where practical) | PRESENTATION_AUDIT update | G | done (`FIGURE_CHECKS.md`: native widths and min font by scan; 8 figures read below 6.2 pt by the scan, left for author decision at I; no data change) |
 | H2 | Table checks (denominators, Wilson, bootstrap, macros) | audit note | G | done (`TABLE_CHECKS.md`: ConfAll* denominators reconcile to the pooled summary, CP vs Wilson convention stated in text and table; macros all defined) |
 | H3 | Reproducibility manifest (sha, pdf hashes, protocol hashes, seeds, tests, timestamp) | `REPRO_MANIFEST.json` | H1,H2 | done (`paper/f3_tmlr/REPRO_MANIFEST.json`: commit, PDF and tex sha256, 20 protocol hashes, seed blocks, macro/result/report hashes, 171 loss-cache hashes, 391 tests passed; regenerate at I after the final build) |
-| I | Clean-checkout build, anonymity scan, supplement <100 MB, main-body page count | final report | H3 | todo |
+| I | Clean-checkout build, anonymity scan, supplement <100 MB, main-body page count | final report | H3 | done (`FINAL_PROGRAMME_REPORT.md`: clean-clone build identical, supplement 19 MB scan clean, PDF anonymity clean, main body 33 pages flagged for authors) |
 
 ## Needs author (not done by the loop)
 - LLM disclosure footnote, OpenReview profiles, COI, publication histories, action-editor suggestions, funding, competing interests, ethics, authorship quotas, concurrent-submission check, confirmation that no figure, table or passage is common to the label-cost manuscript (the two papers share 20 cached loss streams), final submit decision.
@@ -64,3 +64,4 @@ Status ledger is the table below; the loop updates it after every iteration.
 - 2026-12-14: G done: three independent reviews (0 Critical; 6/9/6 Major). Fixed: settlement-bound lemma, rescoped necessity and width claims, 'predictable' -> 'empirically organised', zero-count paragraph, abstract qualifiers. Deferred to H: interval conventions, 12/14 headline, table sign conventions.
 - 2026-12-14: H1, H2 done: figure and table check scripts and reports; interval convention sentence added to main.tex.
 - 2026-12-14: H3 done: reproducibility manifest generator and manifest (391 passed at ee61eb4).
+- 2026-12-14: I done: clean-checkout build identical to committed PDF; supplement 19 MB with clean identity scan; main body 33 pages flagged. All non-author items done; loop stopped.
