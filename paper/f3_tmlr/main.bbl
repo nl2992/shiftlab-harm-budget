@@ -1,4 +1,4 @@
-\begin{thebibliography}{57}
+\begin{thebibliography}{58}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -12,6 +12,12 @@ Mohammed Alshiekh, Roderick Bloem, R{\"u}diger Ehlers, Bettina K{\"o}nighofer,
 \newblock Safe reinforcement learning via shielding.
 \newblock In \emph{Proceedings of the AAAI Conference on Artificial
   Intelligence}, pp.\  2669--2678, 2018.
+
+\bibitem[Alzahrani(2026)]{alzahrani2026cmas}
+Ali~Atiah Alzahrani.
+\newblock Conservative meta-agent search: Architecture adaptation under
+  non-stationarity.
+\newblock \emph{arXiv preprint arXiv:2610.31436}, 2026.
 
 \bibitem[Badanidiyuru et~al.(2013)Badanidiyuru, Kleinberg, and
   Slivkins]{badanidiyuru2013bandits}

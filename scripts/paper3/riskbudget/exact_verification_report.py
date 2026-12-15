@@ -50,9 +50,12 @@ lines = ["# Exact verification report (ledger D1)", "",
          "## Exact dynamic programme for the anytime width (T = 120)",
          "Constant propensity pi and constant loss chi; the walk over the number of queried rounds is summed exactly and the production `CoinMixture` supplies the width at every round. Entries are P(exists n <= 120 with M_n > D_n).", "",
          "| delta | pi | chi = 1 | chi = 0.5 | chi = -0.5 | chi = -1 |", "|---|---|---|---|---|---|"]
+dp = {}
 for d in DELTAS:
     for pi in (0.25, 0.5, 0.75):
-        lines.append(f"| {d} | {pi} | " + " | ".join(f"{exact_violation_probability(pi, c, d, 120, True):.4f}" for c in (1.0, 0.5, -0.5, -1.0)) + " |")
+        vals = [exact_violation_probability(pi, c, d, 120, True) for c in (1.0, 0.5, -0.5, -1.0)]
+        dp.setdefault(d, []).extend(vals)
+        lines.append(f"| {d} | {pi} | " + " | ".join(f"{v:.4f}" for v in vals) + " |")
 mut = [exact_violation_probability(pi, c, 0.05, 120, True, scale=0.3) for pi in (0.25, 0.5) for c in (1.0, -1.0)]
 lines += ["", f"Sensitivity check: with the diagnostic width scale set to 0.3 the same calculation gives violation probabilities {', '.join(f'{m:.2f}' for m in mut)} at delta = 0.05, so the check can fail.", ""]
 lines += ["## Property tests (`test_invariants_properties.py`)", "",
@@ -69,3 +72,11 @@ lines += ["## Property tests (`test_invariants_properties.py`)", "",
 out = root / "paper/f3_tmlr/EXACT_VERIFICATION_REPORT.md"
 out.write_text("\n".join(lines))
 print("\n".join(lines))
+import json  # noqa: E402
+
+summ = {"configs": n, "paths": sum(r["n_paths"] for r in rows), "multi_path": cnt(lambda r: r["n_paths"] > 1),
+        "max_p_viol": max(r["p_viol"] for r in rows), "over_delta": cnt(lambda r: r["p_viol"] > r["delta"] + 1e-12),
+        "full_over": cnt(lambda r: r["pi_min"] == 1.0 and r["max_sup"] > r["R"] + 1e-9),
+        "discrepancies": sum(len(r["discrepancies"]) for r in rows),
+        "dp_max_by_delta": {str(d): max(v) for d, v in dp.items()}, "mutant_min": min(mut), "mutant_max": max(mut)}
+(root / "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/exact_verification_summary.json").write_text(json.dumps(summ, indent=1))
