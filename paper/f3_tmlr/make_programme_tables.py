@@ -49,6 +49,8 @@ for tag, arm in (("Stop", "stoploss_h14"), ("CusumRb", "cusumrb_cal_h14")):
     for cond, nm in (("natural", "Nat"), ("natural_perm", "Perm"), ("natural_iid", "Iid")):
         vs = [v for k, v in cells.items() if k.startswith(cond + "|") and k.endswith("|" + arm)]
         M[f"Nat{tag}{nm}"] = big(sum(v["runs_over_R"] for v in vs))
+vals = [v["J_over_Jnever"] for k, v in cells.items() if k.startswith("natural|") and k.split("|")[2].rsplit("_h", 1)[0] in shield]
+M["CtlJLo"], M["CtlJHi"] = num(min(vals), 3), num(max(vals), 3)
 M["NatCompRuns"] = big(sum(v["runs"] for k, v in cells.items() if k.startswith("natural|") and k.endswith("|stoploss_h14")))
 
 # B1 held-out exposure map
