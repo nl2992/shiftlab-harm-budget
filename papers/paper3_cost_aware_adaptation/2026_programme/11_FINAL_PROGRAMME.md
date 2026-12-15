@@ -22,7 +22,7 @@ Status ledger is the table below; the loop updates it after every iteration.
 | D2 | Property-based invariants, edge-case table, CI hook | `tests/paper3/riskbudget/test_invariants_properties.py`; table in EXACT_VERIFICATION_REPORT.md; CI runs `pytest -q` | D1 | done |
 | C1 | Natural-delay controls: original / permuted / outcome-independent | script + results | A1 | done (results: `paper/f3_tmlr/NATURAL_DELAY_CONTROLS.md`; manuscript wording deferred to F1/F4) |
 | C2 | Exact binomial upper bounds, peak-harm quantiles, pending %, cost vs never | table + macros | C1 | done (results: `paper/f3_tmlr/NATURAL_DELAY_CONTROLS.md`; manuscript wording deferred to F1/F4) |
-| B1 | Held-out exposure-map validation (3 families, 243 cells, 12,150 runs/arm, grouped validation, baselines d/h, r, 1/h, x, x+eta) | protocol file, scripts, report | A1 | todo |
+| B1 | Held-out exposure-map validation (3 families, 243 cells, 12,150 runs/arm, grouped validation, baselines d/h, r, 1/h, x, x+eta) | protocol file, scripts, report | A1 | doing (HV1 protocol frozen and committed; next: generator `src/shiftlab/paper3/riskbudget/heldout_families.py` + tests, runner, run, analysis) |
 | F2 | Comparator presentation: pooled 1-6% range beside worst regime; stop-loss-only-told-R wording | main.tex | none | todo |
 | F3 | "Registered" clarification paragraph | main.tex | none | todo |
 | F4 | Four evidence sources kept distinct; 14/12 stream disclosure prominent | main.tex | none | todo |
@@ -49,3 +49,4 @@ Status ledger is the table below; the loop updates it after every iteration.
 - 2026-12-14: D2: 8 invariant tests (164 incl. seeds); five deliberate defects in the shield are each caught; CI already runs pytest -q so no workflow change was needed. 382 tests pass.
 - 2026-12-14: C1/C2: ND2 protocol frozen and committed before any run; runner run_natural_delay_controls.py (smoke: natural reproduces ND1); full 240-task run started; analysis script written.
 - 2026-12-14: C1/C2 done. natural re-run reproduces ND1 exactly (4/4 pairs). Full sampling 0 of 24,000 and paced 0 of 24,000 runs above R across natural/perm/iid (largest exact 95% upper bound 0.0030 per cell); shield J/J(never) changes by at most 0.015 between conditions; comparators exceed in some cells (stoploss_h14 20/19/36, cusumrb_cal_h14 113/135/150 of 4,000). Outcome-dependence is visible at tape level (NYC: 0.83 of wrong-challenger labels arrive after the episode vs 0.65 permuted) but does not change the shield's cost. 385 tests pass.
+- 2026-12-14: B1: protocol heldout_exposure_HV1.json (sha256 dce2f5da...) frozen and committed before any held-out tape exists; seed block ext_heldout_exposure 5316000000-5316999999 registered.
