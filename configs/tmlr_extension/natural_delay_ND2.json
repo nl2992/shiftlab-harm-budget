@@ -1,0 +1,24 @@
+{
+ "version": "natural_delay_ND2",
+ "written": "2026-12-14, before any control condition was run (final programme, item C1/C2)",
+ "purpose": "Separate the effect of the outcome-dependence of real label release times from the effect of their marginal distribution: replay the frozen arms on the ND1 natural-delay pairs under three delay conditions that hold everything else fixed.",
+ "unchanged": "frozen_method.json v2, the 14 frozen arms, k = 5, B = 200, T = 2000, delta = 0.05, h in {14, 50}; the wave-2 hotel_bookings and nyc_311_2024_03 stream-pairs (A and B), models, episodes, losses and per-row natural delays of data/natural_delay (natural_delay_ND1.json). The query policy, models, loss sequences and the 50 policy seeds (ext_natural_delay block 5311000000-5311999999, offsets 0-49) are identical across conditions and to ND1.",
+ "conditions": {
+  "natural": "Original observed release times (re-run in the same job; must reproduce the ND1 result files exactly).",
+  "natural_perm": "Within each episode the per-row natural delays are randomly permuted across rows. Preserves the exact multiset of delays of the episode (marginal distribution, including the share that exceeds the episode) and breaks any link between a label's outcome (or position) and its release time.",
+  "natural_iid": "Each row's delay is an independent draw, with replacement, from the pooled empirical delay distribution of the whole stream-pair file (all 20 episodes). Outcome-independent control with the same overall delay characteristics; episode-level composition is not preserved."
+ },
+ "control_randomness": "numpy default_rng seeded by the integer value of the first 8 bytes of sha256('<pair name>|<episode>|<condition>'); drawn before and independently of every policy coin, so the controls are reproducible and do not consume the policy seeds. No delay depends on a query coin (admissible under O3).",
+ "unit_of_analysis": "Per source (hotel_bookings, nyc_311_2024_03) and model pair (A, B) and arm. The two sources and the shield and comparator arms are never pooled; the A and B pairs of one source share rows and are reported separately.",
+ "reporting": {
+  "per_cell": ["runs", "runs above R", "observed exceedance proportion", "exact one-sided 95% (Clopper-Pearson) upper bound", "max sup harm", "95th and 99th percentile of peak harm", "J/J(never) as the ratio of sums", "labels per episode", "forced rollbacks per episode"],
+  "tape_level": ["share of rows whose label is released after the end of the episode (never in-episode), all rows and among rows where the challenger is wrong", "delay quantiles"],
+  "pending_note": "Run files do not store request times, so the share of labels still pending at episode end is reported at tape level (rows whose release falls after the episode), not as a share of purchased labels."
+ },
+ "criteria": {
+  "full_sampling": "Full-sampling arms: 0 runs above R in every condition (deterministic guarantee).",
+  "paced": "Paced arms: exceedance consistent with delta = 0.05; the exact upper bound is reported, not assumed to be 0.",
+  "reproduction": "natural re-run equals the ND1 result files on every field.",
+  "interpretation": "Cost differences between natural and the two controls are reported descriptively with the share of delayed labels; no universal real-world claim is made."
+ }
+}

@@ -13,7 +13,8 @@ git archive HEAD src scripts configs tests data outputs pyproject.toml "$P" pape
 # Internal notes and files not needed to reproduce the paper
 rm -rf "$OUT/$P/lit_raw" "$OUT/paper/f3_tmlr/_pre_stage7" "$OUT/paper/f3_tmlr/main.pdf" \
        "$OUT/paper/f3_tmlr/KILL_ARGUMENT.md" "$OUT/paper/f3_tmlr/KILL_ARGUMENT.json" \
-       "$OUT/paper/f3_tmlr/LITERATURE_REVIEW_2026-11-19.md" "$OUT/paper/f3_tmlr/LICENSE" \
+       "$OUT/paper/f3_tmlr/LITERATURE_REVIEW_2026-11-19.md" "$OUT/paper/f3_tmlr/LITERATURE_REVIEW_2026-12-14.md" "$OUT/paper/f3_tmlr/LICENSE" \
+       "$OUT/paper/f3_tmlr/reviews" "$OUT/paper/f3_tmlr/CROSS_PAPER_OVERLAP.md" "$OUT/scripts/paper3/riskbudget/cross_paper_overlap.py" \
        "$OUT/scripts/make_anon_supplement.sh"
 find "$OUT/paper/f3_tmlr" -maxdepth 1 \( -name '*.aux' -o -name '*.log' -o -name '*.blg' -o -name '*.fls' -o -name '*.fdb_latexmk' -o -name '*.out' \) -delete
 
