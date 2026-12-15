@@ -36,7 +36,7 @@ Status ledger is the table below; the loop updates it after every iteration.
 | G | Independent review x3 (sequential stats, online learning, empirical ML), no kill-argument shown; issues classified | `reviews/` + fixes | A1,D2,C2,B1,F* | done (3 reviews in `paper/f3_tmlr/reviews/`, 0 Critical; response and fix list in `REVIEW_RESPONSE.md`; remaining items routed to H1/H2) |
 | H1 | Figure checks (count reconcile, CIs, n, >=6.2pt where practical) | PRESENTATION_AUDIT update | G | done (`FIGURE_CHECKS.md`: native widths and min font by scan; 8 figures read below 6.2 pt by the scan, left for author decision at I; no data change) |
 | H2 | Table checks (denominators, Wilson, bootstrap, macros) | audit note | G | done (`TABLE_CHECKS.md`: ConfAll* denominators reconcile to the pooled summary, CP vs Wilson convention stated in text and table; macros all defined) |
-| H3 | Reproducibility manifest (sha, pdf hashes, protocol hashes, seeds, tests, timestamp) | `REPRO_MANIFEST.json` | H1,H2 | todo |
+| H3 | Reproducibility manifest (sha, pdf hashes, protocol hashes, seeds, tests, timestamp) | `REPRO_MANIFEST.json` | H1,H2 | done (`paper/f3_tmlr/REPRO_MANIFEST.json`: commit, PDF and tex sha256, 20 protocol hashes, seed blocks, macro/result/report hashes, 171 loss-cache hashes, 391 tests passed; regenerate at I after the final build) |
 | I | Clean-checkout build, anonymity scan, supplement <100 MB, main-body page count | final report | H3 | todo |
 
 ## Needs author (not done by the loop)
@@ -63,3 +63,4 @@ Status ledger is the table below; the loop updates it after every iteration.
 - 2026-12-14: F1 done: abstract updated; text-only change, tests unchanged since 391-pass run at 31750ea.
 - 2026-12-14: G done: three independent reviews (0 Critical; 6/9/6 Major). Fixed: settlement-bound lemma, rescoped necessity and width claims, 'predictable' -> 'empirically organised', zero-count paragraph, abstract qualifiers. Deferred to H: interval conventions, 12/14 headline, table sign conventions.
 - 2026-12-14: H1, H2 done: figure and table check scripts and reports; interval convention sentence added to main.tex.
+- 2026-12-14: H3 done: reproducibility manifest generator and manifest (391 passed at ee61eb4).
