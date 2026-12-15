@@ -55,6 +55,17 @@ for d in DELTAS:
         lines.append(f"| {d} | {pi} | " + " | ".join(f"{exact_violation_probability(pi, c, d, 120, True):.4f}" for c in (1.0, 0.5, -0.5, -1.0)) + " |")
 mut = [exact_violation_probability(pi, c, 0.05, 120, True, scale=0.3) for pi in (0.25, 0.5) for c in (1.0, -1.0)]
 lines += ["", f"Sensitivity check: with the diagnostic width scale set to 0.3 the same calculation gives violation probabilities {', '.join(f'{m:.2f}' for m in mut)} at delta = 0.05, so the check can fail.", ""]
+lines += ["## Property tests (`test_invariants_properties.py`)", "",
+          "| Invariant | Test |", "|---|---|",
+          "| A larger budget never vetoes a proposal a smaller budget accepts (same history) | `test_larger_budget_never_vetoes_first_proposal` |",
+          "| A label that never returns cannot lower the booked total | `test_unreturned_label_never_lowers_pending_booking` |",
+          "| The rollback fee is reserved at every deployed round (H_t + k <= R under full sampling) | `test_rollback_fee_is_reserved_at_every_deployed_round` |",
+          "| Propensity one adds no width | `test_unit_propensity_has_no_width` |",
+          "| A blind round is booked, never observed | `test_blind_rounds_are_booked_not_observed` |",
+          "| A label released after round t0 (or never) cannot change rounds up to t0 | `test_late_or_missing_label_cannot_change_earlier_decisions` |",
+          "| Gains lower the harm and are booked with the right sign | `test_gains_have_the_right_sign` |",
+          "| Unsettled sampled rounds are booked at one unit | `test_unsettled_sampled_rounds_are_booked_at_one` |", "",
+          "Sensitivity of the suite. Each of the following deliberate defects in a scratch copy of the shield is caught: no rollback reserve; promotion fee omitted; pending pi = 1 rounds booked at zero; released gain with the wrong sign; unsettled sampled rounds booked at zero. The tests run in CI through `pytest -q`.", ""]
 out = root / "paper/f3_tmlr/EXACT_VERIFICATION_REPORT.md"
 out.write_text("\n".join(lines))
 print("\n".join(lines))
