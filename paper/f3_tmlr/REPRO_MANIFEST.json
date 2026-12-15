@@ -1,11 +1,9 @@
 {
- "generated": "2026-12-15T06:12:20.732973+00:00",
+ "generated": "2026-12-15T06:12:30.188792+00:00",
  "git": {
-  "commit": "6cc94b5198dc73c7aef5edf22784f8af66c8c270",
+  "commit": "09cd9572e2473e2dbff50dd53f413f77e2ab0aaf",
   "branch": "polish/presentation-fixes",
-  "dirty_files": [
-   "?? paper/f3_tmlr/reviews/_manuscript_text.txt"
-  ]
+  "dirty_files": []
  },
  "python": "3.12.2",
  "platform": "macOS-15.5-arm64-arm-64bit",
@@ -315,7 +313,7 @@
   "paper/f3_tmlr/EXACT_VERIFICATION_REPORT.md": "b9308f845e4bc830c7e23f7aa7f3c97a60e01d3059451b2fa67be765274ffa9f",
   "paper/f3_tmlr/FIGURE_CHECKS.md": "d9ae724d5d6629258e512534f4e0efddc95ae1f65cc4a14ac30cc38b91c753db",
   "paper/f3_tmlr/FINAL_AUDIT.md": "28e047616cbc96d3b70f6fe674873c1e8234f9be2b8963dfb6cd1d3d74815ce2",
-  "paper/f3_tmlr/FINAL_PROGRAMME_REPORT.md": "ecbe38bd1befddf44d0e231cf92b5fd72e9d0e59e246f2f90d2665cd391811d4",
+  "paper/f3_tmlr/FINAL_PROGRAMME_REPORT.md": "53469cee43c1e83584f6f9f0a7a72d42b2bd5bdfb21c657d8db02e2d62cf7b6b",
   "paper/f3_tmlr/FINAL_SUBMISSION_CHECKLIST.md": "4639e4688ff72c9cf710633b088db56f1098bb39bfb57f4a16a7fab9e00ec1fb",
   "paper/f3_tmlr/FINAL_WRAPUP_REPORT.md": "3736d58a38e1a6b03cde195f41f9bec0a7769d3767d7a4863b61cce0d910db93",
   "paper/f3_tmlr/HELDOUT_EXPOSURE_REPORT.md": "6539c5235ac32992791e77b3919fe37967abf5b9ba3cb198bdf1e6a5faf99c6d",
