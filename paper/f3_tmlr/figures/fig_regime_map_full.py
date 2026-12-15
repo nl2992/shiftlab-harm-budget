@@ -25,7 +25,8 @@ for ax, (src, title) in zip(axes, (("scarce", "Simulation (label-scarce family)"
     for arm, (lab, col, mk) in ARM_STYLE.items():
         pts = [(r["x"], r["L"]) for r in rows if r["source"] == src and r["arm"] == arm]
         x, L = np.array(pts).T
-        ax.scatter(x, L, s=11, color=col, marker=mk, alpha=0.45, linewidths=0, zorder=3)
+        if arm == "f3v2d":  # declutter: individual scenarios are drawn for the paced arm only; all arms keep their binned medians
+            ax.scatter(x, L, s=13, color=col, marker=mk, alpha=0.5, linewidths=0, zorder=3)
         bx, by = [], []
         for lo, hi, key in BINS:
             m = (x >= lo) & (x < hi)
