@@ -26,8 +26,8 @@ Status ledger is the table below; the loop updates it after every iteration.
 | F2 | Comparator presentation: pooled 1-6% range beside worst regime; stop-loss-only-told-R wording | main.tex | none | done (main.tex: pooled 24-regime range and scope sentence after the worst-regime comparison; reserve comparison pointer) |
 | F3 | "Registered" clarification paragraph | main.tex | none | done (main.tex Experiments opening: registered = repository record, hashes, seeds frozen, later waves, pooled descriptive) |
 | F4 | Four evidence sources kept distinct; 14/12 stream disclosure prominent | main.tex | none | done (main.tex: 14/12 disclosure at the stream description; Scope paragraph now lists four evidence sources) |
-| F5 | Cross-paper data overlap table (SHA-256, roles, reuse) | `CROSS_PAPER_OVERLAP.md` + appendix | none | todo |
-| F6 | Literature refresh to submission date, novelty-boundary table | `LITERATURE_REVIEW_<date>.md` | none | todo |
+| F5 | Cross-paper data overlap table (SHA-256, roles, reuse) | `CROSS_PAPER_OVERLAP.md` + appendix | none | done (`paper/f3_tmlr/CROSS_PAPER_OVERLAP.md`; finding: all 20 label-cost datasets are byte-identical to harm-budget caches: 5 in the registered 14 (rialto, spam, openml_ldpa, metro, bike_hour) and 15 in the 100-stream screen; author confirmation of figure/text overlap added to Needs author) |
+| F6 | Literature refresh to submission date, novelty-boundary table | `LITERATURE_REVIEW_<date>.md` | none | done (`paper/f3_tmlr/LITERATURE_REVIEW_2026-12-14.md`: six new works with boundaries, novelty table; no new work found that bounds pathwise harm of a reversible promotion; CMAS to be cited at F7; search repeated at I) |
 | A3 | Finite-lambda grid optimisation (target >=10% worst-case width) | script + report; adopt only if target met | A1 | todo |
 | A2 | Time-boxed anytime lower-bound investigation (2 focused days max) | `ANYTIME_LB_NOTES.md` | A1 | todo |
 | E1 | Label-price x budget sensitivity (appendix) | script + appendix | B1 | todo |
@@ -40,7 +40,7 @@ Status ledger is the table below; the loop updates it after every iteration.
 | I | Clean-checkout build, anonymity scan, supplement <100 MB, main-body page count | final report | H3 | todo |
 
 ## Needs author (not done by the loop)
-- LLM disclosure footnote, OpenReview profiles, COI, publication histories, action-editor suggestions, funding, competing interests, ethics, authorship quotas, concurrent-submission check, final submit decision.
+- LLM disclosure footnote, OpenReview profiles, COI, publication histories, action-editor suggestions, funding, competing interests, ethics, authorship quotas, concurrent-submission check, confirmation that no figure, table or passage is common to the label-cost manuscript (the two papers share 20 cached loss streams), final submit decision.
 
 ## Iteration log
 (append one line per iteration: date, item, outcome, commit)
@@ -54,3 +54,5 @@ Status ledger is the table below; the loop updates it after every iteration.
 - 2026-12-14: B1: generator heldout_families.py (+5 property tests), runner run_heldout_exposure.py (smoke ok) and analyze_heldout_exposure.py written; outcome-class rule fixed in code before the run finished; full run (243 cells x 50 seeds) started.
 - 2026-12-14: B1 done. Held-out Spearman(x, L) 0.53/0.42/0.63 (paced; pooled 0.53, CI 0.38-0.64; full 0.64); low-x retention above high-x in every family; x+eta beats x alone in every family; x alone does not beat the best single-variable baseline (1/h) on MAE, so outcome class = partial: present the map as an empirical organising principle with eta complementary, not a calibrated predictor (use at F1). Headroom boundary: h=6 retains ~none whatever x; h=50 low-x median retention 0.78. Safety: 0 runs over R for full, paced and reserve shields in all three families (12,150 runs per arm); unconstrained Wald exceeded in 4 runs.
 - 2026-12-14: F2, F3, F4 text edits applied to main.tex (build pending); new ledger item F7 added for integrating B1, C1/C2 and D1/D2 results via script-generated macros.
+- 2026-12-14: F5 done: cross-paper overlap script and record. All 20 label-cost datasets share byte-identical caches with this repository (5 registered-14 streams, 15 screen-100 streams); overlap is at the input-data level only (no script here reads label-cost outputs); text/figure overlap is an author check.
+- 2026-12-14: F6 done: literature refresh with novelty-boundary table; closest new neighbour is CMAS (2610.31436, empirical calibration). Abstract-level reading only.
