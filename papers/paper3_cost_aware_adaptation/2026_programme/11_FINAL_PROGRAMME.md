@@ -1,0 +1,45 @@
+# Final programme: close-out of the TMLR submission
+
+Frozen baseline: tag `freeze-pre-programme` (= c6b46fa). Working branch: `develop/tmlr-8of10`.
+Status ledger is the table below; the loop updates it after every iteration.
+
+## Standing rules (every iteration)
+1. Do exactly ONE ledger item (the first `todo` or `doing` whose dependencies are `done`). Small items may be batched.
+2. Fix a proof before adding experiments. Registered numbers are never edited; new results get new wave labels and dated protocol files committed BEFORE the runs.
+3. Scripts remain the only source of numerical macros. No hand-edited numbers in `main.tex`.
+4. Frame results positively and as scope (see memory `positive-framing`). Never fill, draft or remove the LLM-disclosure footnote (memory `llm-disclosure-placeholder`); it stays a placeholder for the author.
+5. No new dataset hunts, no new shield variants, no minimax claim without a theorem, no causal generalisation (programme section 13).
+6. Run `pytest -q` before each commit; commit per item with a clear message and push to `origin/develop/tmlr-8of10`. Never merge to main or open a PR without the user.
+7. Long jobs (>10 min) run in the background; record the command and output path in the ledger and resume next iteration.
+8. If blocked on a user decision (author metadata, OpenReview, disclosure, funding, ethics, COI), record it under "Needs author" and move to the next item.
+9. Decision-tree outcomes (strong / partial / weak) are written into the item's report and reflected in abstract wording only at item F1.
+
+## Ledger
+| ID | Item | Deliverable | Deps | Status |
+|----|------|-------------|------|--------|
+| A1 | Independent theorem audit (8 conditions, O1 distinction in statement and discussion) | `paper/f3_tmlr/THEOREM_INDEPENDENT_AUDIT.md` | none | todo |
+| D1 | Exact small-horizon reference implementation and enumeration test | `tests/paper3/riskbudget/test_exact_small_horizon.py` + report | A1 | todo |
+| D2 | Property-based invariants, edge-case table, CI hook | tests + `.github/workflows/ci.yml` | D1 | todo |
+| C1 | Natural-delay controls: original / permuted / outcome-independent | script + results | A1 | todo |
+| C2 | Exact binomial upper bounds, peak-harm quantiles, pending %, cost vs never | table + macros | C1 | todo |
+| B1 | Held-out exposure-map validation (3 families, 243 cells, 12,150 runs/arm, grouped validation, baselines d/h, r, 1/h, x, x+eta) | protocol file, scripts, report | A1 | todo |
+| F2 | Comparator presentation: pooled 1-6% range beside worst regime; stop-loss-only-told-R wording | main.tex | none | todo |
+| F3 | "Registered" clarification paragraph | main.tex | none | todo |
+| F4 | Four evidence sources kept distinct; 14/12 stream disclosure prominent | main.tex | none | todo |
+| F5 | Cross-paper data overlap table (SHA-256, roles, reuse) | `CROSS_PAPER_OVERLAP.md` + appendix | none | todo |
+| F6 | Literature refresh to submission date, novelty-boundary table | `LITERATURE_REVIEW_<date>.md` | none | todo |
+| A3 | Finite-lambda grid optimisation (target >=10% worst-case width) | script + report; adopt only if target met | A1 | todo |
+| A2 | Time-boxed anytime lower-bound investigation (2 focused days max) | `ANYTIME_LB_NOTES.md` | A1 | todo |
+| E1 | Label-price x budget sensitivity (appendix) | script + appendix | B1 | todo |
+| F1 | Abstract: lower-bound scope, exposure wording per B1 outcome, gainful-pair denominator (6 pairs, 4 groups, 2 families) | main.tex | A1,B1,C2 | todo |
+| G | Independent review x3 (sequential stats, online learning, empirical ML), no kill-argument shown; issues classified | `reviews/` + fixes | A1,D2,C2,B1,F* | todo |
+| H1 | Figure checks (count reconcile, CIs, n, >=6.2pt where practical) | PRESENTATION_AUDIT update | G | todo |
+| H2 | Table checks (denominators, Wilson, bootstrap, macros) | audit note | G | todo |
+| H3 | Reproducibility manifest (sha, pdf hashes, protocol hashes, seeds, tests, timestamp) | `REPRO_MANIFEST.json` | H1,H2 | todo |
+| I | Clean-checkout build, anonymity scan, supplement <100 MB, main-body page count | final report | H3 | todo |
+
+## Needs author (not done by the loop)
+- LLM disclosure footnote, OpenReview profiles, COI, publication histories, action-editor suggestions, funding, competing interests, ethics, authorship quotas, concurrent-submission check, final submit decision.
+
+## Iteration log
+(append one line per iteration: date, item, outcome, commit)
