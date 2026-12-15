@@ -5,7 +5,7 @@ Branch `polish/presentation-fixes` (off `main` at 4430997). Work one item per it
 | ID | Item | Gate | Deps | Status |
 |---|---|---|---|---|
 | J0 | Commit polish: abstract unit and length, spelling, violations and regime-map figures, figure-check scan (subscripts excluded; eight-vs-nine reconciled) | 5 | tests | done (391 passed; PDF rebuilt, 67 pages) |
-| J1 | Claim-scope sweep: necessary/optimal/tight/minimal/unavoidable/matching; Prop 2 condition `R >= min(2k+e, k+n)` and rollback-branch scope; Prop 4 grid restrictions (fixed horizon, constant pi in {.5,.75}, n<=400); R+G drawdown wording in intro, scope, conclusion, claims table | 1 | J0 | todo |
+| J1 | Claim-scope sweep: necessary/optimal/tight/minimal/unavoidable/matching; Prop 2 condition `R >= min(2k+e, k+n)` and rollback-branch scope; Prop 4 grid restrictions (fixed horizon, constant pi in {.5,.75}, n<=400); R+G drawdown wording in intro, scope, conclusion, claims table | 1 | J0 | done (abstract, intro, contributions, theory paragraph, width section, conclusion and claims table now carry the Prop 2 event/branch condition, the Prop 4 fixed-horizon/constant-propensity/grid scope, and the R+G drawdown sentence; no text change needed to the proofs; text-only edit, tests last run at J0) |
 | J2 | Theorem/algorithm correspondence note: map each term of W_t in the settlement lemma to `shield_v2.py` and `bounds_v2.py` lines, check O1-O4 and (L) statements agree between text and code docstrings; write `THEOREM_CODE_CORRESPONDENCE.md` | 1 | J1 | todo |
 | J3 | Held-out qualification: frozen-before-run evidence (protocol commit precedes run commit), 1/h baseline shown next to x, 17% held-out vs 91% factorial in intro and conclusion, family-level clustering statement | 2 | J1 | todo |
 | J4 | Exposure-ratio definition clarity: r as deployed-disagreement rate vs stream-wide proxy on real streams, d fixed/declared/observed, thresholds not theoretical boundaries, challenger-quality (mu) limitation sentence | 2,3 | J3 | todo |
@@ -24,3 +24,4 @@ LLM disclosure; OpenReview profiles; conflicts; publication history; action-edit
 
 ## Iteration log
 - 2026-12-15: J0 done: abstract unit/length, spelling, two decluttered figures, figure-check scan; 391 tests pass.
+- 2026-12-15: J1 done: scoped necessity/optimality wording, R+G added to the conclusion.
