@@ -20,8 +20,8 @@ Status ledger is the table below; the loop updates it after every iteration.
 | A1 | Independent theorem audit (8 conditions, O1 distinction in statement and discussion) | `paper/f3_tmlr/THEOREM_INDEPENDENT_AUDIT.md` | none | done |
 | D1 | Exact small-horizon reference implementation and enumeration test | `tests/paper3/riskbudget/{exact_ref,test_exact_small_horizon}.py`, `paper/f3_tmlr/EXACT_VERIFICATION_REPORT.md` | A1 | done |
 | D2 | Property-based invariants, edge-case table, CI hook | `tests/paper3/riskbudget/test_invariants_properties.py`; table in EXACT_VERIFICATION_REPORT.md; CI runs `pytest -q` | D1 | done |
-| C1 | Natural-delay controls: original / permuted / outcome-independent | script + results | A1 | todo |
-| C2 | Exact binomial upper bounds, peak-harm quantiles, pending %, cost vs never | table + macros | C1 | todo |
+| C1 | Natural-delay controls: original / permuted / outcome-independent | script + results | A1 | doing (ND2 protocol committed d3f271f; run in progress, log outputs/paper3/riskbudget/tmlr_extension/natural_delay_controls_run.log; then `analyze_natural_delay_controls.py`) |
+| C2 | Exact binomial upper bounds, peak-harm quantiles, pending %, cost vs never | table + macros | C1 | doing (ND2 protocol committed d3f271f; run in progress, log outputs/paper3/riskbudget/tmlr_extension/natural_delay_controls_run.log; then `analyze_natural_delay_controls.py`) |
 | B1 | Held-out exposure-map validation (3 families, 243 cells, 12,150 runs/arm, grouped validation, baselines d/h, r, 1/h, x, x+eta) | protocol file, scripts, report | A1 | todo |
 | F2 | Comparator presentation: pooled 1-6% range beside worst regime; stop-loss-only-told-R wording | main.tex | none | todo |
 | F3 | "Registered" clarification paragraph | main.tex | none | todo |
@@ -47,3 +47,4 @@ Status ledger is the table below; the loop updates it after every iteration.
 - 2026-12-14: A1 audit written; no logical gap; two statement clarifications (O3 operative condition, Theorem O1 sentence); lemma numeric check script added. Build clean (63 pages, no undefined refs); 212 tests pass.
 - 2026-12-14: D1 built: independent reference accounting, exact coin-path enumeration (6,300 configs, 0 discrepancies, max exact violation probability 4.2e-05), exact width DP at T=120. 218 tests pass.
 - 2026-12-14: D2: 8 invariant tests (164 incl. seeds); five deliberate defects in the shield are each caught; CI already runs pytest -q so no workflow change was needed. 382 tests pass.
+- 2026-12-14: C1/C2: ND2 protocol frozen and committed before any run; runner run_natural_delay_controls.py (smoke: natural reproduces ND1); full 240-task run started; analysis script written.
