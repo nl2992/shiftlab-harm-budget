@@ -17,7 +17,7 @@ Status ledger is the table below; the loop updates it after every iteration.
 ## Ledger
 | ID | Item | Deliverable | Deps | Status |
 |----|------|-------------|------|--------|
-| A1 | Independent theorem audit (8 conditions, O1 distinction in statement and discussion) | `paper/f3_tmlr/THEOREM_INDEPENDENT_AUDIT.md` | none | todo |
+| A1 | Independent theorem audit (8 conditions, O1 distinction in statement and discussion) | `paper/f3_tmlr/THEOREM_INDEPENDENT_AUDIT.md` | none | done |
 | D1 | Exact small-horizon reference implementation and enumeration test | `tests/paper3/riskbudget/test_exact_small_horizon.py` + report | A1 | todo |
 | D2 | Property-based invariants, edge-case table, CI hook | tests + `.github/workflows/ci.yml` | D1 | todo |
 | C1 | Natural-delay controls: original / permuted / outcome-independent | script + results | A1 | todo |
@@ -43,3 +43,5 @@ Status ledger is the table below; the loop updates it after every iteration.
 
 ## Iteration log
 (append one line per iteration: date, item, outcome, commit)
+
+- 2026-12-14: A1 audit written; no logical gap; two statement clarifications (O3 operative condition, Theorem O1 sentence); lemma numeric check script added. Build clean (63 pages, no undefined refs); 212 tests pass.
