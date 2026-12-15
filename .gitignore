@@ -28,3 +28,6 @@ outputs/paper3/riskbudget/*
 # raw downloads (never committed; loss caches under data/*_losses are)
 data/raw/
 data/raw/wave3/
+
+# local pre-stage snapshots
+paper/f3_tmlr/_pre_stage7/
