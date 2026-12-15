@@ -1,0 +1,61 @@
+{
+ "version": "LP1",
+ "written": "2026-12-14",
+ "purpose": "Ledger E1: sensitivity of the economic cost J to the label price c_q and the label budget B. The harm budget R is unchanged and separate from the economic objective; c_q and B change only the cost accounting and the paced shield's query allowance.",
+ "development_set": "None. All cells are new draws from the held-out families of HV1 (block ext_label_price).",
+ "simulator": "Held-out family generators of src/shiftlab/paper3/riskbudget/heldout_families.py (F1 clustered, F2 drifting, F3 heavy-tailed outcome-dependent) on the persistent-benefit path, exactly as HV1, with nominal feedback availability eta = 1.0.",
+ "grid": {
+  "families": [
+   "F1_clustered",
+   "F2_drifting",
+   "F3_heavy_tailed"
+  ],
+  "r": [
+   0.03,
+   0.1,
+   0.25
+  ],
+  "d": [
+   5,
+   25,
+   100
+  ],
+  "h": [
+   14,
+   50
+  ],
+  "eta_nominal": [
+   1.0
+  ],
+  "B": [
+   60,
+   120,
+   200
+  ],
+  "c_q": [
+   0.01,
+   0.05,
+   0.1,
+   0.25,
+   0.5
+  ],
+  "seeds_per_cell": 50,
+  "cells": 54,
+  "arms": "never, wald_cut (unconstrained), full shield (delta=0), paced shield (delta=0.05, window=d), worst-case reserve (detpaced); R = 2k + h with k = 5.",
+  "seeds": "block ext_label_price 5317000000-5317999999, offsets 0-49; the same seeds and tapes for every arm, B and c_q of a cell."
+ },
+ "repricing": "The query allowance and policies do not read c_q, so J(c_q) = J(0.05) + (c_q - 0.05) * n_queries exactly. The runner executes one verification cell at c_q = 0.01 and 0.50 through the simulator and asserts identical query counts and the stated J identity; the grid is then priced analytically from runs at c_q = 0.05.",
+ "decomposition": "J = deployment + switching + label, with label = c_q * n_queries, switching = k * (n_promotions + n_rollbacks), deployment = J - label - switching.",
+ "metrics": [
+  "pooled cost ratio sum J_arm / sum J_never over cells, per (family, B, c_q, h)",
+  "share of cells in which the arm costs less than never switching",
+  "paced-minus-full pooled cost difference and the c_q at which it changes sign (crossover), per B and h",
+  "component shares of J",
+  "runs with sup H > R per arm (safety is independent of c_q and B)"
+ ],
+ "targets": {
+  "safety": "0 runs over R for full, paced and reserve shields at every B (unchanged by c_q)",
+  "reporting": "all cells, all arms, all (B, c_q) shown; no cell is excluded; results are descriptive of this simulator, not of any deployment"
+ },
+ "interpretation_rule": "Report the crossover and the share of cost in labels as they come out. No tuning of the shield depends on the outcome."
+}

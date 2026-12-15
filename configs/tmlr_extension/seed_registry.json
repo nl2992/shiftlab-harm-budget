@@ -50,6 +50,10 @@
   "ext_heldout_exposure": [
    5316000000,
    5316999999
+  ],
+  "ext_label_price": [
+   5317000000,
+   5317999999
   ]
  },
  "rules": [
