@@ -1,0 +1,79 @@
+{
+ "version": "heldout_exposure_HV1",
+ "written": "2026-12-14, before any held-out tape was generated or any arm was run (final programme, item B1)",
+ "purpose": "Test whether the exposure ratio x = r d / h, alone and jointly with feedback availability eta, predicts the cost of the shield on three mechanism families that were not used to build the operating map (FX1). Establish a boundary for when the ratio is informative.",
+ "development_set": "FX1 (configs/tmlr_extension/factorial_FX1.json; 324 cells, outputs/.../factorial). Predictors are fitted on FX1 cells only, then frozen; no held-out cell influences any fitted coefficient.",
+ "target": "L = (J_shield - J_wald) / (J_never - J_wald), computed per cell from the means over seeds (ratio of means). Primary shield: the paced shield (frozen paced_wald spec, delta = 0.05, window = d). Secondary: the full shield (delta = 0). L = 0: the shield keeps the unconstrained rule's gain; L = 1: it costs as much as never switching; L > 1: more than never switching; L < 0: better than the unconstrained rule on the specified objective.",
+ "gainful_filter": "Primary: cells with Wald gain (J_never - J_wald)/J_never >= 0.05 (the FX1 rule). Sensitivity 1: gain >= 0.01. Sensitivity 2: every cell with J_never > J_wald, with L winsorised to [-1, 3] for the error metrics (Spearman is rank-based).",
+ "simulator": "regime simulator of configs/tmlr_extension/regime_experiments.json base (e_both = 0.1, rho = 0, x_scale = 1, k = 5, c_q = 0.05, T = 2000) with the persistent-benefit path (benstrong, p = 0.75 from round 0) so that every cell can be gainful; challenger-correct and shared-error draws, and the p-path machinery, are those of generate_tape. Only the disagreement process and the delay process are replaced by the family mechanisms below. Reversal and late-benefit paths are covered by FX1 and are not repeated here.",
+ "families": {
+  "F1_clustered": {
+   "mechanism": "Disagreements arrive in bursts: a two-state Markov-modulated Bernoulli process. Burst state has rate r_hi = min(0.95, 3r), stationary share 0.2, mean burst length 50 rounds; calm state has rate r_lo = (r - 0.2 r_hi) / 0.8. The long-run mean rate is exactly r.",
+   "delay": "fixed delay d with outcome-independent dropout: each label never returns with probability 1 - eta."
+  },
+  "F2_drifting": {
+   "mechanism": "The disagreement rate changes gradually: r_t = r (0.4 + 1.2 t / T), linear from 0.4 r to 1.6 r; the mean over the episode is r.",
+   "delay": "as F1."
+  },
+  "F3_heavy_tailed": {
+   "mechanism": "Stationary Bernoulli(r) disagreements.",
+   "delay": "outcome-dependent heavy-tailed delay: d * (1 + Pareto(alpha = 1.5)) rounded up, with labels unfavourable to the challenger given twice that scale; labels never return with probability min(1, 1.5 (1 - eta)) when unfavourable to the challenger and 0.5 (1 - eta) when favourable. Delays are fixed on the tape and never depend on a query coin (admissible under O3). Realised eta can differ from the nominal value and is the quantity used in the analysis."
+  }
+ },
+ "grid": {
+  "r": [
+   0.03,
+   0.1,
+   0.25
+  ],
+  "d": [
+   5,
+   25,
+   100
+  ],
+  "h": [
+   6,
+   14,
+   50
+  ],
+  "eta_nominal": [
+   0.25,
+   0.5,
+   1.0
+  ],
+  "seeds_per_cell": 50,
+  "cells_per_family": 81,
+  "cells_total": 243,
+  "runs_per_arm": 12150,
+  "label_budget": "B = round(0.4 r T), as in FX1 (24, 80, 200).",
+  "arms": "never, wald_cut (unconstrained), full shield (delta = 0), paced shield (delta = 0.05, window = d), worst-case reserve (detpaced); R = 2k + h (16, 24, 60); h = 6 uses the h = 14 arm specifications with R overridden, as FX1 did for h = 100 with the h = 50 specifications.",
+  "seeds": "block ext_heldout_exposure 5316000000-5316999999 (added to seed_registry.json), offsets 0-49, the same seeds and the same tape for every arm of a cell; tape randomness is keyed by family and cell id."
+ },
+ "eta_definition": "per tape, the share of disagreement rounds whose label would be released within the episode if requested (release round <= T); per cell, the mean over seeds (as FX1).",
+ "predictors": {
+  "form": "L_hat = a + b log(f) for single-variable predictors f in {d/h, r, 1/h, x = r d / h}; L_hat = a + b log x + c eta for (x, eta); a constant (median of the development L) is reported as the null. Ordinary least squares on the FX1 gainful cells for the same arm; no tuning of any kind on held-out data.",
+  "strongest_simple_baseline": "the one of d/h, r, 1/h with the smallest held-out mean absolute error (a conservative choice for x)."
+ },
+ "validation": "Grouped out-of-family: the development group (FX1) is fixed; each held-out family is a test group, and the pooled held-out set is also reported. In addition, leave-one-family-out over the four groups {FX1, F1, F2, F3} (train on three, test on the fourth) is reported as a robustness view. Cells are never split at random across train and test within a mechanism family.",
+ "metrics": [
+  "Spearman(x, L) on held-out cells",
+  "held-out MAE of each predictor",
+  "group-bootstrap 95% intervals (resample the (r, d, h) triples within each family, 5,000 replicates, eta levels kept with their triple)",
+  "calibration by x bin: [0, .5), [.5, 1), [1, 2), [2, inf): mean predicted vs observed L and median retention (1 - L)",
+  "median retention in the low-exposure region (x < .5) and the high-exposure region (x >= 1) per family",
+  "safety: runs above R per arm and family with Wilson 95% interval and exact one-sided upper bound; the full shield must have 0"
+ ],
+ "targets": {
+  "association": "positive held-out Spearman correlation, approximately 0.35 or higher, with the group-bootstrap interval preferably excluding zero",
+  "prediction": "held-out MAE at least 10% lower than the strongest simple baseline",
+  "regions": "low-exposure retention higher than high-exposure retention in every family",
+  "note": "targets, not conditions that must all hold"
+ },
+ "decision_tree": {
+  "strong": "targets met on the pooled held-out set and no family reverses the sign: present x and eta as pre-deployment diagnostics with the held-out numbers.",
+  "partial": "association persists but MAE improvement is below 10% or intervals include zero: describe the map as an empirical organising principle, not a calibrated predictor.",
+  "family_failure": "association fails in one family: identify the responsible mechanism from that family's design and state when the ratio is insufficient.",
+  "weak": "association fails broadly: remove predictive wording and retain the FX1 factorial findings as descriptive."
+ },
+ "reporting": "every cell and every family reported with values, including any in which the ratio does not track the cost. Reported as a follow-up study added after the registered waves; pooled across the three families only where the per-family results are also shown."
+}
