@@ -18,7 +18,7 @@ Status ledger is the table below; the loop updates it after every iteration.
 | ID | Item | Deliverable | Deps | Status |
 |----|------|-------------|------|--------|
 | A1 | Independent theorem audit (8 conditions, O1 distinction in statement and discussion) | `paper/f3_tmlr/THEOREM_INDEPENDENT_AUDIT.md` | none | done |
-| D1 | Exact small-horizon reference implementation and enumeration test | `tests/paper3/riskbudget/test_exact_small_horizon.py` + report | A1 | todo |
+| D1 | Exact small-horizon reference implementation and enumeration test | `tests/paper3/riskbudget/{exact_ref,test_exact_small_horizon}.py`, `paper/f3_tmlr/EXACT_VERIFICATION_REPORT.md` | A1 | done |
 | D2 | Property-based invariants, edge-case table, CI hook | tests + `.github/workflows/ci.yml` | D1 | todo |
 | C1 | Natural-delay controls: original / permuted / outcome-independent | script + results | A1 | todo |
 | C2 | Exact binomial upper bounds, peak-harm quantiles, pending %, cost vs never | table + macros | C1 | todo |
@@ -45,3 +45,4 @@ Status ledger is the table below; the loop updates it after every iteration.
 (append one line per iteration: date, item, outcome, commit)
 
 - 2026-12-14: A1 audit written; no logical gap; two statement clarifications (O3 operative condition, Theorem O1 sentence); lemma numeric check script added. Build clean (63 pages, no undefined refs); 212 tests pass.
+- 2026-12-14: D1 built: independent reference accounting, exact coin-path enumeration (6,300 configs, 0 discrepancies, max exact violation probability 4.2e-05), exact width DP at T=120. 218 tests pass.
