@@ -192,7 +192,7 @@ def gas():
     return x, np.array(ys), [], None, 100, {"n_classes": int(len(set(ys)))}
 
 
-def unsw():
+def unsw(extra_drop=()):
     names = pd.read_csv(RAW3 / "unsw_nb15/NUSW-NB15_features.csv", encoding="latin-1")["Name"].str.strip().tolist()
     d = pd.concat([pd.read_csv(RAW3 / f"unsw_nb15/UNSW-NB15_{i}.csv", header=None, names=names, low_memory=False, encoding="latin-1") for i in range(1, 5)], ignore_index=True)
     d.columns = [c.strip() for c in d.columns]
@@ -201,7 +201,7 @@ def unsw():
     d = d.iloc[np.argsort(pd.to_numeric(d[st], errors="coerce").to_numpy(), kind="stable")].reset_index(drop=True)
     d, m = thin(d)
     y = pd.to_numeric(d[lab], errors="coerce").fillna(0).astype(int).to_numpy()
-    drop = {"srcip", "sport", "dstip", "dsport", "stime", "ltime", "attack_cat", "label"}
+    drop = {"srcip", "sport", "dstip", "dsport", "stime", "ltime", "attack_cat", "label"} | set(extra_drop)
     cat = [c for c in d.columns if c.lower() in ("proto", "state", "service")]
     num = [c for c in d.columns if c.lower() not in drop and c not in cat]
     x = d[num].apply(pd.to_numeric, errors="coerce").fillna(0)
@@ -227,6 +227,10 @@ def cic(raw=None, skip=()):
 
 POOL_W3 = [("gas_sensor_drift", "chemical sensing", "uci_gas_drift", gas), ("cic_ids2017", "network intrusion", "cic_ids2017", cic),
            ("unsw_nb15", "network intrusion", "unsw_nb15", unsw)]  # fmt: skip
+
+
+# wave 5 (amendment A5): UNSW-NB15 without the time-to-live fields
+POOL_W5 = [("unsw_nb15_nottl", "network intrusion", "unsw_nb15", lambda: unsw(("sttl", "dttl", "ct_state_ttl")))]
 
 
 # ---------------------------------------------------------------- wave 4 (amendment A4, confirmation_wave4_A4.json)
@@ -317,7 +321,7 @@ def build(stream, family, group, loader) -> list[dict]:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     stats = []
-    for stream, family, group, loader in {"2": POOL_W2, "3": POOL_W3, "4": POOL_W4}.get(os.environ.get("CONF_WAVE", ""), POOL):
+    for stream, family, group, loader in {"2": POOL_W2, "3": POOL_W3, "4": POOL_W4, "5": POOL_W5}.get(os.environ.get("CONF_WAVE", ""), POOL):
         try:
             ss = build(stream, family, group, loader)
         except Exception as e:  # recorded, never silently dropped
