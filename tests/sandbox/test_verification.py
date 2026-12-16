@@ -1,0 +1,67 @@
+"""K18: what the interface shows is what Python computes; scope, privacy and hardware statements hold."""
+import json
+import re
+import subprocess
+import sys
+import threading
+import urllib.request
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+
+from shiftlab.sandbox import METHODS, PRESETS, RunConfig, Trace, run
+from shiftlab.sandbox.server import INDEX, Handler
+
+SRC = Path(__file__).resolve().parents[2] / "src" / "shiftlab" / "sandbox"
+
+
+@pytest.fixture(scope="module")
+def base():
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{srv.server_address[1]}"
+    srv.shutdown()
+
+
+@pytest.mark.parametrize("preset", list(PRESETS))
+def test_displayed_equals_python_on_every_preset(base, preset):
+    """Every number the page can show (rows and summary) arrives from /api/bundle; compare it with a direct engine run."""
+    for seed, h in ((1, 14), (3, 6), (5, 24)):
+        got = json.loads(urllib.request.urlopen(f"{base}/api/bundle?preset={preset}&seed={seed}&headroom={h}").read())
+        for m in METHODS:
+            ref = run(RunConfig(preset, m, seed, float(h)))
+            assert got[m]["digest"] == ref.digest()
+            assert got[m]["summary"] == json.loads(json.dumps(ref.summary))
+            assert Trace.from_dict(got[m]).digest() == ref.digest()  # rows survive the wire unchanged
+
+
+def test_page_does_no_accounting():
+    """The page plots and prints server values; it contains no budget arithmetic of its own."""
+    js = INDEX.read_text()
+    assert "sup_H" in js and not re.search(r"Math\.max\([^)]*\.H\b", js)
+    # remaining budget is read from the trace column, not recomputed
+    assert "remaining" in js and not re.search(r"R\s*-\s*d\.W|R\s*-\s*W\[", js)
+
+
+def test_no_safety_claim_outside_scope():
+    ui = INDEX.read_text()
+    text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", ui, flags=re.S)
+    for w in ("safe", "guarantee", "certif", "protected", "prevents", "always stays"):
+        assert w not in text.lower(), w
+    assert "in this run" in ui  # status is a statement about one run
+    from shiftlab.sandbox.trace import SCOPE
+
+    assert "O1" in SCOPE and "O4" in SCOPE and "ui/index.html" and "tr.scope" in ui
+
+
+def test_cpu_only_and_anonymous():
+    for f in list(SRC.rglob("*.py")) + list(SRC.rglob("*.html")) + [SRC / "README.md"]:
+        t = f.read_text()
+        assert not re.search(r"\b(torch|cuda|tensorflow|jax)\b", t, re.I), f
+        assert not re.search(r"nigel|columbia|nl2992|/Users/", t, re.I), f
+
+
+def test_import_does_not_load_gpu_stacks():
+    out = subprocess.run([sys.executable, "-c", "import sys, shiftlab.sandbox; print('torch' in sys.modules)"], capture_output=True, text=True, check=True).stdout.strip()
+    assert out == "False"

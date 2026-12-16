@@ -104,8 +104,12 @@ code,.mono{font-family:var(--mono);font-size:12px;word-break:break-all}
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
   aside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--separator)}
-  .nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px}
-  .nav button{min-height:44px}
+  aside{padding:12px 12px 8px}
+  aside .sub{display:none}
+  .group{margin-top:8px}
+  .nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+  .nav li{flex:none;scroll-snap-align:start}
+  .nav button{min-height:44px;width:190px;background:var(--fill)}
   main{padding:16px 14px 32px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .readout{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -233,7 +237,7 @@ function draw(){
     const d=document.createElement("div");d.className="card";
     const nm=document.createElement("div");nm.className="name";nm.append(icon(m.shape,m.color),document.createTextNode(m.label));
     const v=document.createElement("div");v.className="v";v.innerHTML=`${fmt(s.sup_H)} <small>peak, budget ${fmt(s.R)}</small>`;
-    const st=document.createElement("div");st.className="status "+(ok?"ok":"bad");st.textContent=(ok?"✓ Within budget":"✕ Over budget");
+    const st=document.createElement("div");st.className="status "+(ok?"ok":"bad");st.textContent=(ok?"✓ Within budget in this run":"✕ Over budget in this run");
     const r1=document.createElement("div");r1.className="row";r1.textContent=`Cost vs never switching: ${s.cost_vs_never==null?"– (never switching costs 0)":fmt(s.cost_vs_never)}`;
     const r2=document.createElement("div");r2.className="row";r2.textContent=`${s.promotions} promotion${s.promotions===1?"":"s"}, ${s.rollbacks} rollback${s.rollbacks===1?"":"s"}, ${s.labels_used} label${s.labels_used===1?"":"s"} bought`;
     const lab=document.createElement("label");lab.className="toggle";const cb=document.createElement("input");cb.type="checkbox";cb.checked=S.show[m.id];cb.onchange=()=>{S.show[m.id]=cb.checked;draw()};lab.append(cb,document.createTextNode("Show in plots"));
