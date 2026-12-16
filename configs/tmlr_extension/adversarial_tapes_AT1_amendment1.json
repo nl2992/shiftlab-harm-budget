@@ -1,0 +1,11 @@
+{
+ "version": "adversarial_tapes_AT1_amendment1",
+ "written": "2026-12-15, after a first exact run that used the label budget B = 99 of the AT1 protocol and before any result of the amended grid below was computed.",
+ "reason": "With B = 99 the paced shield's rate target exceeds one (labels remaining far exceed the expected number of disagreements), so it queries every exposed round with pi = 1. All 3,726 exact cells then had a single coin path and no sampled round, so that run exercised the accounting, fees, reserves, blind booking and ride-out but not the width on sampled rounds. It showed zero breaches and zero discrepancies with the reference accountant; that run is kept in the report as the full-feedback part of the grid.",
+ "change": {
+  "exact_enumeration.B": "[2, 4, 99]. B = 2 and B = 4 bind the label budget, so the paced rule samples with pi below one on exposed rounds. B = 99 keeps the full-feedback cells already run.",
+  "long_horizon_monte_carlo.B": "B = T // 5 (60 at T = 300, 120 at T = 600), so that the pacing target is below one on tapes with a disagreement rate near one and the width is exercised. The runner previously used a non-binding budget."
+ },
+ "unchanged": "Tapes, availability modes, R, k, d, pi_min, delta, success criteria, negative control and stop rule are as in AT1.",
+ "registered_results_unchanged": true
+}

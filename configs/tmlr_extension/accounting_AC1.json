@@ -1,0 +1,25 @@
+{
+ "version": "accounting_conservatism_AC1",
+ "written": "2026-12-15, before any diagnostic run (January ledger, item K8).",
+ "purpose": "Quantify how conservative the shield's accounting is: compare the booked bound W_t with the realised harm H_t, and report how often the budget check binds, how often the shield vetoes a promotion or forces a rollback, how often pacing falls back to full sampling, and how much feedback is pending at promotion.",
+ "definitions": {
+  "W_t": "the shield's verified bound at a deployed round (including the rollback reserve k and this round's own worst case), recovered as H^bound_t + k where H^bound_t is the shield's recorded bound on H_t (attribute Hb).",
+  "H_t": "realised cumulative harm: excess loss against never switching plus k per switch, recomputed from the tape and the executed actions.",
+  "G_t": "normalised booked-realised gap (W_t - (H_t + k)) / R on deployed rounds. It is stable when H_t is near zero or negative, unlike W_t / H_t.",
+  "near_binding": "a deployed round with W_t / R >= 0.9 (sensitivity 0.8 and 0.95).",
+  "veto": "a promotion refused by the budget check (attribute n_vetoed_promotions); forced rollback: a rollback caused by the check while deployed (n_forced_rollbacks).",
+  "fallback": "share of sampled-or-pi1 exposed deployed rounds on which the paced shield queried with propensity one (n_pi1 / (n_pi1 + n_sampled)).",
+  "pending_at_promotion": "units booked for feedback in transit (P1 + Pu + U) in the shield state immediately before each promotion, averaged over the promotions of a run."
+ },
+ "data": {
+  "factorial": "The 324 cells of factorial_FX1.json, the first 20 seeds of each cell (block ext_factorial, offsets 0 to 19). These are the same tapes as FX1; arms never, wald_cut, full, paced, worst-case reserve exactly as FX1. The runs are repeated only to read the shield's internal state. No new random draws.",
+  "natural_delay": "The four hotel-booking and New York 311 pairs of natural_delay_ND2.json, condition natural, all episodes, the first 20 seeds (block ext_natural_delay, offsets 0 to 19), arms never, wald_cut and the full, paced and worst-case-reserve shields at h = 14 and 50."
+ },
+ "outputs": {
+  "per_arm": ["peak W/R (max over deployed rounds)", "peak H/R", "median and 95th percentile of G_t", "share of deployed rounds with W_t/R >= .8, .9, .95", "promotion probability", "veto frequency (runs with at least one veto)", "forced-rollback frequency", "fallback share (paced)", "pending at promotion"],
+  "hindsight_diagnostic": "Among runs in which the paced or full shield vetoed a promotion or forced a rollback, the share in which the unshielded inner rule (wald_cut) on the same tape and seed remained within R. This is a hindsight diagnostic computed with knowledge of the whole tape; it is not a prospective guarantee.",
+  "natural_delay_table": "promotion attempts (rounds at which the inner rule proposes the challenger while undeployed), promotions, mean pending at promotion, mean exposed pending rounds, peak W/R, peak H/R and J / J(never), by pair and headroom."
+ },
+ "interpretation_rule": "The accounting need not be tight in every scenario. Report where the gap is large and which reserve dominates it (rollback reserve, pending booking, width, blind booking). A natural-delay J / J(never) near one is a safety validation, not evidence of a utility gain.",
+ "registered_results_unchanged": true
+}

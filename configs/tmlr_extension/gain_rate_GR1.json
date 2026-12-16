@@ -1,0 +1,76 @@
+{
+ "version": "gain_rate_GR1",
+ "written": "2026-12-15, before any gain-rate tape was generated or any arm was run (January ledger, item K5; the optional J12 of the finalisation ledger).",
+ "purpose": "Vary the challenger's conditional gain rate mu independently of the exposure ratio x = r d / h, and ask what x explains, what mu adds, and where x is insufficient. Proposition 3 gives the ruin bound exp(-2 mu (R - 2k - d)), so mu is the natural second quantity next to exposure.",
+ "relation_to_registered_work": "A follow-up study added after the registered waves, the factorial study FX1 and the held-out study HV1. No registered number is changed. FX1 and HV1 fixed the gain rate at p = .75 (mu = .5) on the persistent-benefit path; this study varies it.",
+ "gain_rate": {
+  "definition": "On a disagreement round the challenger is correct with probability p, so the gain z = +1 with probability p and -1 otherwise, and mu = E[z | disagreement] = 2p - 1. The path is constant in p (persistent benefit), so mu is the gain rate throughout the episode.",
+  "levels": {
+   "negative": {"p": 0.35, "mu": -0.3},
+   "neutral": {"p": 0.5, "mu": 0.0},
+   "mu_0.1": {"p": 0.55, "mu": 0.1},
+   "mu_0.2": {"p": 0.6, "mu": 0.2},
+   "mu_0.4": {"p": 0.7, "mu": 0.4},
+   "mu_0.6": {"p": 0.8, "mu": 0.6}
+  }
+ },
+ "simulator": "regime simulator of configs/tmlr_extension/regime_experiments.json base (e_both = 0.1, rho = 0, x_scale = 1, k = 5, c_q = 0.05, T = 2000) with the path {type: steps, knots: [[0, p]]} replaced by the gain levels above; challenger-correct and shared-error draws and the delay machinery are those of generate_tape.",
+ "exposure_configurations": {
+  "rule": "x in {0.25, 0.5, 1, 2}. For each x the pairs (r, h) in {(0.25, 14), (0.10, 14), (0.25, 50)} give d = x h / r, kept when d is an integer not above 200. Different (r, d, h) triples therefore share the same x.",
+  "triples": [
+   {"x": 0.25, "r": 0.25, "h": 14, "d": 14}, {"x": 0.5, "r": 0.25, "h": 14, "d": 28}, {"x": 1, "r": 0.25, "h": 14, "d": 56}, {"x": 2, "r": 0.25, "h": 14, "d": 112},
+   {"x": 0.25, "r": 0.10, "h": 14, "d": 35}, {"x": 0.5, "r": 0.10, "h": 14, "d": 70}, {"x": 1, "r": 0.10, "h": 14, "d": 140},
+   {"x": 0.25, "r": 0.25, "h": 50, "d": 50}, {"x": 0.5, "r": 0.25, "h": 50, "d": 100}, {"x": 1, "r": 0.25, "h": 50, "d": 200}
+  ],
+  "note": "x = 2 has one triple within the delay cap; it is reported and flagged as unbalanced. Headroom h = R - 2k with k = 5."
+ },
+ "feedback_mechanisms": {
+  "fixed": {"kind": "fixed"},
+  "dropout30": {"kind": "dropout", "p_drop": 0.3},
+  "dropout_adverse60": {"kind": "dropout_adverse", "p_drop": 0.6}
+ },
+ "label_budget": "B = round(0.4 r T), as in FX1.",
+ "cells": "10 triples x 6 gain levels x 3 feedback mechanisms = 180 cells; 100 seeds per cell from block ext_gain_rate (5319000000), offsets 0 to 99; the same seed and tape for every arm of a cell.",
+ "arms": "never, wald_cut, full shield (delta = 0), paced shield (frozen paced_wald spec, delta = .05, window = d), worst-case reserve (detpaced_wald); R = 2k + h, as in FX1. No new arm.",
+ "eta": "per tape, the share of disagreement rounds whose label would be released within the episode if requested; per cell, the mean over seeds (as FX1).",
+ "outcomes": [
+  "J / J(never)",
+  "share of Wald's gain retained, ret = (J_never - J_arm) / (J_never - J_wald), and L = 1 - ret, on gainful cells",
+  "promotion probability (share of runs with at least one promotion)",
+  "forced-rollback frequency (share of runs with at least one rollback)",
+  "disagreements exposed before the first rollback",
+  "labels acquired",
+  "maximum realised harm sup_t H_t, and the share of runs above R"
+ ],
+ "gainful_filter": "Primary: cells with Wald gain (J_never - J_wald) / J_never >= 0.05 (the FX1 rule). Sensitivity: >= 0.01; >= 0.10; every cell with J_never > J_wald, with L winsorised to [-1, 3] for the error metrics. Cells with mu <= 0 are reported on J / J(never) and promotion and rollback outcomes, which do not need a gain.",
+ "models": {
+  "M0": "constant (median of the training L); the null.",
+  "M1": "L_hat = a + b log(1/h)",
+  "M2": "L_hat = a + b log x",
+  "M3": "L_hat = a + b log x + c eta",
+  "M4": "L_hat = a + b log x + c eta + e mu. An oracle explanatory model: mu is known in the simulator and generally not before deployment. It is never described as a deployable selector.",
+  "M4hat": "as M4 with mu replaced by mu_hat = 2 (number correct among m sampled disagreements) / m - 1, where the m disagreements come from an independent pre-deployment sample drawn with its own seeds (offsets 100 to 199 of the same block), never from the tape being evaluated. m in {20, 50, 200}.",
+  "fitting": "Ordinary least squares on the training cells; no tuning of any kind on test cells."
+ },
+ "validation": {
+  "primary": "Leave-one-exposure-triple-out: train on the other nine triples (all feedback mechanisms and gain levels), test on the held-out triple. Cells are never split at random within a triple.",
+  "secondary": "Leave-one-feedback-mechanism-out; and leave-one-gain-level-out for the gain levels mu >= 0.1 (extrapolation in mu).",
+  "intervals": "bootstrap over exposure triples (5,000 replicates), eta levels and gain levels kept with their triple. Spearman and MAE are reported pooled and per gain level."
+ },
+ "hypotheses": {
+  "G1 (gain adds to exposure)": "On gainful cells, held-out MAE of M4 is at least 10% lower than that of M3, with the bootstrap interval of the relative improvement excluding 0.",
+  "G2 (partial association)": "On gainful cells, the Spearman correlation between mu and L after rank-residualising both on log x is at most -0.30, with a bootstrap interval excluding 0.",
+  "G3 (exposure persists across gain rates)": "Within each gain level mu >= 0.1 on fixed feedback, Spearman(x, L) >= 0.35.",
+  "G4 (deployable estimate)": "M4hat with m = 50 attains at least half of the MAE improvement of M4 over M3.",
+  "G5 (safety)": "full shield: 0 runs above R; paced shield: violation rate <= .05 in every cell (Wilson lower bound below .05).",
+  "G6 (ruin bound, descriptive)": "For cells with mu > 0 and h > d on fixed feedback, the observed share of runs with a rollback is compared with exp(-2 mu (h - d)); reported, not a hypothesis test."
+ },
+ "decision_tree": {
+  "mu_substantially_improves": "G1 and G2 hold: include mu as an additional mechanism in the discussion, labelled oracle, with the held-out numbers.",
+  "mu_not_estimable": "G1 or G2 hold but G4 fails: keep x as the exposure measure and state that the gain rate matters but cannot be estimated reliably before deployment.",
+  "mu_no_improvement": "G1 fails: do not add a predictor; report the result as scope and keep the partial-map interpretation.",
+  "x_fails": "G3 fails at some gain level: describe the operating map as an empirical observation at the gain rates where it holds and name the gain levels where exposure is insufficient."
+ },
+ "reporting": "Every cell reported with values. Results are labelled as a follow-up study and are not pooled with registered results.",
+ "registered_results_unchanged": true
+}

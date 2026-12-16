@@ -21,3 +21,6 @@ Theorem audit with a settlement-bound lemma (A1), lambda-grid study with no chan
 - Figure text: by an approximate scan, eight figures have annotation text between 4.9 and 6.0 pt (`FIGURE_CHECKS.md`).
 - Review items not acted on: a cost-side theory for the exposure ratio and a new adversarial-tape experiment (`reviews/REVIEW_RESPONSE.md`).
 - Merge to `main` and any pull request.
+
+## January 2027 addendum
+The January programme (ledger K1 to K22, branch `develop/january-2027`) is summarised in `FINAL_SUBMISSION_REPORT.md`: 71 PDF pages with the main text ending on page 29, 532 tests, and the manifest to be regenerated in K22. The figures in the table above describe the December state.

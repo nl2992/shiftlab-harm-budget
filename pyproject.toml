@@ -17,6 +17,9 @@ neural = ["torch>=2.2"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"shiftlab.sandbox" = ["ui/*.html", "README.md"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = [".", "src"]
