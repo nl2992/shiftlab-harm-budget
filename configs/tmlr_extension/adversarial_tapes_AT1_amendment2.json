@@ -1,0 +1,8 @@
+{
+ "version": "adversarial_tapes_AT1_amendment2",
+ "written": "2026-12-15, after the 400-run Monte Carlo tier finished and before any follow-up run.",
+ "observation": "In 1,344 Monte Carlo cells with pi_min < 1 the largest observed breach rate is 1 in 400 at delta = 0.01 (a quarter of delta); one cell (E_sparse_bursts, T = 600, h = 50, d = 1, immediate labels, pi_min = 0.75, delta = 0.01) has a 95% Wilson upper bound of 0.0140 above delta = 0.01. With 400 runs a Wilson upper bound can stay below 0.01 only with no breach, so the AT1 success criterion cannot be met at delta = 0.01 by sampling resolution alone; it does not indicate a rate above delta.",
+ "follow_up": "Every Monte Carlo cell whose 95% Wilson upper bound exceeds its delta is re-run with 20,000 fresh runs (seed base 5318900000, inside block AT1_mc and disjoint from the 806,400 seeds used). The pooled and the follow-up-only rates are both reported. The exact tiers are the pass or fail evidence for the guarantee; the Monte Carlo tier is a stress check of the long-horizon implementation.",
+ "stop_rule": "If the follow-up rate of any cell exceeds its delta, stop and report to the user.",
+ "registered_results_unchanged": true
+}
