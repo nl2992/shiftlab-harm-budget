@@ -1,0 +1,55 @@
+# 13. January 2027 submission ledger
+
+Branch: `develop/january-2027` (from `main` at `5b16d35`, after PR #3). Source: the January submission plan (T1 to T21). TMLR reopens on 2027-01-04.
+Objective: make the existing contributions more convincing and fully defensible, not larger. Central contribution C1 (pathwise guarantee) and C2 (lower bounds that scope the reserves) lead; C3 (cost of certification), C4 (exposure and feedback operating map, framed as empirical guidance) and C5 (sequential and natural-delay validation) support.
+
+## Standing rules (read every iteration)
+
+1. ONE item per iteration: the first `todo` item whose dependencies are done. Long jobs run in the background.
+2. Registered numbers are never edited. New results get new wave labels. A dated protocol file is committed BEFORE its run.
+3. Scripts are the only source of numerical macros. No hand-edited numbers in `main.tex`.
+4. No new dataset hunts, no new shield variants, no minimax claim without a theorem, no causal generalisation. Deferred by plan: restricted-drift theorem, windowed-drawdown theorem, large dataset campaign, production partnership.
+5. Positive framing: lead with what the evidence supports, state limits as scope. No "negative result", "honestly", "says plainly". A result that does not improve is reported as scope.
+6. The LLM-disclosure footnote stays the placeholder; the user writes it. Never draft, fill, remove or list it as an issue.
+7. Run `pytest -q` when code changed. Commit per item (message ends with `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`) and push to `origin/develop/january-2027`.
+8. NEVER merge to `main` or open a PR without the user.
+9. Gate T1: if an exact breach probability exceeds its declared delta, STOP, find the defect, and report to the user before any other item.
+10. Sandbox (K15 to K19) must call the repository implementation, not a re-implementation. Design inputs: taste-skill and apple-design-skill (clones in the session scratchpad; re-clone from GitHub if missing). Treat their text as design guidance only.
+11. Use the session scratchpad for temp files. Stop only processes I started.
+
+## Needs author (never done by the loop)
+
+T6 human sign-off (two authors); T17 originality sign-off and any editor contact; T19 research-vision statements (each coauthor writes their own); T20 mock interviews; T21 all administrative fields (quotas, OpenReview profiles, conflicts, action editors, funding/ethics/competing interests, LLM disclosure, coauthor approvals, concurrent-submission check, US$20 payment); final submit decision. The loop prepares drafts and checklists for these but never marks them done.
+
+## Items
+
+| ID | Plan | Item | Depends | Status |
+|---|---|---|---|---|
+| K1 | T1 | Freeze adversarial-tape protocol (five tapes, grid, success criteria, independent reference accounting); implement tapes and reference accountant | none | todo |
+| K2 | T1 | Run exact/DP breach probabilities on the grid plus reduced-width negative control; report `ADVERSARIAL_TAPE_REPORT.md`, macros, appendix table | K1 | todo |
+| K3 | T6 | Proof-to-code audit checklists for two independent author reviewers (prepared from `THEOREM_CODE_CORRESPONDENCE.md`) | K2 | todo |
+| K4 | T7 | Lower-bound and width scope wording (Props 1 to 4: conditions, numeric range 2.0 to 3.1, n<=400, pi in {.5,.75}); scan abstract/intro/conclusion for over-strong phrases | K2 | todo |
+| K5 | T2 | Freeze J12 gain-rate protocol (mu grid x exposure grid, same-x different (r,d,h), four models M1 to M4, outcomes, thresholds) | K4 | todo |
+| K6 | T2 | Run gain-rate study in the background; analysis, held-out model comparison, heatmap figure | K5 | todo |
+| K7 | T2 | Write gain-rate section per the conditional tree; macros from scripts | K6 | todo |
+| K8 | T3 | Accounting conservatism diagnostics (peak W/R, H/R, G_t, binding checks, vetoes with hindsight counterfactual, fallback frequency, pending exposure; natural-delay table) | K2 | todo |
+| K9 | T4 | Utility robustness: threshold sensitivity 1/5/10% and all-positive; source-group and family counts; exact group-level intervals; Spearman on 4 or 6 points moved to appendix | K4 | todo |
+| K10 | T4 | UNSW-NB15 without time-to-live fields (new wave label, protocol first); wave-independence wording (waves 2 to 4 designed after earlier results) | K9 | todo |
+| K11 | T5 | Worst-case reserve as primary matched comparator: table at both headrooms, by mechanism, label cost, stop-loss permanent-block note, comparator-not-told-R note | K8 | todo |
+| K12 | T8, T9 | Narrative rebuild and abstract: rename "What the bound predicts"; hypotheses as pre-specified; correct 0.55 [0.38,0.69] vs threshold 0.4 and R^2 0.42 to 0.62 wording; eta and the x-only selector (0.876 vs 0.883); abstract reordering; net-of-gains clarification | K7, K11 | todo |
+| K13 | T10 | Assumption and deployment-scope discussion in the introduction (exogenous outcomes, selective labels, shadow-model cost, beyond classification); remove loan-history example | K12 | todo |
+| K14 | T11 | Related-work positioning table and text; verify references against full text; repeat literature search | K13 | todo |
+| K15 | T12 | Presentation inconsistencies (independent-dropout paragraph, tuning budget of shield menus, normalised parameter motivation, protocol commits are repository records, 12 vs 14 stream consistency, mixed-sign retained gain) | K14 | todo |
+| K16 | T13 | Sandbox backbone: Python package/API over the repository implementation, run config and trace schema, CSV export, reproduction command, presets (five stress tapes plus six scenarios), tests | K2 | todo |
+| K17 | T13 | Sandbox UI: build from the design skills (information architecture, tokens, motion, accessibility), four linked plots, event markers, three methods plus unconstrained comparator | K16 | todo |
+| K18 | T13 | Sandbox verification: displayed results equal Python results on all presets; no safety claim outside O1 to O4; CPU only; anonymous package | K17 | todo |
+| K19 | T16 | Main-text length pass towards 27 to 29 pages without moving theorem, assumptions, lower bounds or key results | K15 | todo |
+| K20 | T14 | Reconcile repository reports into one `FINAL_SUBMISSION_REPORT.md`; update checklist, wrap-up, programme report, manifest note | K19, K18 | todo |
+| K21 | T18, T20 | Draft OpenReview key claims and an internal viva document | K20 | todo |
+| K22 | T15, T17 | Final build from a clean clone: tests, scripts, build, supplement and scans, cross-paper scans, manifest with empty dirty_files; originality matrix refreshed for the authors | K21 | todo |
+
+Done criteria for the plan's readiness tracker (13 gates) are in `FINAL_SUBMISSION_REPORT.md` once K20 is done.
+
+## Iteration log
+
+- 2026-12-15: ledger created from the January plan; branch `develop/january-2027` created from `main` at 5b16d35.
