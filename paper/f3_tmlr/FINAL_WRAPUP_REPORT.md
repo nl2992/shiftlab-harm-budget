@@ -1,5 +1,7 @@
 # Final wrap-up report (2026-12-14)
 
+> Dated record of the December pass. The test count (212 here, 532 now), page count (65 here, 71 now) and main-text length below are superseded by `FINAL_SUBMISSION_REPORT.md`.
+
 Branch `develop/tmlr-8of10`; starting commit `4d5f819`. Nothing was merged into or pushed to `main`.
 
 ## Commits in this pass
