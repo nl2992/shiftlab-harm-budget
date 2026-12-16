@@ -1,0 +1,38 @@
+[
+ {
+  "name": "unsw_nb15_nottl__A",
+  "stream": "unsw_nb15_nottl",
+  "pair": "A",
+  "family": "network intrusion",
+  "group": "unsw_nb15",
+  "status": "built",
+  "delay": 100,
+  "n_rows": 362864,
+  "K": 20,
+  "pos_rate": 0.12647989329335507,
+  "thin": 7,
+  "content_sha256": "58c52316938f44b5c6df4e6630f003a49b697cf371a31dcc865d8f8b49dc4c60",
+  "incumbent_err": 0.2101,
+  "challenger_err": 0.01705,
+  "disagreement": 0.2027,
+  "n_challenger_better": 20
+ },
+ {
+  "name": "unsw_nb15_nottl__B",
+  "stream": "unsw_nb15_nottl",
+  "pair": "B",
+  "family": "network intrusion",
+  "group": "unsw_nb15",
+  "status": "built",
+  "delay": 100,
+  "n_rows": 362864,
+  "K": 20,
+  "pos_rate": 0.12647989329335507,
+  "thin": 7,
+  "content_sha256": "b86b4ae6c41ca91b2e520fae4a3c3329feb7ad6e10ecfa4a413282d33a126171",
+  "incumbent_err": 0.016475,
+  "challenger_err": 0.01705,
+  "disagreement": 0.008275,
+  "n_challenger_better": 7
+ }
+]

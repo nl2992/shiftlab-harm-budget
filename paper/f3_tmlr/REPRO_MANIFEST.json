@@ -1,21 +1,25 @@
 {
- "generated": "2026-12-15T06:12:30.188792+00:00",
+ "generated": "2026-12-16T05:17:07.605138+00:00",
  "git": {
-  "commit": "09cd9572e2473e2dbff50dd53f413f77e2ab0aaf",
-  "branch": "polish/presentation-fixes",
+  "commit": "378164201e74d225a25ab469585a51108d46d8d0",
+  "branch": "develop/january-2027",
   "dirty_files": []
  },
  "python": "3.12.2",
  "platform": "macOS-15.5-arm64-arm-64bit",
- "tests": "391 passed in 756.79s (0:12:36)",
+ "tests": "532 passed in 357.52s (clean clone of 3781642)",
  "manuscript": {
   "pdf": {
    "path": "paper/f3_tmlr/main.pdf",
-   "sha256": "cc005e8865afbab2471cc0fb05d3da14c9baaaf20a275fd04adfcbedba62532c"
+   "sha256": "289cba83f22ce10076e83a1401e69aa31a287a209eb688a5dc2e34f71fc2bfc9"
   },
-  "tex_sha256": "ef0286902458d3a5f08212d58cc7e325bdd76d7e088a3aa63a174b8b68f46ea5"
+  "tex_sha256": "53ae6b65ccada761bdc25ff4ff83271a049e52c69c513ada793ee7aba56cb47a"
  },
  "protocols": {
+  "configs/tmlr_extension/accounting_AC1.json": "4b6f5a504a1773f737b5690c5860168bfc396e36412f6db1572ed4c5b233b961",
+  "configs/tmlr_extension/adversarial_tapes_AT1.json": "88e964984b746e6da58bbb1195d002de955a46804508bcc8528e4a877d3c459c",
+  "configs/tmlr_extension/adversarial_tapes_AT1_amendment1.json": "05cd9b54b662f7f59fa6ac5c1cddf0d32927c933820c657a5c1f32f762e2af94",
+  "configs/tmlr_extension/adversarial_tapes_AT1_amendment2.json": "fd416e4ba8cd79c3e9438f501e055a9e9bbd5ed088769bd71deb70d2ea75fb2e",
   "configs/tmlr_extension/calibrated_comparators_ext.json": "f02525403b40cef875287deef8a219655f1eb693aae730cb229a84ede62e759c",
   "configs/tmlr_extension/candidate_overlap.json": "023e8c03f1efe36443234c77ac12a5a9bb1a82ce4a8628047dc9bbfb91e2d516",
   "configs/tmlr_extension/confirmation_amendment_A1.json": "a593a882777efbb637dd1b22838c5846b6d0f1061c4a9ec208127bf1f7cbe0ce",
@@ -23,18 +27,20 @@
   "configs/tmlr_extension/confirmation_wave2_A2.json": "5d8bdf0e75b89173afc1bb250f2a1c9177709b055753d628e053f5be7bff03f7",
   "configs/tmlr_extension/confirmation_wave3_A3.json": "3563ec30c89e194f37a3d8beebe626602f182ce0c069bc3d32fcfb24c6e10282",
   "configs/tmlr_extension/confirmation_wave4_A4.json": "b3ebdc983f2f341867f339a7dadc32ff758394e61b1fe55af39716f7d5673bc3",
+  "configs/tmlr_extension/confirmation_wave5_A5.json": "3fad4070e3a2944ac62755cce40a3002fb9b9bcd349f3aba2e5a3a0d5ae6806a",
   "configs/tmlr_extension/credit_maturation_CM1.json": "c760b778b1676dac53835a3d8a62d273bd51aedf924a10c7edc834136588d9ae",
   "configs/tmlr_extension/dataset_manifest.json": "cba279d6a3fe5628e7584843b910bdcf87a2883daec05eb4f2a26b4cc041242d",
   "configs/tmlr_extension/development_grid.json": "fe88ddc872d9b89204c4954ec94b20c035939c122745366f2fd96f392717d652",
   "configs/tmlr_extension/factorial_FX1.json": "518688d855fdda29eecc10b0c274b6f150ac8cdef8ec05c7d21a6db97e5e79c1",
   "configs/tmlr_extension/frozen_method.json": "be774cc3c9326f15ecdd7c3ea5ffd3af0dcdcbf01b2868ebe7363b00b4fb9edf",
+  "configs/tmlr_extension/gain_rate_GR1.json": "de31093e7069ca6e0f4f7e098d7f0b8ad4551d86da0e2e5d6df6199eed02cf59",
   "configs/tmlr_extension/heldout_exposure_HV1.json": "dce2f5dae23c0aad33ff5720a29514396ba26fd0fd021469e385a4ff28346b56",
   "configs/tmlr_extension/label_price_LP1.json": "a9641275a73d8a53892b6d4b7ec5182509c2448d534d41c6dc9e87889d402ba9",
   "configs/tmlr_extension/natural_delay_ND1.json": "6378abbe6bb8bb231bf4bdd4197c131f6dd478f13b33b0c7aeabc31baed3fb24",
   "configs/tmlr_extension/natural_delay_ND2.json": "90c6e5c6cc95f407498af6ec0cb44ddeafb49c32d87d407bfab8ea6ee5afe87e",
   "configs/tmlr_extension/regime_experiments.json": "24707dcc05cd595fba0b9430968930b5dfadfb79190923526b610fe7982513ea",
   "configs/tmlr_extension/risk_sens_RS1.json": "6c08cb27716c30c26c3a26268a18bb2584ed086ae90742e3fb7006e80499b368",
-  "configs/tmlr_extension/seed_registry.json": "c4d378888ea712a0ba766b943031b4b1cbf0b4695a254d66387eb8621cb1883d",
+  "configs/tmlr_extension/seed_registry.json": "7d2a38ded5bb7eea1b2c3241937457411c2138df9261dfe6e7e949c5ae77a0a6",
   "configs/tmlr_extension/selector_v2.json": "082916b46e597e8baf0a7664998a05b22f7c6f15dc9701e560f3b9920af3f2f6"
  },
  "seed_registry": {
@@ -89,15 +95,33 @@
   "ext_label_price": [
    5317000000,
    5317999999
+  ],
+  "AT1_mc": [
+   5318000000,
+   5318999999
+  ],
+  "ext_gain_rate": [
+   5319000000,
+   5319999999
+  ],
+  "ext_wave5": [
+   5320000000,
+   5320999999
   ]
  },
  "macro_files": {
   "paper/f3_tmlr/tables/ext_numbers.tex": "ca867978c70316676db0c4aa157a0088bfc54ac8e01533728b97b10f53e73a1f",
-  "paper/f3_tmlr/tables/numbers.tex": "7fdc79bb972bf8c2c5c1a82bec6ffb63877df079fa290a47006d01c5c144c1d4",
+  "paper/f3_tmlr/tables/numbers.tex": "2a3593060bcf7be04a39664d5980d2d4d0cdb1a0e4adc4a9c54452b254be28db",
   "paper/f3_tmlr/tables/programme_numbers.tex": "2b811085306c36a74484ca8605a128683661bd5ca772674ad2c0cd5661e0a666",
   "paper/f3_tmlr/tables/screen_numbers.tex": "4706f26f2f6373295661dc56539f14eb0c8493e1b6b8c67cd2220ed6e2bc554e"
  },
  "result_summaries": {
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/accounting_summary.json": "b7e35314a936b4c7aad06f5fb9e365397d306581186c49320c3f2019f22788e6",
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/adversarial_control.json": "1c3a59917fe85af7ee79f1d96e3e2cc14ccbf172227a53ac9c08d7baad0a5653",
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/adversarial_dp.json": "382ed27d21c846c508a63c902c2b255ad43745a67da8ede04a08186dfb51f748",
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/adversarial_exact.json": "aa21e93ffde932a2a3e7c85be226af8d056e3c35016d09368dddade9ea7ccfdc",
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/adversarial_mc.json": "d6d08c55df03f550485414266013d3c5aeab2de360e31f1d0ab7e9db0268150e",
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/adversarial_mcfollow.json": "872b37fb9f57d4798a3cad47b59b1597e75b8796d7dedd913d161fabc3d8961c",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/calib_summary.json": "a8818140097340447d5ad1009950cf0e85764ecd6230cebbe65502d75a74efa6",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/confirm_summary.json": "73730e8e6c7e88a4a7886d705dea9e2858133be4a767fb84cb6410ca8aac8db7",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/confirmation_summary.json": "7f049d3aa598042ecfea722f12db8fa1cced74c59ff145ff780a86b08429770e",
@@ -107,6 +131,7 @@
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/confirmation_summary_w2.json": "f971856208250d87ac7fbfb512d55b3b100971ee6b59ce136d63e3b1401c63ef",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/confirmation_summary_w3.json": "9a554871fdfbe5ea14598e4de9eb1086395241a1f724362c310ebaeb2d9692ad",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/confirmation_summary_w4.json": "e21428233486d0bc57501682a3bfa7c442d845b0d03b0d471cc4b069788d5b70",
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/confirmation_summary_w5.json": "5a3671e8e3446451ae5c3e1916e1b34cecdc1077fd88c0e286daf54c1a3cd667",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/dev_summary.json": "776f97d5e86185dd19954c42ba7e3102b56eb1452788b28efffdf1e610c287d1",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/dev_v2_summary.json": "d9bb7d4e935ff224e9e76836ab4121b70bbb71c597c386de31cc4d097e176c52",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/exact_verification_summary.json": "dcc4f186442cf1f9865f7975f2429027b1670d81f3b4088e77be9607954aecfa",
@@ -115,7 +140,9 @@
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/extended_natural_delay.json": "d280ed522cbf47a85be05170f3f118450085c14f0ec1c079593c06594415a50e",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/extended_w3.json": "0bdb1394ed2b6ce227d0dfc187f2e43e97842a888f256ba3490f03b3cec7b3da",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/extended_w4.json": "b0f701c50c079bed72eacf560d9ae039343eae1e9ed36602c2e9d06011d924b8",
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/extended_w5.json": "d06a6f75d9754ef5fe70e18688b58bd5986e150bacbbdecee0862e9b2408b981",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/factorial_summary.json": "97558cbce2c63336c03eb589f94dce750f33c6a432576196f6a9667f2e42a222",
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/gain_rate_summary.json": "c87a115b0096dc66706b3750785d6c209ba8b29e8f346b75d73eb1b5bdb3ead8",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/heldout_exposure_summary.json": "ca656ead7b4ef8ecd405eb0a93adbdd7d6be58a15be782c2abd3d26597bb25c2",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/label_price_summary.json": "aa00ed739f7ff1cceb38a35cbb9a98bc867bc2270f4ae1c422a974119152f497",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/natural_delay_controls.json": "2825aab08744ab051a21dc02741f27655ca8b93eaaaf32db86311d3487bd1293",
@@ -123,9 +150,11 @@
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/props_check.json": "14ddf4045d1c5649ebc16be007447cb37f47b9560cb26e6c9ea8a11350209d54",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/real_summary.json": "475b18070692c44f0bfe875004f8015d514044cf38563edceede9cc54dc4e214",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/real_v3_summary.json": "87d0e449a2f4fb2a0e804c441757100ab0d2b32d12aff053bb07f8910c139bcd",
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/reserve_comparator.json": "b354a795cee1b6a945234afe5536eae34e3ef49b78fa1a711a6ed93bf73c85a2",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/risk_sens_summary.json": "5152b292af0e987ff45d893747faaab0d21859000f580714b4caa67e17e5277f",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/screen100_groups.json": "d4bdc58a8add03bddc52efafb7067018a2a04e2a91ac24ae75e6ba28d88ba399",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/sens_prepB_summary.json": "e7a1df4059bd738cbb47edf70e709540f42fc6cd4c4cc559476e74eee66af6d8",
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/utility_robustness.json": "1cd054bd91dc861a2e69560fd0a095607618f2515c938c1e06e5fee7920dd3b8",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/v3_orig30_summary.json": "10bc6a476a4b5a9e535babb362ce171f5f1b3faede44ca3769d26319715d4eba",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/v3_scarce_summary.json": "5bc6c266f784ed489277b65e008bb24e464313e09b585f49816ea8b03a687379",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/v3_select_summary.json": "b7a38511c9425ee3488f610292b2e1485ec088dfced8134f4fe033e5fbfdd74e",
@@ -194,6 +223,8 @@
   "data/confirmation_losses_w3/unsw_nb15__B.npz": "71878817ddca890f964458fcfc6bfad07068b6ec04e6159c969553b29b12adf5",
   "data/confirmation_losses_w4/cic_ids2017__A.npz": "b182d80201dc8157e865c3078a9e3f54edc0dc16b0eef369c982105ca9ddd9ac",
   "data/confirmation_losses_w4/cic_ids2017__B.npz": "1d65c6f1c85262f4a56d684e9bc5bc3046f1f59cbf3b446219cb4c27eba5c63f",
+  "data/confirmation_losses_w5/unsw_nb15_nottl__A.npz": "9e0d25aaa223e016412200ad7092990b8863348b2871ff0b7870d05cf58ea803",
+  "data/confirmation_losses_w5/unsw_nb15_nottl__B.npz": "aa3d8048c3dcd0aca31589226fc02292a8b2d2e7aeedf67f9b0bc0200fe20ede",
   "data/screen100_losses/BAF_base.npz": "5ef97e8d7c800c3c71c9a7e094f4d69c707249198ef2fb341c3b6bbd8971a7d4",
   "data/screen100_losses/BitcoinHeist_Ransomware.npz": "86050aa5606481bd45a75c3c090f493967c87b4e62db07fd20ef1f1b12d3a8e4",
   "data/screen100_losses/FOREX_audcad-hour-Close.npz": "f71af95f82ef763a3b2e4a283246f3b77fb32ebd77e49aadebd7ed6753fbda15",
@@ -306,6 +337,8 @@
   "data/sprint_twin_losses/twin_metro.npz": "fd87a72383d158eda6564321537ed088a54fe9d077073435d191f2166fc2fc2a"
  },
  "reports": {
+  "paper/f3_tmlr/ACCOUNTING_REPORT.md": "13f702292bdfcb7ce682485b01c809c285438de9ef1fc28f86b17335059237b7",
+  "paper/f3_tmlr/ADVERSARIAL_TAPE_REPORT.md": "124af68b3a050ab0577da4105e8232cc66a3f6c3c8cb9880d46b1d2fce64ab69",
   "paper/f3_tmlr/ANYTIME_LB_NOTES.md": "75e0f248a23d2332f471353d9b9da0e9f2429756ebe74055233b6f2af403afc9",
   "paper/f3_tmlr/CLAIMS_EVIDENCE.md": "468ae0671611a1338272bc8ba992fa4e1871b3ee7a47972e86a23582d249ef1a",
   "paper/f3_tmlr/CROSS_PAPER_OVERLAP.md": "7d80bfc306aa49a5523540ae6dfb808fe53b8742313ab40161fd89f7f0214e78",
@@ -313,19 +346,28 @@
   "paper/f3_tmlr/EXACT_VERIFICATION_REPORT.md": "b9308f845e4bc830c7e23f7aa7f3c97a60e01d3059451b2fa67be765274ffa9f",
   "paper/f3_tmlr/FIGURE_CHECKS.md": "d9ae724d5d6629258e512534f4e0efddc95ae1f65cc4a14ac30cc38b91c753db",
   "paper/f3_tmlr/FINAL_AUDIT.md": "28e047616cbc96d3b70f6fe674873c1e8234f9be2b8963dfb6cd1d3d74815ce2",
-  "paper/f3_tmlr/FINAL_PROGRAMME_REPORT.md": "53469cee43c1e83584f6f9f0a7a72d42b2bd5bdfb21c657d8db02e2d62cf7b6b",
-  "paper/f3_tmlr/FINAL_SUBMISSION_CHECKLIST.md": "4639e4688ff72c9cf710633b088db56f1098bb39bfb57f4a16a7fab9e00ec1fb",
-  "paper/f3_tmlr/FINAL_WRAPUP_REPORT.md": "3736d58a38e1a6b03cde195f41f9bec0a7769d3767d7a4863b61cce0d910db93",
+  "paper/f3_tmlr/FINAL_PROGRAMME_REPORT.md": "e95065ab55c58c9442b0160788ba7283e576fb48458af6ec6e86d4c5a3eb53a2",
+  "paper/f3_tmlr/FINAL_SUBMISSION_CHECKLIST.md": "92e702a19b8ad2cc355e0d9eeb54efeea3b8f73557de8f29733eaf920b734fa3",
+  "paper/f3_tmlr/FINAL_SUBMISSION_REPORT.md": "2921d1055aca0e0113dcd3b37f9b4d737e13b02f30041fab1e8a55d4aab11bb8",
+  "paper/f3_tmlr/FINAL_WRAPUP_REPORT.md": "a132ae781b49bc69be3b3ed26f010f4bcfb7bdd7304a1306de0d83add4d46b3c",
+  "paper/f3_tmlr/GAIN_RATE_REPORT.md": "7a1d418483861004cbdd8d15c1c7ef7aaa5bc5443c78626a340f43e1d60b1a1f",
   "paper/f3_tmlr/HELDOUT_EXPOSURE_REPORT.md": "6539c5235ac32992791e77b3919fe37967abf5b9ba3cb198bdf1e6a5faf99c6d",
   "paper/f3_tmlr/KILL_ARGUMENT.md": "bd0934db9e8870539880b7cd81a561350db7821d7f4ed2c7c292c12c47a53c88",
   "paper/f3_tmlr/LABEL_PRICE_SENSITIVITY.md": "f4d946b09015e3c9f9f1ed213fcc995e86d33b6efe1cf3434b25651f9a87808e",
   "paper/f3_tmlr/LAMBDA_GRID_STUDY.md": "64fde9b6cb3e82b54d5fce904e947b8bfc4ac2bbd5d5267f5ab94f2c1da72393",
   "paper/f3_tmlr/LITERATURE_REVIEW_2026-11-19.md": "7a3fbeffdf15323b5ef869ab1655d0ad62f77189c651b5687620575e65856b74",
   "paper/f3_tmlr/LITERATURE_REVIEW_2026-12-14.md": "364a1043675fbb935c725a123619bcd45ca96d627397294507ef381a9b1e08cb",
+  "paper/f3_tmlr/LITERATURE_REVIEW_2026-12-15.md": "c22fee096a409c7034fc3227cf8be10975e8cf572660c81cf9b3a783390f6f23",
   "paper/f3_tmlr/NATURAL_DELAY_CONTROLS.md": "95a3f8024172b44495400533d12d349d40ffdf5410994709b48f9564f5dc4143",
+  "paper/f3_tmlr/OPENREVIEW_KEY_CLAIMS.md": "9012db0cf9749ccb7d83a62f70e7433f6caff94b9d5687d752d5f7fab851b370",
   "paper/f3_tmlr/PRESENTATION_AUDIT.md": "59a1d9f369de359d5ffc938ffebfe5a5ed1ddb361df3874ef48afa3f3bcb62c9",
+  "paper/f3_tmlr/PROOF_AUDIT_CHECKLIST.md": "dc6b5eeeea1ea6c52ab9791ce759bb79583fdf69ef9a644fa3aae0b9d21f00bc",
+  "paper/f3_tmlr/RESERVE_COMPARATOR_REPORT.md": "f88b43a48b2a136c8dfbdf66d149749bb0b64d24a304219769a3cc968d1c9003",
   "paper/f3_tmlr/TABLE_CHECKS.md": "ea2814dcb7927bc3f67620eee8dfcd73890f3c043ce8fa84b0587324bb4bfdb5",
   "paper/f3_tmlr/THEOREM_CODE_CORRESPONDENCE.md": "8a47a289167924c0e00600efc4d10d2171a798dd1215cd845ee93778df32e217",
-  "paper/f3_tmlr/THEOREM_INDEPENDENT_AUDIT.md": "a5a4846d6b362b33948206c724e891c0f2faca464c1f8e13c57171ac68db0788"
+  "paper/f3_tmlr/THEOREM_INDEPENDENT_AUDIT.md": "a5a4846d6b362b33948206c724e891c0f2faca464c1f8e13c57171ac68db0788",
+  "paper/f3_tmlr/UTILITY_ROBUSTNESS_REPORT.md": "4af0c0efceeb81e7a51d80870e7e7226a4e12a69e527180c40923477588d5811",
+  "paper/f3_tmlr/VIVA_PREPARATION.md": "e55de1bc29202c7ec0a6e56405b92e565a6806be283ec4e1b9c3620be5debaef",
+  "paper/f3_tmlr/WAVE5_REPORT.md": "ac8c762ef64d39cdf45521e1da1e5199b1314552ca1a13f5c6133a3cc36dcb34"
  }
 }
