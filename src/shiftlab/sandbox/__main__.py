@@ -24,6 +24,11 @@ def main(argv=None) -> int:
     r.add_argument("--label-budget", type=int, default=None)
     r.add_argument("--out", help="trace JSON path")
     r.add_argument("--csv", help="trace CSV path")
+    sv = sub.add_parser("serve", help="serve the interface on 127.0.0.1")
+    sv.add_argument("--port", type=int, default=8765)
+    ex = sub.add_parser("export", help="write one self-contained HTML file with traces embedded")
+    ex.add_argument("--out", required=True)
+    ex.add_argument("--preset", action="append", help="repeatable; default all presets")
     p = sub.add_parser("reproduce", help="re-run the configuration stored in a trace and compare digests")
     p.add_argument("trace")
     a = ap.parse_args(argv)
@@ -38,6 +43,16 @@ def main(argv=None) -> int:
         if a.csv:
             t.to_csv(a.csv)
         print(json.dumps({**t.summary, "digest": t.digest()}, indent=1))
+        return 0
+    if a.cmd == "serve":
+        from .server import serve
+
+        serve(a.port)
+        return 0
+    if a.cmd == "export":
+        from .server import export_static
+
+        print(f"wrote {a.out} ({export_static(a.out, a.preset)} bytes)")
         return 0
     old = Trace.read(a.trace)
     new = run(old.config)
