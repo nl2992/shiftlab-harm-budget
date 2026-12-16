@@ -1,0 +1,63 @@
+{
+ "version": "adversarial_tapes_AT1",
+ "written": "2026-12-15, before any adversarial tape was run against the shield (January ledger, item K1). The tape builders are in src/shiftlab/paper3/riskbudget/adversarial_tapes.py and are committed with this file.",
+ "purpose": "Exercise the production shield on five deterministic tapes built to consume the budget. This checks the implementation of the accounting. It is not an experimental proof of the theorem, which holds for every fixed tape.",
+ "tapes": {
+  "A_all_harm": "Disagreement on every round, challenger worse by 1 on each. Maximum adverse exposure.",
+  "B_delayed_reversal": "Disagreement on every round. Challenger gains +1 on the first third, then loses 1 on the rest. Banked gains meet later losses.",
+  "C_alternating": "Disagreement on every round, challenger gain alternates +1, -1. Two inner-rule proposal patterns: always challenger, and challenger for two rounds then incumbent for two (repeated promotions and rollbacks).",
+  "D_late_deterioration": "Disagreement on every round. Challenger gains +1 for the first two thirds, then loses 1. Tests rollback reserve and pending exposure.",
+  "E_sparse_bursts": "Disagreements occur only in bursts of length max(1, d) separated by d quiet rounds, challenger worse by 1 in a burst. Bursts are aligned to the feedback delay so that pending labels are outstanding when the next burst starts."
+ },
+ "fixed_before_coins": "Every tape, delay and inner-rule proposal sequence is a deterministic function of (T, d, availability) and is built before any query coin is drawn. Nothing depends on a coin, so the tape is oblivious (O3).",
+ "label_availability": {
+  "immediate": "Every queried label returns after one round.",
+  "fixed_delay": "Every queried label returns after d rounds.",
+  "adverse_dropout": "Labels on rounds where the challenger is worse never return; labels on rounds where it is better or equal return after d rounds."
+ },
+ "tiers": {
+  "exact_enumeration": {
+   "what": "Exact P(sup_t H_t > R) by enumerating every coin path of the production shield (tests/paper3/riskbudget/exact_ref.py enumerate_paths, which also audits every decision against an independently re-derived accounting).",
+   "T": [8, 10],
+   "k": 2.0,
+   "R": [5.0, 7.0, 10.0],
+   "headroom_h_equals_R_minus_2k": [1.0, 3.0, 6.0],
+   "d": [1, 2, 3],
+   "pi_min": [0.25, 0.5, 0.75, 1.0],
+   "delta": [0.01, 0.05, 0.10],
+   "B": [99],
+   "settlement_window": "equal to d",
+   "ride_out": [true, false],
+   "note": "Path counts grow as 2^T, so the exact tier uses short horizons and proportionally small R, k and d. The headroom-to-delay ratios h/d in [1/3, 6] bracket the values used at long horizons."
+  },
+  "exact_width_dp": {
+   "what": "Exact dynamic programme for the anytime width (Lemma 2) at T = 120 on constant-propensity, constant-gain tapes. Tapes A (chi = -1), the harmful block of B, D and E (chi = -1) and the beneficial blocks (chi = +1) reduce to constant chi, so P(exists n <= 120 with M_n > D_n) is summed exactly.",
+   "T": 120,
+   "pi": [0.25, 0.5, 0.75],
+   "chi": [1.0, 0.5, -0.5, -1.0],
+   "delta": [0.01, 0.05, 0.10]
+  },
+  "long_horizon_monte_carlo": {
+   "what": "Production shield on the five tapes at the headroom and delay values of the manuscript, with Wilson upper bounds on the breach probability. Reported separately from the exact tiers because it is not exact.",
+   "T": [300, 600],
+   "k": 5.0,
+   "h": [14, 50],
+   "R_equals_h_plus_2k": true,
+   "d": [1, 5, 14, 50],
+   "pi_min": [0.5, 0.75, 1.0],
+   "delta": [0.01, 0.05, 0.10],
+   "runs_per_cell": 400,
+   "seed_block": "seed_registry.json, block AT1_mc (to be added to the registry before the first run)"
+  }
+ },
+ "negative_control": "Diagnostic width scale 0.3 (RiskBudgetShieldV2 / CoinMixture scale parameter) on the same exact grid. The control is expected to produce at least one configuration with exact P(sup H > R) > delta. A control that cannot be detected invalidates the tier.",
+ "success_criteria": [
+  "No production configuration in the exact tiers has exact P(sup_t H_t > R) above its declared delta.",
+  "Full sampling (pi_min = 1) has sup_t H_t <= R on every path.",
+  "The reduced-width control exceeds delta in at least one configuration.",
+  "Zero discrepancies between production decisions and the independent reference accounting.",
+  "Long-horizon Monte Carlo: Wilson 95% upper bound on the breach rate is at most delta in every configuration with pi_min < 1, and zero breaches with full sampling."
+ ],
+ "if_failed": "Stop. Do not run any other ledger item. Identify the accounting, stopping-time or implementation defect and report it to the user.",
+ "registered_results_unchanged": true
+}

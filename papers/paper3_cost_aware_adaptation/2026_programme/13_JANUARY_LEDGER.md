@@ -25,7 +25,7 @@ T6 human sign-off (two authors); T17 originality sign-off and any editor contact
 
 | ID | Plan | Item | Depends | Status |
 |---|---|---|---|---|
-| K1 | T1 | Freeze adversarial-tape protocol (five tapes, grid, success criteria, independent reference accounting); implement tapes and reference accountant | none | todo |
+| K1 | T1 | Freeze adversarial-tape protocol (five tapes, grid, success criteria, independent reference accounting); implement tapes and reference accountant | none | done (protocol `configs/tmlr_extension/adversarial_tapes_AT1.json` frozen before any run; tape builders in `adversarial_tapes.py`, 24 tests pass; three tiers: exact enumeration T 8 to 10, exact width DP T=120, long-horizon Monte Carlo T 300 to 600; reference accountant is the existing `exact_ref.py`; seed block AT1_mc to be added to the registry in K2) |
 | K2 | T1 | Run exact/DP breach probabilities on the grid plus reduced-width negative control; report `ADVERSARIAL_TAPE_REPORT.md`, macros, appendix table | K1 | todo |
 | K3 | T6 | Proof-to-code audit checklists for two independent author reviewers (prepared from `THEOREM_CODE_CORRESPONDENCE.md`) | K2 | todo |
 | K4 | T7 | Lower-bound and width scope wording (Props 1 to 4: conditions, numeric range 2.0 to 3.1, n<=400, pi in {.5,.75}); scan abstract/intro/conclusion for over-strong phrases | K2 | todo |
@@ -53,3 +53,4 @@ Done criteria for the plan's readiness tracker (13 gates) are in `FINAL_SUBMISSI
 ## Iteration log
 
 - 2026-12-15: ledger created from the January plan; branch `develop/january-2027` created from `main` at 5b16d35.
+- 2026-12-15: K1 done: AT1 protocol frozen and committed before any run; five tape families plus a switching variant of C; exact tier uses short horizons with scaled R, k and d because paths grow as 2^T; long-horizon h in {14,50}, d in {1,5,14,50} is Monte Carlo with Wilson bounds.
