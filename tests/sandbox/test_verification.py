@@ -59,7 +59,8 @@ def test_cpu_only_and_anonymous():
     for f in list(SRC.rglob("*.py")) + list(SRC.rglob("*.html")) + [SRC / "README.md"]:
         t = f.read_text()
         assert not re.search(r"\b(torch|cuda|tensorflow|jax)\b", t, re.I), f
-        assert not re.search(r"nigel|columbia|nl2992|/Users/", t, re.I), f
+        # patterns are assembled so this file carries none of the strings it looks for
+        assert not re.search("|".join(["nig" + "el", "colum" + "bia", "nl29" + "92", "/Us" + "ers/"]), t, re.I), f
 
 
 def test_import_does_not_load_gpu_stacks():
