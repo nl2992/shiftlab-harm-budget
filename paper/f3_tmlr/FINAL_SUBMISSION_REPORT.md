@@ -1,13 +1,13 @@
 # Final submission report (January 2027 programme, ledger K1 to K22)
 
-Branch `develop/january-2027`, cut from `main` at `5b16d35`. Updated 2026-12-16 after K22. Nothing here has been merged to `main`. This report supersedes the page and test counts in `FINAL_WRAPUP_REPORT.md` and `FINAL_PROGRAMME_REPORT.md`, which describe the December branch and are kept as dated records.
+The January programme (branch `develop/january-2027`) was merged into `main` as PR #4 (merge commit `50238e2`; GitHub Actions on it: success). The submission freeze continues on branch `final/submission-freeze`, cut from that commit. Updated 2026-12-16 after the freeze pass. This report supersedes the page and test counts in `FINAL_WRAPUP_REPORT.md` and `FINAL_PROGRAMME_REPORT.md`, which describe the December branch and are kept as dated records.
 
 ## Manuscript state
 | Item | Value |
 |---|---|
 | PDF | 71 pages, 0 undefined references; main text (introduction to conclusion, funding and broader-impact statements) ends on page 29; references page 30; appendices after |
 | Main-text figures | 8 (6 moved to Appendix `app:further`: registered regime study, gain rate, natural delay, risk frontier, evaluation pipeline, cost against tail risk) |
-| Tests | `pytest -q`: 532 passed (415 programme and K1 to K11, 117 sandbox) |
+| Tests | `pytest -q`: 534 passed (415 programme and K1 to K11, 119 sandbox) |
 | LLM disclosure | placeholder kept; author action |
 
 ## What the January programme added, by plan item
@@ -39,14 +39,20 @@ The guarantee is pathwise under O1 to O4. The lower bounds are stated with their
 4. Administrative fields (T21): OpenReview profiles, conflicts, action editors, funding, ethics and competing-interest statements, LLM disclosure, coauthor approvals, concurrent-submission check, fee.
 5. The decision to submit, and any merge to `main`.
 
-## Final checks (K22, clean clone of branch commit `3781642`)
+## Final checks (submission freeze, fresh clone, new virtual environment)
+The code and manuscript are frozen at commit `f3ba035` on `final/submission-freeze`. Commit `211af91` adds only the manifest script change (a sandbox version field and a tree hash of the supplement); the commit that carries this report and the checklist changes only those two documents and the manifest.
+
 | Check | Result |
 |---|---|
-| Tests | `pytest -q` in a fresh `git clone`: 532 passed in 357.52 s |
-| Build | `sh paper/f3_tmlr/build.sh` in the clone: 71 pages, 0 undefined references; the extracted text of the rebuilt PDF is identical to the committed PDF (the binary differs only in embedded build metadata) |
-| Manifest | `REPRO_MANIFEST.json` generated in the clone from a clean tree: `dirty_files` empty; records commit `3781642`, the SHA-256 of the committed PDF, 26 protocol files, 16 seed blocks and 173 loss-cache files. The branch head is later by this report, the cross-paper scan refresh, the manifest itself and one sandbox test edit; none of them touches a result, protocol or macro file |
-| Supplement | `scripts/make_anon_supplement.sh` from the committed tree: 19 MB (limit 100 MB), identity scan clean; the viva, OpenReview and 2026-12-15 literature documents are excluded; the sandbox package and its tests are included |
-| Cross-paper scans | text overlap: 0.1% of 6-word shingles shared, no paragraph pair above 15%, abstract and introduction similarity 0.000, no byte-identical figure, table or result file; data overlap: the 20 shared cached loss files, as recorded in `CROSS_PAPER_OVERLAP.md` |
+| Install | fresh `git clone`, `python -m venv`, `pip install -e ".[dev]"`: succeeded (Python 3.15.2, macOS arm64) |
+| Tests | `pytest -q`: 534 passed in 294.05 s (sandbox tests included) |
+| Build | `sh paper/f3_tmlr/build.sh`: 71 pages, 0 undefined references, 0 multiply defined labels; the text of the rebuilt PDF is identical to the committed PDF; table regeneration changed no number |
+| Manifest | `REPRO_MANIFEST.json` generated in the clone from a clean tree (`dirty_files` empty) at commit `211af91`, branch `final/submission-freeze`; PDF SHA-256 `06cd19873f14b335...`; 26 protocol files and 16 seed blocks hashed; sandbox code version (source hash and commit) recorded |
+| Code package | `scripts/make_anon_supplement.sh` from the committed tree: 20 MB (limit 100 MB), 1053 files, tree SHA-256 `2df5ac7b7e443c3b...`, identity scan clean; viva, OpenReview and 2026-12-15 literature documents excluded; sandbox package and tests included |
+| Sandbox | standalone export offers only the presets, seeds and headrooms it embeds (tested); traces record the code version; displayed values equal Python output on all 11 presets (tested) |
+| Cross-paper scans | text overlap 0.1% of 6-word shingles, no paragraph pair above 15%; no byte-identical figure, table or result file; shared inputs: the 20 cached loss files recorded in `CROSS_PAPER_OVERLAP.md` |
+
+The previous snapshot (`3781642`, 532 tests) is superseded and is not the submission snapshot.
 
 ## Originality refresh for the authors
 New records checked on 2026-12-15 (`LITERATURE_REVIEW_2026-12-15.md`): two added to the bibliography and the positioning table; none bounds the realised cumulative harm of a reversible promotion pathwise. The positioning table in the related-work section states the difference on six axes. The originality sign-off and any editor contact stay with the authors.
