@@ -14,7 +14,7 @@ python -m shiftlab.sandbox run --preset stress/B_delayed_reversal --method paced
 python -m shiftlab.sandbox reproduce trace.json     # re-runs the stored configuration and compares digests
 ```
 
-CPU only; a run takes well under a second. In Python: `from shiftlab.sandbox import RunConfig, run; trace = run(RunConfig("scenario/late_benefit", "reserve"))`.
+CPU only; a run takes well under a second. The interface is preset-driven: it runs the 11 presets at headroom 6, 14 or 24 and seeds 1 to 5, and does not accept uploaded tapes or free editing of every parameter. In Python: `from shiftlab.sandbox import RunConfig, run; trace = run(RunConfig("scenario/late_benefit", "reserve"))`.
 
 ## Methods
 
@@ -43,3 +43,7 @@ JSON with `config`, `meta`, `summary`, `scope`, `digest`, `reproduce`, `columns`
 
 The guarantee holds under the observation model O1 to O4 of the paper. The tapes are synthetic; no preset is evidence about a real
 deployment. A stress tape is chosen to exercise a mechanism (delayed reversal, lost harmful labels), not to be representative.
+
+## Standalone page and provenance
+
+`python -m shiftlab.sandbox export --out sandbox.html [--preset NAME ...] [--seed N ...]` writes one self-contained page with the traces embedded (default: all presets, seeds 1 to 3; the page offers only what it embeds). Every trace carries `meta.code_version`: a hash of the sandbox package and the repository modules it calls (`source_sha256`, valid in any copy of the code) and, when run from a git checkout, the commit (`+dirty` if the sources differ from it). The page prints both under the plots. The version is not part of the trace digest.

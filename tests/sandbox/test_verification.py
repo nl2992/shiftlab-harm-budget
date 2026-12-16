@@ -66,3 +66,29 @@ def test_cpu_only_and_anonymous():
 def test_import_does_not_load_gpu_stacks():
     out = subprocess.run([sys.executable, "-c", "import sys, shiftlab.sandbox; print('torch' in sys.modules)"], capture_output=True, text=True, check=True).stdout.strip()
     assert out == "False"
+
+
+def test_static_export_embeds_every_option_it_advertises(tmp_path):
+    """Every preset, seed and headroom the standalone page offers has an embedded result."""
+    from shiftlab.sandbox.server import export_static
+
+    out = tmp_path / "s.html"
+    export_static(str(out), ["stress/A_all_harm", "scenario/late_benefit"], seeds=(1, 2))
+    html = out.read_text()
+    blob = json.loads(re.search(r"window\.__SANDBOX_DATA__=(\{.*?\});\n", html, re.S).group(1).replace("<\\/", "</"))
+    cat = blob["catalogue"]
+    assert [p["name"] for p in cat["presets"]] == ["stress/A_all_harm", "scenario/late_benefit"] and cat["seeds"] == [1, 2]
+    for p in cat["presets"]:
+        for s in cat["seeds"]:
+            for h in cat["headrooms"]:
+                assert f"{p['name']}|{s}|{h:g}" in blob["bundles"]
+
+
+def test_trace_records_code_version_without_changing_the_digest():
+    from shiftlab.sandbox.version import code_version
+
+    t = run(RunConfig("stress/B_delayed_reversal", "paced", 1))
+    cv = t.meta["code_version"]
+    assert cv == code_version() and len(cv["source_sha256"]) == 16
+    assert cv["commit"] is None or re.fullmatch(r"[0-9a-f]{40}(\+dirty)?", cv["commit"])
+    assert t.digest() == "48938a81" + t.digest()[8:]  # unchanged since K16: provenance is not part of the digest

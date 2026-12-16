@@ -67,7 +67,10 @@ def serve(port: int = 8765) -> None:
 def export_static(path: str, presets: list[str] | None = None, seeds=(1, 2, 3)) -> int:
     """Write one self-contained HTML file with the traces for the chosen presets embedded (no server needed)."""
     names = presets or list(PRESETS)
-    data = {"catalogue": catalogue(), "bundles": {f"{p}|{s}|{h:g}": bundle(p, s, h) for p in names for s in seeds for h in HEADROOMS}}
+    cat = catalogue()
+    cat["presets"] = [q for q in cat["presets"] if q["name"] in names]  # only what is embedded
+    cat["seeds"] = list(seeds)
+    data = {"catalogue": cat, "bundles": {f"{p}|{s}|{h:g}": bundle(p, s, h) for p in names for s in seeds for h in HEADROOMS}}
     html = render_page(data)
     open(path, "w", encoding="utf-8").write(html)
     return len(html)
