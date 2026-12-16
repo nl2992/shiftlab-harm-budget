@@ -1,4 +1,4 @@
-\begin{thebibliography}{58}
+\begin{thebibliography}{60}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -77,6 +77,12 @@ Duo Cheng, Xingyu Zhou, and Bo~Ji.
   costs.
 \newblock In \emph{Proceedings of the 40th International Conference on Machine
   Learning}, volume 202 of \emph{PMLR}, pp.\  5521--5543, 2023.
+
+\bibitem[Cho \& Sun(2026)Cho and Sun]{cho2026release}
+Young~Hyun Cho and Will~Wei Sun.
+\newblock When should an {AI} workflow release? always-valid inference for
+  black-box generate-verify systems.
+\newblock arXiv preprint arXiv:2605.12947, 2026.
 
 \bibitem[C{\'o}rdoba et~al.(2023)C{\'o}rdoba, Palmisano, Fr{\"a}nzle, Bloem,
   and K{\"o}nighofer]{cano2023delayed}
@@ -231,6 +237,12 @@ Abbas Kazerouni, Mohammad Ghavamzadeh, Yasin Abbasi-Yadkori, and Benjamin
 \newblock Conservative contextual linear bandits.
 \newblock In \emph{Advances in Neural Information Processing Systems},
   volume~30, 2017.
+
+\bibitem[Khosravi \& Huo(2026)Khosravi and Huo]{khosravi2026selective}
+Hamed Khosravi and Xiaoming Huo.
+\newblock Conformal selective acting: Anytime-valid risk control for
+  {RLVR}-trained {LLMs}.
+\newblock arXiv preprint arXiv:2605.20270, 2026.
 
 \bibitem[Lamaakal et~al.(2026)Lamaakal, Yahyati, El~Makkaoui, Ouahbi, and
   Maleh]{lamaakal2026drift2act}

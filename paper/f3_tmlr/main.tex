@@ -94,6 +94,27 @@ Conservative Meta-Agent Search~\citep{alzahrani2026cmas} studies sequential incu
 Our setting is closer to label-efficient prediction and high-confidence safe policy improvement~\citep{laroche2019spibb} than to exploration: under Assumption~(L) the challenger's losses on disagreement rounds are observed or purchased and the question is how much harm to book while they are pending.
 Further related work (bandits with knapsacks, sequential testing, safe policy improvement) is in Appendix~\ref{app:relwork}.
 
+Table~\ref{tab:related} places the nearest works on the properties that define our setting. Always-valid release and selective-action wrappers for deployed language-model pipelines~\citep{cho2026release,khosravi2026selective} control the error of a release or action decision from e-processes; they do not account for the cumulative cost of a reversible switch.
+
+\begin{table}[!htbp]
+\caption{Positioning against the nearest works (read from the abstracts of the cited records; ``--'' means not stated there). The harm budget is the only entry that bounds the realised cumulative harm of a reversible promotion pathwise, with fees, a rollback reserve, delayed or missing purchased labels and a reserve lower bound.}\label{tab:related}
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{p{2.6cm}p{2.9cm}p{1.6cm}p{2.0cm}p{1.9cm}p{1.6cm}}
+\toprule
+Work & Quantity controlled & Form & Delayed or missing labels & Rollback and fees & Lower bound\\
+\midrule
+Conservative bandits~\citep{wu2016conservative} & reward against a fraction of the baseline & high probability & no (immediate feedback) & no & regret cost\\
+Prudent-Banker~\citep{hu2026prudent} & pseudo-regret, and regret against a safe baseline & expectation & delayed bandit feedback & -- & regret\\
+Drift2Act~\citep{lamaakal2026drift2act} & current risk of the deployed model & anytime-valid, per window & delayed labels, sampled & rollback; intervention costs & --\\
+Conservative Meta-Agent Search~\citep{alzahrani2026cmas} & per-update false-promotion rate & empirical calibration & -- & rollback, switching costs & --\\
+The Challenger~\citep{digalakis2025challenger} & regret of a stopping rule against an oracle & worst-case rate & -- & switching costs & regret\\
+Release and selective-action wrappers~\citep{cho2026release,khosravi2026selective} & release error, selective risk & anytime-valid & -- & -- & rate\\
+\textbf{Harm budget (this paper)} & realised excess loss plus fees against never switching, at every round & pathwise, $1-\delta$ ($\delta=0$ under full sampling) & yes: pending, sampled, never returned & rollback reserve, fees & reserve and width\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{Delayed feedback and switching costs.}
 Online learning under delayed feedback shows that delay multiplies regret in adversarial problems and adds to it in stochastic ones~\citep{joulani2013delayed}. Here delay enters not as a regret penalty but as a reserve in the harm account. Switching costs change the achievable regret rate under bandit feedback~\citep{cesabianchi2013switching}, and observation budgets interact with switching costs~\citep{cheng2023feedback}. These works compare to the best fixed action and impose no constraint on realised harm. A constrained bandit method does bound cumulative constraint violation, with an extension to delayed feedback~\citep{guo2022rectified}; its guarantee is a sublinear rate, not a budget fixed in advance.
 
