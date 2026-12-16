@@ -1,19 +1,24 @@
 {
- "generated": "2026-12-16T05:17:07.605138+00:00",
+ "generated": "2026-12-16T06:27:18.032550+00:00",
  "git": {
-  "commit": "378164201e74d225a25ab469585a51108d46d8d0",
-  "branch": "develop/january-2027",
+  "commit": "211af91e682e76b7e3c897b3857662a746441e68",
+  "branch": "final/submission-freeze",
   "dirty_files": []
  },
- "python": "3.12.2",
- "platform": "macOS-15.5-arm64-arm-64bit",
- "tests": "532 passed in 357.52s (clean clone of 3781642)",
+ "python": "3.15.2",
+ "platform": "macOS-15.5-arm64-arm-64bit-Mach-O",
+ "tests": "534 passed in 294.05s (fresh clone and venv, pip install -e .[dev], commit f3ba035; later commit changes only the manifest script)",
+ "sandbox_code_version": {
+  "commit": "211af91e682e76b7e3c897b3857662a746441e68",
+  "source_sha256": "265dcef21c567bc7",
+  "package": "shiftlab.sandbox"
+ },
  "manuscript": {
   "pdf": {
    "path": "paper/f3_tmlr/main.pdf",
-   "sha256": "289cba83f22ce10076e83a1401e69aa31a287a209eb688a5dc2e34f71fc2bfc9"
+   "sha256": "06cd19873f14b335282ebf46da2be25d3e61a94448debc99470ffaff2b12457a"
   },
-  "tex_sha256": "53ae6b65ccada761bdc25ff4ff83271a049e52c69c513ada793ee7aba56cb47a"
+  "tex_sha256": "240d24862db5b5c7c3793225e9d1c23b7af7746aaa9cf7749c281ac25b108880"
  },
  "protocols": {
   "configs/tmlr_extension/accounting_AC1.json": "4b6f5a504a1773f737b5690c5860168bfc396e36412f6db1572ed4c5b233b961",
@@ -342,13 +347,13 @@
   "paper/f3_tmlr/ANYTIME_LB_NOTES.md": "75e0f248a23d2332f471353d9b9da0e9f2429756ebe74055233b6f2af403afc9",
   "paper/f3_tmlr/CLAIMS_EVIDENCE.md": "468ae0671611a1338272bc8ba992fa4e1871b3ee7a47972e86a23582d249ef1a",
   "paper/f3_tmlr/CROSS_PAPER_OVERLAP.md": "7d80bfc306aa49a5523540ae6dfb808fe53b8742313ab40161fd89f7f0214e78",
-  "paper/f3_tmlr/CROSS_PAPER_TEXT_OVERLAP.md": "f6e3b5e5f2337c950c00ab304fbd32525f3b8345310c7f3193b02cdfc2f7886a",
+  "paper/f3_tmlr/CROSS_PAPER_TEXT_OVERLAP.md": "cfab54060378d6fbe3cc3e1f80a92b9e8492e36f50fce7979e8696e3eda8769d",
   "paper/f3_tmlr/EXACT_VERIFICATION_REPORT.md": "b9308f845e4bc830c7e23f7aa7f3c97a60e01d3059451b2fa67be765274ffa9f",
   "paper/f3_tmlr/FIGURE_CHECKS.md": "d9ae724d5d6629258e512534f4e0efddc95ae1f65cc4a14ac30cc38b91c753db",
   "paper/f3_tmlr/FINAL_AUDIT.md": "28e047616cbc96d3b70f6fe674873c1e8234f9be2b8963dfb6cd1d3d74815ce2",
   "paper/f3_tmlr/FINAL_PROGRAMME_REPORT.md": "e95065ab55c58c9442b0160788ba7283e576fb48458af6ec6e86d4c5a3eb53a2",
-  "paper/f3_tmlr/FINAL_SUBMISSION_CHECKLIST.md": "92e702a19b8ad2cc355e0d9eeb54efeea3b8f73557de8f29733eaf920b734fa3",
-  "paper/f3_tmlr/FINAL_SUBMISSION_REPORT.md": "2921d1055aca0e0113dcd3b37f9b4d737e13b02f30041fab1e8a55d4aab11bb8",
+  "paper/f3_tmlr/FINAL_SUBMISSION_CHECKLIST.md": "088bae5e259adbcf51f679c211b16986e1854e8dbb020601ccf190d4b889f718",
+  "paper/f3_tmlr/FINAL_SUBMISSION_REPORT.md": "d11c5ed4d61eab88f4ea4c8fba3028457871dac3f880ab7234e2d349f8c8f19f",
   "paper/f3_tmlr/FINAL_WRAPUP_REPORT.md": "a132ae781b49bc69be3b3ed26f010f4bcfb7bdd7304a1306de0d83add4d46b3c",
   "paper/f3_tmlr/GAIN_RATE_REPORT.md": "7a1d418483861004cbdd8d15c1c7ef7aaa5bc5443c78626a340f43e1d60b1a1f",
   "paper/f3_tmlr/HELDOUT_EXPOSURE_REPORT.md": "6539c5235ac32992791e77b3919fe37967abf5b9ba3cb198bdf1e6a5faf99c6d",
@@ -369,5 +374,10 @@
   "paper/f3_tmlr/UTILITY_ROBUSTNESS_REPORT.md": "4af0c0efceeb81e7a51d80870e7e7226a4e12a69e527180c40923477588d5811",
   "paper/f3_tmlr/VIVA_PREPARATION.md": "e55de1bc29202c7ec0a6e56405b92e565a6806be283ec4e1b9c3620be5debaef",
   "paper/f3_tmlr/WAVE5_REPORT.md": "ac8c762ef64d39cdf45521e1da1e5199b1314552ca1a13f5c6133a3cc36dcb34"
+ },
+ "code_package": {
+  "files": 1053,
+  "tree_sha256": "2df5ac7b7e443c3b4fa1dbd64a83c72c085470abb9feb7594cfa79b91fe21e5d",
+  "note": "sha256 over sorted (relative path, file sha256) of the built anonymous supplement folder"
  }
 }

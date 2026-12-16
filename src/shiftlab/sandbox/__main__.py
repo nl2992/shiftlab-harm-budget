@@ -29,6 +29,7 @@ def main(argv=None) -> int:
     ex = sub.add_parser("export", help="write one self-contained HTML file with traces embedded")
     ex.add_argument("--out", required=True)
     ex.add_argument("--preset", action="append", help="repeatable; default all presets")
+    ex.add_argument("--seed", type=int, action="append", help="repeatable; default 1, 2, 3 (at most 1 to 5)")
     p = sub.add_parser("reproduce", help="re-run the configuration stored in a trace and compare digests")
     p.add_argument("trace")
     a = ap.parse_args(argv)
@@ -52,7 +53,7 @@ def main(argv=None) -> int:
     if a.cmd == "export":
         from .server import export_static
 
-        print(f"wrote {a.out} ({export_static(a.out, a.preset)} bytes)")
+        print(f"wrote {a.out} ({export_static(a.out, a.preset, tuple(a.seed) if a.seed else (1, 2, 3))} bytes)")
         return 0
     old = Trace.read(a.trace)
     new = run(old.config)

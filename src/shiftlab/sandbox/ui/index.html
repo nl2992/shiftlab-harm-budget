@@ -229,6 +229,13 @@ function draw(){
   const c=$("#content");c.textContent="";
   const h=document.createElement("h2");h.textContent=P.title;c.append(h);
   const bl=document.createElement("p");bl.className="blurb";bl.textContent=P.blurb;c.append(bl);
+  const ban=document.createElement("p");ban.className="scope";ban.style.fontWeight="600";ban.style.color="var(--label)";
+  ban.textContent="Synthetic demonstration. These tapes are generated to show how the accounting behaves; they are not evidence about any real deployment.";c.append(ban);
+  const hw=document.createElement("details");hw.className="how";const hs=document.createElement("summary");hs.textContent="How to read this page";hw.append(hs);
+  const hb=document.createElement("div");hb.className="scope";hb.innerHTML=`<p><strong>The budget.</strong> R is how much worse than never switching you accept, in units of loss, including the fee k for each switch. Realised harm H is the excess loss of the deployed model against never switching, plus fees paid so far.</p>
+  <p><strong>Four methods on the same tape.</strong> <em>No budget</em> is the inner promotion rule alone. <em>Full sampling</em> asks for the label of every round where the models disagree. <em>Paced sampling</em> asks for a share of them and adds a width term for the rounds it skips. <em>Worst-case reserve</em> books every unqueried round as a full unit of harm.</p>
+  <p><strong>Pending feedback.</strong> A label requested now returns after the delay. Until it returns, the round is booked at its worst case (one unit of harm). The plot "Feedback in transit" counts those units.</p>
+  <p><strong>Realised versus booked.</strong> H is what actually happened on the tape. W is what the shield has booked: fees, a rollback reserve, resolved harm, pending harm at its worst case and, when sampling, a width term. W is the quantity the shield keeps at or below R, and it can sit well above H. "Within budget in this run" says whether H stayed at or below R in this one run.</p>`;hw.append(hb);c.append(hw);
 
   // summary cards
   const cards=document.createElement("div");cards.className="cards";
@@ -278,6 +285,8 @@ function draw(){
   const cp=document.createElement("button");cp.className="btn";cp.textContent="Copy command";cp.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(cd.textContent);
   rp.append(cd,cp);c.append(rp);
   const dg=document.createElement("p");dg.className="scope";dg.innerHTML=`Trace digest for the selected method: <span class="mono">${S.bundle[S.focus].digest}</span>`;c.append(dg);
+  const cv=tr.meta.code_version||{};const vp=document.createElement("p");vp.className="scope";
+  vp.innerHTML=`Code version: source hash <span class="mono">${cv.source_sha256||"n/a"}</span>${cv.commit?`, commit <span class="mono">${cv.commit}</span>`:", commit not recorded (run outside a checkout)"}.`;c.append(vp);
   layout();
 }
 const M={l:46,r:12,t:8,b:20};
