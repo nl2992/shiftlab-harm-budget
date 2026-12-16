@@ -1,6 +1,6 @@
 # Final submission report (January 2027 programme, ledger K1 to K22)
 
-Branch `develop/january-2027`, cut from `main` at `5b16d35`. Updated 2026-12-16 after K19; K21 and K22 follow. Nothing here has been merged to `main`. This report supersedes the page and test counts in `FINAL_WRAPUP_REPORT.md` and `FINAL_PROGRAMME_REPORT.md`, which describe the December branch and are kept as dated records.
+Branch `develop/january-2027`, cut from `main` at `5b16d35`. Updated 2026-12-16 after K22. Nothing here has been merged to `main`. This report supersedes the page and test counts in `FINAL_WRAPUP_REPORT.md` and `FINAL_PROGRAMME_REPORT.md`, which describe the December branch and are kept as dated records.
 
 ## Manuscript state
 | Item | Value |
@@ -39,5 +39,14 @@ The guarantee is pathwise under O1 to O4. The lower bounds are stated with their
 4. Administrative fields (T21): OpenReview profiles, conflicts, action editors, funding, ethics and competing-interest statements, LLM disclosure, coauthor approvals, concurrent-submission check, fee.
 5. The decision to submit, and any merge to `main`.
 
-## Remaining programme steps
-K21 drafts the OpenReview key claims and an internal viva document. K22 runs the final clean-clone build and scans and regenerates `REPRO_MANIFEST.json` from a clean commit; the current manifest predates the January work and is not to be cited until then.
+## Final checks (K22, clean clone of branch commit `3781642`)
+| Check | Result |
+|---|---|
+| Tests | `pytest -q` in a fresh `git clone`: 532 passed in 357.52 s |
+| Build | `sh paper/f3_tmlr/build.sh` in the clone: 71 pages, 0 undefined references; the extracted text of the rebuilt PDF is identical to the committed PDF (the binary differs only in embedded build metadata) |
+| Manifest | `REPRO_MANIFEST.json` generated in the clone from a clean tree: `dirty_files` empty; records commit `3781642`, the SHA-256 of the committed PDF, 26 protocol files, 16 seed blocks and 173 loss-cache files. The branch head is later by this report, the cross-paper scan refresh, the manifest itself and one sandbox test edit; none of them touches a result, protocol or macro file |
+| Supplement | `scripts/make_anon_supplement.sh` from the committed tree: 19 MB (limit 100 MB), identity scan clean; the viva, OpenReview and 2026-12-15 literature documents are excluded; the sandbox package and its tests are included |
+| Cross-paper scans | text overlap: 0.1% of 6-word shingles shared, no paragraph pair above 15%, abstract and introduction similarity 0.000, no byte-identical figure, table or result file; data overlap: the 20 shared cached loss files, as recorded in `CROSS_PAPER_OVERLAP.md` |
+
+## Originality refresh for the authors
+New records checked on 2026-12-15 (`LITERATURE_REVIEW_2026-12-15.md`): two added to the bibliography and the positioning table; none bounds the realised cumulative harm of a reversible promotion pathwise. The positioning table in the related-work section states the difference on six axes. The originality sign-off and any editor contact stay with the authors.
