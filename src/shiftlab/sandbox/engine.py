@@ -14,6 +14,7 @@ from shiftlab.paper3.simulation import CONFIG_DIR, run_policy
 from .config import RunConfig
 from .presets import PRESETS, scenario_tape, stress_tape
 from .trace import EVENTS, Trace
+from .version import code_version
 
 _ARMS = {a["name"]: a for a in json.loads((CONFIG_DIR / "f3_confirmation_arms_v1.json").read_text())["arms"]}
 STRESS_LABEL_FRACTION = 5  # stress tapes: label budget T // 5 (protocol AT1, amendment 1)
@@ -127,6 +128,6 @@ def _execute(cfg: RunConfig):
                "cost_vs_never": float(rec.J / never) if never > 0 else None, "labels_used": int(q.sum()),
                "promotions": int(sum("promotion" in r["events"] for r in rows)), "rollbacks": int(sum("rollback" in r["events"] for r in rows)),
                "vetoes": int(sum("veto" in r["events"] for r in rows)), "forced_rollbacks": int(sum("forced_rollback" in r["events"] for r in rows))}  # fmt: skip
-    meta = {"preset": p.name, "title": p.title, "kind": p.kind, "T": p.T, "k": k, "R": R, "headroom": cfg.headroom, "delay": p.d, "label_budget": B,
+    meta = {"code_version": code_version(), "preset": p.name, "title": p.title, "kind": p.kind, "T": p.T, "k": k, "R": R, "headroom": cfg.headroom, "delay": p.d, "label_budget": B,
             "c_q": p.c_q, "delta": cfg.delta, "method": cfg.method}  # fmt: skip
     return tape, rec, Trace(cfg, meta, rows, summary)
