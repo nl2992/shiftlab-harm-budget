@@ -1,5 +1,4 @@
-"""Figure (main text): the mechanism tape, reduced to the two harm curves and the budget. The check line, labels in
-transit and deployed bars are in fig_mechanism_full.py (appendix). The chart is pasted into the generated frame by
+"""Figure (main text): the mechanism tape, reduced to the two harm curves and the budget. The chart is pasted into the generated frame by
 compose_composites.py; numbered badges 1 and 2 match the callouts in the frame."""
 import sys
 from pathlib import Path
