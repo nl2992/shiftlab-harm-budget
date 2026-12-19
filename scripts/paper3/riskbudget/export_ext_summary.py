@@ -268,7 +268,7 @@ GROUP = {"steel": "steel", "metropt3": "MetroPT-3", "ctu13_s9": "CTU-13", "ctu13
          "hotel_bookings": "hotel bookings", "chicago_crimes_2023": "Chicago crimes", "nyc_311_2024_03": "NYC 311",
          "gas_sensor_drift": "gas sensors", "unsw_nb15": "UNSW-NB15"}
 groups = {}  # display name -> dict(wave, rows, eps, d, label); excluded sources are listed in the text of Appendix D
-for wave, lst in ((1, CST), (2, CST2), (3, CST3)):
+for wave, lst in (('confirmation', CST), ('extension 1', CST2), ('extension 2', CST3)):
     for s_ in lst:
         if s_.get("status") != "built" or s_["stream"] not in GROUP:
             continue
@@ -280,7 +280,7 @@ rng = lambda v, f: f(v[0]) if min(v) == max(v) else f(min(v)) + "--" + f(max(v))
 fmt_rows = lambda x: f"{x:,}".replace(",", "{,}")
 lines = [f"{name} ({len(g['n'])}) & {g['wave']} & {rng(g['rows'], fmt_rows)} & {rng(g['eps'], str)} & {g['d']} & {g['label']} \\\\" for name, g in groups.items()]
 TABLES["tab_ext_confstreams"] = ("\\begin{tabular}{@{}l c r r r >{\\raggedright\\arraybackslash}p{4.4cm}@{}}\n\\toprule\n"
-    "source (streams) & study & rows & episodes & $d$ & positive label \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
+    "source (streams) & part & rows & episodes & $d$ & positive label \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
 # ---------------------------------------------------------------- wave 2 (amendment A2): reported separately
 W2 = json.loads((RESD / "confirmation_summary_w2.json").read_text())
 W2C, W2P = W2["cells"], W2["primary"]

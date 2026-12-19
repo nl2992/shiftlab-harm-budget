@@ -1,5 +1,5 @@
 import matplotlib.patheffects as pe
-"""Cross-family real-data comparison over the four validation studies (results/riskbudget/confirmation_summary_pooled4.json).
+"""Cross-family real-data comparison over the confirmation and its extensions (results/riskbudget/confirmation_summary_pooled4.json).
 
 (a) Cost relative to never switching for every stream-pair at the primary cell (clean feedback, h = 50, B = 200), grouped
     by application family: the label-free selector (shield) beside Wald with cutoff. CTU-13 and UNSW-NB15 form the network
