@@ -310,7 +310,12 @@
   ],
   "share_paced_ge_det": 0.8534031413612565,
   "q_ratio": 0.8053869583161893,
-  "over_all_cells": 0
+  "over_all_cells": 0,
+  "grouped_ci": [
+   0.07446821553362293,
+   0.36760332562883014
+  ],
+  "n_groups": 9
  },
  "by_feedback_lt05": {
   "fixed": {

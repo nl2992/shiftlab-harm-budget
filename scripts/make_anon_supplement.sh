@@ -15,7 +15,7 @@ rm -rf "$OUT/paper/f3_tmlr/main.pdf" "$OUT/paper/f3_tmlr/LICENSE" "$OUT/scripts/
 find "$OUT/paper/f3_tmlr" -maxdepth 1 \( -name '*.aux' -o -name '*.log' -o -name '*.blg' -o -name '*.fls' -o -name '*.fdb_latexmk' -o -name '*.out' \) -delete
 
 # Programme folder: keep only protocols, registrations, theory notes, ledger and results (not planning notes)
-KEEP="ledger results 03F_RISK_BUDGET_DESIGN.md 03F_V3_SELECTION.md 04F_F3_CONFIRMATION_REGISTRATION.md 04_BASELINE_FIDELITY_REGISTRY.md 04_EXPERIMENT_PROTOCOL.md 05F_F3_REAL_STREAM_PROTOCOL.md 05G_F3_REAL_SCREEN100_PROTOCOL.md 05H_F3_PENDING_ESTIMATE_PROTOCOL.md 06_PROOF_AUDIT_B.md 06_THEOREM_LEDGER.md 07_STAGE6_THEORY_NOTE.md 07_TMLR_EXTENSION_PROGRESS.md"
+KEEP="ledger results 02_DATASET_INVENTORY.csv 03F_RISK_BUDGET_DESIGN.md 03F_V3_SELECTION.md 04F_F3_CONFIRMATION_REGISTRATION.md 04_BASELINE_FIDELITY_REGISTRY.md 04_EXPERIMENT_PROTOCOL.md 05F_F3_REAL_STREAM_PROTOCOL.md 05G_F3_REAL_SCREEN100_PROTOCOL.md 05H_F3_PENDING_ESTIMATE_PROTOCOL.md 06_PROOF_AUDIT_B.md 06_THEOREM_LEDGER.md 07_STAGE6_THEORY_NOTE.md 07_TMLR_EXTENSION_PROGRESS.md"
 for f in "$OUT/$P"/*; do b=$(basename "$f"); case " $KEEP " in *" $b "*) ;; *) rm -rf "$f";; esac; done
 rm -f "$OUT"/papers/paper3_cost_aware_adaptation/*.md 2>/dev/null || true
 # Mentions of the authors' other codebases
@@ -50,7 +50,7 @@ EOF
 cat > "$OUT/README.md" <<'EOF'
 # Supplement: A Pathwise Harm Budget for Reversible Model Promotion
 
-Anonymised code and data for the TMLR submission. CPU only; Python >= 3.10.
+Anonymised code and data for the TMLR submission. CPU only; Python >= 3.11.
 
 ## Setup
     python -m venv .venv && . .venv/bin/activate
@@ -68,7 +68,7 @@ Anonymised code and data for the TMLR submission. CPU only; Python >= 3.10.
 
 ## Reproducing
 - Tables and numbers of the paper from the committed results: `sh paper/f3_tmlr/build.sh`.
-- Independent confirmation (Section 6.5): `python scripts/paper3/riskbudget/build_confirmation.py` (needs the raw public files below), then `run_independent_validation.py --workers N` and `analyze_confirmation.py`. The cached losses in `data/confirmation_losses/` let you skip the build step.
+- Independent confirmation (the registered confirmation): `python scripts/paper3/riskbudget/build_confirmation.py` (needs the raw public files below), then `run_independent_validation.py --workers N` and `analyze_confirmation.py`. The cached losses in `data/confirmation_losses/` let you skip the build step.
 - Other studies: see the paper's appendix for the script of each table.
 
 ## Public datasets (raw files are not redistributed)
@@ -78,15 +78,15 @@ Confirmation streams (place under `data/raw/confirmation/<source>/`):
 - CTU-13 botnet captures 42, 50, 51 (`*.binetflow`, detailed bidirectional flow labels), Stratosphere Lab.
 - Amazon Reviews 2023 (McAuley lab): All_Beauty, Gift_Cards, Magazine_Subscriptions review files.
 - NYC TLC yellow taxi trip records, 2024-01 to 2024-03 (parquet).
-Second wave (place under `data/raw/confirmation_w2/<source>/`; files and queries in `configs/tmlr_extension/confirmation_wave2_A2.json`):
+First extension (place under `data/raw/confirmation_w2/<source>/`; files and queries in `configs/tmlr_extension/confirmation_wave2_A2.json`):
 - Hotel booking demand (Antonio, Almeida and Nunes, Data in Brief 2019, CC BY 4.0), `hotels.csv` from the TidyTuesday 2020-02-11 mirror.
 - City of Chicago open data, Crimes 2001 to present (ijzp-q8t2), year 2023.
 - NYC Open Data, 311 Service Requests (erm2-nwe9), March 2024.
-Third wave (place under `data/raw/wave3/<source>/`; files in `configs/tmlr_extension/confirmation_wave3_A3.json`):
+Second and third extensions (place under `data/raw/wave3/<source>/`; files in `configs/tmlr_extension/confirmation_wave3_A3.json`):
 - UCI Gas sensor array drift dataset at different concentrations (UCI id 270), batch1.dat-batch10.dat.
 - UNSW-NB15 original files UNSW-NB15_1.csv-UNSW-NB15_4.csv and NUSW-NB15_features.csv (UNSW Canberra).
 - CIC-IDS2017 GeneratedLabelledFlows (UNB CIC; registration form): optional, picked up from `data/raw/wave3/cic_ids2017/` if present.
-Natural-delay study: `scripts/paper3/riskbudget/build_natural_delay.py` derives release times from the wave-2 hotel and NYC 311 files (`configs/tmlr_extension/natural_delay_ND1.json`).
+Natural-delay study: `scripts/paper3/riskbudget/build_natural_delay.py` derives release times from the hotel and NYC 311 files (`configs/tmlr_extension/natural_delay_ND1.json`).
 Provenance of the development streams: `data/atlas_v2_losses/README.md` and the protocols in `papers/.../2026_programme/`.
 EOF
 
