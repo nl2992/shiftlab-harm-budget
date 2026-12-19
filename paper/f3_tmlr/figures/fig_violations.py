@@ -42,7 +42,7 @@ for t, k in zip(ax.get_yticklabels(), keys[::-1]):
 ax.set_ylim(-0.6, ny - 0.4)
 ax.set_xscale("symlog", linthresh=0.01, linscale=0.6); ax.set_xlim(-0.0015, 2.2)
 ax.set_xticks([0, 0.01, 0.1, 1]); ax.set_xticklabels(["0", ".01", ".1", "1"])
-ax.set_xlabel("exceedance rate of $R$=20, one dot per regime (symlog)")
+ax.set_xlabel("exceedance rate of $R$=20 (symlog)")
 ax.tick_params(axis="y", length=0)
 ax.spines["left"].set_visible(False)
 ax.plot([], [], color=P["dark"], lw=1.6, label="mean over regimes")
@@ -51,7 +51,7 @@ panel_label(ax, "a", -0.52, 1.22)
 ax.set_title("registered simulation", loc="left", fontsize=_fs(8), pad=24, family=["Helvetica","Arial","DejaVu Sans"], fontweight="normal")
 
 # (b) real streams, share of runs
-conds = ["clean", "adverse\ndropout", "adverse\ndelay"]
+conds = ["clean", "dropout", "delay"]
 show = ["wald_cut", "cusum", "gate_wald", "cusum_rb_h8", "stoploss_h14", "f3_pi1_h14"]
 lab = {a: (l, c, m) for a, l, c, m in rarms}
 x = np.arange(3); w = 0.135

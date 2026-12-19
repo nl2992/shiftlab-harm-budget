@@ -35,7 +35,7 @@ ARM_STYLE = {
     "v3": ("v3", PALETTE["violet"], "^"),
 }
 
-FONT_SCALE = 1.25  # figure guide: figure text must be close to caption size, never much smaller
+FONT_SCALE = 1.4  # figure guide: figure text must be close to caption size, never much smaller
 
 
 def _fs(x):
