@@ -12,7 +12,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
-from style import ARM_STYLE, PALETTE as P, RES, WIDTH, apply_style, panel_label, save
+from style import _fs, ARM_STYLE, PALETTE as P, RES, WIDTH, apply_style, panel_label, save
 
 rows = list(csv.DictReader(open(RES / "ext_regime_scenarios.csv")))
 gain = [r for r in rows if r["gainful"] == "True"]
@@ -33,8 +33,8 @@ a.set_xticks(xs)
 a.set_xticklabels([f"{x:g}" for x in xs])
 a.set_xlabel("exposure ratio $x = rd/h$")
 a.set_ylabel("share of Wald's gain kept")
-a.legend(loc="upper left", bbox_to_anchor=(0.0, 0.6), fontsize=7.5, borderaxespad=0.2, labelspacing=0.3)
-MONO = dict(loc="left", fontsize=8, pad=8, family=["Courier New", "Menlo", "DejaVu Sans Mono"], fontweight="bold")
+a.legend(loc="upper left", bbox_to_anchor=(0.0, 0.6), fontsize=_fs(7.5), borderaxespad=0.2, labelspacing=0.3)
+MONO = dict(loc="left", fontsize=_fs(8), pad=8, family=["Helvetica", "Arial", "DejaVu Sans"], fontweight="normal")
 a.set_title("exposure sweep", **MONO)
 panel_label(a, "a", -0.0, 1.12)
 
@@ -50,7 +50,7 @@ b.set_xticklabels([str(B) for B in Bs])
 b.set_xlabel("label budget $B$ ($T=2000$)")
 b.set_ylabel("share kept, paced shield")
 b.set_yticks(np.arange(-0.4, 1.01, 0.2))
-b.legend(loc="center left", bbox_to_anchor=(0.5, 0.55), fontsize=7.5, borderaxespad=0.2, labelspacing=0.3)
+b.legend(loc="center left", bbox_to_anchor=(0.5, 0.55), fontsize=_fs(7.5), borderaxespad=0.2, labelspacing=0.3)
 b.set_title("label budget, paced shield", **MONO)
 panel_label(b, "b", -0.0, 1.12)
 save(fig, "ext_regime")

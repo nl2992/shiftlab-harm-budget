@@ -35,10 +35,18 @@ ARM_STYLE = {
     "v3": ("v3", PALETTE["violet"], "^"),
 }
 
+FONT_SCALE = 1.25  # figure guide: figure text must be close to caption size, never much smaller
+
+
+def _fs(x):
+    return round(float(x) * FONT_SCALE, 2)
+
+
 WIDTH = 6.5  # inches, TMLR text width
 
 
 def apply_style(font_size: float = 8.5, axes_linewidth: float = 0.9) -> None:
+    font_size = font_size * FONT_SCALE
     plt.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],

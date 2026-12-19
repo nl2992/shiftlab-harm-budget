@@ -7,7 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
-from style import PALETTE as P, WIDTH, apply_style, panel_label, save
+from style import _fs, PALETTE as P, WIDTH, apply_style, panel_label, save
 from viol_data import M, cols, order, stress, cnt, tot, rarms
 
 NAMES = {"wald_cut": "Wald cutoff", "cusum": "CUSUM", "gate_wald": "e-process gate", "cusum_rb_h8": "CUSUM rollback",
@@ -35,7 +35,7 @@ for r, k in enumerate(keys):
     ax.plot([v.mean()] * 2, [y - 0.32, y + 0.32], color=P["dark"], lw=1.6, zorder=5)
     j = int(np.argmax(v))
     if v[j] >= 0.1 or k.startswith("f3"):
-        ax.text(v[j] * 1.18 + 0.004, y, f"{v[j]:.2f}".lstrip("0") if v[j] > 0.0095 else ("max .001" if v[j] > 0 else "none"), va="center", fontsize=7, color=COLOR[k])
+        ax.text(v[j] * 1.18 + 0.004, y, f"{v[j]:.2f}".lstrip("0") if v[j] > 0.0095 else ("max .001" if v[j] > 0 else "none"), va="center", fontsize=_fs(7), color=COLOR[k])
 ax.set_yticks(range(ny)); ax.set_yticklabels([NAMES[k] for k in keys][::-1])
 for t, k in zip(ax.get_yticklabels(), keys[::-1]):
     t.set_color(COLOR[k] if not k.startswith("f3") else P["blue_main"])
@@ -46,9 +46,9 @@ ax.set_xlabel("exceedance rate of $R$=20, one dot per regime (symlog)")
 ax.tick_params(axis="y", length=0)
 ax.spines["left"].set_visible(False)
 ax.plot([], [], color=P["dark"], lw=1.6, label="mean over regimes")
-ax.legend(loc="lower right", fontsize=7, bbox_to_anchor=(1.0, 1.0), handlelength=1.0, borderaxespad=0.2)
+ax.legend(loc="lower right", fontsize=_fs(7), bbox_to_anchor=(1.0, 1.0), handlelength=1.0, borderaxespad=0.2)
 panel_label(ax, "a", -0.52, 1.22)
-ax.set_title("registered simulation", loc="left", fontsize=8, pad=24, family=["Courier New","Menlo","DejaVu Sans Mono"], fontweight="bold")
+ax.set_title("registered simulation", loc="left", fontsize=_fs(8), pad=24, family=["Helvetica","Arial","DejaVu Sans"], fontweight="normal")
 
 # (b) real streams, share of runs
 conds = ["clean", "adverse\ndropout", "adverse\ndelay"]
@@ -61,11 +61,11 @@ for i, a in enumerate(show):
     bx.bar(xs, pct, width=w * 0.92, color=lab[a][1], label=lab[a][0])
     if a.startswith("f3"):
         for xi, v in zip(xs, pct):
-            bx.text(xi, v + 0.8, "0", ha="center", va="bottom", fontsize=7.5, color=lab[a][1])
+            bx.text(xi, v + 0.8, "0", ha="center", va="bottom", fontsize=_fs(7.5), color=lab[a][1])
 bx.set_xticks(x); bx.set_xticklabels(conds)
 bx.set_ylabel("runs above $R$=24 (%)"); bx.set_ylim(0, 27)
-bx.legend(loc="lower left", ncol=3, fontsize=6.8, columnspacing=0.6, handlelength=0.8, handletextpad=0.3, labelspacing=0.25, borderaxespad=0.1, bbox_to_anchor=(-0.14, 1.0))
+bx.legend(loc="lower left", ncol=3, fontsize=_fs(6.8), columnspacing=0.6, handlelength=0.8, handletextpad=0.3, labelspacing=0.25, borderaxespad=0.1, bbox_to_anchor=(-0.14, 1.0))
 panel_label(bx, "b", -0.3, 1.22)
-bx.set_title("real streams", loc="left", fontsize=8, pad=24, family=["Courier New","Menlo","DejaVu Sans Mono"], fontweight="bold")
+bx.set_title("real streams", loc="left", fontsize=_fs(8), pad=40, family=["Helvetica","Arial","DejaVu Sans"], fontweight="normal")
 save(fig, "violations")
 print({a: [round(100 * c / n, 1) for c, n in zip(cnt[a], tot)] for a in show}, tot)
