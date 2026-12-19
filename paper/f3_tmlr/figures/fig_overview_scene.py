@@ -89,31 +89,25 @@ rich(ov, bx_ - 0.02, sy + sh + 0.2, [("budget ", {"family": MONO}), ("R", dict(w
 ov.add_patch(FancyBboxPatch((PX0 + 0.2, PY0 + 0.08), PW_ - 0.4, 0.22, boxstyle="round,pad=0,rounding_size=0.06", fc=CALLOUT["green"][0], ec="none", zorder=2))
 rich(ov, PX0 + PW_ / 2, PY0 + 0.19, [("Deploy", kw(GREEN)), (" only if ", {}), ("$W_t\\leq R$", kw(GREEN)), ("; otherwise ", {}), ("roll back", kw(GREEN)), (".", {})], fs=8.14, ha="center")
 
-# ---- panel b: exceedance bars on the same canvas
-conf = load_json(RES / "confirm_summary.json")
-c3, c1, c2 = conf["C3"]["arms"], conf["C1"]["arms"], conf["C2"]["arms"]
-bars = [("Wald cutoff", c3["wald_cut"], "r"), ("CUSUM", c3["cusum"], "r"), ("e-process gate", c3["gate_wald"], "r"),
-        ("CUSUM rollback", c3["cusum_rb_h8"], "r"), ("stop-loss", c3["stoploss_R20"], "r"),
-        ("shield, full", c1["f3_pi1_R20"], "b"), ("shield, paced", c2["f3v2d_R20"], "b")]
-vals = [max(r["rate"] for r in a["per_regime"].values()) for _, a, _ in bars]
-assert abs(vals[0] - float(M["WorstWald"])) < 1e-3 and abs(vals[4] - float(M["WorstStop"])) < 1e-3
-mono(ov, 4.62, 3.6, "runs within budget", fs=8.36, weight="normal")
-ov.text(4.62, 3.38, "share of runs within R = 20,\nworst regime (1 − exceedance)", fontsize=7.04, color=P["grey"], style="italic", va="center", linespacing=1.15)
-ax = fig.add_axes([5.35 / W, 0.62 / H, 1.0 / W, 2.52 / H]); ax.patch.set_alpha(0)
-yy = list(range(len(bars)))[::-1]
-for yi, (lab, a, k), v in zip(yy, bars, vals):
-    col = RED if k == "r" else BLUE
-    v = 1.0 - v  # share within budget, exactly 1 - exceedance rate
-    ax.barh(yi, v, color=col, height=0.62, edgecolor=OUTLINE, linewidth=0.5)
-    ax.text(v + 0.04, yi, (f"{v:.3f}".lstrip("0") if v < 1 else f"{v:.3f}"), va="center", fontsize=7.15, color=col, fontweight="normal" if k == "b" else "normal")
-ax.set_yticks(yy); ax.set_yticklabels([b[0] for b in bars], fontsize=7.26)
-ax.set_xlim(0, 1.38); ax.set_ylim(-0.6, len(bars) - 0.4); ax.set_xticks([0, .5, 1])
-ax.set_xlabel("share of runs", fontsize=6.93, labelpad=1.5)
+# ---- panel b: benefit kept at the same budget, paced shield against the worst-case reserve
+RM = macros(HERE.parent / "tables/reserve_macros.tex")
+paced, det = float(RM["RcPaced"]), float(RM["RcDet"])
+mono(ov, 4.62, 3.6, "benefit kept, same budget", fs=8.36, weight="normal")
+ov.text(4.62, 3.33, f"median share of Wald's gain kept,\n{RM['RcN']} gainful low-exposure cells", fontsize=7.04, color=P["grey"], style="italic", va="center", linespacing=1.15)
+ax = fig.add_axes([5.0 / W, 1.62 / H, 1.15 / W, 1.3 / H]); ax.patch.set_alpha(0)
+for yi, (lab, v, col) in enumerate([("worst-case\nreserve", det, RED), ("paced\nshield", paced, BLUE)]):
+    ax.barh(yi, v, color=col, height=0.6, edgecolor=OUTLINE, linewidth=0.5)
+    ax.text(v + 2, yi, f"{v:.0f}%", va="center", fontsize=8.0, color=col)
+ax.set_yticks([0, 1]); ax.set_yticklabels(["worst-case\nreserve", "paced\nshield"], fontsize=7.26)
+ax.set_xlim(0, 120); ax.set_ylim(-0.6, 1.6); ax.set_xticks([0, 50, 100])
+ax.set_xlabel("% of gain kept", fontsize=6.93, labelpad=1.5)
 ax.tick_params(axis="x", labelsize=6.3, length=2.5, pad=1.5); ax.tick_params(axis="y", length=0, pad=2)
+ov.text(4.62, 0.9, "Both arms keep the harm budget.", fontsize=7.04, va="center")
+ov.text(4.62, 0.62, f"Post hoc paired difference: +{RM['RcDiff']} points\n(grouped bootstrap [{RM['RcDiffGLo']}, {RM['RcDiffGHi']}]).", fontsize=7.04, color=P["grey"], style="italic", va="center", linespacing=1.15)
 
 # ---- takeaway: thin rule and a plain sentence
 takeaway_arrow(ov, 0.1, 0.03, 6.3, 0.32, [("Controlled model promotion: the shield keeps the realised harm ", {}), ("inside a pathwise budget", kw(BLUE)), (".", {})], fs=9.02)
 
 fig.savefig(HERE / "fig_overview.pdf", dpi=300); fig.savefig(HERE / "fig_overview.png", dpi=300)
 plt.close(fig)
-print("overview ok", [round(v, 3) for v in vals])
+print("overview ok", paced, det)

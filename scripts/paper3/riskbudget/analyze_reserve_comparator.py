@@ -7,7 +7,10 @@ from pathlib import Path
 
 import numpy as np
 
+import sys
+
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 RUN = ROOT / "outputs/paper3/riskbudget/tmlr_extension/factorial"
 RES = ROOT / "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget"
 rng = np.random.default_rng(5313999001)
@@ -57,13 +60,14 @@ lo = [r for r in G if r["x"] < 0.5]
 out["pooled"] = {"n_lt05": len(lo), "ret_paced": med([r["paced_ret"] for r in lo]), "ret_det": med([r["detpaced_ret"] for r in lo]), "diff": med([r["paced_ret"] - r["detpaced_ret"] for r in lo]),
                  "diff_ci": boot(lo, "paced_ret", "detpaced_ret"), "share_paced_ge_det": float(np.mean([r["paced_ret"] >= r["detpaced_ret"] for r in lo])),
                  "q_ratio": float(np.mean([r["detpaced_q"] for r in lo]) / np.mean([r["paced_q"] for r in lo])), "over_all_cells": allover}  # fmt: skip
-groups = {}
-for r in lo:
-    groups.setdefault((r["r"], r["h"]), []).append(r["paced_ret"] - r["detpaced_ret"])
-gl = list(groups.values())
-gs = [np.median(np.concatenate([gl[j] for j in rng.integers(0, len(gl), len(gl))])) for _ in range(5000)]
-out["pooled"]["grouped_ci"] = [float(np.percentile(gs, 2.5)), float(np.percentile(gs, 97.5))]
-out["pooled"]["n_groups"] = len(gl)  # resampling unit: scenario parameters (r, h)
+import csv  # paired cell-level results (gainful, x < .5), enough to recompute both intervals without the raw runs
+with open(RES / "reserve_paired_cells.csv", "w", newline="") as fh:
+    w = csv.writer(fh); w.writerow(["feedback", "r", "h", "x", "paced_retained", "reserve_retained"])
+    for r in lo:
+        w.writerow([r["feedback"], r["r"], r["h"], f'{r["x"]:.4f}', f'{r["paced_ret"]:.6f}', f'{r["detpaced_ret"]:.6f}'])
+from reproduce_reserve_intervals import intervals  # same function the reviewer script uses
+
+_, out["pooled"]["diff_ci"], out["pooled"]["grouped_ci"], out["pooled"]["n_groups"] = intervals([r["paced_ret"] - r["detpaced_ret"] for r in lo], [(r["r"], r["h"]) for r in lo])
 fb = {k: [r for r in G if r["feedback"] == k and r["x"] < 0.5] for k in ("fixed", "dropout30", "dropout_adverse60")}
 out["by_feedback_lt05"] = {k: {"n": len(v), "ret_paced": med([r["paced_ret"] for r in v]), "ret_det": med([r["detpaced_ret"] for r in v]), "ret_full": med([r["full_ret"] for r in v])} for k, v in fb.items()}
 (RES / "reserve_comparator.json").write_text(json.dumps(out, indent=1))
