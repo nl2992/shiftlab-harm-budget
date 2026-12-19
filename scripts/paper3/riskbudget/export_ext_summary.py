@@ -259,34 +259,28 @@ DESC.update({  # wave 3, from confirmation_wave3_A3.json
     "gas_sensor_drift": ("chemical sensing", "gas class (6 classes)", "at measurement, from the 128 sensor features; batches 1--10 over 36 months in order; concentration excluded"),
     "unsw_nb15": ("network intrusion", "attack (native label)", "at flow end, from flow statistics, protocol, state and service; addresses, ports, times and attack category excluded"),
 })
-EXCL3 = {"cic_ids2017": "not obtained: download behind a registration form"}
-EXCL = {"unsw_nb15": "not obtained: files only in a SharePoint folder share, no direct download",
-        "cic_ids2017": "not obtained: download behind a registration form",
-        "ctu13_s1": "unbuildable: one class in the first 15\\% (incumbent of pair B cannot be fit)"}
 CST2 = json.loads((ROOT / "data/confirmation_losses_w2/stats.json").read_text())
-seen, lines = set(), []
 CST3 = json.loads((ROOT / "data/confirmation_losses_w3/stats.json").read_text())
 CST4 = json.loads((ROOT / "data/confirmation_losses_w4/stats.json").read_text())
-for s_ in CST + [{"stream": "__wave2__"}] + CST2 + [{"stream": "__wave3__"}] + CST3:
-    if s_["stream"] in ("__wave2__", "__wave3__"):
-        lines.append("\\midrule\n\\multicolumn{6}{@{}l}{\\emph{" + ("Second wave (later amendment, added after review)" if s_["stream"] == "__wave2__" else "Third wave (later amendment, after waves 1--2)") + "}} \\\\")
-        seen.discard("unsw_nb15")
-        seen.discard("cic_ids2017")
-        continue
-    st = s_["stream"]
-    if st in seen:
-        continue
-    seen.add(st)
-    tt = st.replace("_", "\\_")
-    if s_["status"] != "built":
-        lines.append(f"{tt} & \\multicolumn{{5}}{{l}}{{{(EXCL3 if s_ in CST3 else EXCL)[st]}}} \\\\")
-        continue
-    fam, lab, when = DESC[st]
-    thin = s_.get("thin") or 1
-    nr = f"{s_['n_rows']:,}".replace(",", "{,}")
-    lines.append(f"{tt} & {nr} ({thin}) & {s_['K']} & {s_['delay']} & {lab} & {when} \\\\")
-TABLES["tab_ext_confstreams"] = ("\\begin{tabular}{@{}l r r r >{\\raggedright\\arraybackslash}p{3.0cm} >{\\raggedright\\arraybackslash}p{5.4cm}@{}}\n\\toprule\n"
-    "stream & rows (thinning) & episodes & $d$ & positive label & prediction time and features \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
+GROUP = {"steel": "steel", "metropt3": "MetroPT-3", "ctu13_s9": "CTU-13", "ctu13_s10": "CTU-13",
+         "amazon_all_beauty": "Amazon reviews", "amazon_gift_cards": "Amazon reviews", "amazon_magazines": "Amazon reviews",
+         "tlc_2024_01": "taxi trips", "tlc_2024_02": "taxi trips", "tlc_2024_03": "taxi trips",
+         "hotel_bookings": "hotel bookings", "chicago_crimes_2023": "Chicago crimes", "nyc_311_2024_03": "NYC 311",
+         "gas_sensor_drift": "gas sensors", "unsw_nb15": "UNSW-NB15"}
+groups = {}  # display name -> dict(wave, rows, eps, d, label); excluded sources are listed in the text of Appendix D
+for wave, lst in ((1, CST), (2, CST2), (3, CST3)):
+    for s_ in lst:
+        if s_.get("status") != "built" or s_["stream"] not in GROUP:
+            continue
+        g = groups.setdefault(GROUP[s_["stream"]], dict(wave=wave, n=set(), rows=[], eps=[], d=s_["delay"], label=DESC[s_["stream"]][1]))
+        if s_["stream"] in g["n"]:
+            continue
+        g["n"].add(s_["stream"]); g["rows"].append(s_["n_rows"]); g["eps"].append(s_["K"])
+rng = lambda v, f: f(v[0]) if min(v) == max(v) else f(min(v)) + "--" + f(max(v))
+fmt_rows = lambda x: f"{x:,}".replace(",", "{,}")
+lines = [f"{name} ({len(g['n'])}) & {g['wave']} & {rng(g['rows'], fmt_rows)} & {rng(g['eps'], str)} & {g['d']} & {g['label']} \\\\" for name, g in groups.items()]
+TABLES["tab_ext_confstreams"] = ("\\begin{tabular}{@{}l c r r r >{\\raggedright\\arraybackslash}p{4.4cm}@{}}\n\\toprule\n"
+    "source (streams) & wave & rows & episodes & $d$ & positive label \\\\\n\\midrule\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{tabular}\n")  # fmt: skip
 # ---------------------------------------------------------------- wave 2 (amendment A2): reported separately
 W2 = json.loads((RESD / "confirmation_summary_w2.json").read_text())
 W2C, W2P = W2["cells"], W2["primary"]
