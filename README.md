@@ -8,6 +8,7 @@ A team that wants to replace a deployed model with a challenger must decide when
 - `scripts/paper3/riskbudget/`: one runner and one analysis script per study; the appendix "Reproducibility and compute" names the script for each result.
 - `configs/`: frozen arm specifications, seed registry, regime design and the registered protocols (`configs/tmlr_extension/`).
 - `papers/paper3_cost_aware_adaptation/2026_programme/`: registered protocol documents, run ledger and the result files that the table generators read.
+- `src/shiftlab/sandbox/`: the Harm Budget Sandbox, an interactive view of the shield on synthetic tapes (`python -m shiftlab.sandbox serve`; see its README).
 - `data/`: cached per-row losses of the model pairs, the inputs of every real-stream run.
 - `outputs/`: run outputs read by the figures and screen tables.
 - `paper/f3_tmlr/`: manuscript sources. `build.sh` regenerates every table and generated number from the committed results and builds the PDF.
