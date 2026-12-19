@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-19T05:51:09.393214+00:00",
+ "generated": "2026-12-19T19:06:36.579019+00:00",
  "git": {
-  "commit": "6e0381d458e07e9bd167a6737b6160936c87c0b0",
+  "commit": "bba5ca8a945ba5ded5caae8d2b392d347a281792",
   "branch": "polish/appendix-cuts-2",
   "dirty_files": []
  },
  "python": "3.12.2",
  "platform": "macOS-15.5-arm64-arm-64bit",
  "sandbox_code_version": {
-  "commit": "6e0381d458e07e9bd167a6737b6160936c87c0b0",
+  "commit": "bba5ca8a945ba5ded5caae8d2b392d347a281792",
   "source_sha256": "265dcef21c567bc7",
   "package": "shiftlab.sandbox"
  },
  "manuscript": {
   "pdf": {
    "path": "paper/f3_tmlr/main.pdf",
-   "sha256": "9d7aa5806c2805d53f867d550da09db022bbbb28e1d5f0462580f94252937a39"
+   "sha256": "ce0fac68e9356baf0bbb30403f3658433f6c8298e2c0fbd977e10c62be8b7a37"
   },
-  "tex_sha256": "4e3ee8c67823c0c115186bb87d451916b57b7056a79459c70060cff9d8230887"
+  "tex_sha256": "f719acf0949a5b535298dc3c2ecc228a54bce90a6cff62a28c8b2b1ae6a35b9b"
  },
  "protocols": {
   "configs/tmlr_extension/accounting_AC1.json": "4b6f5a504a1773f737b5690c5860168bfc396e36412f6db1572ed4c5b233b961",
@@ -342,7 +342,7 @@
  },
  "code_package": {
   "files": 912,
-  "tree_sha256": "cd59171e1616d9bf449270938a2d8f887ba91277152e0a7f4ba4ff15432fd2dd",
+  "tree_sha256": "78fba5247368c702a554de00ca9dfdc21f0c4d0069c0dc469e74746aad2e6b4c",
   "note": "sha256 over sorted (relative path, file sha256) of the built anonymous supplement folder"
  }
 }
