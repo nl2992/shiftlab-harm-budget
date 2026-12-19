@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")"
 rm -f main.pdf
 python3 make_tables.py
-python3 make_screen_tables.py
+python3 make_screen_tables.py >/dev/null
 python3 make_ext_tables.py
 python3 make_programme_tables.py >/dev/null
 python3 texfmt.py
