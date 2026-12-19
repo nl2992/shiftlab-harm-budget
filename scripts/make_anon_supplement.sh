@@ -8,19 +8,14 @@ OUT=dist/anon_supplement
 rm -rf "$OUT" dist/anon_supplement.zip
 mkdir -p "$OUT"
 P=papers/paper3_cost_aware_adaptation/2026_programme
-git archive HEAD src scripts configs tests data outputs pyproject.toml "$P" paper/f3_tmlr | tar -x -C "$OUT"
+git archive HEAD src scripts configs data outputs pyproject.toml "$P" paper/f3_tmlr | tar -x -C "$OUT"
 
 # Internal notes and files not needed to reproduce the paper
-rm -rf "$OUT/$P/lit_raw" "$OUT/paper/f3_tmlr/_pre_stage7" "$OUT/paper/f3_tmlr/main.pdf" \
-       "$OUT/paper/f3_tmlr/KILL_ARGUMENT.md" "$OUT/paper/f3_tmlr/KILL_ARGUMENT.json" \
-       "$OUT/paper/f3_tmlr/LITERATURE_REVIEW_2026-11-19.md" "$OUT/paper/f3_tmlr/LITERATURE_REVIEW_2026-12-14.md" "$OUT/paper/f3_tmlr/LITERATURE_REVIEW_2026-12-15.md" "$OUT/paper/f3_tmlr/VIVA_PREPARATION.md" "$OUT/paper/f3_tmlr/OPENREVIEW_KEY_CLAIMS.md" "$OUT/paper/f3_tmlr/LICENSE" \
-       "$OUT/paper/f3_tmlr/reviews" "$OUT/paper/f3_tmlr/CROSS_PAPER_OVERLAP.md" "$OUT/scripts/paper3/riskbudget/cross_paper_overlap.py" \
-       "$OUT/paper/f3_tmlr/CROSS_PAPER_TEXT_OVERLAP.md" "$OUT/scripts/paper3/riskbudget/cross_paper_text_overlap.py" \
-       "$OUT/scripts/make_anon_supplement.sh"
+rm -rf "$OUT/paper/f3_tmlr/main.pdf" "$OUT/paper/f3_tmlr/LICENSE" "$OUT/scripts/make_anon_supplement.sh"
 find "$OUT/paper/f3_tmlr" -maxdepth 1 \( -name '*.aux' -o -name '*.log' -o -name '*.blg' -o -name '*.fls' -o -name '*.fdb_latexmk' -o -name '*.out' \) -delete
 
 # Programme folder: keep only protocols, registrations, theory notes, ledger and results (not planning notes)
-KEEP="ledger results references.bib 03F_RISK_BUDGET_DESIGN.md 03F_V3_SELECTION.md 04F_F3_CONFIRMATION_REGISTRATION.md 04_BASELINE_FIDELITY_REGISTRY.md 04_EXPERIMENT_PROTOCOL.md 05F_F3_REAL_STREAM_PROTOCOL.md 05G_F3_REAL_SCREEN100_PROTOCOL.md 05H_F3_PENDING_ESTIMATE_PROTOCOL.md 06_PROOF_AUDIT_B.md 06_THEOREM_LEDGER.md 07_STAGE6_THEORY_NOTE.md 07_TMLR_EXTENSION_PROGRESS.md"
+KEEP="ledger results 03F_RISK_BUDGET_DESIGN.md 03F_V3_SELECTION.md 04F_F3_CONFIRMATION_REGISTRATION.md 04_BASELINE_FIDELITY_REGISTRY.md 04_EXPERIMENT_PROTOCOL.md 05F_F3_REAL_STREAM_PROTOCOL.md 05G_F3_REAL_SCREEN100_PROTOCOL.md 05H_F3_PENDING_ESTIMATE_PROTOCOL.md 06_PROOF_AUDIT_B.md 06_THEOREM_LEDGER.md 07_STAGE6_THEORY_NOTE.md 07_TMLR_EXTENSION_PROGRESS.md"
 for f in "$OUT/$P"/*; do b=$(basename "$f"); case " $KEEP " in *" $b "*) ;; *) rm -rf "$f";; esac; done
 rm -f "$OUT"/papers/paper3_cost_aware_adaptation/*.md 2>/dev/null || true
 # Mentions of the authors' other codebases
@@ -59,8 +54,7 @@ Anonymised code and data for the TMLR submission. CPU only; Python >= 3.10.
 
 ## Setup
     python -m venv .venv && . .venv/bin/activate
-    pip install -e ".[dev]"
-    pytest -q
+    pip install -e .
 
 ## Layout
 - `src/shiftlab/paper3/riskbudget/`: the shield, the selector, the comparators and the simulation harness.

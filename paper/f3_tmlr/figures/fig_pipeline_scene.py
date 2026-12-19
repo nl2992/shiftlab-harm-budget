@@ -24,7 +24,7 @@ fig = plt.figure(figsize=(W, H), dpi=300)
 ov = fig.add_axes([0, 0, 1, 1]); ov.set_xlim(0, W); ov.set_ylim(0, H); ov.axis("off")
 robot, envelope, shield, stop = cut_sheet(HERE / "assets_raw" / "icons2_sheet.png", rows=1, cols=4)
 BLUE, RED = P["blue_main"], P["red_strong"]
-kw = lambda c, **k: dict(weight="bold", color=c, **k)
+kw = lambda c, **k: dict(weight="normal", color=c, **k)
 SW, STEP, S = 1.38, 1.6, 1.06                        # stage width, stage pitch, motif scale (motif units are 1.3 x 1.0)
 OX = [0.08 + i * STEP for i in range(4)]
 OY = 0.84
@@ -38,7 +38,7 @@ for ox, cf in zip(OX, CARD):
     ov.add_patch(FancyBboxPatch((ox - 0.05, 0.34), SW + 0.1, 2.02, boxstyle="round,pad=0,rounding_size=0.08", fc=cf, ec=OUTLINE,
                                 lw=0.7, zorder=0.5))
 for ox, t, ic, tc in zip(OX, titles, (robot, None, envelope, shield), TITLE_C):
-    mono(ov, ox + 0.02, 2.1, t, fs=7.6, weight="bold", color=tc)
+    mono(ov, ox + 0.02, 2.1, t, fs=8.36, weight="normal", color=tc)
     if ic is not None:
         paste(ov, ic, ox + SW - 0.12, 2.1, 0.27)
 
@@ -70,13 +70,13 @@ for i, v in enumerate(rate):
     r_, c_ = divmod(i, 6)
     ov.add_patch(FancyBboxPatch((mx(OX[0], x0 + c_ * (tw + tg)), my(0.75 - r_ * (th + tg))), tw * S, th * S, boxstyle="round,pad=0,rounding_size=0.02",
                                 fc=to_hex(cm(min(1, v / 0.9))), ec="#777D82", lw=0.45, zorder=3))
-ov.text(mx(OX[0], x0 + 6 * (tw + tg) - tg), my(0.75 - 4 * (th + tg) - 0.055), "stress regimes", fontsize=6.6, color=RED, ha="right", va="center", style="italic")
-mono(ov, mx(OX[0], x0), my(0.985), "Wald share above R", fs=6.5, color=DK, va="top")
+ov.text(mx(OX[0], x0 + 6 * (tw + tg) - tg), my(0.75 - 4 * (th + tg) - 0.055), "stress regimes", fontsize=7.26, color=RED, ha="right", va="center", style="italic")
+mono(ov, mx(OX[0], x0), my(0.985), "Wald share above R", fs=7.15, color=DK, va="top")
 kx, ky = mx(OX[0], x0), my(0.75 - 4 * (th + tg) - 0.055)
 ov.imshow(np.linspace(0, 1, 64)[None, :], cmap=cm, extent=(kx + 0.1, kx + 0.5, ky - 0.03, ky + 0.03), aspect="auto", zorder=3)
 ov.add_patch(FancyBboxPatch((kx + 0.1, ky - 0.03), 0.4, 0.06, boxstyle="square,pad=0", fc="none", ec=OUTLINE, lw=0.4, zorder=4))
-ov.text(kx + 0.07, ky, "0", fontsize=6.2, ha="right", va="center", color=DK)
-ov.text(kx + 0.53, ky, ".9", fontsize=6.2, ha="left", va="center", color=DK)
+ov.text(kx + 0.07, ky, "0", fontsize=6.82, ha="right", va="center", color=DK)
+ov.text(kx + 0.53, ky, ".9", fontsize=6.82, ha="left", va="center", color=DK)
 
 # 2: stop-loss margin line
 Rv, kv, cs = 20.0, 3.0, float(M["CalStopCB"])
@@ -85,14 +85,14 @@ fx = lambda c: mx(OX[1], lx0 + (lx1 - lx0) * c / Rv)
 hh = 0.1 * S
 ov.add_patch(FancyBboxPatch((fx(0), my(ly) - hh), fx(Rv - 2 * kv) - fx(0), 2 * hh, boxstyle="round,pad=0,rounding_size=0.0", fc="#E3F1E1", ec=OUTLINE, lw=0.7))
 ov.add_patch(FancyBboxPatch((fx(Rv - 2 * kv), my(ly) - hh), fx(Rv) - fx(Rv - 2 * kv), 2 * hh, boxstyle="round,pad=0,rounding_size=0.0", fc="#F6D5D2", ec=OUTLINE, lw=0.7))
-ov.text((fx(0) + fx(Rv - 2 * kv)) / 2, my(ly), "can promote", fontsize=6.4, ha="center", va="center", color="#3F7F3B", fontweight="bold")
-ov.text((fx(Rv - 2 * kv) + fx(Rv)) / 2, my(ly), "reserve", fontsize=6.4, ha="center", va="center", color=RED, fontweight="bold")
+ov.text((fx(0) + fx(Rv - 2 * kv)) / 2, my(ly), "can promote", fontsize=7.04, ha="center", va="center", color="#3F7F3B", fontweight="normal")
+ov.text((fx(Rv - 2 * kv) + fx(Rv)) / 2, my(ly), "reserve", fontsize=6.2, ha="center", va="center", color=RED, fontweight="normal")
 for c, lab in ((0, "0"), (Rv - 2 * kv, "R$-$2k"), (Rv, "R")):
     ov.plot([fx(c)] * 2, [my(ly) - hh, my(ly) - hh - 0.05], color=OUTLINE, lw=0.7)
-    ov.text(fx(c), my(ly) - hh - 0.13, lab, fontsize=6.6, ha="center", va="center")
+    ov.text(fx(c), my(ly) - hh - 0.13, lab, fontsize=7.26, ha="center", va="center")
 ov.add_patch(Polygon([(fx(cs), my(ly) + hh), (fx(cs) - .05, my(ly) + hh + 0.1), (fx(cs) + .05, my(ly) + hh + 0.1)], fc=RED, ec=OUTLINE, lw=0.6, zorder=4))
-mono(ov, mx(OX[1], lx0), my(1.0), "stop-loss margin c", fs=6.5, color=DK)
-ov.text(fx(cs) + .02, my(ly) + hh + 0.24, "first c that\nmeets .05", fontsize=6.6, color=RED, fontweight="bold", style="italic", ha="right", va="center", linespacing=1.1)
+mono(ov, mx(OX[1], lx0), my(1.0), "stop-loss margin c", fs=7.15, color=DK)
+ov.text(fx(cs) + .02, my(ly) + hh + 0.24, "first c that\nmeets .05", fontsize=7.26, color=RED, fontweight="normal", style="italic", ha="right", va="center", linespacing=1.1)
 
 # 3: per-stream shield cost vs never (h = 14, clean)
 rs = json.loads((HERE.parent.parents[1] / "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/real_summary.json").read_text())
@@ -109,12 +109,12 @@ for i, (g, s) in enumerate(gains):
     h = 0.5 * g / gm
     ov.add_patch(FancyBboxPatch((mx(OX[2], bx0 + i * (bw_ + bg_)), my(min(by0, by0 + h))), bw_ * S, abs(h) * S, boxstyle="round,pad=0,rounding_size=0.01",
                                 fc="#5C93D1" if g > 0 else "#E08A84", ec=OUTLINE, lw=0.5, zorder=3))
-mono(ov, mx(OX[2], bx0), my(0.96), "shield gain vs never", fs=6.5, color=DK, va="center")
+mono(ov, mx(OX[2], bx0), my(0.96), "shield gain vs never", fs=7.15, color=DK, va="center")
 nneg = sum(1 for g, _ in gains if g < 0)
 assert NS == len(STREAMS)
 bxn0, bxn1 = mx(OX[2], bx0 + (NS - nneg) * (bw_ + bg_)), mx(OX[2], bx0 + NS * bw_ + (NS - 1) * bg_)
 yb = my(by0 - 0.5 * abs(min(g for g, _ in gains)) / gm) - 0.05
-ov.text(OX[2] + SW, yb - 0.08, f"savings on {NS - nneg} of {NS}", fontsize=6.4, color=BLUE, ha="right", va="center", fontweight="bold")
+ov.text(OX[2] + SW, yb - 0.08, f"savings on {NS - nneg} of {NS}", fontsize=7.04, color=BLUE, ha="right", va="center", fontweight="normal")
 
 # 4: 100 dots, S2 met vs not
 tally = json.loads((OUT / "screen100/tally.json").read_text())["rows"]
@@ -130,9 +130,9 @@ for i, r in enumerate(sup + non):
 
 ky4 = 0.8
 kxs = OX[3] + 0.08
-ov.add_patch(Circle((kxs, ky4), 0.03, fc="#4A82C4", ec=OUTLINE, lw=0.5, zorder=3)); ov.text(kxs + 0.05, ky4, "S2 met", fontsize=6.2, va="center", color=DK)
-ov.add_patch(Circle((kxs + 0.43, ky4), 0.03, fc="#E6E6E6", ec="#BDBDBD", lw=0.5, zorder=3)); ov.text(kxs + 0.48, ky4, "S1 only", fontsize=6.2, va="center", color=DK)
-ov.add_patch(Circle((kxs + 0.88, ky4), 0.03, fc="#E6E6E6", ec=RED, lw=1.1, zorder=3)); ov.text(kxs + 0.93, ky4, "within δ", fontsize=6.2, va="center", color=DK)
+ov.add_patch(Circle((kxs, ky4), 0.03, fc="#4A82C4", ec=OUTLINE, lw=0.5, zorder=3)); ov.text(kxs + 0.05, ky4, "S2 met", fontsize=6.82, va="center", color=DK)
+ov.add_patch(Circle((kxs + 0.43, ky4), 0.03, fc="#E6E6E6", ec="#BDBDBD", lw=0.5, zorder=3)); ov.text(kxs + 0.48, ky4, "S1 only", fontsize=6.82, va="center", color=DK)
+ov.add_patch(Circle((kxs + 0.88, ky4), 0.03, fc="#E6E6E6", ec=RED, lw=1.1, zorder=3)); ov.text(kxs + 0.93, ky4, "within δ", fontsize=6.82, va="center", color=DK)
 
 # captions (counts from the macros)
 for k, key in (("NRegimes", "30"), ("ScreenPool", "100"), ("ScreenSOne", "99"), ("ScreenSupported", "57"), ("NStreamEpisodes", "230")):
@@ -147,7 +147,7 @@ cap = [
 for ox, (l1, l2) in zip(OX, cap):
     rich(ov, ox + 0.02, 0.6, l1, fs=6.9); rich(ov, ox + 0.02, 0.45, l2, fs=6.9)
 
-takeaway_arrow(ov, 0.03, 0.0, 6.44, 0.29, [("The same ", {}), ("frozen arms", kw(BLUE)), (" are run from synthetic stress to public streams.", {})], fs=7.8)
+takeaway_arrow(ov, 0.03, 0.0, 6.44, 0.29, [("The same ", {}), ("frozen arms", kw(BLUE)), (" are run from synthetic stress to public streams.", {})], fs=8.58)
 
 fig.savefig(HERE / "fig_pipeline.pdf", dpi=300); fig.savefig(HERE / "fig_pipeline.png", dpi=300)
 plt.close(fig)

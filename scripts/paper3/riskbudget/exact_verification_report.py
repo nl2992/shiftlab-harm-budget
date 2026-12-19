@@ -5,10 +5,8 @@ from pathlib import Path
 import numpy as np
 
 root = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(root / "tests/paper3/riskbudget"))
-from exact_ref import random_tape  # noqa: E402
-from test_exact_small_horizon import (  # noqa: E402
-    DELTAS, K, enumerate_paths, exact_violation_probability, factory,
+from shiftlab.paper3.riskbudget.exact import (  # noqa: E402
+    DELTAS, K, enumerate_paths, exact_violation_probability, factory, random_tape,
 )
 
 rows, rng = [], np.random.default_rng(2026)
@@ -68,7 +66,7 @@ lines += ["## Property tests (`test_invariants_properties.py`)", "",
           "| A label released after round t0 (or never) cannot change rounds up to t0 | `test_late_or_missing_label_cannot_change_earlier_decisions` |",
           "| Gains lower the harm and are booked with the right sign | `test_gains_have_the_right_sign` |",
           "| Unsettled sampled rounds are booked at one unit | `test_unsettled_sampled_rounds_are_booked_at_one` |", "",
-          "Sensitivity of the suite. Each of the following deliberate defects in a scratch copy of the shield is caught: no rollback reserve; promotion fee omitted; pending pi = 1 rounds booked at zero; released gain with the wrong sign; unsettled sampled rounds booked at zero. The tests run in CI through `pytest -q`.", ""]
+          "Sensitivity of the suite. Each of the following deliberate defects in a scratch copy of the shield is caught: no rollback reserve; promotion fee omitted; pending pi = 1 rounds booked at zero; released gain with the wrong sign; unsettled sampled rounds booked at zero.", ""]
 out = root / "paper/f3_tmlr/EXACT_VERIFICATION_REPORT.md"
 out.write_text("\n".join(lines))
 print("\n".join(lines))

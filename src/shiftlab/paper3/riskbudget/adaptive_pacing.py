@@ -15,7 +15,7 @@ v2 path: floor ``pi_min``, the lookahead check against R, the pi = 1 fallback, t
 Accounting (CoinMixture, settlement, reserves, ride-out) is inherited unchanged, so the guarantee of
 the existing theorem (predictable per-round rates) applies as is. The reference module is not edited:
 ``_choose`` below is a copy of ``RiskBudgetShieldV2._choose`` with only the paced-target lines changed
-(and with factor 1 it reproduces v2 exactly; see tests/test_adaptive_pacing.py).
+(and with factor 1 it reproduces v2 exactly).
 
 Instrumentation (all variants, including factor 1): forced rollbacks split by whether labels were
 exhausted at the time, and the number of rounds on which the factor raised / lowered the rate.

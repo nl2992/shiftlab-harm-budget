@@ -417,9 +417,21 @@ def full_real(cond, grp):
                  f"{tex(ex.replace(' ', ', '))} & {d['labels']} & {d['deployed']} & {d['forced rb']} \\\\\n")
     body += "\\bottomrule\n\\end{tabular}\n"
     return body
-for cond, grp, name in [("clean", "all14", "app_real_clean"), ("dropout_adverse", "all14", "app_real_dropout"), ("delay_adverse", "all14", "app_real_delay"),
-                        ("clean", "harmful2", "app_real_clean_harm"), ("clean", "beneficial12", "app_real_clean_ben")]:
-    write(name + ".tex", full_real(cond, grp))
+def merged_real():
+    CO = [("clean", "clean feedback"), ("dropout_adverse", "adverse dropout"), ("delay_adverse", "adverse delay")]
+    tabs = [pooled(c, "all14") for c, _ in CO]
+    arms = [r[0] for r in tabs[0][1]]
+    assert all([r[0] for r in t[1]] == arms for t in tabs)
+    body = "\\begin{tabular}{@{}l " + "r r r " * 3 + "@{}}\n\\toprule\n" + " & " + " & ".join(f"\\multicolumn{{3}}{{c}}{{{n}}}" for _, n in CO) + " \\\\\n"
+    body += "".join(f"\\cmidrule(lr){{{2+3*i}-{4+3*i}}}" for i in range(3)) + "\nArm & " + " & ".join(["$J$ & $\\Delta J$ vs never & viol./exceed"] * 3) + " \\\\\n\\midrule\n"
+    for i, a in enumerate(arms):
+        cells = []
+        for hdr, rows in tabs:
+            d = dict(zip(hdr, rows[i]))
+            cells += [d["J"], sg(float(d["dJ vs never"]), 1), tex(d["violations (own R) or exceed"].replace(" ", ", "))]
+        body += arm(a) + " & " + " & ".join(cells) + " \\\\\n"
+    return body + "\\bottomrule\n\\end{tabular}\n"
+write("app_real_all.tex", merged_real())
 
 # per-stream mean J at h=50, clean
 hdr, rows = real[("clean", "clean: Mean J")]

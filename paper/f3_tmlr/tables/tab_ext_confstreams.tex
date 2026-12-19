@@ -1,29 +1,16 @@
-\begin{tabular}{@{}l r r r >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{5.4cm}@{}}
+\begin{tabular}{@{}l c r r r >{\raggedright\arraybackslash}p{4.4cm}@{}}
 \toprule
-stream & rows (thinning) & episodes & $d$ & positive label & prediction time and features \\
+source (streams) & wave & rows & episodes & $d$ & positive label \\
 \midrule
-steel & 35{,}040 (1) & 8 & 96 & load type is Light\_Load & each 15-min reading, from that reading's electrical measurements and calendar \\
-metropt3 & 25{,}521 (1) & 6 & 144 & oil temperature above the median of the first 30\% & each 10-min window, from the other sensor means (oil temperature excluded) \\
-unsw\_nb15 & \multicolumn{5}{l}{not obtained: files only in a SharePoint folder share, no direct download} \\
-cic\_ids2017 & \multicolumn{5}{l}{not obtained: download behind a registration form} \\
-ctu13\_s1 & \multicolumn{5}{l}{unbuildable: one class in the first 15\% (incumbent of pair B cannot be fit)} \\
-ctu13\_s9 & 347{,}918 (6) & 20 & 100 & flow label From-Botnet & at flow end, from duration, packet and byte counts, protocol, direction, state \\
-ctu13\_s10 & 327{,}448 (4) & 20 & 100 & flow label From-Botnet & as above \\
-amazon\_all\_beauty & 350{,}764 (2) & 20 & 100 & rating at least 4 & at posting, from the review title and text \\
-amazon\_gift\_cards & 152{,}410 (1) & 20 & 100 & rating at least 4 & as above \\
-amazon\_magazines & 71{,}497 (1) & 17 & 100 & rating at least 4 & as above \\
-tlc\_2024\_01 & 383{,}065 (6) & 20 & 100 & tip above 20\% of the fare & at drop-off, before payment: metered fare, distance, passengers, rate code, zones, pickup hour and weekday; the tip is not yet recorded \\
-tlc\_2024\_02 & 387{,}041 (6) & 20 & 100 & tip above 20\% of the fare & as above \\
-tlc\_2024\_03 & 367{,}977 (7) & 20 & 100 & tip above 20\% of the fare & as above \\
-\midrule
-\multicolumn{6}{@{}l}{\emph{Second wave (later amendment, added after review)}} \\
-hotel\_bookings & 119{,}390 (1) & 20 & 100 & booking cancelled & at booking (rows ordered by booking date): hotel, lead time, arrival date, stay length, party, meal, country, channel, history, room type, deposit, agent, customer type, rate; fields recorded after booking excluded \\
-chicago\_crimes\_2023 & 263{,}908 (1) & 20 & 100 & arrest made & at report: offence type and description, location type, domestic flag, beat, district, ward, community area, FBI code, hour, weekday \\
-nyc\_311\_2024\_03 & 266{,}667 (1) & 20 & 100 & closed within 72 hours & at creation: agency, complaint type, descriptor, location type, ZIP code, borough, channel, hour, weekday \\
-\midrule
-\multicolumn{6}{@{}l}{\emph{Third wave (later amendment, after waves 1--2)}} \\
-gas\_sensor\_drift & 13{,}910 (1) & 3 & 100 & gas class (6 classes) & at measurement, from the 128 sensor features; batches 1--10 over 36 months in order; concentration excluded \\
-cic\_ids2017 & \multicolumn{5}{l}{not obtained: download behind a registration form} \\
-unsw\_nb15 & 362{,}864 (7) & 20 & 100 & attack (native label) & at flow end, from flow statistics, protocol, state and service; addresses, ports, times and attack category excluded \\
+steel (1) & 1 & 35{,}040 & 8 & 96 & load type is Light\_Load \\
+MetroPT-3 (1) & 1 & 25{,}521 & 6 & 144 & oil temperature above the median of the first 30\% \\
+CTU-13 (2) & 1 & 327{,}448--347{,}918 & 20 & 100 & flow label From-Botnet \\
+Amazon reviews (3) & 1 & 71{,}497--350{,}764 & 17--20 & 100 & rating at least 4 \\
+taxi trips (3) & 1 & 367{,}977--387{,}041 & 20 & 100 & tip above 20\% of the fare \\
+hotel bookings (1) & 2 & 119{,}390 & 20 & 100 & booking cancelled \\
+Chicago crimes (1) & 2 & 263{,}908 & 20 & 100 & arrest made \\
+NYC 311 (1) & 2 & 266{,}667 & 20 & 100 & closed within 72 hours \\
+gas sensors (1) & 3 & 13{,}910 & 3 & 100 & gas class (6 classes) \\
+UNSW-NB15 (1) & 3 & 362{,}864 & 20 & 100 & attack (native label) \\
 \bottomrule
 \end{tabular}
