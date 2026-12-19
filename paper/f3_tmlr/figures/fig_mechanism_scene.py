@@ -39,7 +39,7 @@ ax.plot(ts, Hs.max(), "o", color=P["blue_main"], ms=5.5, zorder=5)
 ax.plot(tl, Hl.max(), "o", color=P["red_strong"], ms=5.5, zorder=5)
 ax.set_yticks([0, 10, 20, 30]); ax.set_xticks([10, 20, 30, 40, 50, 60])
 ax.set_xlabel("round $t$", labelpad=2); ax.set_ylabel("cumulative harm $H_t$", labelpad=2)
-ax.text(X0 + 1, R + 0.8, "budget $R$ = 20", ha="left", va="bottom", fontsize=7.5, color=P["dark"])
+ax.text(X0 + 1, R + 0.8, "budget $R$ = 20", ha="left", va="bottom", fontsize=8.25, color=P["dark"])
 
 icons = cut_sheet(HERE / "assets_raw" / "icons2_sheet.png", rows=1, cols=4)
 robot, envelope, shield, stop = icons
@@ -48,33 +48,33 @@ robot, envelope, shield, stop = icons
 
 # ---- challenger-better: a shallow strip along the bottom of the opening interval
 ov.add_patch(FancyBboxPatch((px(0.5), py(Y0) + 0.05), px(NPLUS + 0.5) - px(0.5), 0.2, boxstyle="square,pad=0", fc="#E8F0E5", ec="none", zorder=1))
-ov.text((px(0.5) + px(NPLUS + 0.5)) / 2, py(Y0) + 0.15, "challenger better", ha="center", va="center", fontsize=6.6, color="#3F7F3B", fontweight="bold")
+ov.text((px(0.5) + px(NPLUS + 0.5)) / 2, py(Y0) + 0.15, "challenger better", ha="center", va="center", fontsize=7.26, color="#3F7F3B", fontweight="normal")
 
 # ---- the pending labels at the shield's stopping check, drawn: a white card with one envelope each, plus this round
 npend = int(res["shield"]["log"]["P"][ts - 1])      # round ts is the check that stops; nothing is added to P there
 cw, ch = 2.3, 0.62
 cx0, cy0 = px(ts) - cw - 0.35, py(Hs.max()) + 0.34
 ov.add_patch(FancyBboxPatch((cx0, cy0), cw, ch, boxstyle="round,pad=0,rounding_size=0.07", fc="white", ec="#34383C", lw=0.8, zorder=6))
-rich(ov, cx0 + 0.12, cy0 + ch - 0.14, [(f"At round {ts}", dict(weight="bold"))], fs=6.8)
+rich(ov, cx0 + 0.12, cy0 + ch - 0.14, [(f"At round {ts}", dict(weight="normal"))], fs=7.48)
 for i in range(npend):
     ex, ey = cx0 + 0.14 + i * 0.26, cy0 + 0.2
     ov.add_patch(FancyBboxPatch((ex, ey), 0.2, 0.14, boxstyle="round,pad=0,rounding_size=0.015", fc="white", ec="#34383C", lw=0.8, zorder=7))
     ov.plot([ex, ex + 0.1, ex + 0.2], [ey + 0.14, ey + 0.07, ey + 0.14], color="#34383C", lw=0.7, zorder=7)
-rich(ov, cx0 + 1.24, cy0 + 0.3, [(f"{npend} labels", dict(weight="bold", color="#A57B0B")), (" pending,", {})], fs=6.4)
-rich(ov, cx0 + 1.24, cy0 + 0.15, [("plus this round", {})], fs=6.4)
+rich(ov, cx0 + 1.24, cy0 + 0.3, [(f"{npend} labels", dict(weight="normal", color="#A57B0B")), (" pending,", {})], fs=7.04)
+rich(ov, cx0 + 1.24, cy0 + 0.15, [("plus this round", {})], fs=7.04)
 arrow(ov, (cx0 + cw, cy0 + 0.08), (px(ts) - 0.03, py(Hs.max()) + 0.07), color="#34383C", lw=0.8, ms=6)
 
 # ---- overshoot, measured on the plot: a bracket between the budget and the stop-loss plateau
 bxp = px(tl + 1.3)
 ov.plot([bxp - 0.04, bxp, bxp, bxp - 0.04], [py(R), py(R), py(Hl.max()), py(Hl.max())], color="#8B1E1E", lw=1.1, zorder=7)
-ov.text(bxp + 0.06, py(0.5 * (R + Hl.max())), f"+{Hl.max() - R:.0f}", color="#8B1E1E", fontsize=8, fontweight="bold", va="center", ha="left")
+ov.text(bxp + 0.06, py(0.5 * (R + Hl.max())), f"+{Hl.max() - R:.0f}", color="#8B1E1E", fontsize=8.8, fontweight="normal", va="center", ha="left")
 
 # ---- endpoint labels: method names in bold mono, times in sans, two aligned columns
 lx = px(43.5)
-ov.text(lx, py(Hl.max()) + 0.14, "STOP-LOSS", family=MONO, fontsize=8, fontweight="bold", color=P["red_strong"], va="bottom", ha="left")
-ov.text(lx + 0.72, py(Hl.max()) + 0.14, f"rollback $t$ = {roll_l}", fontsize=6.6, color=P["dark"], va="bottom", ha="left")
-ov.text(lx, py(R) - 0.12, "SHIELD", family=MONO, fontsize=8, fontweight="bold", color=P["blue_main"], va="top", ha="left")
-ov.text(lx + 0.72, py(R) - 0.12, f"rollback $t$ = {roll_s}", fontsize=6.6, color=P["dark"], va="top", ha="left")
+ov.text(lx, py(Hl.max()) + 0.14, "STOP-LOSS", family=MONO, fontsize=8.8, fontweight="normal", color=P["red_strong"], va="bottom", ha="left")
+ov.text(lx + 0.72, py(Hl.max()) + 0.14, f"rollback $t$ = {roll_l}", fontsize=7.26, color=P["dark"], va="bottom", ha="left")
+ov.text(lx, py(R) - 0.12, "SHIELD", family=MONO, fontsize=8.8, fontweight="normal", color=P["blue_main"], va="top", ha="left")
+ov.text(lx + 0.72, py(R) - 0.12, f"rollback $t$ = {roll_s}", fontsize=7.26, color=P["dark"], va="top", ha="left")
 paste(ov, shield, lx - 0.16, py(R) - 0.2, 0.2)
 
 fig.savefig(HERE / "fig_mechanism.pdf", dpi=300)

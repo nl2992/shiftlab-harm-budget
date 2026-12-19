@@ -15,7 +15,7 @@ from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon,
 
 from style import PALETTE as P
 
-MONO = ["Courier New", "Menlo", "DejaVu Sans Mono"]
+MONO = ["Helvetica", "Arial", "DejaVu Sans"]
 OUTLINE = "#3A3A3A"
 BLUE_LIGHT = "#CFE0F3"
 RED_LIGHT = "#F6D5D2"
@@ -125,7 +125,7 @@ def fade_arrow(ax, x, y, w, h, color=None, head=None, body=0.5, lw=0.6, zorder=3
     ax.add_patch(Polygon(pts, closed=True, fc="none", ec=OUTLINE, lw=lw, zorder=zorder + 0.1, joinstyle="miter"))
 
 
-def takeaway_arrow(ax, x, y, w, h, parts, fs=8.2, c1="#A9C8E6"):
+def takeaway_arrow(ax, x, y, w, h, parts, fs=9.02, c1="#A9C8E6"):
     """Full-width gradient block arrow carrying the takeaway sentence (Dispersion_observation): white at the tail,
     light blue at the head, no outline, text in dark grey with bold coloured keywords."""
     block_arrow(ax, x, y, w, h, c0="#FFFFFF", c1=c1, head=0.22 * h / 0.3 if h < 0.3 else 0.22, zorder=1.2)
@@ -148,7 +148,7 @@ def _w(ax, s, fs, **kw):
     return w
 
 
-def rich(ax, x, y, parts, fs=7, ha="left", va="center", zorder=8, color=None):
+def rich(ax, x, y, parts, fs=7.7, ha="left", va="center", zorder=8, color=None):
     """One line made of styled parts: [(text, {weight, color, style, family}), ...]; bold coloured keywords.
     Spaces at the edges of a part become an explicit gap (matplotlib does not measure edge spaces reliably)."""
     gap = 0.29 * fs / 72.0
@@ -170,26 +170,26 @@ def rich(ax, x, y, parts, fs=7, ha="left", va="center", zorder=8, color=None):
     return total
 
 
-def callout(ax, x, y, w, h, lines, tint="green", fs=6.6, r=0.07, lw=0.9, ls="-", lead=0.155):
+def callout(ax, x, y, w, h, lines, tint="green", fs=7.26, r=0.07, lw=0.9, ls="-", lead=0.155):
     """Pale rounded callout; `lines` is a list of lines, each a list of (text, is_keyword) pairs."""
     fill, edge, kc = CALLOUT[tint]
     panel(ax, x, y, w, h, fill=fill, ec=edge, lw=lw, r=r, ls=ls, zorder=2)
     n = len(lines)
     y0 = y + h / 2 + (n - 1) * lead / 2
     for i, line in enumerate(lines):
-        parts = [(t, dict(weight="bold", color=kc) if kw else dict(color=P["dark"])) for t, kw in line]
+        parts = [(t, dict(weight="normal", color=kc) if kw else dict(color=P["dark"])) for t, kw in line]
         rich(ax, x + w / 2, y0 - i * lead, parts, fs=fs, ha="center")
 
 
-def mono(ax, x, y, s, fs=6.6, ha="left", va="center", color=None, weight="normal", **kw):
+def mono(ax, x, y, s, fs=7.26, ha="left", va="center", color=None, weight="normal", **kw):
     ax.text(x, y, s, fontsize=fs, ha=ha, va=va, family=MONO, color=color or P["dark"], fontweight=weight, zorder=8, **kw)
 
 
-def tag(ax, x, y, s, fs=10):
-    ax.text(x, y, s, fontsize=fs, fontweight="bold", ha="left", va="center", zorder=9)
+def tag(ax, x, y, s, fs=11.0):
+    ax.text(x, y, s, fontsize=fs, fontweight="normal", ha="left", va="center", zorder=9)
 
 
-def banner(ax, x, y, w, h, parts, fs=7.8):
+def banner(ax, x, y, w, h, parts, fs=8.58):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.08", fc="white", ec=OUTLINE, lw=0.9,
                                 ls=(0, (4, 2.2)), zorder=2))
     rich(ax, x + w / 2, y + h / 2, parts, fs=fs, ha="center")
@@ -213,7 +213,7 @@ def icon_clock(ax, cx, cy, r=0.08, zorder=9):
 
 def icon_coin(ax, cx, cy, r=0.075, label="k", zorder=9):
     ax.add_patch(Circle((cx, cy), r, fc="#F3C94F", ec="#A57B0B", lw=0.8, zorder=zorder))
-    ax.text(cx, cy - 0.003, label, fontsize=6, ha="center", va="center", fontweight="bold", color="#6B4E00",
+    ax.text(cx, cy - 0.003, label, fontsize=6.6, ha="center", va="center", fontweight="normal", color="#6B4E00",
             zorder=zorder + .1, style="italic")
 
 
