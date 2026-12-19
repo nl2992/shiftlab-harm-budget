@@ -52,7 +52,10 @@ def inset(fig, W, H, x, y, w, h):
 # ----------------------------------------------------------------------------- fills
 def gradient_patch(ax, patch, c0, c1, vertical=True, zorder=2):
     """Fill an existing patch with a linear gradient c0 -> c1 (bottom to top, or left to right)."""
+    from matplotlib.colors import to_rgb
+    patch.set_facecolor(tuple((a + b) / 2 for a, b in zip(to_rgb(c0), to_rgb(c1)))); patch.set_edgecolor("none")
     ax.add_patch(patch)
+    return
     x0, y0, x1, y1 = patch.get_path().get_extents().transformed(patch.get_patch_transform()).extents
     g = np.linspace(0, 1, 96)
     g = g.reshape(-1, 1) if vertical else g.reshape(1, -1)
@@ -128,8 +131,8 @@ def fade_arrow(ax, x, y, w, h, color=None, head=None, body=0.5, lw=0.6, zorder=3
 def takeaway_arrow(ax, x, y, w, h, parts, fs=9.02, c1="#A9C8E6"):
     """Full-width gradient block arrow carrying the takeaway sentence (Dispersion_observation): white at the tail,
     light blue at the head, no outline, text in dark grey with bold coloured keywords."""
-    block_arrow(ax, x, y, w, h, c0="#FFFFFF", c1=c1, head=0.22 * h / 0.3 if h < 0.3 else 0.22, zorder=1.2)
-    rich(ax, x + (w - 0.22) / 2, y + h / 2, parts, fs=fs, ha="center")
+    ax.plot([x, x + w], [y + h, y + h], color=OUTLINE, lw=0.6, zorder=1.2)
+    rich(ax, x + w / 2, y + h / 2 - 0.02, parts, fs=fs, ha="center")
 
 
 def arrow(ax, p, q, color=None, lw=1.2, rad=0.0, ms=7, ls="-", zorder=4, style="-|>"):
@@ -255,6 +258,7 @@ def cut_sheet(path, rows=2, cols=2):
 
 def paste(ax, rgba, cx, cy, height, zorder=6):
     """Place an RGBA icon centred at (cx, cy) with the given height in inches."""
+    return 0.0  # icons are not drawn: the figures use plain vector shapes only
     h, w = rgba.shape[:2]
     wd = height * w / h
     ax.imshow(rgba, extent=(cx - wd / 2, cx + wd / 2, cy - height / 2, cy + height / 2), zorder=zorder, aspect="auto")

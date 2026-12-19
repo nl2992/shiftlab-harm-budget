@@ -46,9 +46,9 @@
 {\renewcommand{\thefootnote}{}\footnotetext{\textbf{[LLM disclosure: placeholder, to be completed before submission.]}}\addtocounter{footnote}{-1}}
 
 \begin{abstract}
-A team replacing a deployed model with a challenger must decide when to switch while labels arrive late, are bought for only some rounds, or are still pending when the rollout ends. We bound the cumulative harm of the switch: its excess loss against never switching, plus switching fees. For a budget $R$ and level $\delta$, a shield wrapped around any promotion rule keeps this harm at most $R$ at every round with probability at least $1-\delta$, for every fixed loss sequence and admissible delay rule. It books feedback in transit at its worst case, holds the rollback fee from promotion and bounds unsampled harm with a time-uniform width. Two lower bounds scope what the reserves must cover. A controller that meets the budget cannot hold a first promotion through more than $R-2k$ feedback-blind disagreements when the rollback branch binds and the first promotion together with its uninterrupted exposure spell has probability above $\delta$. At a fixed horizon with constant propensity, the sampling width is within a factor \WidthRatioLo to \WidthRatioHi{} of a lower bound on the smallest expected slack of bounds that never fall below the sure minimum of the harm, on the grid $n\le400$, $\pi\in\{.5,.75\}$.
+A team replacing a deployed model with a challenger must decide when to switch while labels arrive late, are bought for only some rounds, or are still pending when the rollout ends. We bound the cumulative harm of the switch: its excess loss against never switching, plus switching fees. For a budget $R$ and level $\delta$, a shield wrapped around any promotion rule keeps this harm at most $R$ at every round with probability at least $1-\delta$, for every fixed loss sequence and admissible delay rule. It books feedback in transit at its worst case, holds the rollback fee from promotion and bounds unsampled harm with a time-uniform width. Two lower bounds scope the reserves. No budget-respecting controller can hold a first promotion through more than $R-2k$ feedback-blind disagreements when the rollback branch binds and the first promotion together with its uninterrupted exposure spell has probability above $\delta$. At a fixed horizon with constant propensity, the sampling width is within a factor \WidthRatioLo{} to \WidthRatioHi{} of a lower bound on the smallest expected slack of bounds that never fall below the sure minimum of the harm, on the grid $n\le400$, $\pi\in\{.5,.75\}$.
 
-Empirically, the exposure ratio $x$, the expected disagreements in one delay window relative to the headroom, organises the cost of the guarantee, with feedback availability and the challenger's gain rate as further axes. It is an organising principle, not a calibrated predictor. In a factorial study of \FxCells{} cells, the paced shield kept a median \FxKeepLo\% of the unconstrained rule's gain where $x<.5$ and labels return, with no budget violation in \FxRuns{} runs per arm; on three held-out simulated families the median is \HoRetLowPct\%. On \ConfAllPairs{} new stream-pairs from \ConfAllFamilies{} application families, the shield arms stayed within their budgets in four sequential validation studies and in a replay (not a live deployment) with outcome-dependent label-release times. Against the deterministic worst-case reserve, the other budget-respecting policy, the paced shield kept a paired median \RcDiff{} points more of the unconstrained rule's gain in the favourable cells (95\% bootstrap interval [\RcDiffLo, \RcDiffHi]). On all \ConfAllGainful{} new stream-pairs where switching pays, the shield cost less than never switching; these utility counts are descriptive. The budget is measured from never switching, so the shield bounds the realised harm of the switch and does not certify the challenger.
+Empirically, the exposure ratio $x$ (expected disagreements in one delay window relative to the headroom) organises the cost of the guarantee, with feedback availability and the challenger's gain rate as further axes; it is an organising principle, not a calibrated predictor. In a factorial study of \FxCells{} cells the paced shield kept a median \FxKeepLo\% of the unconstrained rule's gain where $x<.5$ and labels return, with no violation in \FxRuns{} runs per arm. On \ConfAllPairs{} new stream-pairs from \ConfAllFamilies{} application families, the shield arms stayed within budget in four sequential validation studies and in a replay (not a live deployment) with outcome-dependent label release. Against the deterministic worst-case reserve, the paced shield kept a paired median \RcDiff{} points more of the unconstrained rule's gain in the favourable cells (95\% bootstrap interval [\RcDiffLo, \RcDiffHi]). The budget is measured from never switching, so the shield bounds the realised harm of the switch and does not certify the challenger.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -155,6 +155,7 @@ In particular a certifier whose type I error on $\mathcal E^-$ is at most $\alph
 Until the labels that separate profitable from unprofitable payback arrive, no rule can tell the two tapes apart, whatever the label budget. Certificates under a restricted drift class are not ruled out; this paper targets realised harm instead.
 
 \section{The shield}\label{sec:method}
+\input{figures/fig_mechanism.tex}
 \paragraph{Idea.}
 The shield is a pre-payment scheme. Before letting the challenger act, it adds up the worst harm that could have been caused so far, including rounds whose labels have not arrived, plus the fee to leave, and deploys only if the total fits in $R$. We first build the bound on harm under sampled feedback, then turn it into a rule with reserves for pending feedback and for the rollback.
 
@@ -212,9 +213,14 @@ Take $k=\ExK$, $R=\ExR$, $d=\ExD$, full sampling, every round exposed. At the fi
 
 Labels start to return at the start of round $\ExFirstBack$, but a returned label on a harmful round shows loss $1$, the unit already booked, so $W=6+n$ is unchanged for every $n$ on the all-harm tape (first column of Table~\ref{tab:example}). On a tape on which the challenger is right in every round a returned label shows a gain: $W$ peaks at $2k+d=\ExPeakGood$ at round $5$, falls to $\ExWgoodSix$ at round $\ExFirstBack$ and to $\ExWgoodTen$ at round $10$, and the shield never rolls back. Figure~\ref{fig:mechanism} runs the shield and the naive stop-loss on a tape whose challenger turns harmful after ten rounds, and shows the two reserves at work.
 
+\begin{table}[t]
+\caption{Running example ($k=\ExK$, $R=\ExR$, $d=\ExD$, full sampling, every round exposed, promotion at round 1): the check $W$ at the $n$-th exposed round on a tape where every round is harmful and on one where every round benefits the challenger.}\label{tab:example}
+\centering\small
+\input{tables/ex_w.tex}
+\end{table}
 
 
-\input{figures/fig_mechanism.tex}
+
 
 \begin{algorithm}[t]
 \caption{One round of the risk-budget shield; paced settlement uses the accounting construction in Appendix~\ref{app:v2}.}\label{alg:shield}
@@ -724,12 +730,6 @@ Blind-round & $\pi\in\{1,\text{blind}\}$; a round is left without a query, booke
 Label-scarce (v3) & paced variant with a lower floor $\pi_{\min}$, a wider mixture grid, and no blind rounds; simulation-selected for $T=2000$, $B=200$ & probability $\ge1-\delta$ & exposed rounds far outnumber labels and $h$ is large; it did not improve cost at the evaluated small headrooms \\
 \bottomrule
 \end{tabular}
-\end{table}
-
-\begin{table}[!htbp]
-\caption{Running example ($k=\ExK$, $R=\ExR$, $d=\ExD$, full sampling, every round exposed, promotion at round 1): the check $W$ at the $n$-th exposed round on a tape where every round is harmful and on one where every round benefits the challenger.}\label{tab:example}
-\centering\small
-\input{tables/ex_w.tex}
 \end{table}
 
 \paragraph{What the zero counts show.} Three kinds of statement are kept apart. Theorem~\ref{thm:main} holds for every admissible fixed sequence. Zero exceedances on sampled tapes describe the tapes studied. Exact enumeration on finite configurations checks the implementation against an independent accounting and is not a probability claim about deployments. For full sampling the bound is deterministic, so zero exceedances check the implementation, as does the exact enumeration of Appendix~\ref{app:programme} (\ExactConfigs{} configurations, no discrepancy). For the paced arms the guarantee allows a violation probability up to $\delta$ on a worst-case tape; the random regimes here are far from such tapes, so rates of zero show the width is conservative on them, not that it is tight. The level-$\delta$ claim is tested by the exact dynamic programme at $T=120$, whose largest violation probability is \ExactDPFive{} at $\delta=.05$, by the scaled-width control, which fails with probability \ExactMutLo to \ExactMutHi, and by five families of fixed adversarial tapes (Appendix~\ref{app:programme}). Wilson intervals are two-sided 95\%; the held-out and natural-delay zero counts use the exact one-sided 95\% Clopper--Pearson bound (Appendix~\ref{app:programme}).

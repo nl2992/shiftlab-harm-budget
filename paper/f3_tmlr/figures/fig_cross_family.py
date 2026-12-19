@@ -27,7 +27,7 @@ assert {p["fam"] for p in pairs} == set(ORDER) and len(ORDER) == 8
 undefined = [p["name"] for p in pairs if p["selector_normJ"] is None]
 
 fig = plt.figure(figsize=(WIDTH, 2.9))
-gs = fig.add_gridspec(1, 2, width_ratios=[2.25, 1], wspace=0.55, left=0.075, right=0.985, top=0.86, bottom=0.2)
+gs = fig.add_gridspec(1, 2, width_ratios=[2.9, 1], wspace=0.6, left=0.075, right=0.985, top=0.86, bottom=0.2)
 ax = fig.add_subplot(gs[0])
 xpos, ticks, seps = {}, [], []
 SLOT, STEP = 1.85, 0.42                      # minimum family slot width, spacing between pairs
@@ -80,7 +80,7 @@ for y, (a, lab, k) in zip(ys, ARMS):
     col = {"b": P["blue_main"], "v": P["violet"], "r": P["red_strong"]}[k]
     v = tot[a]
     bx.barh(y, v, color=col, height=0.62, edgecolor="black", linewidth=0.5)
-    bx.text(v + 0.03 * vmax, y, f"{v:,}", va="center", fontsize=_fs(6.4), color=col, fontweight="bold" if v == 0 else "normal")
+    bx.text(v + 0.03 * vmax, y, f"{v:,}", va="center", fontsize=_fs(6.4), color=col, fontweight="normal" if v == 0 else "normal")
     bx.text(1.62 * vmax, y, f"{prim[a]['beats_never']}", va="center", ha="right", fontsize=_fs(6.4), color=P["dark"])
 bx.text(1.62 * vmax, len(ARMS) - 0.45, "cheaper than never", ha="right", va="bottom", fontsize=_fs(6.4), color=P["grey"], style="italic")
 bx.set_ylim(-0.55, len(ARMS) - 0.05)

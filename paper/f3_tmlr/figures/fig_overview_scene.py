@@ -31,8 +31,7 @@ rich(ov, 2.35, 3.76, [("Labels arrive late: the shield books ", {}), ("pending f
 
 # ---- panel a: the round strip
 paste(ov, robot, 0.4, 3.0, 0.4)
-bubble(ov, 0.7, 3.14, 0.8, 0.26, tail=(0.55, 3.06), fill="white", ec=OUTLINE, lw=0.8)
-mono(ov, 1.12, 3.27, "switch now?", fs=6.82, ha="center")
+mono(ov, 0.8, 2.95, "switch now?", fs=6.82, ha="center")
 paste(ov, envelope, 0.4, 2.4, 0.3)
 X0, CW_, CG, CH_ = 1.58, 0.235, 0.02, 0.2
 cx = lambda i: X0 + (i - 1) * (CW_ + CG)           # left edge of round i
@@ -60,7 +59,7 @@ xL = lambda i: cx(i) - 0.0; xR = lambda i: cx(i) + CW_
 bracket(xL(1), xR(3), 3.32, 0.05); bracket(xL(4), xR(10), 3.32, 0.05)
 ov.text((xL(1) + xR(3)) / 2, 3.42, "incumbent", fontsize=7.7, style="italic", ha="center", va="center")
 ov.text((xL(4) + xR(10)) / 2, 3.42, "challenger deployed", fontsize=7.7, style="italic", ha="center", va="center")
-icon_coin(ov, cx(4) + CW_ / 2, 3.12, r=0.075); icon_coin(ov, cx(11) + CW_ / 2, 3.12, r=0.075)
+ov.text(cx(4) + CW_ / 2, 3.12, "$k$", fontsize=7, ha="center", va="center", color=P["dark"]); ov.text(cx(11) + CW_ / 2, 3.12, "$k$", fontsize=7, ha="center", va="center", color=P["dark"])
 bracket(xL(4), xR(7), 2.2, 0.05, up=False); bracket(xL(8), xR(10), 2.2, 0.05, up=False)
 ov.text((xL(4) + xR(7)) / 2, 2.1, "seen", fontsize=7.7, style="italic", ha="center", va="center")
 ov.text((xL(8) + xR(10)) / 2, 2.1, "in transit", fontsize=7.7, style="italic", ha="center", va="center")
@@ -71,10 +70,10 @@ ov.text(nowx + 0.05, 2.1, "now", fontsize=7.7, style="italic", color=RED, fontwe
 # ---- zoom into the shield's check
 PX0, PY0, PW_, PH_ = 0.1, 0.42, 4.3, 1.28
 segx = PX0 + 0.22 + 0.42 + 0.55 + 0.58
-zoom_cone(ov, (xL(8), 2.0, xR(10), 2.04), (segx, PY0, segx + 0.98, PY0 + 0.62 + 0.27 + 0.01), color=P["blue_secondary"], alpha=0.3, zorder=2.5)
+zoom_cone(ov, (xL(8), 2.0, xR(10), 2.04), (segx, PY0, segx + 0.98, PY0 + 0.62 + 0.27 + 0.01), color=P["blue_secondary"], alpha=0.18, zorder=2.5, fade=False)
 ov.add_patch(FancyBboxPatch((PX0, PY0), PW_, PH_, boxstyle="round,pad=0,rounding_size=0.08", fc="white", ec=OUTLINE, lw=0.9, zorder=2))
 paste(ov, shield, PX0 + 0.22, PY0 + PH_ - 0.2, 0.26)
-rich(ov, PX0 + 0.45, PY0 + PH_ - 0.2, [("the shield's check ", {}), ("$W_t$", dict(weight="normal")), (", made before each round", {})], fs=7.7)
+rich(ov, PX0 + 0.22, PY0 + PH_ - 0.2, [("the shield's check ", {}), ("$W_t$", dict(weight="normal")), (", made before each round", {})], fs=7.7)
 segs = [("fees", 0.42, "#E3E2E2"), ("rollback\nreserve", 0.55, "#F6CFCB"), ("seen\nharm", 0.58, "#7DAAE0"),
         ("in transit,\nworst case", 0.98, "#D4E6F8"), ("this\nround", 0.5, "#FBD9A8"), ("width", 0.45, "#DCCBEF")]
 sx = PX0 + 0.22; sy, sh = PY0 + 0.62, 0.27
@@ -83,7 +82,7 @@ for lab, w, c in segs:
     ov.add_patch(FancyBboxPatch((x, sy), w, sh, boxstyle="round,pad=0,rounding_size=0.0", fc=c, ec=OUTLINE, lw=0.7, zorder=3))
     mono(ov, x + w / 2, sy - 0.13, lab, fs=6.16, ha="center", va="center", linespacing=1.3)
     xs.append((x, w)); x += w
-frame(ov, xs[3][0] - 0.01, sy - 0.04, xs[3][1] + 0.02, sh + 0.08, color="#8B1E1E", lw=1.5, r=0.05, zorder=7)
+frame(ov, xs[3][0] - 0.01, sy - 0.015, xs[3][1] + 0.02, sh + 0.045, color="#8B1E1E", lw=1.5, r=0.05, zorder=7)
 bx_ = x - 0.06    # the bar runs past the budget: this is the check that leads to the rollback at round 11
 ov.plot([bx_, bx_], [sy - 0.3, sy + sh + 0.12], color=RED, lw=1.0, ls=(0, (3, 2)), zorder=7)
 rich(ov, bx_ - 0.02, sy + sh + 0.2, [("budget ", {"family": MONO}), ("R", dict(weight="normal", color=RED, style="italic"))], fs=6.93, ha="right")

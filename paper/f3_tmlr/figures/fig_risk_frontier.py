@@ -62,7 +62,7 @@ for r, h in enumerate((14, 50)):
         if c == 3:
             ax.text(R * 0.97, ylo + 0.04 * (yhi - ylo), f"R = {R}", ha="right", va="bottom", fontsize=_fs(6.4))
     fig.axes[-4].text(-0.5, 0.5, f"h = {h}", transform=fig.axes[-4].transAxes, rotation=90, va="center", ha="center",
-                      fontsize=_fs(8.2), fontweight="bold")
+                      fontsize=_fs(8.2), fontweight="normal")
     panel_label(fig.axes[-4], "ab"[r], dx=-0.55, dy=1.02)
 
 fig.text(0.545, 0.21, "99th percentile of the run's peak harm", ha="center", va="center", fontsize=_fs(7.5))
