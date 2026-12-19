@@ -6,7 +6,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
-from style import PALETTE as P, RES, WIDTH, apply_style, load_json, panel_label, save
+from style import _fs, PALETTE as P, RES, WIDTH, apply_style, load_json, panel_label, save
 
 pc = load_json(RES / "props_check.json")
 p3, p4 = pc["prop3"], pc["prop4"]
@@ -28,10 +28,10 @@ ax.set_xlim(0, 16); ax.set_ylim(0, 16)
 ax.set_xlabel("$\\lfloor R-2k\\rfloor$ (most any valid controller can hold)")
 ax.set_ylabel("shield's first-spell length\n(exposed rounds)")
 ax.set_xticks([2, 6, 14]); ax.set_yticks([2, 6, 14])
-ax.legend(loc="upper left", ncol=2, fontsize=7.5, handletextpad=0.1, columnspacing=0.8)
-ax.text(15.8, 0.5, "all 12 cells on the line", fontsize=7, color=P["dark"], ha="right", va="bottom")
-ax.text(2, 4.2, "$R$=8", fontsize=6.5, color=P["grey"], ha="center"); ax.text(6, 8.2, "$R$=12", fontsize=6.5, color=P["grey"], ha="center")
-ax.text(14, 16.1, "$R$=20", fontsize=6.5, color=P["grey"], ha="center", va="bottom", clip_on=False)
+ax.legend(loc="upper left", ncol=2, fontsize=_fs(7.5), handletextpad=0.1, columnspacing=0.8)
+ax.text(15.8, 0.5, "all 12 cells on the line", fontsize=_fs(7), color=P["dark"], ha="right", va="bottom")
+ax.text(2, 4.2, "$R$=8", fontsize=_fs(6.5), color=P["grey"], ha="center"); ax.text(6, 8.2, "$R$=12", fontsize=_fs(6.5), color=P["grey"], ha="center")
+ax.text(14, 16.1, "$R$=20", fontsize=_fs(6.5), color=P["grey"], ha="center", va="bottom", clip_on=False)
 panel_label(ax, "(a)", -0.2, 1.04)
 # (b)
 floor = 1.0 / NRUN / 2
@@ -45,9 +45,9 @@ bx.plot([1e-9, 2], [1e-9, 2], color=P["grey"], lw=0.9, ls=(0, (4, 2)), zorder=1)
 bx.set_xscale("log"); bx.set_yscale("log"); bx.set_xlim(1e-9, 2); bx.set_ylim(floor * 0.5, 1.2)
 bx.set_xlabel("ruin bound on first-spell exit"); bx.set_ylabel("simulated forced-rollback frequency")
 bx.set_xticks([1e-8, 1e-6, 1e-4, 1e-2, 1]); bx.set_yticks([1e-3, 1e-2, 1e-1, 1])
-bx.text(1.5e-9, floor * 0.62, "open: 0 of 2000 runs", fontsize=6.3, color=P["grey"], va="bottom")
-bx.text(0.02, 0.2, "$y=x$", fontsize=7, color=P["grey"], rotation=38, ha="center", va="bottom")
-bx.legend(loc="lower right", fontsize=7.5, handletextpad=0.1, bbox_to_anchor=(1.0, 0.1))
+bx.text(1.5e-9, floor * 0.62, "open: 0 of 2000 runs", fontsize=_fs(6.3), color=P["grey"], va="bottom")
+bx.text(0.02, 0.2, "$y=x$", fontsize=_fs(7), color=P["grey"], rotation=38, ha="center", va="bottom")
+bx.legend(loc="lower right", fontsize=_fs(7.5), handletextpad=0.1, bbox_to_anchor=(1.0, 0.1))
 panel_label(bx, "(b)", -0.2, 1.04)
 save(fig, "props")
 print("prop3 cells", len(p3), "prop4 cells", len(p4), "floor", floor)

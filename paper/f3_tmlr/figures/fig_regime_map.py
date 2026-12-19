@@ -7,7 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
-from style import ARM_STYLE, PALETTE as P, RES, WIDTH, apply_style, load_json, panel_label, save
+from style import _fs, ARM_STYLE, PALETTE as P, RES, WIDTH, apply_style, load_json, panel_label, save
 
 ex = load_json(RES / "exposure_ratio_test.json")
 rows = ex["rows"]
@@ -31,17 +31,17 @@ for ax, (src, title) in zip(axes, (("scarce", "Simulation (label-scarce family)"
             ax.fill_between(bx, lo, hi, color=col, alpha=0.16, lw=0)
         ax.plot(bx, med, color=col, lw=1.8, marker=mk, ms=5.5, mfc="white", mew=1.5, zorder=4)
     ax.set_xscale("log"); ax.set_xlim(0.08, 8); ax.set_ylim(-0.1, 1.35)
-    ax.set_title(title.lower(), loc="left", fontsize=8, pad=8, family=["Courier New","Menlo","DejaVu Sans Mono"], fontweight="bold")
+    ax.set_title(title.lower(), loc="left", fontsize=_fs(8), pad=8, family=["Helvetica","Arial","DejaVu Sans"], fontweight="normal")
     panel_label(ax, "a" if src == "scarce" else "b", -0.0, 1.12)
-    ax.text(0.71, 1.3, "$0.5\\leq x<1$", ha="center", va="center", fontsize=7.5, color=P["grey"])
+    ax.text(0.71, 1.3, "$0.5\\leq x<1$", ha="center", va="center", fontsize=_fs(7.5), color=P["grey"])
     ax.set_xlabel("exposure ratio $x = rd/h$")
 axes[0].set_ylabel("share of Wald's gain given up, $L$")
-axes[0].text(0.085, 1.03, "0% of gain retained", fontsize=7.5, va="bottom", color=P["dark"])
-axes[0].text(7.6, 0.03, "100% of gain retained", fontsize=7.5, va="bottom", ha="right", color=P["dark"])
+axes[0].text(0.085, 1.03, "0% of gain retained", fontsize=_fs(7.5), va="bottom", color=P["dark"])
+axes[0].text(7.6, 0.03, "100% of gain retained", fontsize=_fs(7.5), va="bottom", ha="right", color=P["dark"])
 axes[1].tick_params(axis="y", left=False); axes[1].spines["left"].set_visible(False)
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 hs = [Line2D([], [], color=c, marker=m, mfc="white", mew=1.4, lw=1.6, ms=5, label=l) for l, c, m in ARM_STYLE.values()]
 hs.append(Patch(color=ARM_STYLE["f3v2d"][1], alpha=0.25, label="paced, interquartile range"))
-axes[1].legend(handles=hs, loc="upper left", bbox_to_anchor=(0.0, 0.93), fontsize=6.9, handlelength=1.3, borderaxespad=0.3, labelspacing=0.3)
+fig.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.55, 0.06), ncol=4, fontsize=_fs(6.9), handlelength=1.3, columnspacing=1.2, frameon=False)
 save(fig, "regime_map")
