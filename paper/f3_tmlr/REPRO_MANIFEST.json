@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-19T03:23:58.345120+00:00",
+ "generated": "2026-12-19T03:26:37.065356+00:00",
  "git": {
-  "commit": "84545033ba572180b9dc91bc1c501835b9f2ca26",
+  "commit": "c7625841bb009cd651a04fa86a44a6e82bd991dc",
   "branch": "polish/corrections",
   "dirty_files": []
  },
  "python": "3.12.2",
  "platform": "macOS-15.5-arm64-arm-64bit",
  "sandbox_code_version": {
-  "commit": "84545033ba572180b9dc91bc1c501835b9f2ca26",
+  "commit": "c7625841bb009cd651a04fa86a44a6e82bd991dc",
   "source_sha256": "265dcef21c567bc7",
   "package": "shiftlab.sandbox"
  },
  "manuscript": {
   "pdf": {
    "path": "paper/f3_tmlr/main.pdf",
-   "sha256": "790855819729f41d67e5123e8c29abc42466d5bc0178bab2318725b8afb5dd63"
+   "sha256": "a4f3a9d9dde26a4173a670cec896ac74a7808e0b1b020424fbf4233347ba93d4"
   },
-  "tex_sha256": "31fce3696a26b5854d301f90714d91898d83be9d0a18dc0604e8173a25933e50"
+  "tex_sha256": "6f6279994289bcf0aadb3d3c0d2c87c64b9483e7aab05e90ca705b32aeee8b4c"
  },
  "protocols": {
   "configs/tmlr_extension/accounting_AC1.json": "4b6f5a504a1773f737b5690c5860168bfc396e36412f6db1572ed4c5b233b961",
@@ -341,8 +341,8 @@
   "data/sprint_twin_losses/twin_metro.npz": "fd87a72383d158eda6564321537ed088a54fe9d077073435d191f2166fc2fc2a"
  },
  "code_package": {
-  "files": 935,
-  "tree_sha256": "a2fc19d7091d9dca5a8a2e77ec1694cc891859f30496444928bb65c50240e1b4",
+  "files": 922,
+  "tree_sha256": "68f7808bd3e8824723b216204a677496cc70f873c09b3ce697ba6709245c0e8e",
   "note": "sha256 over sorted (relative path, file sha256) of the built anonymous supplement folder"
  }
 }
