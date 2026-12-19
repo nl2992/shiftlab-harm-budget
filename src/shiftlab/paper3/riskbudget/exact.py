@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from shiftlab.paper3.contracts import (
+from ..contracts import (
     Costs,
     Paper3Decision,
     Paper3Event,
@@ -266,3 +266,40 @@ def random_tape(rng, T: int) -> Tape:
     elif u < 0.7:
         prop = tuple((i // 2 + 1) % 2 for i in range(T))  # 1,1,0,0,1,1,... repeated promotions
     return Tape(g, z, tuple(delay), prop)
+
+
+# --------------------------------------------------------------------------- constants and exact width DP
+from .bounds_v2 import CoinMixture  # noqa: E402
+from .shield_v2 import RiskBudgetShieldV2  # noqa: E402
+
+K = 2.0
+DELTAS = (0.01, 0.05, 0.10)
+
+
+def factory(R, delta, pi_min, paced=True, ride_out=True):
+    return lambda inner: RiskBudgetShieldV2(inner, R, delta=delta, pi_min=pi_min, paced=paced, ride_out=ride_out)
+
+
+def exact_violation_probability(pi, chi, delta, T, use_cap, scale=1.0):
+    """Exact check of the anytime width (Lemma 2): constant propensity pi and constant chi, so
+    M_n = chi * (n - j / pi) with j the number of queried rounds. P(exists n <= T: M_n > D_n) is an
+    exact dynamic programme over (n, j), using the production CoinMixture for D_n."""
+    cm = CoinMixture(delta, use_cap=use_cap, scale=scale)
+    D = []
+    for _ in range(T):
+        cm.add(pi)
+        D.append(cm.D())
+    alive = {0: 1.0}
+    p_viol = 0.0
+    for n in range(1, T + 1):
+        nxt = {}
+        for j, p in alive.items():
+            for dj, pb in ((1, pi), (0, 1 - pi)):
+                nxt[j + dj] = nxt.get(j + dj, 0.0) + p * pb
+        alive = {}
+        for j, p in nxt.items():
+            if chi * (n - j / pi) > D[n - 1] + 1e-12:
+                p_viol += p
+            else:
+                alive[j] = p
+    return p_viol
