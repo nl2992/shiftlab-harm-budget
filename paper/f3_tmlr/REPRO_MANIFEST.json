@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-19T19:09:10.058542+00:00",
+ "generated": "2026-12-19T19:10:36.132596+00:00",
  "git": {
-  "commit": "55f7126363431c6b9cb34c86c12d9f89926958ef",
-  "branch": "polish/soften-qualifiers",
+  "commit": "f9206d33a0b7554e9584743a98034b5b56dd0da4",
+  "branch": "polish/humanizer-pass",
   "dirty_files": []
  },
  "python": "3.12.2",
  "platform": "macOS-15.5-arm64-arm-64bit",
  "sandbox_code_version": {
-  "commit": "55f7126363431c6b9cb34c86c12d9f89926958ef",
+  "commit": "f9206d33a0b7554e9584743a98034b5b56dd0da4",
   "source_sha256": "265dcef21c567bc7",
   "package": "shiftlab.sandbox"
  },
  "manuscript": {
   "pdf": {
    "path": "paper/f3_tmlr/main.pdf",
-   "sha256": "acc34a8ba2fda9d78fe227afe04dfa1d8fd9503406a29a29c4a9fdc6a8200d82"
+   "sha256": "5f6d9179c262165bf203072514ce271fa1f1a4fb51a5d93c079de18697a88e0f"
   },
-  "tex_sha256": "2cc9486216517fd8f8fcdb7d46ce0a61bd0f4c2c8122103b2b7bd9a4febe4247"
+  "tex_sha256": "04f3c161027f6fa6a3bf8d35abe17d07083d458ca2c9512abe1a6b8eab0b95e8"
  },
  "protocols": {
   "configs/tmlr_extension/accounting_AC1.json": "4b6f5a504a1773f737b5690c5860168bfc396e36412f6db1572ed4c5b233b961",
@@ -342,7 +342,7 @@
  },
  "code_package": {
   "files": 912,
-  "tree_sha256": "ff77db749f4b14fe229bdfc3865baf314ad87a92af9d271e22042f6d88830919",
+  "tree_sha256": "1eeb2764a370823ed5c0facb98b260b0b11bb777a9218be038ba8bebad8933dc",
   "note": "sha256 over sorted (relative path, file sha256) of the built anonymous supplement folder"
  }
 }
