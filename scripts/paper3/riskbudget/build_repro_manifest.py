@@ -1,8 +1,8 @@
 """H3: reproducibility manifest. Writes paper/f3_tmlr/REPRO_MANIFEST.json.
 
 Records: git commit, PDF sha256, sha256 of every protocol/config under configs/tmlr_extension, the seed registry, macro and table files,
-result summaries, loss-cache directories (sha256 of every cache file), and the test result passed in as --tests "<pytest summary line>".
-    .venv/bin/python scripts/paper3/riskbudget/build_repro_manifest.py --tests "391 passed in 288.34s"
+result summaries and loss-cache directories (sha256 of every cache file).
+    .venv/bin/python scripts/paper3/riskbudget/build_repro_manifest.py [--supplement-dir dist/anon_supplement]
 """
 import argparse
 import datetime
@@ -14,7 +14,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 ap = argparse.ArgumentParser()
-ap.add_argument("--tests", default="not recorded")
 ap.add_argument("--supplement-dir", default=None, help="built anonymous supplement folder; its tree hash is recorded")
 a = ap.parse_args()
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()  # noqa: E731
@@ -24,7 +23,6 @@ M = {
     "generated": datetime.datetime.now(datetime.UTC).isoformat(),
     "git": {"commit": git("rev-parse", "HEAD"), "branch": git("rev-parse", "--abbrev-ref", "HEAD"), "dirty_files": git("status", "--short").splitlines()},
     "python": platform.python_version(), "platform": platform.platform(),
-    "tests": a.tests,
     "sandbox_code_version": __import__("shiftlab.sandbox.version", fromlist=["code_version"]).code_version(),
     "manuscript": {"pdf": {"path": "paper/f3_tmlr/main.pdf", "sha256": sha(ROOT / "paper/f3_tmlr/main.pdf")}, "tex_sha256": sha(ROOT / "paper/f3_tmlr/main.tex")},
     "protocols": {rel(p): sha(p) for p in sorted((ROOT / "configs/tmlr_extension").glob("*.json"))},
@@ -32,7 +30,6 @@ M = {
     "macro_files": {rel(p): sha(p) for p in sorted((ROOT / "paper/f3_tmlr/tables").glob("*numbers.tex"))},
     "result_summaries": {rel(p): sha(p) for p in sorted((ROOT / "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget").glob("*.json"))},
     "loss_caches": {rel(p): sha(p) for d in sorted((ROOT / "data").glob("*_losses*")) for p in sorted(d.glob("*.npz"))},
-    "reports": {rel(p): sha(p) for p in sorted((ROOT / "paper/f3_tmlr").glob("*.md"))},
 }
 if a.supplement_dir:
     sd = Path(a.supplement_dir)

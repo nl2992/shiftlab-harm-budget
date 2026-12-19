@@ -18,7 +18,7 @@ rows = list(csv.DictReader(open(RES / "ext_regime_scenarios.csv")))
 gain = [r for r in rows if r["gainful"] == "True"]
 
 apply_style(8.5)
-fig, (a, b) = plt.subplots(1, 2, figsize=(WIDTH, 2.6), gridspec_kw=dict(wspace=0.28, left=0.09, right=0.985, top=0.84, bottom=0.19))
+fig, (a, b) = plt.subplots(1, 2, figsize=(WIDTH, 2.6), gridspec_kw=dict(wspace=0.28, left=0.09, right=0.985, top=0.8, bottom=0.19))
 e1 = [r for r in gain if r["exp"] == "E1"]
 xs = sorted({float(r["x"]) for r in e1})
 for key, arm in (("full", "f3_pi1"), ("paced", "f3v2d")):
@@ -33,10 +33,10 @@ a.set_xticks(xs)
 a.set_xticklabels([f"{x:g}" for x in xs])
 a.set_xlabel("exposure ratio $x = rd/h$")
 a.set_ylabel("share of Wald's gain kept")
-a.legend(loc="upper left", bbox_to_anchor=(0.0, 0.6), fontsize=_fs(7.5), borderaxespad=0.2, labelspacing=0.3)
+a.legend(loc="upper right", bbox_to_anchor=(1.0, 1.0), handlelength=1.3, fontsize=_fs(5.8), borderaxespad=0.2, labelspacing=0.3)
 MONO = dict(loc="left", fontsize=_fs(8), pad=8, family=["Helvetica", "Arial", "DejaVu Sans"], fontweight="normal")
 a.set_title("exposure sweep", **MONO)
-panel_label(a, "a", -0.0, 1.12)
+panel_label(a, "a", -0.0, 1.2)
 
 e2 = [r for r in gain if r["exp"] == "E2"]
 Bs = sorted({int(r["B"]) for r in e2})
@@ -52,5 +52,5 @@ b.set_ylabel("share kept, paced shield")
 b.set_yticks(np.arange(-0.4, 1.01, 0.2))
 b.legend(loc="center left", bbox_to_anchor=(0.5, 0.55), fontsize=_fs(7.5), borderaxespad=0.2, labelspacing=0.3)
 b.set_title("label budget, paced shield", **MONO)
-panel_label(b, "b", -0.0, 1.12)
+panel_label(b, "b", -0.0, 1.2)
 save(fig, "ext_regime")

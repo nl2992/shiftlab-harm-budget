@@ -1,5 +1,5 @@
 """Figure (main text): cost of the guarantee L against exposure ratio x = r d / h, as bin medians with the
-interquartile range of the paced arm. All individual points are in fig_regime_map_full.py (appendix)."""
+interquartile range of the paced arm."""
 import sys
 from pathlib import Path
 
