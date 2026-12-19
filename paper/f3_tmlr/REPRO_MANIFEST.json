@@ -1,16 +1,14 @@
 {
- "generated": "2026-12-19T04:46:08.397693+00:00",
+ "generated": "2026-12-19T04:46:32.321364+00:00",
  "git": {
-  "commit": "c656d5411f64c3a8c5d72304aa37f8f0884ead80",
+  "commit": "a61187016172e4fc57275b56bc577914abc24841",
   "branch": "polish/corrections",
-  "dirty_files": [
-   "M paper/f3_tmlr/main.bbl"
-  ]
+  "dirty_files": []
  },
  "python": "3.12.2",
  "platform": "macOS-15.5-arm64-arm-64bit",
  "sandbox_code_version": {
-  "commit": "c656d5411f64c3a8c5d72304aa37f8f0884ead80",
+  "commit": "a61187016172e4fc57275b56bc577914abc24841",
   "source_sha256": "265dcef21c567bc7",
   "package": "shiftlab.sandbox"
  },
@@ -344,7 +342,7 @@
  },
  "code_package": {
   "files": 912,
-  "tree_sha256": "a948c4c02f727dc6598ba4b1f09c2b7ed261cfa932b5ebdbc2a4a433827cba72",
+  "tree_sha256": "57514c97aac68b3729195d59d805ddc92a87be9db90a63f4a6a53a9f8a103f0e",
   "note": "sha256 over sorted (relative path, file sha256) of the built anonymous supplement folder"
  }
 }
