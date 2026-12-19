@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from style import PALETTE as P, RES, WIDTH, apply_style, load_json, panel_label, save
+from style import _fs, PALETTE as P, RES, WIDTH, apply_style, load_json, panel_label, save
 
 apply_style(7.5)
 S = load_json(RES / "risk_sens_summary.json")
@@ -31,7 +31,7 @@ ARMS = {
     "full_wald": ("shield, full sampling (δ = 0)", P["blue_main"], "o", 32, "black"),
 }
 
-fig = plt.figure(figsize=(WIDTH, 4.1))
+fig = plt.figure(figsize=(WIDTH * 0.83, 4.1))
 gs = fig.add_gridspec(2, 4, wspace=0.18, hspace=0.32, left=0.115, right=0.975, top=0.93, bottom=0.28)
 for r, h in enumerate((14, 50)):
     R = 10 + h
@@ -47,29 +47,29 @@ for r, h in enumerate((14, 50)):
             x, y = d[a]["q99"], d[a]["J_over_Jnever"]
             if x > xmax:
                 ax.scatter(xmax, y, marker=">", s=sz, fc=fc, ec=ec, lw=0.6, zorder=4, clip_on=False)
-                ax.text(xmax - 0.07 * R, y, f"{x:.0f}", ha="right", va="center", fontsize=6.5, color=P["red_strong"])
+                ax.text(xmax - 0.07 * R, y, f"{x:.0f}", ha="right", va="center", fontsize=_fs(6.5), color=P["red_strong"])
             else:
                 ax.scatter(x, y, marker=mk, s=sz, fc=fc, ec=ec, lw=0.6, zorder=4 if a != "full_wald" else 5)
         ax.set_xlim(-0.04 * R, xmax)
         ax.set_ylim(ylo, yhi)
         ax.tick_params(length=2.5, pad=1.5)
         if r == 0:
-            ax.set_title(title, fontsize=7.8, pad=4)
+            ax.set_title(title, fontsize=_fs(7.8), pad=4)
         if c == 0:
             ax.set_ylabel("J / J(never)", labelpad=2)
         else:
             ax.set_yticklabels([])
         if c == 3:
-            ax.text(R * 0.97, ylo + 0.04 * (yhi - ylo), f"R = {R}", ha="right", va="bottom", fontsize=6.4)
+            ax.text(R * 0.97, ylo + 0.04 * (yhi - ylo), f"R = {R}", ha="right", va="bottom", fontsize=_fs(6.4))
     fig.axes[-4].text(-0.5, 0.5, f"h = {h}", transform=fig.axes[-4].transAxes, rotation=90, va="center", ha="center",
-                      fontsize=8.2, fontweight="bold")
+                      fontsize=_fs(8.2), fontweight="bold")
     panel_label(fig.axes[-4], "ab"[r], dx=-0.55, dy=1.02)
 
-fig.text(0.545, 0.21, "99th percentile of the run's peak harm", ha="center", va="center", fontsize=7.5)
+fig.text(0.545, 0.21, "99th percentile of the run's peak harm", ha="center", va="center", fontsize=_fs(7.5))
 hs = [Line2D([], [], ls="", marker=mk, ms=5.2, mfc=fc, mec=ec, mew=0.6, label=lab) for a, (lab, fc, mk, sz, ec) in reversed(list(ARMS.items()))]
 hs.append(Line2D([], [], color="black", lw=0.9, ls=(0, (4, 2)), label="budget R = 2k + h"))
 hs.append(plt.Rectangle((0, 0), 1, 1, fc=P["green_1"], ec="none", label="inside the budget"))
-fig.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.53, 0.18), ncol=4, fontsize=6.8, handletextpad=0.4,
+fig.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.53, 0.18), ncol=3, fontsize=_fs(6.8), handletextpad=0.4,
            labelspacing=0.5, columnspacing=1.2, borderaxespad=0, frameon=False)
 save(fig, "risk_frontier")
 print("risk_frontier ok")
