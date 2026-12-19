@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-19T19:10:36.132596+00:00",
+ "generated": "2026-12-19T19:16:33.124515+00:00",
  "git": {
-  "commit": "f9206d33a0b7554e9584743a98034b5b56dd0da4",
-  "branch": "polish/humanizer-pass",
+  "commit": "685cea373f1fa5d8af4c99c0e4d49fde8466b008",
+  "branch": "polish/review-fixes",
   "dirty_files": []
  },
  "python": "3.12.2",
  "platform": "macOS-15.5-arm64-arm-64bit",
  "sandbox_code_version": {
-  "commit": "f9206d33a0b7554e9584743a98034b5b56dd0da4",
+  "commit": "685cea373f1fa5d8af4c99c0e4d49fde8466b008",
   "source_sha256": "265dcef21c567bc7",
   "package": "shiftlab.sandbox"
  },
  "manuscript": {
   "pdf": {
    "path": "paper/f3_tmlr/main.pdf",
-   "sha256": "5f6d9179c262165bf203072514ce271fa1f1a4fb51a5d93c079de18697a88e0f"
+   "sha256": "84da077d9e5743eae6f55961a3afdab629c0543b07accfae73cb1810629d6072"
   },
-  "tex_sha256": "04f3c161027f6fa6a3bf8d35abe17d07083d458ca2c9512abe1a6b8eab0b95e8"
+  "tex_sha256": "d1fd39bb2b2208ec195c57d2a4b5cae3e2c4dabf9bf13ab8c9d60f53888b2fd9"
  },
  "protocols": {
   "configs/tmlr_extension/accounting_AC1.json": "4b6f5a504a1773f737b5690c5860168bfc396e36412f6db1572ed4c5b233b961",
@@ -154,7 +154,7 @@
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/props_check.json": "14ddf4045d1c5649ebc16be007447cb37f47b9560cb26e6c9ea8a11350209d54",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/real_summary.json": "475b18070692c44f0bfe875004f8015d514044cf38563edceede9cc54dc4e214",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/real_v3_summary.json": "87d0e449a2f4fb2a0e804c441757100ab0d2b32d12aff053bb07f8910c139bcd",
-  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/reserve_comparator.json": "b354a795cee1b6a945234afe5536eae34e3ef49b78fa1a711a6ed93bf73c85a2",
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/reserve_comparator.json": "163241c2bb478c15c3e959e774db0ed5d8cc2226d8a70db14615ebf8e5aace2c",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/risk_sens_summary.json": "5152b292af0e987ff45d893747faaab0d21859000f580714b4caa67e17e5277f",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/screen100_groups.json": "d4bdc58a8add03bddc52efafb7067018a2a04e2a91ac24ae75e6ba28d88ba399",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/sens_prepB_summary.json": "e7a1df4059bd738cbb47edf70e709540f42fc6cd4c4cc559476e74eee66af6d8",
@@ -341,8 +341,8 @@
   "data/sprint_twin_losses/twin_metro.npz": "fd87a72383d158eda6564321537ed088a54fe9d077073435d191f2166fc2fc2a"
  },
  "code_package": {
-  "files": 912,
-  "tree_sha256": "1eeb2764a370823ed5c0facb98b260b0b11bb777a9218be038ba8bebad8933dc",
+  "files": 913,
+  "tree_sha256": "33555e1d57e1532111e6a7f580d023b96dc35bf3f272da59a62eb3497c13bb0b",
   "note": "sha256 over sorted (relative path, file sha256) of the built anonymous supplement folder"
  }
 }
