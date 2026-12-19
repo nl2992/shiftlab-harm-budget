@@ -62,6 +62,7 @@ Anonymised code and data for the TMLR submission. CPU only; Python >= 3.10.
 - `configs/`: frozen arm specifications, seed registry, regime design, calibrated comparators, and (`configs/tmlr_extension/`) the frozen method, the confirmation protocol and its amendment A1.
 - `papers/paper3_cost_aware_adaptation/2026_programme/`: protocols, run ledger (`ledger/`), result files read by the table generators (`results/`), and the progress log with every registered decision and its sha256.
 - `data/*_losses/`: cached per-row 0/1 losses of the model pairs (the inputs of every real-stream run). `data/confirmation_losses*/stats.json` describe each confirmation stream-pair; absolute paths in their traceback fields are replaced by `<repo>` / `<home>` (this changes their sha256 from the ones in the progress log; nothing else differs).
+- `src/shiftlab/sandbox/`: an interactive sandbox over the same shield (`python -m shiftlab.sandbox serve`); see its README. Synthetic tapes, CPU only.
 - `outputs/`: run outputs read by the figures and screen tables.
 - `paper/f3_tmlr/`: LaTeX sources; `build.sh` regenerates every table and generated number from the committed result files and builds the PDF.
 

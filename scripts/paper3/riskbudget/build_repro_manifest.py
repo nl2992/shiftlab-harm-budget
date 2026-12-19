@@ -23,6 +23,7 @@ M = {
     "generated": datetime.datetime.now(datetime.UTC).isoformat(),
     "git": {"commit": git("rev-parse", "HEAD"), "branch": git("rev-parse", "--abbrev-ref", "HEAD"), "dirty_files": git("status", "--short").splitlines()},
     "python": platform.python_version(), "platform": platform.platform(),
+    "sandbox_code_version": __import__("shiftlab.sandbox.version", fromlist=["code_version"]).code_version(),
     "manuscript": {"pdf": {"path": "paper/f3_tmlr/main.pdf", "sha256": sha(ROOT / "paper/f3_tmlr/main.pdf")}, "tex_sha256": sha(ROOT / "paper/f3_tmlr/main.tex")},
     "protocols": {rel(p): sha(p) for p in sorted((ROOT / "configs/tmlr_extension").glob("*.json"))},
     "seed_registry": json.loads((ROOT / "configs/tmlr_extension/seed_registry.json").read_text())["blocks"],

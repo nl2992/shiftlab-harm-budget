@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Harm budget sandbox</title>
+<style>
+/* Tokens follow the semantic names of the Apple-style web tokens (system font stack, no external fonts, light and dark by system setting). */
+:root{
+  color-scheme: light dark;
+  --bg:#ffffff; --bg-2:#f2f2f7; --bg-cell:#ffffff;
+  --label:#000000; --label-2:#55555b; --separator:rgba(60,60,67,.29); --fill:rgba(120,120,128,.12); --fill-strong:rgba(120,120,128,.2);
+  --accent:#0062ce; --accent-fill:#0071ec; --on-accent:#ffffff;
+  --c-none:#6c6c70; --c-full:#0062ce; --c-paced:#1f7a3a; --c-reserve:#b84a00; --budget:#c4221a; --ok:#1f7a3a; --bad:#c4221a;
+  --radius-sm:10px; --radius-md:14px; --space:8px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000000; --bg-2:#1c1c1e; --bg-cell:#1c1c1e;
+    --label:#ffffff; --label-2:#a9a9b4; --separator:rgba(84,84,88,.6); --fill:rgba(120,120,128,.24); --fill-strong:rgba(120,120,128,.36);
+    --accent:#3f9eff; --accent-fill:#0974df;
+    --c-none:#a1a1a6; --c-full:#4ea6ff; --c-paced:#40d36a; --c-reserve:#ff9f0a; --budget:#ff6961; --ok:#40d36a; --bad:#ff6961;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.4 var(--font);color:var(--label);background:var(--bg-2);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent-fill);color:var(--on-accent);padding:8px 12px;border-radius:8px;z-index:10}
+.skip:focus{left:8px}
+
+/* Layout: sidebar and content on wide screens, stacked on narrow ones (switch by width, not by device). */
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100%}
+aside{background:var(--bg);border-right:1px solid var(--separator);padding:20px 12px 24px;overflow:auto;max-height:100vh;position:sticky;top:0}
+aside h1{font-size:17px;font-weight:600;margin:0 8px 2px}
+aside .sub{color:var(--label-2);font-size:13px;margin:0 8px 16px}
+.group{font-size:12px;font-weight:600;color:var(--label-2);letter-spacing:.02em;margin:16px 8px 4px;text-transform:uppercase}
+.nav{list-style:none;margin:0;padding:0}
+.nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:32px;transition:background .15s}
+.nav button:hover{background:var(--fill)}
+.nav button[aria-current="true"]{background:var(--accent-fill);color:var(--on-accent)}
+.nav button small{display:block;opacity:.8;font-size:12px}
+main{padding:20px 28px 40px;max-width:1180px;width:100%;margin:0 auto}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:16px}
+.field{display:flex;align-items:center;gap:8px}
+.field>label,.field>span.l{font-size:13px;color:var(--label-2)}
+.seg{display:inline-flex;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
+.seg button{border:0;background:none;padding:5px 14px;border-radius:7px;cursor:pointer;min-height:28px;min-width:44px;transition:background .15s}
+.seg button[aria-pressed="true"]{background:var(--bg-cell);box-shadow:0 1px 2px rgba(0,0,0,.18);font-weight:600}
+.step{display:inline-flex;align-items:center;gap:2px;background:var(--fill);border-radius:9px;padding:2px}
+.step button{border:0;background:none;width:32px;height:28px;border-radius:7px;cursor:pointer;font-size:17px;line-height:1}
+.step output{min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--separator);background:var(--bg-cell);padding:5px 14px;border-radius:9px;cursor:pointer;min-height:28px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:var(--fill)}
+.btn:active{transform:none}
+h2{font-size:22px;font-weight:700;margin:4px 0 2px}
+.blurb{color:var(--label-2);margin:0 0 16px;max-width:70ch}
+
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--bg-cell);border-radius:var(--radius-md);padding:12px 14px;border:1px solid var(--separator);transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .name{display:flex;align-items:center;gap:8px;font-weight:600}
+.card .name svg{flex:none}
+.card .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px}
+.card .v small{font-size:13px;font-weight:400;color:var(--label-2)}
+.card .row{font-size:13px;color:var(--label-2);font-variant-numeric:tabular-nums}
+.status{font-weight:600;font-size:13px;margin-top:6px;display:flex;gap:6px;align-items:center}
+.status.ok{color:var(--ok)} .status.bad{color:var(--bad)}
+.card label.toggle{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--label-2);margin-top:8px;min-height:24px}
+
+.panel{background:var(--bg-cell);border:1px solid var(--separator);border-radius:var(--radius-md);padding:10px 12px 6px;margin-bottom:12px}
+.panel h3{font-size:13px;font-weight:600;margin:0 0 2px;display:flex;justify-content:space-between;gap:8px;color:var(--label)}
+.panel h3 span{font-weight:400;color:var(--label-2)}
+svg.plot{display:block;width:100%;touch-action:pan-y;user-select:none}
+svg text{font-family:var(--font);fill:var(--label-2);font-size:11px}
+svg .grid{stroke:var(--separator);stroke-width:1}
+svg .axis text{font-variant-numeric:tabular-nums}
+svg .cur{stroke:var(--label);stroke-width:1;stroke-dasharray:3 3}
+svg .rlabel{fill:var(--budget);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--label-2);margin:2px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.readout{position:sticky;top:0;z-index:5;background:var(--bg-cell);border:1px solid var(--separator);border-radius:var(--radius-md);padding:8px 12px;margin-bottom:12px;display:grid;grid-template-columns:minmax(160px,1.2fr) repeat(4,minmax(0,1fr));gap:4px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.readout .h{color:var(--label-2);font-size:12px}
+.readout input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent-fill);min-height:28px}
+.evlist{font-size:12px;color:var(--label-2)}
+details{background:var(--bg-cell);border:1px solid var(--separator);border-radius:var(--radius-md);padding:8px 12px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;min-height:28px;display:flex;align-items:center}
+.tablewrap{max-height:320px;overflow:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:3px 8px;border-bottom:1px solid var(--separator);white-space:nowrap}
+th{position:sticky;top:0;background:var(--bg-cell)}
+td:last-child,th:last-child{text-align:left}
+.scope{color:var(--label-2);font-size:13px;max-width:80ch}
+code,.mono{font-family:var(--mono);font-size:12px;word-break:break-all}
+.repro{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:8px}
+.repro code{flex:1 1 320px;background:var(--fill);padding:8px 10px;border-radius:8px}
+.error{background:var(--bg-cell);border:1px solid var(--bad);color:var(--bad);border-radius:var(--radius-md);padding:12px 14px}
+.loading{color:var(--label-2)}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--separator)}
+  aside{padding:12px 12px 8px}
+  aside .sub{display:none}
+  .group{margin-top:8px}
+  .nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+  .nav li{flex:none;scroll-snap-align:start}
+  .nav button{min-height:44px;width:190px;background:var(--fill)}
+  main{padding:16px 14px 32px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readout{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seg button,.btn{min-height:44px}.step button{height:44px;width:44px}
+}
+@media (max-width:520px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}.card:hover,.btn:hover{transform:none}}
+@media print{aside,.toolbar{display:none}.app{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the plots</a>
+<div class="app">
+  <aside aria-label="Tapes">
+    <h1>Harm budget sandbox</h1>
+    <p class="sub">The repository's shield, run on a tape you pick.</p>
+    <div id="nav"></div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <div class="toolbar" role="group" aria-label="Run settings">
+      <div class="field"><span class="l" id="hl">Headroom h</span><div class="seg" id="seg-h" role="group" aria-labelledby="hl"></div></div>
+      <div class="field"><span class="l" id="sl">Seed</span>
+        <div class="step" role="group" aria-labelledby="sl"><button id="seed-" aria-label="Previous seed">&minus;</button><output id="seed" aria-live="polite">1</output><button id="seed+" aria-label="Next seed">+</button></div></div>
+      <div class="field"><span class="l" id="fl">Events for</span><div class="seg" id="seg-f" role="group" aria-labelledby="fl"></div></div>
+      <button class="btn" id="dl">Download CSV</button>
+    </div>
+    <div id="content"><p class="loading">Loading.</p></div>
+  </main>
+</div>
+<script>
+/*__INLINE_DATA__*/
+(function(){
+"use strict";
+const METHODS=[
+  {id:"unconstrained",label:"No budget",long:"Inner rule alone",color:"var(--c-none)",dash:"6 4",shape:"square"},
+  {id:"full",label:"Full sampling",long:"Query every exposed round",color:"var(--c-full)",dash:"",shape:"circle"},
+  {id:"paced",label:"Paced sampling",long:"Sampled labels, settlement check",color:"var(--c-paced)",dash:"",shape:"triangle"},
+  {id:"reserve",label:"Worst-case reserve",long:"Unqueried rounds booked at one unit",color:"var(--c-reserve)",dash:"2 3",shape:"diamond"}];
+const SHIELDS=METHODS.slice(1);
+const EVROWS=[["promotion","Promotion","▲"],["rollback","Rollback","▼"],["veto","Veto","✕"],["forced_rollback","Forced rollback","◆"],
+  ["full_sampling","Escalation to full sampling","●"],["sampled","Sampled monitoring","|"],["ride_out","Ride-out","▮"]];
+const PANELS=[
+  {key:"H",title:"Realised harm H",note:"excess loss against never switching, plus switching fees",methods:METHODS,budget:true},
+  {key:"W",title:"Booked bound W",note:"what the shield books on the deployed rounds; it stays at or below R",methods:SHIELDS,budget:true},
+  {key:"pending",title:"Feedback in transit",note:"units booked for labels that have not returned",methods:SHIELDS},
+  {key:"remaining",title:"Budget remaining, R − W",note:"room left for the check on deployed rounds",methods:SHIELDS,zero:true}];
+const S={cat:null,preset:null,h:14,seed:1,focus:"paced",bundle:null,t:1,show:{unconstrained:true,full:true,paced:true,reserve:true}};
+const $=(s,r=document)=>r.querySelector(s);
+const NS="http://www.w3.org/2000/svg";
+const el=(n,a={},kids=[])=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);kids.forEach(c=>e.append(c));return e};
+const fmt=v=>v==null||Number.isNaN(v)?"–":(Math.abs(v)>=100?v.toFixed(0):Math.round(v*100)/100).toString();
+
+async function getBundle(){
+  const key=`${S.preset}|${S.seed}|${S.h}`;
+  const inl=window.__SANDBOX_DATA__;
+  if(inl) return inl.bundles[key];
+  const r=await fetch(`/api/bundle?preset=${encodeURIComponent(S.preset)}&seed=${S.seed}&headroom=${S.h}`);
+  if(!r.ok) throw new Error((await r.json()).error||r.statusText);
+  return r.json();
+}
+async function getCatalogue(){
+  if(window.__SANDBOX_DATA__) return window.__SANDBOX_DATA__.catalogue;
+  return (await fetch("/api/catalogue")).json();
+}
+function rowsOf(tr){ // columns -> arrays
+  const c=tr.columns, o={}; c.forEach((n,i)=>o[n]=tr.rows.map(r=>r[i])); return o;
+}
+
+function buildNav(){
+  const nav=$("#nav");nav.textContent="";
+  for(const [kind,title] of [["stress","Stress tapes"],["scenario","Scenarios"]]){
+    const g=document.createElement("div");g.className="group";g.textContent=title;nav.append(g);
+    const ul=document.createElement("ul");ul.className="nav";
+    for(const p of S.cat.presets.filter(p=>p.kind===kind)){
+      const li=document.createElement("li"),b=document.createElement("button");
+      b.innerHTML=`${p.title}<small>${p.T} rounds, labels return after ${p.delay}</small>`;
+      b.dataset.name=p.name;b.setAttribute("aria-current",String(p.name===S.preset));
+      b.onclick=()=>{S.preset=p.name;S.t=1;sync();load()};
+      li.append(b);ul.append(li);
+    }
+    nav.append(ul);
+  }
+}
+function buildControls(){
+  const sh=$("#seg-h");sh.textContent="";
+  for(const h of S.cat.headrooms){const b=document.createElement("button");b.textContent=h;b.dataset.h=h;b.onclick=()=>{S.h=h;sync();load()};sh.append(b)}
+  const sf=$("#seg-f");sf.textContent="";
+  for(const m of SHIELDS){const b=document.createElement("button");b.textContent=m.label;b.dataset.m=m.id;b.onclick=()=>{S.focus=m.id;sync();draw()};sf.append(b)}
+  document.getElementById("seed-").onclick=()=>{S.seed=Math.max(S.cat.seeds[0],S.seed-1);sync();load()};
+  document.getElementById("seed+").onclick=()=>{S.seed=Math.min(S.cat.seeds[S.cat.seeds.length-1],S.seed+1);sync();load()};
+  $("#dl").onclick=downloadCsv;
+}
+function sync(){
+  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.name===S.preset)));
+  document.querySelectorAll("#seg-h button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.h===S.h)));
+  document.querySelectorAll("#seg-f button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===S.focus)));
+  $("#seed").textContent=S.seed;
+  history.replaceState(null,"",`#${encodeURIComponent(S.preset)}|${S.seed}|${S.h}`);
+}
+async function load(){
+  $("#content").innerHTML='<p class="loading" role="status">Running the shield.</p>';
+  try{S.bundle=await getBundle();if(!S.bundle)throw new Error("This configuration is not in the exported file.");S.data={};for(const m of METHODS)S.data[m.id]=rowsOf(S.bundle[m.id]);
+    S.T=S.bundle.paced.meta.T;S.t=Math.min(S.t,S.T);draw();}
+  catch(e){$("#content").innerHTML="";const d=document.createElement("div");d.className="error";d.setAttribute("role","alert");d.textContent="Could not run: "+e.message;$("#content").append(d)}
+}
+function icon(shape,color,size=12){
+  const s=el("svg",{width:size,height:size,viewBox:"0 0 12 12","aria-hidden":"true"});
+  const f={fill:color,stroke:"none"};
+  if(shape==="circle")s.append(el("circle",{cx:6,cy:6,r:4.5,...f}));
+  if(shape==="square")s.append(el("rect",{x:2,y:2,width:8,height:8,...f}));
+  if(shape==="triangle")s.append(el("path",{d:"M6 1.5 11 10.5H1Z",...f}));
+  if(shape==="diamond")s.append(el("path",{d:"M6 1 11 6 6 11 1 6Z",...f}));
+  return s;
+}
+function draw(){
+  const tr=S.bundle.paced, meta=tr.meta, R=meta.R, T=S.T, P=S.cat.presets.find(p=>p.name===S.preset);
+  const c=$("#content");c.textContent="";
+  const h=document.createElement("h2");h.textContent=P.title;c.append(h);
+  const bl=document.createElement("p");bl.className="blurb";bl.textContent=P.blurb;c.append(bl);
+  const ban=document.createElement("p");ban.className="scope";ban.style.fontWeight="600";ban.style.color="var(--label)";
+  ban.textContent="Synthetic demonstration. These tapes are generated to show how the accounting behaves; they are not evidence about any real deployment.";c.append(ban);
+  const hw=document.createElement("details");hw.className="how";const hs=document.createElement("summary");hs.textContent="How to read this page";hw.append(hs);
+  const hb=document.createElement("div");hb.className="scope";hb.innerHTML=`<p><strong>The budget.</strong> R is how much worse than never switching you accept, in units of loss, including the fee k for each switch. Realised harm H is the excess loss of the deployed model against never switching, plus fees paid so far.</p>
+  <p><strong>Four methods on the same tape.</strong> <em>No budget</em> is the inner promotion rule alone. <em>Full sampling</em> asks for the label of every round where the models disagree. <em>Paced sampling</em> asks for a share of them and adds a width term for the rounds it skips. <em>Worst-case reserve</em> books every unqueried round as a full unit of harm.</p>
+  <p><strong>Pending feedback.</strong> A label requested now returns after the delay. Until it returns, the round is booked at its worst case (one unit of harm). The plot "Feedback in transit" counts those units.</p>
+  <p><strong>Realised versus booked.</strong> H is what actually happened on the tape. W is what the shield has booked: fees, a rollback reserve, resolved harm, pending harm at its worst case and, when sampling, a width term. W is the quantity the shield keeps at or below R, and it can sit well above H. "Within budget in this run" says whether H stayed at or below R in this one run.</p>`;hw.append(hb);c.append(hw);
+
+  // summary cards
+  const cards=document.createElement("div");cards.className="cards";
+  for(const m of METHODS){
+    const s=S.bundle[m.id].summary, ok=s.within_budget;
+    const d=document.createElement("div");d.className="card";
+    const nm=document.createElement("div");nm.className="name";nm.append(icon(m.shape,m.color),document.createTextNode(m.label));
+    const v=document.createElement("div");v.className="v";v.innerHTML=`${fmt(s.sup_H)} <small>peak, budget ${fmt(s.R)}</small>`;
+    const st=document.createElement("div");st.className="status "+(ok?"ok":"bad");st.textContent=(ok?"✓ Within budget in this run":"✕ Over budget in this run");
+    const r1=document.createElement("div");r1.className="row";r1.textContent=`Cost vs never switching: ${s.cost_vs_never==null?"– (never switching costs 0)":fmt(s.cost_vs_never)}`;
+    const r2=document.createElement("div");r2.className="row";r2.textContent=`${s.promotions} promotion${s.promotions===1?"":"s"}, ${s.rollbacks} rollback${s.rollbacks===1?"":"s"}, ${s.labels_used} label${s.labels_used===1?"":"s"} bought`;
+    const lab=document.createElement("label");lab.className="toggle";const cb=document.createElement("input");cb.type="checkbox";cb.checked=S.show[m.id];cb.onchange=()=>{S.show[m.id]=cb.checked;draw()};lab.append(cb,document.createTextNode("Show in plots"));
+    d.append(nm,v,st,r1,r2,lab);cards.append(d);
+  }
+  c.append(cards);
+
+  // readout + slider
+  const ro=document.createElement("div");ro.className="readout";ro.id="ro";c.append(ro);
+
+  // legend
+  const lg=document.createElement("div");lg.className="legend";
+  for(const m of METHODS){const sp=document.createElement("span");const sv=el("svg",{width:30,height:10,"aria-hidden":"true"},[el("line",{x1:0,x2:30,y1:5,y2:5,stroke:m.color,"stroke-width":2.2,"stroke-dasharray":m.dash})]);sp.append(sv,document.createTextNode(m.label+": "+m.long));lg.append(sp)}
+  const sb=document.createElement("span");sb.append(el("svg",{width:30,height:10,"aria-hidden":"true"},[el("line",{x1:0,x2:30,y1:5,y2:5,stroke:"var(--budget)","stroke-width":1.5,"stroke-dasharray":"1 3"})]),document.createTextNode(`Budget R = ${fmt(R)}`));lg.append(sb);
+  c.append(lg);
+
+  // panels
+  S.panels=[];
+  PANELS.forEach((p,i)=>{
+    const box=document.createElement("section");box.className="panel";box.setAttribute("aria-label",p.title);
+    const h3=document.createElement("h3");h3.innerHTML=`${p.title}<span>${p.note}</span>`;box.append(h3);
+    const svg=el("svg",{class:"plot",role:"img","aria-label":`${p.title} against round, for ${p.methods.filter(m=>S.show[m.id]).map(m=>m.label).join(", ")}. Use the slider above to read values.`});
+    box.append(svg);c.append(box);S.panels.push({p,svg});
+    if(i===0){ // event strip right after the harm plot
+      const ev=document.createElement("section");ev.className="panel";ev.setAttribute("aria-label","Events");
+      const e3=document.createElement("h3");e3.innerHTML=`Events<span>for ${METHODS.find(m=>m.id===S.focus).label}; change it in the toolbar</span>`;ev.append(e3);
+      const esvg=el("svg",{class:"plot",role:"img","aria-label":"Event markers for the selected method"});ev.append(esvg);c.append(ev);S.evsvg=esvg;
+    }
+  });
+  // table
+  const det=document.createElement("details");const sm=document.createElement("summary");sm.textContent="Round-by-round table for "+METHODS.find(m=>m.id===S.focus).label;det.append(sm);
+  const tw=document.createElement("div");tw.className="tablewrap";det.append(tw);
+  det.addEventListener("toggle",()=>{if(det.open&&!tw.firstChild)tw.append(table())});c.append(det);
+  // scope and reproduction
+  const sc=document.createElement("p");sc.className="scope";sc.textContent=tr.scope;c.append(sc);
+  const rp=document.createElement("div");rp.className="repro";
+  const cd=document.createElement("code");cd.textContent=S.bundle[S.focus].reproduce;
+  const cp=document.createElement("button");cp.className="btn";cp.textContent="Copy command";cp.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(cd.textContent);
+  rp.append(cd,cp);c.append(rp);
+  const dg=document.createElement("p");dg.className="scope";dg.innerHTML=`Trace digest for the selected method: <span class="mono">${S.bundle[S.focus].digest}</span>`;c.append(dg);
+  const cv=tr.meta.code_version||{};const vp=document.createElement("p");vp.className="scope";
+  vp.innerHTML=`Code version: source hash <span class="mono">${cv.source_sha256||"n/a"}</span>${cv.commit?`, commit <span class="mono">${cv.commit}</span>`:", commit not recorded (run outside a checkout)"}.`;c.append(vp);
+  layout();
+}
+const M={l:46,r:12,t:8,b:20};
+function layout(){
+  const W=Math.max(320,($("#content").clientWidth||800)-26);
+  S.W=W;
+  S.panels.forEach(pn=>plot(pn,W));
+  strip(W);update();
+}
+function xscale(W){const w=W-M.l-M.r;return t=>M.l+(t-1)/(Math.max(1,S.T-1))*w}
+function plot({p,svg},W){
+  const H=150,ih=H-M.t-M.b,R=S.bundle.paced.meta.R;
+  svg.textContent="";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+  const ms=p.methods.filter(m=>S.show[m.id]);
+  let lo=Infinity,hi=-Infinity;
+  for(const m of ms)for(const v of S.data[m.id][p.key])if(v!=null&&isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}
+  if(p.budget){hi=Math.max(hi,R*1.06);}
+  if(p.zero){lo=Math.min(lo,0)}
+  if(!isFinite(lo)){lo=0;hi=1}
+  if(p.key==="pending"||p.key==="W")lo=Math.min(lo,0);
+  if(hi===lo)hi=lo+1;
+  const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+  const X=xscale(W),Y=v=>M.t+(1-(v-lo)/(hi-lo))*ih;
+  const g=el("g",{class:"axis"});
+  const ticks=niceTicks(lo,hi,4);
+  for(const v of ticks){g.append(el("line",{class:"grid",x1:M.l,x2:W-M.r,y1:Y(v),y2:Y(v)}));const tx=el("text",{x:M.l-6,y:Y(v)+4,"text-anchor":"end"});tx.textContent=fmt(v);g.append(tx)}
+  const tt=niceTicks(1,S.T,6);for(const t of tt){const tx=el("text",{x:X(t),y:H-5,"text-anchor":"middle"});tx.textContent=t;g.append(tx)}
+  svg.append(g);
+  if(p.budget){svg.append(el("line",{x1:M.l,x2:W-M.r,y1:Y(R),y2:Y(R),stroke:"var(--budget)","stroke-width":1.5,"stroke-dasharray":"1 3"}));const t=el("text",{class:"rlabel",x:W-M.r-2,y:Y(R)-4,"text-anchor":"end"});t.textContent="R";svg.append(t)}
+  if(p.zero){svg.append(el("line",{x1:M.l,x2:W-M.r,y1:Y(0),y2:Y(0),stroke:"var(--label-2)","stroke-width":1}))}
+  for(const m of ms){
+    const xs=S.data[m.id].t,ys=S.data[m.id][p.key];let d="",pen=false;
+    for(let i=0;i<xs.length;i++){const v=ys[i];if(v==null||!isFinite(v)){pen=false;continue}d+=(pen?"L":"M")+X(xs[i]).toFixed(1)+" "+Y(v).toFixed(1);pen=true}
+    svg.append(el("path",{d,fill:"none",stroke:m.color,"stroke-width":m.id===S.focus?2.6:2,"stroke-dasharray":m.dash,"stroke-linejoin":"round","stroke-linecap":"round"}));
+  }
+  const cur=el("line",{class:"cur",y1:M.t,y2:H-M.b,x1:0,x2:0});cur.dataset.cur="1";svg.append(cur);
+  const hit=el("rect",{x:M.l,y:0,width:W-M.l-M.r,height:H,fill:"transparent"});
+  hit.addEventListener("pointermove",e=>seek(e,svg,W));hit.addEventListener("pointerdown",e=>seek(e,svg,W));
+  svg.append(hit);
+}
+function seek(e,svg,W){const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;const t=Math.round(1+(x-M.l)/(W-M.l-M.r)*(S.T-1));S.t=Math.max(1,Math.min(S.T,t));update()}
+function niceTicks(lo,hi,n){const span=hi-lo,raw=span/n,mag=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/mag,step=(f<1.5?1:f<3?2:f<7?5:10)*mag;const out=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)out.push(Math.round(v/step)*step);return out}
+function strip(W){
+  const svg=S.evsvg,rows=EVROWS,rh=17,H=rows.length*rh+22;svg.textContent="";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+  const X=xscale(W),d=S.data[S.focus],col=METHODS.find(m=>m.id===S.focus).color;
+  rows.forEach(([id,label,glyph],i)=>{
+    const y=8+i*rh;svg.append(el("line",{class:"grid",x1:M.l,x2:W-M.r,y1:y+rh/2,y2:y+rh/2}));
+    const t=el("text",{x:M.l-6,y:y+rh/2+4,"text-anchor":"end"});t.textContent=glyph==="|"?"│":glyph;t.style.fill=col;svg.append(t);
+    const lb=el("text",{x:M.l+4,y:y+rh/2-3,"font-size":10});lb.textContent=label;lb.style.cssText="paint-order:stroke;stroke:var(--bg-cell);stroke-width:3px;stroke-linejoin:round";svg.append(lb);
+    for(let k=0;k<d.t.length;k++){const ev=d.events[k];if(!ev)continue;if(ev.split("|").includes(id)){
+      const x=X(d.t[k]);
+      if(id==="sampled")svg.append(el("line",{x1:x,x2:x,y1:y+4,y2:y+rh-4,stroke:col,"stroke-width":1,opacity:.55}));
+      else{const m=el("text",{x,y:y+rh/2+4,"text-anchor":"middle"});m.textContent=glyph;m.style.fill=col;m.style.fontSize="11px";svg.append(m)}}}
+  });
+  const g=el("g",{class:"axis"});for(const t of niceTicks(1,S.T,6)){const tx=el("text",{x:X(t),y:H-5,"text-anchor":"middle"});tx.textContent=t;g.append(tx)}svg.append(g);
+  const cur=el("line",{class:"cur",y1:4,y2:H-18,x1:0,x2:0});cur.dataset.cur="1";svg.append(cur);
+  const hit=el("rect",{x:M.l,y:0,width:W-M.l-M.r,height:H,fill:"transparent"});hit.addEventListener("pointermove",e=>seek(e,svg,W));hit.addEventListener("pointerdown",e=>seek(e,svg,W));svg.append(hit);
+}
+function update(){
+  const W=S.W,X=xscale(W),x=X(S.t);
+  document.querySelectorAll("line[data-cur]").forEach(l=>{l.setAttribute("x1",x);l.setAttribute("x2",x)});
+  const ro=$("#ro");if(!ro)return;
+  const t=S.t,i=t-1,dp=S.data.paced;
+  ro.textContent="";
+  const head=document.createElement("div");
+  head.innerHTML=`<strong>Round ${t}</strong> of ${S.T}<div class="h">${dp.exposed[i]?"The models disagree":"The models agree"}${dp.exposed[i]?`, challenger gain ${fmt(dp.gain[i])} (not visible to the controller until its label returns)`:""}</div>`;
+  ro.append(head);
+  for(const m of METHODS){
+    const d=S.data[m.id],c=document.createElement("div");
+    const ev=d.events[i]?d.events[i].replace(/_/g," ").split("|").join(", "):"";
+    c.innerHTML=`<span class="h">${m.label}</span><br>H ${fmt(d.H[i])}${d.W[i]==null?"":` &middot; W ${fmt(d.W[i])}`}<br>${d.action[i]?"challenger live":"incumbent live"}${d.query[i]?", label bought":""}${ev?`<div class="evlist">${ev}</div>`:""}`;
+    ro.append(c);
+  }
+  const sl=document.createElement("input");sl.type="range";sl.min=1;sl.max=S.T;sl.value=t;sl.setAttribute("aria-label","Round");sl.setAttribute("aria-valuetext",`Round ${t}`);
+  sl.oninput=()=>{S.t=+sl.value;update()};ro.append(sl);
+}
+function table(){
+  const d=S.data[S.focus],t=document.createElement("table");
+  const cols=["t","exposed","gain","action","query","released","labels_left","H","W","pending","remaining","events"];
+  const th=document.createElement("thead"),tr=document.createElement("tr");cols.forEach(c=>{const e=document.createElement("th");e.textContent=c;tr.append(e)});th.append(tr);t.append(th);
+  const tb=document.createElement("tbody");
+  for(let i=0;i<d.t.length;i++){const r=document.createElement("tr");cols.forEach(c=>{const e=document.createElement("td");e.textContent=d[c][i]==null?"":(c==="events"?d[c][i]:fmt(d[c][i]));r.append(e)});tb.append(r)}
+  t.append(tb);return t;
+}
+function downloadCsv(){
+  const tr=S.bundle[S.focus],cols=tr.columns,lines=[cols.join(",")];
+  for(const r of tr.rows)lines.push(r.map(v=>v==null?"":v).join(","));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"text/csv"}));
+  a.download=`${S.preset.replace("/","_")}_${S.focus}_seed${S.seed}_h${S.h}.csv`;a.click();URL.revokeObjectURL(a.href);
+}
+document.addEventListener("keydown",e=>{
+  if(!S.bundle||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=="range")return;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){S.t=Math.max(1,Math.min(S.T,S.t+(e.key==="ArrowRight"?1:-1)*(e.shiftKey?10:1)));update();const r=$("#ro input");if(r)r.value=S.t;}
+});
+let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>S.bundle&&layout(),80)});
+(async function init(){
+  try{
+    S.cat=await getCatalogue();
+    const hs=decodeURIComponent(location.hash.slice(1)).split("|");
+    S.preset=S.cat.presets.some(p=>p.name===hs[0])?hs[0]:S.cat.presets.find(p=>p.kind==="stress"&&p.name.includes("B_"))?.name||S.cat.presets[0].name;
+    if(hs[1]&&S.cat.seeds.includes(+hs[1]))S.seed=+hs[1];
+    if(hs[2]&&S.cat.headrooms.includes(+hs[2]))S.h=+hs[2];
+    buildNav();buildControls();sync();await load();
+  }catch(e){$("#content").textContent="Could not start: "+e.message}
+})();
+})();
+</script>
+</body>
+</html>
