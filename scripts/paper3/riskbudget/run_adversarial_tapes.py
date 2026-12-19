@@ -18,8 +18,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "tests/paper3/riskbudget"))
-from exact_ref import Tape, enumerate_paths, harm_path  # noqa: E402
+from shiftlab.paper3.riskbudget.exact import Tape, enumerate_paths, harm_path  # noqa: E402
 
 from shiftlab.paper3.contracts import Costs, Paper3Decision, Paper3Event, PolicyAdapter, PolicyView, ProblemSpec, ReleasedLabel  # noqa: E402
 from shiftlab.paper3.riskbudget.adversarial_tapes import AVAILABILITY, TAPES, build_tape  # noqa: E402
@@ -109,8 +108,7 @@ def mc_cell(a):
 
 
 def dp_tier():
-    sys.path.insert(0, str(ROOT / "tests/paper3/riskbudget"))
-    from test_exact_small_horizon import exact_violation_probability
+    from shiftlab.paper3.riskbudget.exact import exact_violation_probability
 
     rows = []
     for d in (0.01, 0.05, 0.10):
