@@ -57,9 +57,9 @@ for k, (ax, name) in enumerate(zip(axes, ("hotel_bookings__A", "hotel_bookings__
         paths[a] = hp
         ax.plot(hp, color=col, ls=ls, lw=lw, label=lab, zorder=zo)
     never = (dn[ep] >= 2000 - np.arange(2000)).mean()
-    ax.set_title(f"hotel bookings, pair {name[-1]}", fontsize=_fs(8.2), family=["Helvetica","Arial","DejaVu Sans"], fontweight="normal", loc="left", pad=12)
+    ax.set_title(f"hotel bookings, pair {name[-1]}", fontsize=_fs(8.2), family=["Helvetica","Arial","DejaVu Sans"], fontweight="normal", loc="left", pad=22)
     ax.text(0, 1.035, f"episode {ep}; {100 * never:.0f}% of labels pending at episode end", transform=ax.transAxes,
-            fontsize=_fs(6.6), color=P["grey"], style="italic", va="bottom")
+            fontsize=_fs(6.6), color=P["grey"], va="bottom")
     ax.set_xlabel("round $t$", labelpad=1.5)
     ax.set_xlim(0, 2000); ax.set_ylim(-1.5, 33)
     ax.tick_params(length=2.5, pad=1.5)
@@ -71,10 +71,10 @@ for k, (ax, name) in enumerate(zip(axes, ("hotel_bookings__A", "hotel_bookings__
         ax.add_patch(FancyBboxPatch((t0 - 40, R - 0.6), t1 - t0 + 80, w.max() - R + 1.8, boxstyle="round,pad=0,rounding_size=12",
                                     fc="none", ec="#8B1E1E", lw=1.3, zorder=6, mutation_aspect=1 / 60))
         ax.text(t1 + 70, w.max() + 0.2, f"Wald peaks at {w.max():.0f} > $R$", color=P["red_strong"], fontsize=_fs(7.2),
-                fontweight="bold", va="center", ha="left", zorder=7)
+                fontweight="normal", va="center", ha="left", zorder=7)
     below = s.max() > 3  # put the note under the shield's plateau, or above it when the shield never deploys
     ax.text(1990, s.max() - 1.2 if below else s.max() + 1.2, f"shield holds at {s.max():.0f}" if below else "shield stays at 0",
-            color=P["blue_main"], fontsize=_fs(7.2), fontweight="bold", ha="right", va="top" if below else "bottom", zorder=7)
+            color=P["blue_main"], fontsize=_fs(7.2), fontweight="normal", ha="right", va="top" if below else "bottom", zorder=7)
     ax.text(1990, R + 0.5, f"budget $R={R:.0f}$", ha="right", va="bottom", fontsize=_fs(6.6))
 axes[0].set_ylabel("harm $H_t$", labelpad=2)
 hs, ls_ = axes[0].get_legend_handles_labels()
