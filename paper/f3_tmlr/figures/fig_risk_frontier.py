@@ -31,15 +31,16 @@ ARMS = {
     "full_wald": ("shield, full sampling (δ = 0)", P["blue_main"], "o", 32, "black"),
 }
 
-fig = plt.figure(figsize=(WIDTH * 0.83, 4.1))
-gs = fig.add_gridspec(2, 4, wspace=0.18, hspace=0.32, left=0.115, right=0.975, top=0.93, bottom=0.28)
-for r, h in enumerate((14, 50)):
+def draw(h, name, legend):
+    fig = plt.figure(figsize=(WIDTH, 2.35 if not legend else 3.35))
+    top, bottom = (0.86, 0.22) if not legend else (0.88, 0.43)
+    gs = fig.add_gridspec(1, 4, wspace=0.16, left=0.075, right=0.985, top=top, bottom=bottom)
     R = 10 + h
     xmax = 1.3 * R
     ys = [v["J_over_Jnever"] for rg, _ in REGS for v in S[f"{rg}_h{h}"].values()]
     ylo, yhi = min(ys) - 0.04, max(ys) + 0.04
     for c, (rg, title) in enumerate(REGS):
-        ax = fig.add_subplot(gs[r, c])
+        ax = fig.add_subplot(gs[0, c])
         d = S[f"{rg}_h{h}"]
         ax.axvspan(0, R, color=P["green_1"], zorder=0, lw=0)
         ax.axvline(R, color="black", lw=0.9, ls=(0, (4, 2)), zorder=1)
@@ -53,23 +54,25 @@ for r, h in enumerate((14, 50)):
         ax.set_xlim(-0.04 * R, xmax)
         ax.set_ylim(ylo, yhi)
         ax.tick_params(length=2.5, pad=1.5)
-        if r == 0:
-            ax.set_title(title, fontsize=_fs(7.8), pad=4)
+        ax.set_title(title, fontsize=_fs(7.8), pad=4)
         if c == 0:
             ax.set_ylabel("J / J(never)", labelpad=2)
         else:
             ax.set_yticklabels([])
         if c == 3:
             ax.text(R * 0.97, ylo + 0.04 * (yhi - ylo), f"R = {R}", ha="right", va="bottom", fontsize=_fs(6.4))
-    fig.axes[-4].text(-0.5, 0.5, f"h = {h}", transform=fig.axes[-4].transAxes, rotation=90, va="center", ha="center",
-                      fontsize=_fs(8.2), fontweight="normal")
-    panel_label(fig.axes[-4], "ab"[r], dx=-0.55, dy=1.02)
+        if c == 0:
+            panel_label(ax, "a" if h == 14 else "b", dx=-0.42, dy=1.12)
+    fig.text(0.53, bottom - 0.12, f"99th percentile of the run's peak harm (h = {h})", ha="center", va="center", fontsize=_fs(7.5))
+    if legend:
+        hs = [Line2D([], [], ls="", marker=mk, ms=5.2, mfc=fc, mec=ec, mew=0.6, label=lab) for a, (lab, fc, mk, sz, ec) in reversed(list(ARMS.items()))]
+        hs.append(Line2D([], [], color="black", lw=0.9, ls=(0, (4, 2)), label="budget R = 2k + h"))
+        hs.append(plt.Rectangle((0, 0), 1, 1, fc=P["green_1"], ec="none", label="inside the budget"))
+        fig.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.53, 0.27), ncol=3, fontsize=_fs(6.8), handletextpad=0.4,
+                   labelspacing=0.5, columnspacing=1.2, borderaxespad=0, frameon=False)
+    save(fig, name)
 
-fig.text(0.545, 0.21, "99th percentile of the run's peak harm", ha="center", va="center", fontsize=_fs(7.5))
-hs = [Line2D([], [], ls="", marker=mk, ms=5.2, mfc=fc, mec=ec, mew=0.6, label=lab) for a, (lab, fc, mk, sz, ec) in reversed(list(ARMS.items()))]
-hs.append(Line2D([], [], color="black", lw=0.9, ls=(0, (4, 2)), label="budget R = 2k + h"))
-hs.append(plt.Rectangle((0, 0), 1, 1, fc=P["green_1"], ec="none", label="inside the budget"))
-fig.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.53, 0.18), ncol=3, fontsize=_fs(6.8), handletextpad=0.4,
-           labelspacing=0.5, columnspacing=1.2, borderaxespad=0, frameon=False)
-save(fig, "risk_frontier")
+
+draw(14, "risk_frontier", True)
+draw(50, "risk_frontier_h50", False)
 print("risk_frontier ok")
