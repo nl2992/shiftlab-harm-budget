@@ -71,10 +71,8 @@ ov.text(bxp + 0.06, py(0.5 * (R + Hl.max())), f"+{Hl.max() - R:.0f}", color="#8B
 
 # ---- endpoint labels: method names in bold mono, times in sans, two aligned columns
 lx = px(43.5)
-ov.text(lx, py(Hl.max()) + 0.14, "STOP-LOSS", family=MONO, fontsize=8.8, fontweight="normal", color=P["red_strong"], va="bottom", ha="left")
-ov.text(lx + 0.72, py(Hl.max()) + 0.14, f"rollback $t$ = {roll_l}", fontsize=7.26, color=P["dark"], va="bottom", ha="left")
-ov.text(lx, py(R) - 0.12, "SHIELD", family=MONO, fontsize=8.8, fontweight="normal", color=P["blue_main"], va="top", ha="left")
-ov.text(lx + 0.72, py(R) - 0.12, f"rollback $t$ = {roll_s}", fontsize=7.26, color=P["dark"], va="top", ha="left")
+ov.text(lx, py(Hl.max()) + 0.14, f"stop-loss, rolled back at $t$ = {roll_l}", fontsize=8.4, color=P["red_strong"], va="bottom", ha="left")
+ov.text(lx, py(R) - 0.12, f"shield, rolled back at $t$ = {roll_s}", fontsize=8.4, color=P["blue_main"], va="top", ha="left")
 paste(ov, shield, lx - 0.16, py(R) - 0.2, 0.2)
 
 fig.savefig(HERE / "fig_mechanism.pdf", dpi=300)
