@@ -56,7 +56,7 @@ for p in pairs:
     if p["gainful"]:
         lab = p["name"].replace("__", " ").replace("_", "-").replace("unsw-nb15", "UNSW-NB15").replace("metropt3", "MetroPT-3").replace("cic-ids2017", "CIC-IDS2017")
         ax.text(xx + 0.32, s - (0.035 if "MetroPT-3 A" in lab else 0), lab, fontsize=_fs(6.5), va="center", ha="left", color=P["blue_main"], path_effects=[pe.withStroke(linewidth=2, foreground="white")])
-ax.set_xticks([t for t, _ in ticks]); ax.set_xticklabels([NAME.get(f, f) for _, f in ticks], fontsize=_fs(5.2))
+ax.set_xticks([t for t, _ in ticks]); ax.set_xticklabels([NAME.get(f, f) for _, f in ticks], fontsize=_fs(4.6))
 ax.tick_params(axis="x", length=0, pad=3); ax.tick_params(axis="y", length=2.5, pad=1.5)
 ax.set_xlim(0, x)
 ax.set_ylabel("cost relative to never, $J/J_{\\rm never}$", labelpad=2)
@@ -81,11 +81,11 @@ for y, (a, lab, k) in zip(ys, ARMS):
     v = tot[a]
     bx.barh(y, v, color=col, height=0.62, edgecolor="black", linewidth=0.5)
     bx.text(v + 0.03 * vmax, y, f"{v:,}", va="center", fontsize=_fs(6.4), color=col, fontweight="normal" if v == 0 else "normal")
-    bx.text(1.62 * vmax, y, f"{prim[a]['beats_never']}", va="center", ha="right", fontsize=_fs(6.4), color=P["dark"])
-bx.text(1.62 * vmax, len(ARMS) - 0.45, "cheaper than never", ha="right", va="bottom", fontsize=_fs(6.4), color=P["grey"], style="italic")
+    bx.text(1.88 * vmax, y, f"{prim[a]['beats_never']}", va="center", ha="right", fontsize=_fs(6.4), color=P["dark"])
+bx.text(1.88 * vmax, len(ARMS) - 0.45, "cheaper than never", ha="right", va="bottom", fontsize=_fs(6.4), color=P["grey"], style="italic")
 bx.set_ylim(-0.55, len(ARMS) - 0.05)
 bx.set_yticks(ys); bx.set_yticklabels([l for _, l, _ in ARMS], fontsize=_fs(6.6))
-bx.set_xlim(0, 1.65 * vmax); bx.set_xticks([0, 4000, 8000]); bx.set_xticklabels(["0", "4k", "8k"])
+bx.set_xlim(0, 1.9 * vmax); bx.set_xticks([0, 4000, 8000]); bx.set_xticklabels(["0", "4k", "8k"])
 bx.tick_params(axis="y", length=0, pad=2); bx.tick_params(axis="x", length=2.5, pad=1.5)
 bx.set_xlabel("runs above $R$, six cells", labelpad=1.5)
 panel_label(bx, "b", dx=-0.62, dy=1.02)

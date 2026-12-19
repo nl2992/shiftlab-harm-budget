@@ -72,9 +72,10 @@ for k, (ax, name) in enumerate(zip(axes, ("hotel_bookings__A", "hotel_bookings__
                                     fc="none", ec="#8B1E1E", lw=1.3, zorder=6, mutation_aspect=1 / 60))
         ax.text(t1 + 70, w.max() + 0.2, f"Wald peaks at {w.max():.0f} > $R$", color=P["red_strong"], fontsize=_fs(7.2),
                 fontweight="normal", va="center", ha="left", zorder=7)
-    below = s.max() > 3  # put the note under the shield's plateau, or above it when the shield never deploys
-    ax.text(1990, s.max() - 1.2 if below else s.max() + 1.2, f"shield holds at {s.max():.0f}" if below else "shield stays at 0",
-            color=P["blue_main"], fontsize=_fs(7.2), fontweight="normal", ha="right", va="top" if below else "bottom", zorder=7)
+    if s.max() > 3:  # shield deploys: note above its plateau at the right, clear of the Wald trace
+        ax.text(1990, s.max() + 0.8, f"shield holds at {s.max():.0f}", color=P["blue_main"], fontsize=_fs(7.2), ha="right", va="bottom", zorder=7)
+    else:            # shield never deploys: note at the left, before the Wald trace starts
+        ax.text(30, s.max() + 1.2, "shield at 0", color=P["blue_main"], fontsize=_fs(7.2), ha="left", va="bottom", zorder=7)
     ax.text(1990, R + 0.5, f"budget $R={R:.0f}$", ha="right", va="bottom", fontsize=_fs(6.6))
 axes[0].set_ylabel("harm $H_t$", labelpad=2)
 hs, ls_ = axes[0].get_legend_handles_labels()
