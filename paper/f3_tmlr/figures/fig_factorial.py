@@ -27,8 +27,8 @@ ax.set_ylim(-0.65, 1.3)
 ax.set_yticks([-0.5, 0, 0.5, 1])
 ax.set_xlabel("exposure ratio x = rd/h")
 ax.set_ylabel("share of Wald's gain kept (paced)")
-ax.text(0.011, 1.27, f"x < .5: median {S['F_paced']['median_ret_x_lt_05']:.0%}", fontsize=_fs(7), color=P["blue_main"], fontweight="normal", va="top")
-ax.text(0.011, -0.55, f"Spearman = {S['F_paced']['spearman_x_L']:.2f}", fontsize=_fs(6.6), color=P["dark"])
+ax.text(0.011, 1.27, f"x < .5: median {S['F_paced']['median_ret_x_lt_05']:.0%}", fontsize=_fs(6), color=P["blue_main"], fontweight="normal", va="top", bbox=dict(fc="white", ec="none", pad=0.6, alpha=0.8), zorder=8)
+ax.text(0.0115, -0.6, f"Spearman = {S['F_paced']['spearman_x_L']:.2f}", fontsize=_fs(5.6), color=P["dark"], bbox=dict(fc="white", ec="none", pad=0.6, alpha=0.8), zorder=8)
 hh = [ax.scatter([], [], c=col, marker="o", edgecolors="k", linewidths=0.35, s=16, label=f"h = {h}") for h, col in hc.items()]
 rh = [ax.scatter([], [], c="white", marker=m, edgecolors="k", linewidths=0.6, s=16, label=f"r = {r:g}") for r, m in rm.items()]
 ax.legend(handles=[v for p in zip(hh, rh) for v in p], frameon=False, fontsize=_fs(6.6), loc="upper center", bbox_to_anchor=(0.45, -0.2), handletextpad=0.1, labelspacing=0.2, ncol=3, columnspacing=0.8)
@@ -47,7 +47,7 @@ for i in range(2):
         ax.text(j, i, f"{M[i, j]:.0%}\nn={N[i, j]}", ha="center", va="center", fontsize=_fs(6.8), fontweight="normal" if M[i, j] > 0.5 else "normal")
 ax.set_xticks(range(3), ["x < .5", ".5–1", "x ≥ 1"], fontsize=_fs(6.8))
 ax.set_xlabel("exposure ratio x", fontsize=_fs(7.2), labelpad=2)
-ax.set_ylabel("feedback availability η", fontsize=_fs(7.2), labelpad=2)
+ax.set_ylabel("feedback availability η", fontsize=_fs(6.4), labelpad=6)
 ax.set_yticks(range(2), ["η ≥ .8", "η < .8"], fontsize=_fs(6.8))
 for sp in ax.spines.values():
     sp.set_visible(False)

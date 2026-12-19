@@ -11,8 +11,8 @@ mus = sorted(S["gain_levels"], reverse=True)
 xs = S["x_levels"]
 cmap = LinearSegmentedColormap.from_list("cost", [P["blue_main"], "#FFFFFF", P["red_strong"]])
 norm = TwoSlopeNorm(vmin=0.6, vcenter=1.0, vmax=1.1)
-fig = plt.figure(figsize=(WIDTH, 2.6))
-gs = fig.add_gridspec(1, 5, width_ratios=[1, 1, 1, 0.55, 1.0], wspace=0.3)
+fig = plt.figure(figsize=(WIDTH, 2.8))
+gs = fig.add_gridspec(1, 5, width_ratios=[1, 1, 1, 0.55, 1.2], wspace=0.22)
 titles = {"fixed": "Fixed delay", "dropout30": "30% dropout", "dropout_adverse60": "Adverse dropout"}
 for k, (f, t) in enumerate(titles.items()):
     ax = fig.add_subplot(gs[k])
@@ -20,7 +20,7 @@ for k, (f, t) in enumerate(titles.items()):
     ax.imshow(M, cmap=cmap, norm=norm, aspect="auto")
     for i, m in enumerate(mus):
         for j, x in enumerate(xs):
-            ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=_fs(6.4), color=P["dark"])
+            ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=_fs(4.6), color=P["dark"])
     ax.set_xticks(range(len(xs)), [f"{x:g}" for x in xs])
     ax.set_yticks(range(len(mus)), [f"{m:g}" for m in mus] if k == 0 else [])
     ax.set_xlabel("exposure ratio $x$")
@@ -29,7 +29,7 @@ for k, (f, t) in enumerate(titles.items()):
     ax.set_title(t, loc="left", fontsize=_fs(8), x=0.02)
     for s in ax.spines.values():
         s.set_visible(False)
-    ax.tick_params(length=0)
+    ax.tick_params(length=0, axis="y"); ax.tick_params(length=0, axis="x", labelsize=_fs(5.6))
     panel_label(ax, "abc"[k], -0.02 if k else -0.28, 1.12)
 ax = fig.add_subplot(gs[4])
 labs = ["null", "1/h", "x", "x, $\\eta$", "x, $\\eta$, $\\mu$", "x, $\\eta$, $\\hat{\\mu}_{50}$"]
@@ -42,6 +42,6 @@ for i, v in zip(range(len(vals))[::-1], vals):
 ax.set_yticks(range(len(vals))[::-1], labs)
 ax.set_xlim(0, max(vals) * 1.22)
 ax.set_xlabel("held-out MAE of $L$")
-ax.set_title("Explanatory models", loc="left", fontsize=_fs(8), x=-0.62)
-panel_label(ax, "d", -0.7, 1.12)
+ax.set_title("Explanatory models", loc="left", fontsize=_fs(8), x=-0.5)
+panel_label(ax, "d", -0.58, 1.12)
 save(fig, "gain_rate")

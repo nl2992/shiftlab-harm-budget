@@ -21,20 +21,20 @@ M = np.array([M_full[i] if i >= 0 else M_full[quiet_o if i == -1 else quiet_s].m
 order = [order_full[i] if i >= 0 else ("__q1" if i == -1 else "__q2") for i in sel]
 n_orig_rows = len(rows_o) + (1 if quiet_o else 0)
 nq = {"__q1": len(quiet_o), "__q2": len(quiet_s)}
-fig = plt.figure(figsize=(WIDTH, 3.6))
-gs = fig.add_gridspec(1, 2, width_ratios=[1.35, 1], wspace=0.3, left=0.2, right=0.965, top=0.855, bottom=0.2)
+fig = plt.figure(figsize=(WIDTH, 3.8))
+gs = fig.add_gridspec(1, 2, width_ratios=[1.35, 1], wspace=0.42, left=0.2, right=0.965, top=0.8, bottom=0.2)
 ax = fig.add_subplot(gs[0]); bx = fig.add_subplot(gs[1])
 cmap = LinearSegmentedColormap.from_list("w2r", ["#FFFFFF", P["red_1"], P["red_strong"], "#5E1B1A"])
 im = ax.pcolormesh(np.arange(M.shape[1] + 1) - 0.5, np.arange(M.shape[0] + 1) - 0.5, M, cmap=cmap, vmin=0, vmax=1, edgecolors="face", linewidth=0.3, rasterized=False)
 ax.set_xlim(-0.5, M.shape[1] - 0.5); ax.set_ylim(M.shape[0] - 0.5, -0.5)
-ax.set_xticks(range(len(cols))); ax.set_xticklabels([c[2] for c in cols], fontsize=_fs(7))
+ax.set_xticks(range(len(cols))); ax.set_xticklabels([c[2] for c in cols], fontsize=_fs(5.6), rotation=40, ha="left", rotation_mode="anchor")
 ax.xaxis.tick_top(); ax.tick_params(axis="x", length=0)
 RENAME = {"expensive_switch": "high switch fee", "dropout_adverse": "adverse dropout"}  # names used in the text
 lab = lambda g: (f"{nq[g]} other regime{'s' if nq[g] != 1 else ''} (max shown)" if g in nq else RENAME.get(g, g.replace("_", " ")))
 ax.set_yticks(range(len(order))); ax.set_yticklabels([("* " if g in stress and g not in nq else "") + lab(g) for g in order], fontsize=_fs(6.8))
 for t, g in zip(ax.get_yticklabels(), order):
     if g in nq: t.set_style("italic"); t.set_color(P["grey"])
-    elif g in stress: t.set_color(P["red_strong"]); t.set_fontweight("bold")
+    elif g in stress: t.set_color(P["red_strong"])
 ax.tick_params(axis="y", length=0, pad=2)
 for s in ax.spines.values(): s.set_visible(False)
 ax.axhline(n_orig_rows - 0.5, color=P["dark"], lw=0.8)
@@ -59,13 +59,13 @@ for k in range(len(conds)):  # one shared label over the two shield arms when bo
     if not cnt["f3_pi1_h14"][k] and not cnt["f3v2d_h14"][k]:
         bx.text(x[k] + 2.5 * w, 40, "both 0", ha="center", va="bottom", rotation=90, fontsize=_fs(7), color=P["blue_main"])
 bx.set_xticks(x); bx.set_xticklabels(["clean", "adverse\ndropout", "adverse\ndelay"])
-bx.set_ylabel(f"runs with harm above $R$=24 (of {tot[0]:,})")
+bx.set_ylabel(f"runs above $R$=24 (of {tot[0]:,})")
 bx.set_ylim(0, 1250); bx.set_yticks(range(0, 1201, 200)); bx.set_xlim(-0.55, 2.55)
-bx.legend(loc="upper center", ncol=2, fontsize=_fs(7), bbox_to_anchor=(0.45, -0.14), columnspacing=0.8, handletextpad=0.2, borderaxespad=0)
+bx.legend(loc="upper center", ncol=2, fontsize=_fs(7), bbox_to_anchor=(0.45, -0.2), columnspacing=0.8, handletextpad=0.2, borderaxespad=0)
 TY = 0.985  # one baseline for both panel letters and titles
 for axx, letter, title, dx in ((ax, "a", "simulation, registered run ($R$=20)", 0.13), (bx, "b", "real streams ($R$=24)", 0.09)):
     x0 = axx.get_position().x0 - dx
-    fig.text(x0, TY, letter, fontsize=_fs(10), fontweight="bold", va="baseline", ha="left")
+    fig.text(x0, TY, letter, fontsize=_fs(10), fontweight="normal", va="baseline", ha="left")
     fig.text(x0 + 0.03, TY, title, fontsize=_fs(8), va="baseline", ha="left")
 save(fig, "violations_full")
 print("tot runs", tot); print({a: v for a, v in cnt.items()})
