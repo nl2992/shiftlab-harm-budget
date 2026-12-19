@@ -7,7 +7,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from style import OUT, PALETTE as P, WIDTH, apply_style, load_json, panel_label, save
+from style import _fs, OUT, PALETTE as P, WIDTH, apply_style, load_json, panel_label, save
 
 HARMFUL = ["airlines", "bank"]
 BEN = ["criteo", "elec2", "openml_ldpa", "rialto", "spam", "uci_occupancy", "weather", "appliances",
@@ -38,23 +38,23 @@ for a, (lab, col, mk, R) in ARMS.items():
 ax.set_xscale("symlog", linthresh=10, linscale=0.8)
 ax.set_xlim(-120, 40)
 ax.set_xticks([-100, -50, -10, 0, 10, 30]); ax.set_xticklabels(["$-100$", "$-50$", "$-10$", "0", "10", "30"])
-ax.set_yticks([ypos[s] for s in order]); ax.set_yticklabels([s.replace("_", " ") for s in order], fontsize=7)
+ax.set_yticks([ypos[s] for s in order]); ax.set_yticklabels([s.replace("_", " ") for s in order], fontsize=_fs(7))
 ax.invert_yaxis(); ax.tick_params(axis="y", length=0)
 ax.set_xlabel("cost relative to never switching,\n$100\\,(J-J_{never})/J_{never}$ (%; left = better)")
-ax.set_title("Cost per stream", loc="left", fontsize=8.5)
-ax.text(0.99, 0.99, "harmful streams shaded", transform=ax.transAxes, ha="right", va="top", fontsize=6.5, color=P["red_strong"])
+ax.set_title("Cost per stream", loc="left", fontsize=_fs(8.5))
+ax.text(0.99, 0.99, "harmful streams shaded", transform=ax.transAxes, ha="right", va="top", fontsize=_fs(6.5), color=P["red_strong"])
 bx.axvline(1.0, color=P["red_strong"], lw=1.0)
 bx.set_xscale("log"); bx.set_xlim(0.15, 40)
-bx.text(1.1, -0.9, "budget", color=P["red_strong"], fontsize=7, va="center")
+bx.text(1.1, -0.9, "budget", color=P["red_strong"], fontsize=_fs(7), va="center")
 bx.set_ylim(len(order) + 0.5, -1.3); bx.tick_params(axis="y", left=False)
 bx.spines["left"].set_visible(False)
 bx.set_xlabel("worst sup-harm / own budget $R$\n(log; right of 1 = violation)")
-bx.set_title("Budget use", loc="left", fontsize=8.5)
+bx.set_title("Budget use", loc="left", fontsize=_fs(8.5))
 bx.set_xticks([0.3, 1, 3, 10, 30]); bx.set_xticklabels(["0.3", "1", "3", "10", "30"])
 bx.minorticks_off()
 fig.subplots_adjust(left=0.15, right=0.99, top=0.9, bottom=0.24)
 fig.legend(handles=[Line2D([], [], color=c, marker=m, lw=0, ms=5, label=l) for l, c, m, _ in ARMS.values()],
-           loc="lower center", ncol=4, bbox_to_anchor=(0.55, -0.01), fontsize=7.5, columnspacing=1.2, handletextpad=0.2)
+           loc="lower center", ncol=4, bbox_to_anchor=(0.55, -0.01), fontsize=_fs(7.5), columnspacing=1.2, handletextpad=0.2)
 save(fig, "real_streams")
 for s in order: print(s, {a: tuple(round(v, 2) for v in data[s][a]) for a in ARMS})
 print("max ratio per arm", {a: round(max(data[s][a][1] / ARMS[a][3] for s in order), 3) for a in ARMS})

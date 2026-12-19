@@ -2,7 +2,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 
-from style import PALETTE as P, RES, WIDTH, apply_style, load_json, panel_label, save
+from style import _fs, PALETTE as P, RES, WIDTH, apply_style, load_json, panel_label, save
 
 apply_style(8)
 S = load_json(RES / "factorial_summary.json")
@@ -27,13 +27,13 @@ ax.set_ylim(-0.65, 1.3)
 ax.set_yticks([-0.5, 0, 0.5, 1])
 ax.set_xlabel("exposure ratio x = rd/h")
 ax.set_ylabel("share of Wald's gain kept (paced)")
-ax.text(0.011, 1.27, f"x < .5: median {S['F_paced']['median_ret_x_lt_05']:.0%}", fontsize=7, color=P["blue_main"], fontweight="bold", va="top")
-ax.text(0.011, -0.55, f"Spearman = {S['F_paced']['spearman_x_L']:.2f}", fontsize=6.6, color=P["dark"])
+ax.text(0.011, 1.27, f"x < .5: median {S['F_paced']['median_ret_x_lt_05']:.0%}", fontsize=_fs(7), color=P["blue_main"], fontweight="bold", va="top")
+ax.text(0.011, -0.55, f"Spearman = {S['F_paced']['spearman_x_L']:.2f}", fontsize=_fs(6.6), color=P["dark"])
 hh = [ax.scatter([], [], c=col, marker="o", edgecolors="k", linewidths=0.35, s=16, label=f"h = {h}") for h, col in hc.items()]
 rh = [ax.scatter([], [], c="white", marker=m, edgecolors="k", linewidths=0.6, s=16, label=f"r = {r:g}") for r, m in rm.items()]
-ax.legend(handles=[v for p in zip(hh, rh) for v in p], frameon=False, fontsize=6.6, loc="upper center", bbox_to_anchor=(0.45, -0.2), handletextpad=0.1, labelspacing=0.2, ncol=3, columnspacing=0.8)
+ax.legend(handles=[v for p in zip(hh, rh) for v in p], frameon=False, fontsize=_fs(6.6), loc="upper center", bbox_to_anchor=(0.45, -0.2), handletextpad=0.1, labelspacing=0.2, ncol=3, columnspacing=0.8)
 panel_label(ax, "a", dx=-0.12)
-ax.set_title("fixed delay, r × d × h crossed", fontsize=7.6, loc="left", pad=8)
+ax.set_title("fixed delay, r × d × h crossed", fontsize=_fs(7.6), loc="left", pad=8)
 
 # b: (x, eta) map of median paced retention
 ax = fig.add_subplot(gs[1])
@@ -44,15 +44,15 @@ cmap = plt.matplotlib.colors.LinearSegmentedColormap.from_list("g", ["#F6CFCB", 
 ax.imshow(M, cmap=cmap, vmin=-1, vmax=1, aspect="auto")
 for i in range(2):
     for j in range(3):
-        ax.text(j, i, f"{M[i, j]:.0%}\nn={N[i, j]}", ha="center", va="center", fontsize=6.8, fontweight="bold" if M[i, j] > 0.5 else "normal")
-ax.set_xticks(range(3), ["x < .5", ".5–1", "x ≥ 1"], fontsize=6.8)
-ax.set_xlabel("exposure ratio x", fontsize=7.2, labelpad=2)
-ax.set_ylabel("feedback availability η", fontsize=7.2, labelpad=2)
-ax.set_yticks(range(2), ["η ≥ .8", "η < .8"], fontsize=6.8)
+        ax.text(j, i, f"{M[i, j]:.0%}\nn={N[i, j]}", ha="center", va="center", fontsize=_fs(6.8), fontweight="bold" if M[i, j] > 0.5 else "normal")
+ax.set_xticks(range(3), ["x < .5", ".5–1", "x ≥ 1"], fontsize=_fs(6.8))
+ax.set_xlabel("exposure ratio x", fontsize=_fs(7.2), labelpad=2)
+ax.set_ylabel("feedback availability η", fontsize=_fs(7.2), labelpad=2)
+ax.set_yticks(range(2), ["η ≥ .8", "η < .8"], fontsize=_fs(6.8))
 for sp in ax.spines.values():
     sp.set_visible(False)
 ax.tick_params(length=0)
-ax.set_title("operating map (x, η)", fontsize=7.6, loc="left", pad=8)
+ax.set_title("operating map (x, η)", fontsize=_fs(7.6), loc="left", pad=8)
 panel_label(ax, "b", dx=-0.25)
 
 # c: by feedback mechanism, median share kept on gainful cells
@@ -63,13 +63,13 @@ w = 0.26
 for k, (a, lab, col) in enumerate(arms):
     v = [S["by_feedback"][f][f"{a}_ret_med_gainful"] for f, _ in fbs]
     ax.bar(np.arange(3) + (k - 1) * w, v, w, color=col, edgecolor="k", lw=0.5, label=lab)
-ax.set_xticks(range(3), [l for _, l in fbs], fontsize=6.6)
+ax.set_xticks(range(3), [l for _, l in fbs], fontsize=_fs(6.6))
 for i, (f, _) in enumerate(fbs):
-    ax.text(i, 0.82, f"η={S['by_feedback'][f]['eta']:.2f}", ha="center", fontsize=6.3, color=P["grey"])
+    ax.text(i, 0.82, f"η={S['by_feedback'][f]['eta']:.2f}", ha="center", fontsize=_fs(6.3), color=P["grey"])
 ax.set_ylim(0, 1.3)
 ax.set_yticks([0, 0.25, 0.5, 0.75])
 ax.set_ylabel("median share of Wald's gain kept")
-ax.legend(frameon=False, fontsize=6.2, loc="upper center", bbox_to_anchor=(0.5, 1.02), handlelength=1, ncol=1, labelspacing=0.15)
-ax.set_title("feedback mechanism", fontsize=7.6, loc="left", pad=8)
+ax.legend(frameon=False, fontsize=_fs(6.2), loc="upper center", bbox_to_anchor=(0.5, 1.02), handlelength=1, ncol=1, labelspacing=0.15)
+ax.set_title("feedback mechanism", fontsize=_fs(7.6), loc="left", pad=8)
 panel_label(ax, "c", dx=-0.2)
 save(fig, "factorial")
