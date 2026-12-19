@@ -41,13 +41,13 @@ for ax, (src, title) in zip(axes, (("scarce", "Simulation (label-scarce family)"
     ax.text(1.0, 1.68, " $x$=1", ha="left", va="center", fontsize=_fs(7.5), color=P["grey"])
 axes[0].set_ylabel("share of Wald's gain given up, $L$\n(0 = all kept, 1 = none kept)")
 axes[0].text(1.7e-2, 1.04, "$L$=1: no gain kept", fontsize=_fs(7.5), color=P["dark"], va="bottom")
-axes[0].text(11, 0.04, "$L$=0: all gain kept", fontsize=_fs(7.5), color=P["dark"], va="bottom", ha="right")
+axes[0].text(11, -0.2, "$L$=0: all gain kept", fontsize=_fs(7.5), color=P["dark"], va="bottom", ha="right")
 axes[1].tick_params(axis="y", left=False)
 axes[1].spines["left"].set_visible(False)
 handles = [Line2D([], [], color=c, marker=m, lw=1.4, ms=5, label=l) for l, c, m in ARM_STYLE.values()]
 handles.append(Line2D([], [], color=P["grey"], marker="o", mfc="white", mew=1.4, lw=0, ms=6, label="open marker: median per bin of $x$"))
-fig.subplots_adjust(bottom=0.27, top=0.92, left=0.12, right=0.975)
-fig.text(0.545, 0.175, "exposure ratio $x=rd/h$ (disagreement rate $\\times$ label delay / headroom; log scale)", fontsize=_fs(8.5), ha="center", va="center")
+fig.subplots_adjust(bottom=0.3, top=0.92, left=0.12, right=0.975)
+fig.text(0.545, 0.15, "exposure ratio $x=rd/h$ (log scale)", fontsize=_fs(8.5), ha="center", va="center")
 fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.55, 0.0), fontsize=_fs(8), columnspacing=1.6)
 save(fig, "regime_map_full")
 for k, v in meds.items():
