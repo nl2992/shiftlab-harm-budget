@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-19T04:03:01.538606+00:00",
+ "generated": "2026-12-19T04:34:16.947878+00:00",
  "git": {
-  "commit": "66157195440a04735fd6c5a1d5c7ca17f2bb1635",
+  "commit": "715525cd8690bf14228e3d3c2654084716c2caf7",
   "branch": "polish/corrections",
   "dirty_files": []
  },
  "python": "3.12.2",
  "platform": "macOS-15.5-arm64-arm-64bit",
  "sandbox_code_version": {
-  "commit": "66157195440a04735fd6c5a1d5c7ca17f2bb1635",
+  "commit": "715525cd8690bf14228e3d3c2654084716c2caf7",
   "source_sha256": "265dcef21c567bc7",
   "package": "shiftlab.sandbox"
  },
  "manuscript": {
   "pdf": {
    "path": "paper/f3_tmlr/main.pdf",
-   "sha256": "abf43ae5ca7a7980679891ed6eb3181cdf7b61e8cd42f9b42021310cb05f21f3"
+   "sha256": "6f4e2cdb0819b1ec0bb73a1c484ad1918fb8e45329f2f4a3e47770779c8e07ca"
   },
-  "tex_sha256": "adf2d67ffcb30a77d32e911e472552c51e66ba94daf397d1e92a3c415bbd00d1"
+  "tex_sha256": "adff85f8255ad2bf40e3fc9d6071bd1b69eb9fd841d6e2e3da0009c9e47e733f"
  },
  "protocols": {
   "configs/tmlr_extension/accounting_AC1.json": "4b6f5a504a1773f737b5690c5860168bfc396e36412f6db1572ed4c5b233b961",
@@ -140,7 +140,7 @@
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/dev_v2_summary.json": "d9bb7d4e935ff224e9e76836ab4121b70bbb71c597c386de31cc4d097e176c52",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/exact_verification_summary.json": "dcc4f186442cf1f9865f7975f2429027b1670d81f3b4088e77be9607954aecfa",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/exposure_ratio_test.json": "961b2dd814d9082ce9988b63625de4c9ba14fab2d389595bc89b64c08bb92e86",
-  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/ext_summary.json": "228bfbc2fc0a6a472223998f403816824f263b46a59fb8283c76dcfed6d72003",
+  "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/ext_summary.json": "a730ad04f33df1421ddc168464aaf59f4e298cbd229402b2090ad6e848c22978",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/extended_natural_delay.json": "d280ed522cbf47a85be05170f3f118450085c14f0ec1c079593c06594415a50e",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/extended_w3.json": "0bdb1394ed2b6ce227d0dfc187f2e43e97842a888f256ba3490f03b3cec7b3da",
   "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/extended_w4.json": "b0f701c50c079bed72eacf560d9ae039343eae1e9ed36602c2e9d06011d924b8",
@@ -342,7 +342,7 @@
  },
  "code_package": {
   "files": 916,
-  "tree_sha256": "f2b34678e9a11ace55768896878a4bdde09f14efac893bb2b22a334eb7bdaddf",
+  "tree_sha256": "7e82499703f86069a728f3bbe7aa5cd8f4715a1445ccf6646965879e6fd77ec5",
   "note": "sha256 over sorted (relative path, file sha256) of the built anonymous supplement folder"
  }
 }
