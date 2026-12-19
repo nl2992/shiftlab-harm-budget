@@ -1,4 +1,4 @@
-\begin{thebibliography}{60}
+\begin{thebibliography}{59}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -301,13 +301,6 @@ Ahmadreza Moradipari, Christos Thrampoulidis, and Mahnoosh Alizadeh.
 S{\'e}rgio Moro, Paulo Rita, and Paulo Cortez.
 \newblock Bank marketing.
 \newblock UCI Machine Learning Repository, 2012.
-
-\bibitem[Mushava(2023)]{mushava2023fm}
-Jonah Mushava.
-\newblock Credit scoring with class imbalance data: An out-of-sample and
-  out-of-time perspective.
-\newblock Mendeley Data, version 3, 2023.
-\newblock CC BY 4.0.
 
 \bibitem[Podkopaev \& Ramdas(2022)Podkopaev and Ramdas]{podkopaev2022tracking}
 Aleksandr Podkopaev and Aaditya Ramdas.
