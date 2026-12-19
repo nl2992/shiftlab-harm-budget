@@ -15,7 +15,7 @@ ax.axhline(R, color=P["red_strong"], lw=1.1)
 ax.axhline(R - K, color=P["red_strong"], lw=0.8, ls=(0, (3, 2)))
 ax.text(T + 0.5, R, " budget $R$=20", color=P["red_strong"], va="center", fontsize=_fs(8))
 ax.text(T + 0.5, R - K - 0.1, " $R-k$=17", color=P["red_strong"], va="top", fontsize=_fs(8))
-ax.text(1.5, R - K / 2, "rollback reserve $k$ (the fee to undo)", color=P["red_strong"], va="center", fontsize=_fs(7.5))
+ax.text(1.5, R - K - 0.6, "rollback reserve $k$", color=P["red_strong"], va="top", fontsize=_fs(7.5))
 ax.axhline(0, color=P["neutral"], lw=0.8)
 ax.axvspan(0.5, NPLUS + 0.5, color=P["green_1"], lw=0, alpha=0.7)
 ax.text(NPLUS / 2 + 0.5, 27.8, "challenger\nbetter\n($Z$=+1)", ha="center", va="top", fontsize=_fs(7.5), color=P["dark"])
@@ -36,7 +36,7 @@ ax.legend(handles=[
     Line2D([], [], color=P["blue_main"], lw=2.0, label=f"shield: harm peaks at {Hs.max():.0f} = $R$,\nrolled back at $t$={roll_s}"),
     Line2D([], [], color=P["blue_secondary"], lw=1.1, ls=(0, (1, 1.2)), label="shield's check $W_t$ (fees, reserves,\nresolved and pending harm)"),
     Line2D([], [], color=P["red_strong"], lw=1.8, ls=(0, (5, 1.8)), label=f"naive stop-loss: harm peaks at\n{Hl.max():.0f} > $R$, rolled back at $t$={roll_l}"),
-], loc="lower right", fontsize=_fs(6.8), bbox_to_anchor=(1.0, 0.02), handlelength=2.6, borderaxespad=0.2, labelspacing=0.7)
+], loc="lower right", fontsize=_fs(6.2), bbox_to_anchor=(1.0, 0.0), handlelength=2.6, borderaxespad=0.2, labelspacing=0.7, frameon=True, facecolor="white", edgecolor="none", framealpha=1.0)
 panel_label(ax, "a", -0.07, 1.0)
 
 # bottom: labels in transit and deployed action
@@ -46,13 +46,13 @@ ax2.fill_between(t, 0, res["shield"]["pend"], step="post", color=P["blue_seconda
 for key, y, c in (("shield", -2.1, P["blue_main"]), ("stop", -3.3, P["red_strong"])):
     a = res[key]["rec"].a
     ax2.fill_between(t, y, y + 0.9, where=a == 1, step="post", color=c, lw=0)
-ax2.text(T + 0.5, -1.5, " shield deployed", color=P["blue_main"], fontsize=_fs(7.5), va="center")
-ax2.text(T + 0.5, -3.05, " stop-loss deployed", color=P["red_strong"], fontsize=_fs(7.5), va="center")
+ax2.text(T + 0.5, -1.5, " shield deployed", color=P["blue_main"], fontsize=_fs(6.8), va="center")
+ax2.text(T + 0.5, -3.2, " stop-loss deployed", color=P["red_strong"], fontsize=_fs(6.8), va="center")
 ax2.set_ylim(-3.8, 6.2); ax2.set_yticks([0, 2, 4])
-ax2.set_ylabel("labels in\ntransit $P_t$")
+ax2.set_ylabel("in transit $P_t$", fontsize=_fs(6.6))
 ax2.set_xlabel("round $t$")
 ax2.text(46.0, 3.9, f"$d$={D}: up to {int(res['shield']['pend'].max())}\nlabels in transit\n(pending reserve $P_t$)", fontsize=_fs(7.5), color=P["blue_main"], va="center")
-panel_label(ax2, "b", -0.07, 0.96)
+panel_label(ax2, "b", -0.07, 1.0)
 fig.align_ylabels([ax, ax2])
 save(fig, "mechanism_full")
 print("shield peak", Hs.max(), "rollback", roll_s, "| stoploss peak", Hl.max(), "rollback", roll_l,
