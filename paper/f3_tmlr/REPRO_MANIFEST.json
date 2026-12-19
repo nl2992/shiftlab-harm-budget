@@ -1,12 +1,17 @@
 {
- "generated": "2026-12-19T03:19:48.504293+00:00",
+ "generated": "2026-12-19T03:23:58.345120+00:00",
  "git": {
-  "commit": "c78d54e2c91817ae5077aad2bda41add74eb09ad",
+  "commit": "84545033ba572180b9dc91bc1c501835b9f2ca26",
   "branch": "polish/corrections",
   "dirty_files": []
  },
  "python": "3.12.2",
  "platform": "macOS-15.5-arm64-arm-64bit",
+ "sandbox_code_version": {
+  "commit": "84545033ba572180b9dc91bc1c501835b9f2ca26",
+  "source_sha256": "265dcef21c567bc7",
+  "package": "shiftlab.sandbox"
+ },
  "manuscript": {
   "pdf": {
    "path": "paper/f3_tmlr/main.pdf",
@@ -336,8 +341,8 @@
   "data/sprint_twin_losses/twin_metro.npz": "fd87a72383d158eda6564321537ed088a54fe9d077073435d191f2166fc2fc2a"
  },
  "code_package": {
-  "files": 924,
-  "tree_sha256": "d2338c0d144cc1e048a9542e4e034458092d0d349a3ac9c045ed124912d85ec9",
+  "files": 935,
+  "tree_sha256": "a2fc19d7091d9dca5a8a2e77ec1694cc891859f30496444928bb65c50240e1b4",
   "note": "sha256 over sorted (relative path, file sha256) of the built anonymous supplement folder"
  }
 }
