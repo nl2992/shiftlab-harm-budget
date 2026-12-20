@@ -507,7 +507,6 @@ Write $\xi_s=\chi_s(1-q_s/\pi_s)$ for monitored $s$. Fix the loss and flag seque
 \begin{table}[!htbp]
 \caption{Proposition~\ref{prop:reserves}: simulated first-spell length of the full-sampling shield on an all-harm sequence. The identity column checks that the spell equals $h=R-2k$; the rollback-branch column marks $d\ge h$, when the full feedback-blind lower bound applies. Sufficient horizon is also required. The first spell can exceed its feedback-blind portion when labels return before rollback.}\label{tab:prop3}\centering\small\input{tables/app_prop3.tex}
 \end{table}
-\FloatBarrier
 
 \subsection{Proposition~\ref{prop:price}}
 Let $y_i$ be the value of $Z$ on the $i$-th exposed round of the spell, $S_n=y_1+\dots+y_n$, and $m=R-2k-d$. During the first spell $N=1$, so $W_t=2k+\sum_{\text{released}}\chi_s+\#\text{pending}+g_t$. With fixed delay $d$ the pending rounds and the current round lie among the last $d$ rounds, so there are at most $d$ of them, and the released rounds form a prefix of the exposed sequence. Hence $W_t\le2k+d-S_n$, where $n$ is the number of released rounds. A forced rollback needs $W_t>R$, that is $S_n<-m$ for some $n$.
@@ -517,9 +516,8 @@ If $m<0$ the bound $e^{-2\mu m}\ge1$ is trivial, so take $m\ge0$ and $\theta=2\m
 For $\pm1$ steps with $\PP(y_i=+1\mid\text{past})=p'\ge p>\tfrac12$, put $\beta=(1-p)/p\in(0,1)$ (for $p<1$). Then $\E[\beta^{y_i}\mid\text{past}]=p'\beta+(1-p')/\beta$. This decreases in $p'$ and equals $1$ at $p'=p$, so $\beta^{S_n}$ is a nonnegative supermartingale started at $1$. Since $S_n$ is an integer, $S_n<-m$ means $S_n\le-(\lfloor m\rfloor+1)$, and Ville's inequality gives the bound $\beta^{\lfloor m\rfloor+1}$. $\square$
 
 \begin{table}[!htbp]
-\caption{Proposition~\ref{prop:price}: simulated forced-rollback frequency in the first deployment spell against the ruin bound (2{,}000 runs per cell); $z$ is the excess over the bound in binomial standard errors, zero when below. Positive bounds displayed as 0.0000 are rounded to four decimal places.}\label{tab:prop4}\centering\small\input{tables/app_prop4.tex}
+\caption{Proposition~\ref{prop:price}: simulated forced-rollback frequency in the first deployment spell against the ruin bound (2{,}000 runs per cell); $z$ is the excess over the bound in binomial standard errors, zero when below. Positive bounds displayed as 0.0000 are rounded to four decimal places.}\label{tab:prop4}\centering\footnotesize\renewcommand{\arraystretch}{0.92}\input{tables/app_prop4.tex}
 \end{table}
-\FloatBarrier
 
 \section{Sharper bound with settlement}\label{app:v2}
 \emph{Settlement.} Rounds with $\pi_s=1$ are accounted as before: worst case $1$ while pending, then the exact $\chi_s$, with no martingale term. For a round with $\pi_s<1$, fix a window $w\ge1$ (the declared delay if known, else a parameter). The round is \emph{unsettled} until round $s+w$ and is booked at $1$ whatever its coin shows. At $s+w$ it settles: it enters $M$, with $\psi(\lambda,\pi_s)$ added to $\Psi$, and contributes $\chi_s/\pi_s$ if queried and released, $1/\pi_s$ if queried and unreleased, and $0$ if not queried. The settled rounds at time $t$ are the sampled rounds with $s\le t-w$, so the settled martingale at time $t$ is the full sampled-round martingale at the earlier time $t-w$, and the event of Lemma~\ref{lem:coin} covers it. Unsettled rounds are bounded by $1$ pathwise, and validity does not depend on $w$.
@@ -790,7 +788,6 @@ Hence $Z_t\in\{-1,0,1\}$ and $\E Z_t=\mu_t=r(2p_t-1)$. The path $p$ is evaluated
 \subsection{The \NRegimes{} regimes}
 Table~\ref{tab:regimes_app} lists every regime with the path, disagreement rate, dependence, delay and overrides exactly as in the two configuration files (\texttt{regimes\_v1.json} and \texttt{regimes\_f3\_v1.json}). The 24 original regimes cover stationary null, benefit and harm, abrupt and gradual change, delayed or short-lived benefit, reversals and seasonality, dependence at four levels, informative and random delay, correlated errors and little disagreement, a high fee and scarce labels. The six stress regimes are described in Section~\ref{sec:exp}.
 
-\clearpage
 {\scriptsize
 \input{tables/app_regimes.tex}
 }
@@ -986,7 +983,7 @@ The anonymised supplement contains the code of the controllers and runners, the 
 \paragraph{Compute.}
 All experiments run on CPU only, with no GPU, in Python with multiple worker processes (up to $8$ for simulation and $6$ for the real-stream runs; $9$ in the studies of Sections~\ref{sec:regimemap} and~\ref{sec:ext}). Wall-clock times from the ledger are: registered confirmation (\NRegimes{} regimes, 18 arms, \NRunsPerArm{} runs per arm) \WallConfirm{} s; real-stream study (14 streams, \NStreamEpisodes{} episodes, 20 policy seeds, three conditions, 22 arms) \WallReal{} s; label-scarce variant selection \WallVSel{} s, its fresh-seed evaluation on the scarce family \WallVScarce{} s and on the registered \NRegimes{} regimes \WallVOrig{} s, and its second look at the real streams \WallVReal{} s. The \NLedgerStages{} timed stages in the ledger, including development and tuning, add up to about \WallTotalMin{} minutes. The ledger records neither the machine nor run times for the later screen and ablations.
 
-\clearpage\section{Full-detail figures}\label{app:figs}
+\section{Full-detail figures}\label{app:figs}
 The main-text figures show one message each. The versions with every arm, regime and point follow.
 \input{figures/fig_violations_full.tex}
 \input{figures/fig_cost_tail_full.tex}
