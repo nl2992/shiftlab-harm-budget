@@ -8,6 +8,7 @@
 \let\AND\relax
 \usepackage{algorithmic}
 \usepackage{array,longtable,placeins,dsfont}
+\setlength{\belowcaptionskip}{5pt}
 \makeatletter\setlength{\@fptop}{0pt}\makeatother % float-only pages start at the top
 \setlength{\LTcapwidth}{\textwidth} % longtable captions span the text width
 \input{tables/numbers.tex}
@@ -429,13 +430,13 @@ The regime map is correlational and was computed on outputs that already existed
 The level $\delta$ is the user's choice. In a protocol fixed before the run (four simulated regimes at $x=.5$, $h\in\{14,50\}$, 2{,}000 seeds per cell; Figure~\ref{fig:risk}) the guarantee held at every level, with \RiskPacedViol{} violations, and the paced cost falls monotonically in $\delta$ in all \RiskCells{} cells. At small headroom full sampling is the cheapest guaranteed arm and at larger headroom the paced shield is. Across cells the better shield arm is \RiskDetGapMin{} to \RiskDetGapMax{} percentage points cheaper than the worst-case reserve, which keeps the same budget by booking every unqueried round at one unit (details in Appendix~\ref{app:moved}).
 
 \section{Scope and practical considerations}\label{sec:limits}
-\paragraph{The harm objective.} The budget is measured against never switching, the reference a team has already accepted, and bounds the realised harm of the switch without certifying the challenger, so it is designed to sit beside model-quality evaluation. Because observed gains lower the check, a challenger with a net gain $G$ may give back up to $R+G$ from that low point before it is rolled back; a drawdown or windowed budget can cap such give-back.
+\paragraph{The harm objective.} The budget is measured against never switching, the reference a team has already accepted, and bounds the realised harm of the switch, so it sits beside model-quality evaluation. Because observed gains lower the check, a challenger with a net gain $G$ may give back up to $R+G$ from that low point before it is rolled back; a drawdown or windowed budget can cap such give-back.
 
 \paragraph{Exogenous outcomes.} The guarantee covers deployments in which the outcome occurs whatever model is deployed (O1), including informative delay, selection and missingness (O3). Deployments where the chosen model changes the outcome, and errors in recorded label values, need a causal reference and are outside its scope.
 
-\paragraph{What the cost $J$ includes.} $J$ adds the loss of the deployed model on every round, the fee $k$ per action change and the label price $c_q$ per requested label, and excludes the training and serving costs of running two models. The guarantee concerns harm $H_t$, which has no label price, so changing $c_q$ changes the economic cost and not the budget guarantee (Appendix~\ref{app:programme}). The cost ratios compare controllers on the same tapes and are not estimates of deployment cost.
+\paragraph{What the cost $J$ includes.} $J$ adds the loss of the deployed model on every round, the fee $k$ per action change and the label price $c_q$ per requested label, and excludes the training and serving costs of running two models. The guarantee concerns harm $H_t$, which has no label price, so changing $c_q$ changes the economic cost and not the budget guarantee (Appendix~\ref{app:programme}). The cost ratios are relative comparisons of controllers on the same tapes.
 
-\paragraph{Cached paired losses and end-to-end evaluation.} The real-stream results replay cached paired losses, which evaluates the controller rather than end-to-end model pipelines and does not charge the cost of logging both models' predictions. The 14 cached streams come from earlier work by the authors; two (openml\_ldpa, uci\_occupancy) were retained there by a screen that used outcomes on the replayed episodes, so Section~\ref{sec:exp} leads with the other 12, where full sampling at $h=14$ keeps \SensPiShareFourteen\% of the unconstrained rule's gain (\RealPiShareFourteen\% on all 14). Baselines are in-house heuristics or documented adapters, and each calibrated comparator has one tuned safety parameter. Real release times are available for two sources, hotel bookings and New York 311, so the natural-delay replay covers those; sources such as loan-level performance histories would extend it.
+\paragraph{Cached paired losses and end-to-end evaluation.} The real-stream results replay cached paired losses, which evaluates the controller on recorded losses; the cost of logging both models' predictions lies outside the replay. The 14 cached streams come from earlier work by the authors; two (openml\_ldpa, uci\_occupancy) were retained there by a screen that used outcomes on the replayed episodes, so Section~\ref{sec:exp} leads with the other 12, where full sampling at $h=14$ keeps \SensPiShareFourteen\% of the unconstrained rule's gain (\RealPiShareFourteen\% on all 14). Baselines are in-house heuristics or documented adapters, and each calibrated comparator has one tuned safety parameter. Real release times are available for two sources, hotel bookings and New York 311, so the natural-delay replay covers those; sources such as loan-level performance histories would extend it.
 
 \paragraph{Choosing the label budget and risk level.} Once the label budget $B$ is spent, further disagreements on exposed rounds are booked at one unit, so $B$ should be sized to the deployment: on the clean real streams at $h=50$, raising $B$ from 200 to $T$ lowered the pooled cost of full sampling from \LabFull{} to \LabFullAll{} (Appendix~\ref{app:protocols}). The paced shield gets cheaper as $\delta$ grows while staying within the budget (Section~\ref{sec:risk}). The operating map guides the arm: pace when $x<.5$ and labels return, or are lost only when unfavourable, and use full sampling otherwise.
 
@@ -444,7 +445,7 @@ A team that switches models under delayed, sampled or missing feedback can bound
 
 Empirically, the cost of the guarantee is organised by the exposure ratio $x$ (Spearman \RegHOneRho{} in the registered regime study, \FxRho{} in the factorial study, \HoRho{} on held-out families), with feedback availability as a second dimension. The paced shield keeps most of the unconstrained rule's gain where $x<.5$ and labels return; elsewhere full sampling is preferable. In the registered simulation full sampling had \COneTotal{} violations and the paced arms \CTwoTotal{}, far below their level $\delta$; no shield arm exceeded its budget on 12 cached real streams of recorded provenance, on \ConfAllPairs{} new stream-pairs in \ConfAllFamilies{} application families, or in a replay with real release times. Where switching paid, the shield cost less than never switching, and against the worst-case reserve it kept a paired median \RcDiff{} points more of the unconstrained rule's gain in the favourable cells.
 
-Any promotion rule, including a sequential test, an audit verdict or a conformally controlled policy, can serve as the inner rule. The budget bounds the realised harm of the switch and does not certify that the challenger is better; a challenger with net gain $G$ may give back up to $R+G$ from its high point.
+Any promotion rule, including a sequential test, an audit verdict or a conformally controlled policy, can serve as the inner rule. The budget bounds the realised harm of the switch, and a challenger with net gain $G$ may give back up to $R+G$ from its high point.
 
 \section*{Funding, competing interests and ethics}
 This work received no specific funding. The authors declare no competing interests. The study uses only publicly available datasets and involves no human participants, so no ethics or IRB approval was required.
@@ -474,7 +475,7 @@ Active model selection queries labels to identify a good model, with no harm bud
 \caption{Positioning against the nearest works (read from the abstracts of the cited records; ``--'' means not stated there). The harm budget is the only entry that bounds the realised cumulative harm of a reversible promotion pathwise, with fees, a rollback reserve, delayed or missing purchased labels and a reserve lower bound.}\label{tab:related}
 \centering\scriptsize
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular}{p{2.6cm}p{2.9cm}p{1.6cm}p{2.0cm}p{1.9cm}p{1.6cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.6cm}}
 \toprule
 Work & Quantity controlled & Form & Delayed or missing labels & Rollback and fees & Lower bound\\
 \midrule
@@ -642,7 +643,6 @@ Lower-bound result & Label complexity $\tilde\Theta(\rho^2/\varepsilon^2)$ & Fir
 \end{tabular}
 \end{table}
 
-\paragraph{Evaluation stages and cost against tail risk.}
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_pipeline.pdf}
