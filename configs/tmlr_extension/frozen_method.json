@@ -22,7 +22,7 @@
   "HALP": "Stage 2 negative result: no improvement over the paced shield",
   "S4 learned selector": "not needed (Stage 1 targets met)"
  },
- "development_evidence": "07_TMLR_EXTENSION_PROGRESS.md Stages 1-3; outputs/harmbudget/riskbudget/tmlr_extension/development/",
+ "development_evidence": "development stages 1-3; outputs/harmbudget/riskbudget/tmlr_extension/development/",
  "setting": {
   "k": 5.0,
   "R": "2k + h",

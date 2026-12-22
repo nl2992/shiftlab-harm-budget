@@ -1,6 +1,6 @@
 """TMLR extension Stage 1: evaluate prospective shield selectors on saved development outputs.
 
-Rule (written before results): 07_TMLR_EXTENSION_PROGRESS.md, "Stage 1 selection rule".
+Rule (written before results): the stage 1 selection rule of the development protocol (configs/tmlr_extension/selector_v2.json).
 Reads screen100 and 14-stream outputs plus their loss caches (only the label-free disagreement of
 earlier episodes reaches a selector). Writes
 outputs/harmbudget/riskbudget/tmlr_extension/development/selector/{grid,choice,check}.json and a ledger row.
@@ -140,7 +140,7 @@ def main():
     choice = {"chosen": asdict(chosen), "chosen_v0_registered": asdict(chosen_v0),
               "rank_top10_rev1": [(n, pooled[n]["median_eta"], pooled[n]["median_Delta"]) for n in order[:10]],
               "rank_top10_v0": [(n, prim[n]["median_eta"], prim[n]["median_Delta"]) for n in order_v0[:10]],
-              "best_fixed_on_primary": fixed_best, "rule": "07_TMLR_EXTENSION_PROGRESS.md Stage 1 selection rule"}  # fmt: skip
+              "best_fixed_on_primary": fixed_best, "rule": "stage 1 selection rule (configs/tmlr_extension/selector_v2.json)"}  # fmt: skip
     (OUT / "choice.json").write_text(json.dumps(choice, indent=1))
     # revision 2 (progress log): no-history episodes use a development prior on rho instead of a fixed arm
     stats = [x for x in json.loads((ROOT / "data/screen100_losses/stats.json").read_text()) if x["status"] == "built"]

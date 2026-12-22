@@ -15,7 +15,7 @@ rm -rf "$OUT/paper/manuscript/main.pdf" "$OUT/paper/manuscript/REPRO_MANIFEST.js
 find "$OUT/paper/manuscript" -maxdepth 1 \( -name '*.aux' -o -name '*.log' -o -name '*.blg' -o -name '*.fls' -o -name '*.fdb_latexmk' -o -name '*.out' \) -delete
 
 # Programme folder: keep only protocols, registrations, theory notes, ledger and results (not planning notes)
-KEEP="ledger results 02_DATASET_INVENTORY.csv 03F_RISK_BUDGET_DESIGN.md 03F_V3_SELECTION.md 04F_F3_CONFIRMATION_REGISTRATION.md 04_BASELINE_FIDELITY_REGISTRY.md 04_EXPERIMENT_PROTOCOL.md 05F_F3_REAL_STREAM_PROTOCOL.md 05G_F3_REAL_SCREEN100_PROTOCOL.md 05H_F3_PENDING_ESTIMATE_PROTOCOL.md 06_PROOF_AUDIT_B.md 06_THEOREM_LEDGER.md 07_STAGE6_THEORY_NOTE.md 07_TMLR_EXTENSION_PROGRESS.md"
+KEEP="ledger results 02_DATASET_INVENTORY.csv 03F_RISK_BUDGET_DESIGN.md 03F_V3_SELECTION.md 04F_F3_CONFIRMATION_REGISTRATION.md 04_BASELINE_FIDELITY_REGISTRY.md 04_EXPERIMENT_PROTOCOL.md 05F_F3_REAL_STREAM_PROTOCOL.md 05G_F3_REAL_SCREEN100_PROTOCOL.md 05H_F3_PENDING_ESTIMATE_PROTOCOL.md 06_THEOREM_LEDGER.md"
 for f in "$OUT/$P"/*; do b=$(basename "$f"); case " $KEEP " in *" $b "*) ;; *) rm -rf "$f";; esac; done
 rm -f "$OUT"/study/*.md 2>/dev/null || true
 # The repository is self-contained: no rewriting is needed, and the identity scan below fails the build on any hit.
