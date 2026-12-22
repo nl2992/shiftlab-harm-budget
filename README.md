@@ -19,25 +19,25 @@ Companion code for the TMLR submission *A Pathwise Harm Budget for Reversible Mo
 
 ## In plain words
 
-Think of a manager trialling a new hire to replace a trusted veteran.
+Think of a fund manager who is allowed to swap a proven benchmark holding for a new strategy.
 
-- The new hire might be much better, but nobody knows yet. **Reviews of their work arrive weeks late**, and only some of the work gets reviewed at all.
-- Switching has a price: onboarding when they start, and a handover if it goes badly. Those are the **fees**.
-- The manager is happy to risk a fixed amount on the trial, say a quarter's worth of mistakes. That is the **harm budget**.
+- The strategy might beat the benchmark, but nobody knows yet. **Its true performance is only confirmed late**: some positions have not settled, and only some of them get a full audit.
+- Switching has a price: trading costs on the way in and on the way out. Those are the **fees**.
+- The mandate sets a **loss limit**: the strategy may trail the benchmark by at most a fixed amount, counting costs, at any point in time. That is the harm budget.
 
-A careful finance officer makes this work. Before each week the officer adds up what the trial has cost so far, books every piece of unreviewed work *at its worst case*, sets aside the handover cost in advance, and lets the new hire carry on only if the total stays under the allowance. When good reviews come back, the booked worst case shrinks and the budget frees up, so a strong hire earns more room and a weak one is handed back before the allowance runs out.
+A risk desk makes this limit hold. Before each trading day it adds up what the strategy has cost relative to the benchmark so far, **marks every unsettled position at its worst case**, reserves the cost of unwinding, and approves the position only if the total stays inside the limit. As confirmations arrive, the worst-case marks shrink and the limit frees up, so a strategy that is working earns more room and one that is not is unwound before the limit is reached.
 
-That officer is the **shield**. It does not judge whether the new hire is talented; the manager's own hiring rule still decides that. The shield guarantees that the trial can never cost more than the allowance, however the reviews turn out.
+That desk is the **shield**. It does not pick strategies; the manager's own rule still does that. It guarantees that however the confirmations turn out, the swap never costs more than the loss limit.
 
 | In the story | In the paper |
 |---|---|
-| veteran / new hire | deployed model / challenger |
-| late, partial reviews | delayed and missing labels (some bought, some lost) |
-| onboarding and handover | switching fee k and a rollback reserve |
-| mistakes caught so far | resolved harm |
-| unreviewed work, booked at worst case | pending feedback in transit |
-| the allowance | harm budget R = 2k + h |
-| the finance officer | the shield (`W_t ≤ R` before every round) |
+| benchmark holding / new strategy | deployed model / challenger |
+| late, partial settlement and audits | delayed and missing labels (some bought, some lost) |
+| trading costs in and out | switching fee k and a rollback reserve |
+| shortfall versus the benchmark so far | resolved harm |
+| unsettled positions, marked at worst case | pending feedback in transit |
+| the loss limit | harm budget R = 2k + h |
+| the risk desk | the shield (`W_t ≤ R` before every round) |
 
 ## The idea
 
