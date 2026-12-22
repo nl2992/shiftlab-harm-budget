@@ -13,6 +13,13 @@ A team that wants to replace a deployed model with a challenger must decide when
 - `outputs/`: run outputs read by the figures and screen tables.
 - `paper/f3_tmlr/`: manuscript sources. `build.sh` regenerates every table and generated number from the committed results and builds the PDF.
 
+## Try the sandbox
+
+The Harm Budget Sandbox runs the repository's own shield on 11 synthetic tapes (five stress tapes and six simulated scenarios) and compares four methods side by side: no budget, full sampling, paced sampling and the worst-case reserve. Pick a tape, a headroom and a seed, step through the rounds, watch the budget, ride-out and rollback accounting, and download the trace as CSV.
+
+- **In the browser:** https://nl2992.github.io/shiftlab-harm-budget/ (a standalone page, rebuilt from `main` by `.github/workflows/sandbox-pages.yml`).
+- **Locally:** `python -m shiftlab.sandbox serve`, or `python -m shiftlab.sandbox export --out sandbox.html` for a single file that opens without a server. See `src/shiftlab/sandbox/README.md`.
+
 ## Setup
 
 ```bash
