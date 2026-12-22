@@ -7,7 +7,7 @@
  "full_over": 0,
  "discrepancies": 0,
  "property_tests_passed": true,
- "tests_run": 158,
+ "tests_run": 159,
  "mutants_detected": 5,
  "mutants_total": 5,
  "dp_max_by_delta": {

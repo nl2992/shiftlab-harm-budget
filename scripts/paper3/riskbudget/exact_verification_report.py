@@ -95,3 +95,16 @@ summ = {"configs": n, "paths": sum(r["n_paths"] for r in rows), "multi_path": cn
         "property_tests_passed": proc.returncode == 0, "tests_run": sum(len(v) for v in res.values()), "mutants_detected": sum(all(v) for v in muts.values()), "mutants_total": len(muts),
         "dp_max_by_delta": {str(d): max(v) for d, v in dp.items()}, "mutant_min": min(mut), "mutant_max": max(mut)}
 (root / "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/exact_verification_summary.json").write_text(json.dumps(summ, indent=1))
+
+# fail loudly: any failed property or mutation test, undetected mutant, discrepancy or risk exceedance is a nonzero exit
+_problems = []
+if proc.returncode != 0:
+    _problems.append("property or mutation tests failed")
+if summ["mutants_detected"] != summ["mutants_total"]:
+    _problems.append("an injected defect was not detected")
+for _k in ("discrepancies", "over_delta", "full_over"):
+    if summ[_k] != 0:
+        _problems.append(f"{_k} = {summ[_k]}")
+if _problems:
+    print("VERIFICATION FAILED: " + "; ".join(_problems), file=sys.stderr)
+    sys.exit(1)

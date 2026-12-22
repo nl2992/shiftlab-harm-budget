@@ -29,3 +29,7 @@ if __name__ == "__main__":
     med, cell, grouped, n_groups = intervals(diff, [(r["r"], r["h"]) for r in rows])
     print(f"{len(rows)} cells in {n_groups} groups; median paired difference {100 * med:.0f} points")
     print("cell-level 95% interval", [round(100 * v) for v in cell], "| grouped 95% interval", [round(100 * v) for v in grouped])
+    # the published values: 191 cells, median paired difference 23 points, grouped 95% interval 7 to 38
+    got = (len(rows), round(100 * med), [round(100 * v) for v in grouped])
+    if got != (191, 23, [7, 38]):
+        raise SystemExit(f"reserve comparison differs from the published values: {got}")

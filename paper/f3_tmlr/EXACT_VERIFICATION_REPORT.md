@@ -58,6 +58,7 @@ Sensitivity check: with the diagnostic width scale set to 0.3 the same calculati
 | `test_gains_have_the_right_sign` | 1 | 1 |
 | `test_label_usage_never_exceeds_budget` | 25 | 25 |
 | `test_ride_out_releases_rollback_reserve` | 1 | 1 |
+| `test_displayed_bound_drops_rollback_fee_exactly_in_ride_out` | 1 | 1 |
 
 ## Mutation tests (a deliberately defective shield must fail the verification)
 
