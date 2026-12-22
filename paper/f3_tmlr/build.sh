@@ -16,10 +16,13 @@ rm -f main.pdf
 "$PY" make_screen_tables.py >/dev/null
 "$PY" make_ext_tables.py
 "$PY" make_programme_tables.py >/dev/null
-# Macro files written by analysis scripts that read run outputs. Some run outputs (for example the gain-rate run arrays) are not
-# part of the anonymised supplement; when a script cannot run, its committed macro file is used as frozen input and this is reported.
+# Macro files written by analysis scripts that read run outputs. A script is skipped (its committed macro file is used as frozen
+# input, and this is reported) only when an input file is missing; any other failure stops the build.
 for s in adversarial_report analyze_gain_rate analyze_accounting analyze_utility_robustness wave5_report analyze_reserve_comparator; do
-  if ! "$PY" "$RB/$s.py" >/dev/null 2>&1; then echo "frozen (inputs unavailable, committed macros used): $s" >&2; fi
+  if ! "$PY" "$RB/$s.py" >/dev/null 2>"${TMPDIR:-/tmp}/rb_$s.err"; then
+    if grep -q "FileNotFoundError" "${TMPDIR:-/tmp}/rb_$s.err"; then echo "frozen (input missing, committed macros used): $s" >&2
+    else cat "${TMPDIR:-/tmp}/rb_$s.err" >&2; echo "analysis script failed: $s" >&2; exit 1; fi
+  fi
 done
 "$PY" texfmt.py
 if [ "${REGEN_FIGS:-0}" = 1 ]; then

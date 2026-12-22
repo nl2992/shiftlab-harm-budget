@@ -272,9 +272,7 @@ In the registered simulation (Table~\ref{tab:sim}; the six registered decision r
 
 The implementation is verified independently of the simulation. Exact enumeration of the production shield on short tapes covers \ExactConfigs{} configurations and \ExactPaths{} coin paths, with zero discrepancies against an independent reference accounting and no run above $R$ under full sampling; an exact dynamic programme for the anytime width at $T=120$ has largest violation probability \ExactDPFive{} at $\delta=.05$; and a deliberately defective width (scaled down) fails with probability \ExactMutLo{} to \ExactMutHi, so the check can fail. Property and mutation tests ship with the code. The ablations show that each reserve matters: without the pending reserve the worst-regime violation rate at $R=12$ is \AblNoPending, without the rollback reserve \AblNoRollback, and without the width \AblNoConf{} (Appendix Table~\ref{tab:ablation}).
 
-These checks complement the theorem and do not replace it. Theorem~\ref{thm:main} holds for every admissible fixed sequence, whereas simulated counts describe the tapes studied; for the paced arms the random regimes are far from worst-case tapes, so their few exceedances show how conservative the width is on them. Figure~\ref{fig:violations} shows the exceedance in every regime and the share of runs above the budget on the real streams.
-
-\input{figures/fig_violations.tex}
+These checks complement the theorem and do not replace it. Theorem~\ref{thm:main} holds for every admissible fixed sequence, whereas simulated counts describe the tapes studied; for the paced arms the random regimes are far from worst-case tapes, so their few exceedances show how conservative the width is on them. Per-regime exceedances and the share of runs above the budget on the real streams are plotted in Appendix Figure~\ref{fig:violations}.
 
 \subsection{Utility relative to budget-respecting alternatives}\label{sec:exp_utility}
 The most direct comparison is with the other controller that keeps the budget on every tape, the deterministic worst-case reserve, which books every unqueried exposed round at one unit and never credits it. Table~\ref{tab:reserve_main} compares the paced shield, full sampling and the reserve on the gainful cells of the factorial study with $x<.5$, matched on tapes, headroom, labels and seeds.
@@ -760,6 +758,7 @@ We evaluate 14 cached streams of paired 0/1 losses: \NStreamEpisodes{} episodes,
 
 \paragraph{What the policy seeds randomise.} Only the controllers' coins; the tape of a real-stream episode is fixed, so the runs of one episode add evidence about the controller and share one tape (Appendix~\ref{app:setupdetail}).
 
+\input{figures/fig_violations.tex}
 \subsection{Budget exceedance and utility}
 We first establish that the shield stays within its budget in simulation, then measure how much of the challenger's benefit it preserves and how the comparison policies behave on the same regimes.
 
@@ -1092,17 +1091,17 @@ The anonymised supplement contains the code of the controllers and runners, the 
 Result & Run & Analyse\\\midrule
 Registered simulation (Sec.~\ref{sec:exp}) & \texttt{run\_confirm.py -{}-open-confirmation} & \texttt{analyze\_confirm.py}\\
 Real streams & \texttt{run\_real.py} & \texttt{analyze\_real.py}\\
-Pending-estimate rules & \texttt{run\_pending.py} & \texttt{analyze\_calib.py}\\
+Pending-estimate rules & \texttt{run\_pending.py} & \texttt{make\_tables.py}\\
 Propositions~\ref{prop:reserves} and~\ref{prop:price} & \texttt{check\_props.py} & ---\\
 Label-scarce variant & \texttt{select\_v3.py, run\_v3.py, run\_real\_v3.py} & \texttt{analyze\_v3.py, analyze\_real\_v3.py}\\
 Exposure-ratio test & \texttt{exposure\_ratio\_test.py} & ---\\
-Post hoc ablations, width control, label budget & \texttt{run\_real\_ablations.py, run\_noconf\_control.py, run\_label\_budget.py} & \texttt{analyze\_extended.py}\\
+Post hoc ablations, width control, label budget & \texttt{run\_real\_ablations.py, run\_noconf\_control.py, run\_label\_budget.py} & \texttt{make\_tables.py}\\
 Fair comparators and regime map (Sec.~\ref{sec:regimemap}) & \texttt{calibrate\_comparators\_ext.py, run\_fair\_comparators.py, run\_regime\_confirmation.py} & \texttt{analyze\_fair.py, analyze\_regime.py}\\
 Independent stream validation (Sec.~\ref{sec:ext}) & \texttt{build\_confirmation.py, run\_independent\_validation.py} & \texttt{analyze\_confirmation.py; export\_ext\_summary.py}\\
-Reserve comparator & \texttt{run\_factorial.py} & \texttt{analyze\_reserve\_comparator.py; reproduce\_reserve\_intervals.py}\\
+Reserve comparator & \texttt{run\_factorial.py} & \texttt{analyze\_factorial.py, analyze\_reserve\_comparator.py; reproduce\_reserve\_intervals.py}\\
 Exact enumeration and mutation tests & \texttt{tests/ (\texttt{python -m pytest -q})} & \texttt{exact\_verification\_report.py}\\
 \bottomrule\end{tabular}\end{table}
-Tables and generated numbers are rebuilt from the committed result files by \texttt{build.sh} (all \texttt{tables/} files; the PDFs in \texttt{figures/} are frozen and each has a generator \texttt{figures/fig\_*.py}, rerun with \texttt{REGEN\_FIGS=1}). Property and mutation tests are in \texttt{tests/}; the exact-verification report runs them. The supplement's README lists the source of each public dataset; the raw files are not redistributed. Seeds are integers drawn from the blocks of the seed registry (smoke, development, model selection, confirmation), which are disjoint; the confirmation block is opened once, and the run refuses to start if its output directory already exists.
+Tables and generated numbers are rebuilt from the committed result files by \texttt{build.sh}: the \texttt{make\_*.py} generators and the analysis scripts that write the \texttt{*\_macros.tex} files rerun from the run outputs shipped in the supplement (\texttt{outputs/paper3/riskbudget/}). A script whose input file is absent is reported as frozen and its committed macro file is used. The PDFs in \texttt{figures/} are frozen; each has a generator \texttt{figures/fig\_*.py}, rerun with \texttt{REGEN\_FIGS=1}. Property and mutation tests are in \texttt{tests/}; the exact-verification report runs them. The supplement's README lists the source of each public dataset; the raw files are not redistributed. Seeds are integers drawn from the blocks of the seed registry (smoke, development, model selection, confirmation), which are disjoint; the confirmation block is opened once, and the run refuses to start if its output directory already exists.
 
 \paragraph{Compute.}
 All experiments run on CPU only, with no GPU, in Python with multiple worker processes (up to $8$ for simulation and $6$ for the real-stream runs; $9$ in the studies of Appendices~\ref{sec:regimemap} and~\ref{sec:ext}). Wall-clock times from the ledger are: registered confirmation (\NRegimes{} regimes, 18 arms, \NRunsPerArm{} runs per arm) \WallConfirm{} s; real-stream study (14 streams, \NStreamEpisodes{} episodes, 20 policy seeds, three conditions, 22 arms) \WallReal{} s; label-scarce variant selection \WallVSel{} s, its fresh-seed evaluation on the scarce family \WallVScarce{} s and on the registered \NRegimes{} regimes \WallVOrig{} s, and its second look at the real streams \WallVReal{} s. The \NLedgerStages{} timed stages in the ledger, including development and tuning, add up to about \WallTotalMin{} minutes. The ledger records neither the machine nor run times for the later screen and ablations.

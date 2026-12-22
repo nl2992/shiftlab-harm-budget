@@ -71,7 +71,7 @@ Anonymised code and data for the TMLR submission. CPU only; Python >= 3.11.
 - `tests/`: automated tests (accounting invariants, exact enumeration, mutation tests, sandbox, reproducibility).
 - `src/shiftlab/sandbox/`: an interactive sandbox over the same shield (`python -m shiftlab.sandbox serve`); see its README. Synthetic tapes, CPU only.
 - `outputs/`: run outputs read by the figures and screen tables.
-- `paper/f3_tmlr/`: LaTeX sources; `build.sh` regenerates every table and generated number from the committed result files and builds the PDF.
+- `paper/f3_tmlr/`: LaTeX sources; `build.sh` regenerates the tables (`make_*.py`) and the `*_macros.tex` files from the run outputs in `outputs/` and builds the PDF; if an input file of a macro script is absent it reports the file as frozen and uses the committed one. The figure PDFs are frozen (generators in `paper/f3_tmlr/figures/`, rerun with `REGEN_FIGS=1`).
 
 ## Reproducing
 - Tables and numbers of the paper from the committed results: `sh paper/f3_tmlr/build.sh`.

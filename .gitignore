@@ -19,6 +19,11 @@ outputs/paper3/riskbudget/*
 !outputs/paper3/riskbudget/noconf_control/
 !outputs/paper3/riskbudget/label_budget/
 !outputs/paper3/riskbudget/pending_estimate/
+!outputs/paper3/riskbudget/tmlr_extension/
+outputs/paper3/riskbudget/tmlr_extension/*
+!outputs/paper3/riskbudget/tmlr_extension/factorial/
+!outputs/paper3/riskbudget/tmlr_extension/gain_rate/
+!outputs/paper3/riskbudget/tmlr_extension/accounting/
 *.aux
 *.log
 *.out

@@ -141,3 +141,34 @@ def test_mutant_is_detected(name):
     assert not any(  # and the production shield passes the same battery
         enumerate_paths(factory(R, 0.05, p), tp, K, 99, 2, 0.05, R)["discrepancies"]
         for tp in _tapes(10, 6, 11) for R in (5.0, 7.0) for p in (1.0, 0.5))
+
+
+def test_displayed_bound_drops_rollback_fee_exactly_in_ride_out(monkeypatch):
+    """The sandbox's W is Hb + k in ordinary deployment and Hb alone once riding (the rollback reserve is released)."""
+    from shiftlab.sandbox import engine
+    from shiftlab.sandbox.config import RunConfig
+    from shiftlab.sandbox.presets import PRESETS
+
+    made = []
+    orig = engine._Probe
+
+    class Spy(orig):
+        def __init__(self, pol, k):
+            super().__init__(pol, k)
+            made.append(self)
+
+    monkeypatch.setattr(engine, "_Probe", Spy)
+    checked_ride = checked_normal = 0
+    for name in PRESETS:
+        for h in (14.0, 400.0):
+            tr = engine._execute(RunConfig(name, "full", 1, h))[2]
+            probe = made[-1]
+            Hb, k = probe.pol.Hb, probe.k
+            for r in tr.rows:
+                if r["W"] != r["W"]:
+                    continue
+                expect = Hb[r["t"] - 1] + (0.0 if r["riding"] else k)
+                assert r["W"] == pytest.approx(expect)
+                checked_ride += r["riding"]
+                checked_normal += 1 - r["riding"]
+    assert checked_ride > 0 and checked_normal > 0
