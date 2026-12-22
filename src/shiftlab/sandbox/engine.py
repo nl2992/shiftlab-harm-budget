@@ -8,6 +8,7 @@ import numpy as np
 
 from shiftlab.paper3.contracts import Costs, Paper3Decision, PolicyAdapter, ProblemSpec
 from shiftlab.paper3.joint.harness import make_policy
+from shiftlab.paper3.riskbudget.comparators import CusumRollback, StopLossPlugin
 from shiftlab.paper3.riskbudget.shield_v2 import RiskBudgetShieldV2
 from shiftlab.paper3.simulation import CONFIG_DIR, run_policy
 
@@ -108,7 +109,14 @@ def _execute(cfg: RunConfig):
         B = cfg.label_budget if cfg.label_budget is not None else B0
         spec = ProblemSpec(T=spec.T, B=B, costs=spec.costs, delay_known=spec.delay_known, delay_kind=spec.delay_kind)
         inner = make_policy(_ARMS["wald_cut"]["policy"], p.T)
-    pol = inner if cfg.method == "unconstrained" else RiskBudgetShieldV2(inner, R, **_shield_params(cfg), name=cfg.method)
+    if cfg.method == "unconstrained":
+        pol = inner
+    elif cfg.method == "cusum":
+        pol = CusumRollback(inner, 4.0)
+    elif cfg.method == "stoploss":
+        pol = StopLossPlugin(inner, R)
+    else:
+        pol = RiskBudgetShieldV2(inner, R, **_shield_params(cfg), name=cfg.method)
     probe = _Probe(pol, k)
     rec = run_policy(pol, tape, spec, cfg.seed)
     a = np.asarray(rec.a, int)

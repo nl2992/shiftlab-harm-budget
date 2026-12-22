@@ -5,7 +5,7 @@ import argparse
 import json
 import sys
 
-from .config import METHODS, RunConfig
+from .config import ALL_METHODS, RunConfig
 from .engine import run
 from .presets import PRESETS
 from .trace import Trace
@@ -17,7 +17,7 @@ def main(argv=None) -> int:
     sub.add_parser("list", help="list presets")
     r = sub.add_parser("run", help="run one configuration")
     r.add_argument("--preset", required=True)
-    r.add_argument("--method", choices=METHODS, default="paced")
+    r.add_argument("--method", choices=ALL_METHODS, default="paced")
     r.add_argument("--seed", type=int, default=1)
     r.add_argument("--headroom", type=float, default=14.0)
     r.add_argument("--delta", type=float, default=0.05)

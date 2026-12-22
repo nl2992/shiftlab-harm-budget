@@ -39,3 +39,23 @@ def test_source_fingerprint_covers_dependencies():
     for need in ("bounds_v2.py", "regime_experiments.json", "index.html", "f3_confirmation_arms_v1.json"):
         assert any(r.endswith(need) for r in rel), need
     assert len(code_version()["source_sha256"]) == 16
+
+
+@pytest.mark.parametrize("preset", list(PRESETS))
+@pytest.mark.parametrize("method", ["cusum", "stoploss"])
+def test_existing_rules_run_on_every_tape_and_are_reproducible(preset, method):
+    a = run(RunConfig(preset, method, 1, 14.0))
+    b = run(RunConfig(preset, method, 1, 14.0))
+    assert a.digest() == b.digest()
+    assert a.summary["labels_used"] <= a.meta["label_budget"]
+
+
+def test_bundle_holds_every_method_and_shields_stay_within_budget():
+    from shiftlab.sandbox.bundle import bundle
+    from shiftlab.sandbox.config import ALL_METHODS
+
+    b = bundle("stress/A_all_harm", 1, 14.0)
+    assert set(b) == set(ALL_METHODS)
+    for m in ("full", "paced", "reserve"):
+        assert b[m]["summary"]["within_budget"]
+    assert "H" in b["cusum"]["columns"] and "W" not in b["cusum"]["columns"]  # rules without a shield keep only what the page draws

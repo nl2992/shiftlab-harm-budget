@@ -8,6 +8,10 @@ SCHEMA = "sandbox_run_config_v1"
 # unconstrained: the inner promotion rule alone (no budget); full: shield with every exposed round queried (delta = 0);
 # paced: the paced shield (delta > 0, sampled labels, settlement check); reserve: worst-case reserve (deterministic form of paced).
 METHODS = ("unconstrained", "full", "paced", "reserve")
+# Existing rules wrapped around the same inner rule: a CUSUM monitor that forces a rollback (h = 4), and a naive stop-loss at the same R
+# (books resolved harm and fees only: no reserve for labels in transit). Neither carries a pathwise guarantee; they are shown for comparison.
+RIVALS = ("cusum", "stoploss")
+ALL_METHODS = METHODS + RIVALS
 
 
 @dataclass(frozen=True)
@@ -20,8 +24,8 @@ class RunConfig:
     label_budget: int | None = None  # None: the preset's own budget
 
     def __post_init__(self):
-        if self.method not in METHODS:
-            raise ValueError(f"method must be one of {METHODS}, got {self.method!r}")
+        if self.method not in ALL_METHODS:
+            raise ValueError(f"method must be one of {ALL_METHODS}, got {self.method!r}")
         if not 0.0 <= self.delta < 1.0:
             raise ValueError("delta must lie in [0, 1)")
         if self.headroom <= 0:

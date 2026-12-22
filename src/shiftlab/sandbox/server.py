@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 from urllib.parse import parse_qs, urlparse
 
-from .bundle import HEADROOMS, SEEDS, bundle, catalogue
+from .bundle import HEADROOMS, SEEDS, bundle, catalogue, scoreboard
 from .presets import PRESETS
 
 INDEX = files("shiftlab.sandbox").joinpath("ui/index.html")
@@ -40,6 +40,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, render_page().encode(), "text/html; charset=utf-8")
         if u.path == "/api/catalogue":
             return self._json(200, catalogue())
+        if u.path == "/api/scoreboard":
+            return self._json(200, scoreboard())
         if u.path == "/api/bundle":
             try:
                 preset = q["preset"]
@@ -70,7 +72,7 @@ def export_static(path: str, presets: list[str] | None = None, seeds=(1, 2, 3)) 
     cat = catalogue()
     cat["presets"] = [q for q in cat["presets"] if q["name"] in names]  # only what is embedded
     cat["seeds"] = list(seeds)
-    data = {"catalogue": cat, "bundles": {f"{p}|{s}|{h:g}": bundle(p, s, h) for p in names for s in seeds for h in HEADROOMS}}
+    data = {"catalogue": cat, "scoreboard": scoreboard(), "bundles": {f"{p}|{s}|{h:g}": bundle(p, s, h) for p in names for s in seeds for h in HEADROOMS}}
     html = render_page(data)
     open(path, "w", encoding="utf-8").write(html)
     return len(html)

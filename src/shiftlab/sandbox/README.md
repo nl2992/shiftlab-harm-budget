@@ -24,6 +24,8 @@ CPU only; a run takes well under a second. The interface is preset-driven: it ru
 | `full` | the shield with every exposed round queried (no sampling width; the guarantee is deterministic) |
 | `paced` | the paced shield with sampled labels and the settlement check (guarantee with probability at least 1 - delta) |
 | `reserve` | the worst-case reserve: every unqueried exposed round booked at one unit and never credited (deterministic guarantee) |
+| `cusum` | the paper's CUSUM-rollback comparator (h = 4) around the same inner rule: it rolls back when returned labels turn bad; no pathwise guarantee |
+| `stoploss` | the paper's naive stop-loss comparator at the same R: resolved harm and fees only, no reserve for labels in transit; no pathwise guarantee |
 
 `full` uses the v2 class with `pi_min = 1`; a test checks that its decisions equal those of the frozen v1 full-sampling arm on every stress tape.
 

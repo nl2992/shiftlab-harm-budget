@@ -15,7 +15,7 @@ A team that wants to replace a deployed model with a challenger must decide when
 
 ## Try the sandbox
 
-The Harm Budget Sandbox runs the repository's own shield on 11 synthetic tapes (five stress tapes and six simulated scenarios) and compares four methods side by side: no budget, full sampling, paced sampling and the worst-case reserve. Pick a tape, a headroom and a seed, step through the rounds, watch the budget, ride-out and rollback accounting, and download the trace as CSV.
+The Harm Budget Sandbox runs the repository's own shield on 11 synthetic tapes (five stress tapes and six simulated scenarios) and compares six rules side by side: three existing ones (the inner rule alone, CUSUM rollback and a naive stop-loss) and the three shield variants (full sampling, paced sampling and the worst-case reserve). Pick a tape, a headroom and a seed, replay the rounds with a plain-language readout, see which rules cross the budget, open the Scoreboard for all 11 tapes with 5 seeds each, and read a step-by-step explanation of the accounting under "How it works".
 
 - **In the browser:** https://nl2992.github.io/shiftlab-harm-budget/ (a standalone page, rebuilt from `main` by `.github/workflows/sandbox-pages.yml`).
 - **Locally:** `python -m shiftlab.sandbox serve`, or `python -m shiftlab.sandbox export --out sandbox.html` for a single file that opens without a server. See `src/shiftlab/sandbox/README.md`.

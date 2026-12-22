@@ -6,370 +6,429 @@
 <meta name="color-scheme" content="light dark">
 <title>Harm budget sandbox</title>
 <style>
-/* Tokens follow the semantic names of the Apple-style web tokens (system font stack, no external fonts, light and dark by system setting). */
+/* One page, three views (Run a tape, Scoreboard, How it works). System font stack, no external resources, light and dark by system setting. */
 :root{
   color-scheme: light dark;
-  --bg:#ffffff; --bg-2:#f2f2f7; --bg-cell:#ffffff;
-  --label:#000000; --label-2:#55555b; --separator:rgba(60,60,67,.29); --fill:rgba(120,120,128,.12); --fill-strong:rgba(120,120,128,.2);
-  --accent:#0062ce; --accent-fill:#0071ec; --on-accent:#ffffff;
-  --c-none:#6c6c70; --c-full:#0062ce; --c-paced:#1f7a3a; --c-reserve:#b84a00; --budget:#c4221a; --ok:#1f7a3a; --bad:#c4221a;
-  --radius-sm:10px; --radius-md:14px; --space:8px;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --bg:#f5f5f7; --card:#ffffff; --label:#1d1d1f; --label-2:#5b5b61; --line:rgba(60,60,67,.18); --fill:rgba(120,120,128,.11); --fill-2:rgba(120,120,128,.2);
+  --accent:#0062ce; --on-accent:#ffffff;
+  --c-none:#6c6c70; --c-cusum:#8a3fc4; --c-stop:#a6336a; --c-full:#0062ce; --c-paced:#1f7a3a; --c-reserve:#b84a00;
+  --budget:#c4221a; --budget-fill:rgba(196,34,26,.07); --ok:#1f7a3a; --bad:#c4221a; --good-bar:#1f7a3a;
+  --r:14px; --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#000000; --bg-2:#1c1c1e; --bg-cell:#1c1c1e;
-    --label:#ffffff; --label-2:#a9a9b4; --separator:rgba(84,84,88,.6); --fill:rgba(120,120,128,.24); --fill-strong:rgba(120,120,128,.36);
-    --accent:#3f9eff; --accent-fill:#0974df;
-    --c-none:#a1a1a6; --c-full:#4ea6ff; --c-paced:#40d36a; --c-reserve:#ff9f0a; --budget:#ff6961; --ok:#40d36a; --bad:#ff6961;
+    --bg:#000000; --card:#1c1c1e; --label:#f5f5f7; --label-2:#a9a9b4; --line:rgba(84,84,88,.6); --fill:rgba(120,120,128,.24); --fill-2:rgba(120,120,128,.36);
+    --accent:#3f9eff; --on-accent:#001a33;
+    --c-none:#a1a1a6; --c-cusum:#c9a0ff; --c-stop:#ff8fbf; --c-full:#4ea6ff; --c-paced:#40d36a; --c-reserve:#ff9f0a;
+    --budget:#ff6961; --budget-fill:rgba(255,105,97,.1); --ok:#40d36a; --bad:#ff6961; --good-bar:#40d36a;
   }
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{font:15px/1.4 var(--font);color:var(--label);background:var(--bg-2);-webkit-font-smoothing:antialiased}
+html,body{margin:0}
+body{font:15px/1.45 var(--font);color:var(--label);background:var(--bg);-webkit-font-smoothing:antialiased}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--accent-fill);color:var(--on-accent);padding:8px 12px;border-radius:8px;z-index:10}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 12px;border-radius:8px;z-index:10}
 .skip:focus{left:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 
-/* Layout: sidebar and content on wide screens, stacked on narrow ones (switch by width, not by device). */
-.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100%}
-aside{background:var(--bg);border-right:1px solid var(--separator);padding:20px 12px 24px;overflow:auto;max-height:100vh;position:sticky;top:0}
-aside h1{font-size:17px;font-weight:600;margin:0 8px 2px}
-aside .sub{color:var(--label-2);font-size:13px;margin:0 8px 16px}
-.group{font-size:12px;font-weight:600;color:var(--label-2);letter-spacing:.02em;margin:16px 8px 4px;text-transform:uppercase}
-.nav{list-style:none;margin:0;padding:0}
-.nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:32px;transition:background .15s}
-.nav button:hover{background:var(--fill)}
-.nav button[aria-current="true"]{background:var(--accent-fill);color:var(--on-accent)}
-.nav button small{display:block;opacity:.8;font-size:12px}
-main{padding:20px 28px 40px;max-width:1180px;width:100%;margin:0 auto}
-.toolbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:16px}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+header h1{font-size:17px;margin:0;font-weight:650}
+header .tag{font-size:12px;color:var(--label-2);margin:0}
+.tabs{display:inline-flex;background:var(--fill);border-radius:10px;padding:2px;gap:2px}
+.tabs button{border:0;background:none;padding:6px 16px;border-radius:8px;cursor:pointer;min-height:32px;color:var(--label-2);font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--label);box-shadow:0 1px 3px rgba(0,0,0,.16);font-weight:600}
+main{padding:22px 0 56px}
+h2{font-size:24px;line-height:1.2;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
+.lede{color:var(--label-2);margin:0 0 18px;max-width:68ch}
+.fine{font-size:12.5px;color:var(--label-2)}
+.mono,code{font-family:var(--mono);font-size:12px;word-break:break-all}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
 .field{display:flex;align-items:center;gap:8px}
-.field>label,.field>span.l{font-size:13px;color:var(--label-2)}
+.field>span.l{font-size:13px;color:var(--label-2)}
+select.pick{appearance:none;-webkit-appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238a8a90' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:10px;padding:7px 34px 7px 12px;min-height:34px;font-weight:600;max-width:100%}
 .seg{display:inline-flex;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
-.seg button{border:0;background:none;padding:5px 14px;border-radius:7px;cursor:pointer;min-height:28px;min-width:44px;transition:background .15s}
-.seg button[aria-pressed="true"]{background:var(--bg-cell);box-shadow:0 1px 2px rgba(0,0,0,.18);font-weight:600}
-.step{display:inline-flex;align-items:center;gap:2px;background:var(--fill);border-radius:9px;padding:2px}
-.step button{border:0;background:none;width:32px;height:28px;border-radius:7px;cursor:pointer;font-size:17px;line-height:1}
-.step output{min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
-.btn{border:1px solid var(--separator);background:var(--bg-cell);padding:5px 14px;border-radius:9px;cursor:pointer;min-height:28px;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px);background:var(--fill)}
-.btn:active{transform:none}
-h2{font-size:22px;font-weight:700;margin:4px 0 2px}
-.blurb{color:var(--label-2);margin:0 0 16px;max-width:70ch}
+.seg button{border:0;background:none;padding:5px 13px;border-radius:7px;cursor:pointer;min-height:28px;min-width:40px}
+.seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.18);font-weight:600}
+.step{display:inline-flex;align-items:center;background:var(--fill);border-radius:9px;padding:2px}
+.step button{border:0;background:none;width:30px;height:28px;border-radius:7px;cursor:pointer;font-size:17px;line-height:1}
+.step output{min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.btn{border:1px solid var(--line);background:var(--card);padding:5px 13px;border-radius:9px;cursor:pointer;min-height:30px}
+.btn:hover{background:var(--fill)}
+.btn.link{border:0;background:none;color:var(--accent);padding:4px 6px;min-height:28px}
+.btn.link:hover{text-decoration:underline;background:none}
 
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.card{background:var(--bg-cell);border-radius:var(--radius-md);padding:12px 14px;border:1px solid var(--separator);transition:transform .15s}
-.card:hover{transform:translateY(-2px)}
-.card .name{display:flex;align-items:center;gap:8px;font-weight:600}
-.card .name svg{flex:none}
-.card .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:4px}
-.card .v small{font-size:13px;font-weight:400;color:var(--label-2)}
-.card .row{font-size:13px;color:var(--label-2);font-variant-numeric:tabular-nums}
-.status{font-weight:600;font-size:13px;margin-top:6px;display:flex;gap:6px;align-items:center}
-.status.ok{color:var(--ok)} .status.bad{color:var(--bad)}
-.card label.toggle{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--label-2);margin-top:8px;min-height:24px}
+/* verdict + chips */
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:12px;font-size:15px}
+.verdict b{font-weight:650}
+.chips{margin-bottom:12px}
+.chips .grp{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:6px}
+.chips .gl{font-size:11.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--label-2);margin-top:8px}
+.chip{display:flex;flex-direction:column;gap:1px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;min-width:150px;flex:1 1 150px;max-width:260px;transition:border-color .15s,opacity .15s}
+.chip[aria-pressed="false"]{opacity:.5}
+.chip[aria-pressed="true"]{border-color:var(--sw)}
+.chip .n{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px}
+.chip .v{font-size:13px;font-variant-numeric:tabular-nums;color:var(--label-2)}
+.chip .v b{color:var(--label);font-weight:650}
+.chip .s{font-weight:650}.chip .s.ok{color:var(--ok)}.chip .s.bad{color:var(--bad)}
 
-.panel{background:var(--bg-cell);border:1px solid var(--separator);border-radius:var(--radius-md);padding:10px 12px 6px;margin-bottom:12px}
-.panel h3{font-size:13px;font-weight:600;margin:0 0 2px;display:flex;justify-content:space-between;gap:8px;color:var(--label)}
-.panel h3 span{font-weight:400;color:var(--label-2)}
+/* panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 8px;margin-bottom:12px}
+.panel h3{font-size:13.5px;font-weight:650;margin:0 0 4px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.panel h3 span{font-weight:400;color:var(--label-2);font-size:12.5px}
 svg.plot{display:block;width:100%;touch-action:pan-y;user-select:none}
 svg text{font-family:var(--font);fill:var(--label-2);font-size:11px}
-svg .grid{stroke:var(--separator);stroke-width:1}
-svg .axis text{font-variant-numeric:tabular-nums}
+svg .grid{stroke:var(--line);stroke-width:1}
 svg .cur{stroke:var(--label);stroke-width:1;stroke-dasharray:3 3}
-svg .rlabel{fill:var(--budget);font-weight:600}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--label-2);margin:2px 0 6px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.readout{position:sticky;top:0;z-index:5;background:var(--bg-cell);border:1px solid var(--separator);border-radius:var(--radius-md);padding:8px 12px;margin-bottom:12px;display:grid;grid-template-columns:minmax(160px,1.2fr) repeat(4,minmax(0,1fr));gap:4px 12px;font-size:13px;font-variant-numeric:tabular-nums}
-.readout .h{color:var(--label-2);font-size:12px}
-.readout input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent-fill);min-height:28px}
-.evlist{font-size:12px;color:var(--label-2)}
-details{background:var(--bg-cell);border:1px solid var(--separator);border-radius:var(--radius-md);padding:8px 12px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:600;min-height:28px;display:flex;align-items:center}
-.tablewrap{max-height:320px;overflow:auto;margin-top:8px}
-table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
-th,td{text-align:right;padding:3px 8px;border-bottom:1px solid var(--separator);white-space:nowrap}
-th{position:sticky;top:0;background:var(--bg-cell)}
-td:last-child,th:last-child{text-align:left}
-.scope{color:var(--label-2);font-size:13px;max-width:80ch}
-code,.mono{font-family:var(--mono);font-size:12px;word-break:break-all}
-.repro{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:8px}
-.repro code{flex:1 1 320px;background:var(--fill);padding:8px 10px;border-radius:8px}
-.error{background:var(--bg-cell);border:1px solid var(--bad);color:var(--bad);border-radius:var(--radius-md);padding:12px 14px}
-.loading{color:var(--label-2)}
+svg .rlabel{fill:var(--budget);font-weight:650}
+.moment{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.moment .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center}
+.moment .rd{font-weight:650}
+.moment p{margin:6px 0 0}
+.moment p.ev{color:var(--label-2);font-size:14px}
+.moment input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--accent);min-height:28px}
+.moment .jump{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}
+.sub{display:flex;gap:2px;margin:18px 0 10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid3 .panel{margin:0}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--label-2);font-size:12px}
+.tablewrap{overflow:auto;max-height:340px}
+.tablewrap th{position:sticky;top:0;background:var(--card)}
+.error{background:var(--card);border:1px solid var(--bad);color:var(--bad);border-radius:var(--r);padding:12px 14px}
 
-@media (max-width:900px){
-  .app{grid-template-columns:1fr}
-  aside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--separator)}
-  aside{padding:12px 12px 8px}
-  aside .sub{display:none}
-  .group{margin-top:8px}
-  .nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
-  .nav li{flex:none;scroll-snap-align:start}
-  .nav button{min-height:44px;width:190px;background:var(--fill)}
-  main{padding:16px 14px 32px}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .readout{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .seg button,.btn{min-height:44px}.step button{height:44px;width:44px}
-}
-@media (max-width:520px){.cards{grid-template-columns:1fr}}
-@media (prefers-reduced-motion: reduce){*{transition:none!important}.card:hover,.btn:hover{transform:none}}
-@media print{aside,.toolbar{display:none}.app{display:block}}
+/* scoreboard */
+.bars{display:grid;grid-template-columns:minmax(150px,230px) 1fr auto;gap:10px 14px;align-items:center;margin:8px 0 4px}
+.bars .nm{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.bars .track{background:var(--fill);border-radius:999px;height:12px;overflow:hidden}
+.bars .fillbar{height:100%;border-radius:999px}
+.bars .num{font-variant-numeric:tabular-nums;font-weight:650;min-width:5.5ch;text-align:right}
+.bars .g{grid-column:2/-1;margin:-6px 0 4px;font-size:12px;color:var(--label-2)}
+.heat td.cell{text-align:center;font-weight:600;border-radius:0}
+.heat td.cell.bad{background:var(--budget-fill);color:var(--bad)}
+.heat td.cell.ok{color:var(--label)}
+.heat tr.row{cursor:pointer}.heat tr.row:hover td{background:var(--fill)}
+.heat th.m{text-align:center;max-width:110px;white-space:normal}
+
+/* how it works */
+.steps{counter-reset:s;display:grid;gap:12px}
+.step-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 12px;display:grid;grid-template-columns:34px 1fr;gap:4px 14px}
+.step-card::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;grid-row:1/3}
+.step-card h3{margin:2px 0 2px;font-size:16px}
+.step-card p{margin:0 0 6px;max-width:72ch}
+.step-card .eq{font-family:var(--mono);font-size:13px;background:var(--fill);border-radius:8px;padding:6px 10px;display:inline-block;margin:2px 0 6px}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin:14px 0}
+
+@media (max-width:820px){.grid3{grid-template-columns:1fr}.bars{grid-template-columns:1fr auto}.bars .track{grid-column:1/-1;grid-row:2}.bars .g{grid-column:1/-1}}
+@media (max-width:560px){main{padding-top:14px}.chip{max-width:none}h2{font-size:21px}.controls{gap:8px 12px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media print{header.top .tabs,.controls{display:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the plots</a>
-<div class="app">
-  <aside aria-label="Tapes">
-    <h1>Harm budget sandbox</h1>
-    <p class="sub">The repository's shield, run on a tape you pick.</p>
-    <div id="nav"></div>
-  </aside>
-  <main id="main" tabindex="-1">
-    <div class="toolbar" role="group" aria-label="Run settings">
-      <div class="field"><span class="l" id="hl">Headroom h</span><div class="seg" id="seg-h" role="group" aria-labelledby="hl"></div></div>
-      <div class="field"><span class="l" id="sl">Seed</span>
-        <div class="step" role="group" aria-labelledby="sl"><button id="seed-" aria-label="Previous seed">&minus;</button><output id="seed" aria-live="polite">1</output><button id="seed+" aria-label="Next seed">+</button></div></div>
-      <div class="field"><span class="l" id="fl">Events for</span><div class="seg" id="seg-f" role="group" aria-labelledby="fl"></div></div>
-      <button class="btn" id="dl">Download CSV</button>
-    </div>
-    <div id="content"><p class="loading">Loading.</p></div>
-  </main>
-</div>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="wrap">
+  <div><h1>Harm budget sandbox</h1><p class="tag">A pathwise budget on harm, next to the rules people use today. Synthetic tapes.</p></div>
+  <div class="tabs" role="tablist" aria-label="Views" id="tabs"></div>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap" id="view"><p class="fine">Loading.</p></div></main>
 <script>
 /*__INLINE_DATA__*/
 (function(){
 "use strict";
+/* ---------- definitions ---------- */
 const METHODS=[
-  {id:"unconstrained",label:"No budget",long:"Inner rule alone",color:"var(--c-none)",dash:"6 4",shape:"square"},
-  {id:"full",label:"Full sampling",long:"Query every exposed round",color:"var(--c-full)",dash:"",shape:"circle"},
-  {id:"paced",label:"Paced sampling",long:"Sampled labels, settlement check",color:"var(--c-paced)",dash:"",shape:"triangle"},
-  {id:"reserve",label:"Worst-case reserve",long:"Unqueried rounds booked at one unit",color:"var(--c-reserve)",dash:"2 3",shape:"diamond"}];
-const SHIELDS=METHODS.slice(1);
-const EVROWS=[["promotion","Promotion","▲"],["rollback","Rollback","▼"],["veto","Veto","✕"],["forced_rollback","Forced rollback","◆"],
-  ["full_sampling","Escalation to full sampling","●"],["sampled","Sampled monitoring","|"],["ride_out","Ride-out","▮"]];
-const PANELS=[
-  {key:"H",title:"Realised harm H",note:"excess loss against never switching, plus switching fees",methods:METHODS,budget:true},
-  {key:"W",title:"Booked bound W",note:"what the shield books on the deployed rounds; it stays at or below R",methods:SHIELDS,budget:true},
-  {key:"pending",title:"Feedback in transit",note:"units booked for labels that have not returned",methods:SHIELDS},
-  {key:"remaining",title:"Budget remaining, R − W",note:"room left for the check on deployed rounds",methods:SHIELDS,zero:true}];
-const S={cat:null,preset:null,h:14,seed:1,focus:"paced",bundle:null,t:1,show:{unconstrained:true,full:true,paced:true,reserve:true}};
+  {id:"unconstrained",label:"No budget",short:"Inner rule alone",color:"var(--c-none)",dash:"6 4",shape:"square",grp:"rule",guar:"none"},
+  {id:"cusum",label:"CUSUM rollback",short:"Rolls back when returned labels turn bad",color:"var(--c-cusum)",dash:"1 3",shape:"circle",grp:"rule",guar:"none"},
+  {id:"stoploss",label:"Stop-loss",short:"Naive budget: resolved harm and fees only",color:"var(--c-stop)",dash:"9 3 2 3",shape:"diamond",grp:"rule",guar:"none"},
+  {id:"full",label:"Full sampling",short:"Shield, queries every exposed round",color:"var(--c-full)",dash:"",shape:"circle",grp:"shield",guar:"deterministic"},
+  {id:"paced",label:"Paced sampling",short:"Shield, sampled labels and a width term",color:"var(--c-paced)",dash:"",shape:"triangle",grp:"shield",guar:"probability at least 1 − δ (δ = 0.05)"},
+  {id:"reserve",label:"Worst-case reserve",short:"Shield, unqueried rounds booked at one unit",color:"var(--c-reserve)",dash:"2 3",shape:"diamond",grp:"shield",guar:"deterministic"}];
+const BY=Object.fromEntries(METHODS.map(m=>[m.id,m]));
+const SHIELDS=METHODS.filter(m=>m.grp==="shield");
+const EV_MAIN=[["promotion","Promotion","▲"],["rollback","Rollback","▼"],["veto","Veto","✕"],["forced_rollback","Forced rollback","◆"],["ride_out","Ride-out","▮"]];
+const EV_MORE=[["full_sampling","Full sampling","●"],["sampled","Sampled","│"],["blind","Booked blind","○"]];
+const S={cat:null,sb:null,tab:"run",preset:null,h:14,seed:1,bundle:null,data:{},t:1,T:1,focus:"paced",sub:"books",moreEv:false,
+  vis:{unconstrained:true,cusum:true,stoploss:true,full:false,paced:true,reserve:false}};
 const $=(s,r=document)=>r.querySelector(s);
 const NS="http://www.w3.org/2000/svg";
 const el=(n,a={},kids=[])=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);kids.forEach(c=>e.append(c));return e};
+const h$=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 const fmt=v=>v==null||Number.isNaN(v)?"–":(Math.abs(v)>=100?v.toFixed(0):Math.round(v*100)/100).toString();
+const EPS=1e-9;
 
+/* ---------- data ---------- */
+const inl=()=>window.__SANDBOX_DATA__;
+async function getCatalogue(){return inl()?inl().catalogue:(await fetch("/api/catalogue")).json()}
+async function getScoreboard(){if(S.sb)return S.sb;S.sb=inl()?inl().scoreboard:await (await fetch("/api/scoreboard")).json();return S.sb}
 async function getBundle(){
-  const key=`${S.preset}|${S.seed}|${S.h}`;
-  const inl=window.__SANDBOX_DATA__;
-  if(inl) return inl.bundles[key];
+  if(inl())return inl().bundles[`${S.preset}|${S.seed}|${S.h}`];
   const r=await fetch(`/api/bundle?preset=${encodeURIComponent(S.preset)}&seed=${S.seed}&headroom=${S.h}`);
-  if(!r.ok) throw new Error((await r.json()).error||r.statusText);
-  return r.json();
+  if(!r.ok)throw new Error((await r.json()).error||r.statusText);return r.json();
 }
-async function getCatalogue(){
-  if(window.__SANDBOX_DATA__) return window.__SANDBOX_DATA__.catalogue;
-  return (await fetch("/api/catalogue")).json();
+const rowsOf=tr=>{const o={};tr.columns.forEach((n,i)=>o[n]=tr.rows.map(r=>r[i]));return o};
+const preset=()=>S.cat.presets.find(p=>p.name===S.preset);
+const Rof=()=>S.bundle.paced.meta.R;
+const visible=()=>METHODS.filter(m=>S.vis[m.id]);
+const peak=id=>S.bundle[id].summary.sup_H;
+const crossed=id=>peak(id)>Rof()+EPS;
+
+/* ---------- routing ---------- */
+function writeHash(){
+  const x=S.tab==="run"?`${encodeURIComponent(S.preset)}|${S.seed}|${S.h}`:S.tab==="score"?`scoreboard|${S.h}`:"how";
+  history.replaceState(null,"","#"+x);
 }
-function rowsOf(tr){ // columns -> arrays
-  const c=tr.columns, o={}; c.forEach((n,i)=>o[n]=tr.rows.map(r=>r[i])); return o;
+function readHash(){
+  const hs=decodeURIComponent(location.hash.slice(1)).split("|");
+  if(hs[0]==="how"){S.tab="how";return}
+  if(hs[0]==="scoreboard"){S.tab="score";if(S.cat.headrooms.includes(+hs[1]))S.h=+hs[1];return}
+  if(S.cat.presets.some(p=>p.name===hs[0]))S.preset=hs[0];
+  if(hs[1]&&S.cat.seeds.includes(+hs[1]))S.seed=+hs[1];
+  if(hs[2]&&S.cat.headrooms.includes(+hs[2]))S.h=+hs[2];
+}
+function go(tab,opts={}){
+  S.tab=tab;Object.assign(S,opts);
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===S.tab)));
+  writeHash();render();window.scrollTo({top:0});
 }
 
-function buildNav(){
-  const nav=$("#nav");nav.textContent="";
-  for(const [kind,title] of [["stress","Stress tapes"],["scenario","Scenarios"]]){
-    const g=document.createElement("div");g.className="group";g.textContent=title;nav.append(g);
-    const ul=document.createElement("ul");ul.className="nav";
-    for(const p of S.cat.presets.filter(p=>p.kind===kind)){
-      const li=document.createElement("li"),b=document.createElement("button");
-      b.innerHTML=`${p.title}<small>${p.T} rounds, labels return after ${p.delay}</small>`;
-      b.dataset.name=p.name;b.setAttribute("aria-current",String(p.name===S.preset));
-      b.onclick=()=>{S.preset=p.name;S.t=1;sync();load()};
-      li.append(b);ul.append(li);
-    }
-    nav.append(ul);
-  }
+/* ---------- shared widgets ---------- */
+function swatch(m,w=26){return el("svg",{width:w,height:10,"aria-hidden":"true"},[el("line",{x1:0,x2:w,y1:5,y2:5,stroke:m.color,"stroke-width":2.4,"stroke-dasharray":m.dash,"stroke-linecap":"round"})])}
+function headroomSeg(onchange){
+  const f=h$("div","field"),l=h$("span","l","Headroom h");l.id="hl";const sg=h$("div","seg");sg.setAttribute("role","group");sg.setAttribute("aria-labelledby","hl");
+  for(const h of S.cat.headrooms){const b=h$("button","",h);b.setAttribute("aria-pressed",String(h===S.h));b.onclick=()=>{S.h=h;onchange()};sg.append(b)}
+  f.append(l,sg);return f;
 }
-function buildControls(){
-  const sh=$("#seg-h");sh.textContent="";
-  for(const h of S.cat.headrooms){const b=document.createElement("button");b.textContent=h;b.dataset.h=h;b.onclick=()=>{S.h=h;sync();load()};sh.append(b)}
-  const sf=$("#seg-f");sf.textContent="";
-  for(const m of SHIELDS){const b=document.createElement("button");b.textContent=m.label;b.dataset.m=m.id;b.onclick=()=>{S.focus=m.id;sync();draw()};sf.append(b)}
-  document.getElementById("seed-").onclick=()=>{S.seed=Math.max(S.cat.seeds[0],S.seed-1);sync();load()};
-  document.getElementById("seed+").onclick=()=>{S.seed=Math.min(S.cat.seeds[S.cat.seeds.length-1],S.seed+1);sync();load()};
-  $("#dl").onclick=downloadCsv;
-}
-function sync(){
-  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.name===S.preset)));
-  document.querySelectorAll("#seg-h button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.h===S.h)));
-  document.querySelectorAll("#seg-f button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===S.focus)));
-  $("#seed").textContent=S.seed;
-  history.replaceState(null,"",`#${encodeURIComponent(S.preset)}|${S.seed}|${S.h}`);
-}
-async function load(){
-  $("#content").innerHTML='<p class="loading" role="status">Running the shield.</p>';
-  try{S.bundle=await getBundle();if(!S.bundle)throw new Error("This configuration is not in the exported file.");S.data={};for(const m of METHODS)S.data[m.id]=rowsOf(S.bundle[m.id]);
-    S.T=S.bundle.paced.meta.T;S.t=Math.min(S.t,S.T);draw();}
-  catch(e){$("#content").innerHTML="";const d=document.createElement("div");d.className="error";d.setAttribute("role","alert");d.textContent="Could not run: "+e.message;$("#content").append(d)}
-}
-function icon(shape,color,size=12){
-  const s=el("svg",{width:size,height:size,viewBox:"0 0 12 12","aria-hidden":"true"});
-  const f={fill:color,stroke:"none"};
-  if(shape==="circle")s.append(el("circle",{cx:6,cy:6,r:4.5,...f}));
-  if(shape==="square")s.append(el("rect",{x:2,y:2,width:8,height:8,...f}));
-  if(shape==="triangle")s.append(el("path",{d:"M6 1.5 11 10.5H1Z",...f}));
-  if(shape==="diamond")s.append(el("path",{d:"M6 1 11 6 6 11 1 6Z",...f}));
-  return s;
-}
-function draw(){
-  const tr=S.bundle.paced, meta=tr.meta, R=meta.R, T=S.T, P=S.cat.presets.find(p=>p.name===S.preset);
-  const c=$("#content");c.textContent="";
-  const h=document.createElement("h2");h.textContent=P.title;c.append(h);
-  const bl=document.createElement("p");bl.className="blurb";bl.textContent=P.blurb;c.append(bl);
-  const ban=document.createElement("p");ban.className="scope";ban.style.fontWeight="600";ban.style.color="var(--label)";
-  ban.textContent="Synthetic demonstration. These tapes are generated to show how the accounting behaves; they are not evidence about any real deployment.";c.append(ban);
-  const hw=document.createElement("details");hw.className="how";const hs=document.createElement("summary");hs.textContent="How to read this page";hw.append(hs);
-  const hb=document.createElement("div");hb.className="scope";hb.innerHTML=`<p><strong>The budget.</strong> R is how much worse than never switching you accept, in units of loss, including the fee k for each switch. Realised harm H is the excess loss of the deployed model against never switching, plus fees paid so far.</p>
-  <p><strong>Four methods on the same tape.</strong> <em>No budget</em> is the inner promotion rule alone. <em>Full sampling</em> asks for the label of every round where the models disagree. <em>Paced sampling</em> asks for a share of them and adds a width term for the rounds it skips. <em>Worst-case reserve</em> books every unqueried round as a full unit of harm.</p>
-  <p><strong>Pending feedback.</strong> A label requested now returns after the delay. Until it returns, the round is booked at its worst case (one unit of harm). The plot "Feedback in transit" counts those units.</p>
-  <p><strong>Realised versus booked.</strong> H is what actually happened on the tape. W is what the shield has booked: fees, a rollback reserve (released once the shield rides out, since the switch is then irrevocable), resolved harm, pending harm at its worst case and, when sampling, a width term. W is the quantity the shield keeps at or below R, and it can sit well above H. "Within budget in this run" says whether H stayed at or below R in this one run.</p>`;hw.append(hb);c.append(hw);
-
-  // summary cards
-  const cards=document.createElement("div");cards.className="cards";
-  for(const m of METHODS){
-    const s=S.bundle[m.id].summary, ok=s.within_budget;
-    const d=document.createElement("div");d.className="card";
-    const nm=document.createElement("div");nm.className="name";nm.append(icon(m.shape,m.color),document.createTextNode(m.label));
-    const v=document.createElement("div");v.className="v";v.innerHTML=`${fmt(s.sup_H)} <small>peak, budget ${fmt(s.R)}</small>`;
-    const st=document.createElement("div");st.className="status "+(ok?"ok":"bad");st.textContent=(ok?"✓ Within budget in this run":"✕ Over budget in this run");
-    const r1=document.createElement("div");r1.className="row";r1.textContent=`Cost vs never switching: ${s.cost_vs_never==null?"– (never switching costs 0)":fmt(s.cost_vs_never)}`;
-    const r2=document.createElement("div");r2.className="row";r2.textContent=`${s.promotions} promotion${s.promotions===1?"":"s"}, ${s.rollbacks} rollback${s.rollbacks===1?"":"s"}, ${s.labels_used} label${s.labels_used===1?"":"s"} bought`;
-    const lab=document.createElement("label");lab.className="toggle";const cb=document.createElement("input");cb.type="checkbox";cb.checked=S.show[m.id];cb.onchange=()=>{S.show[m.id]=cb.checked;draw()};lab.append(cb,document.createTextNode("Show in plots"));
-    d.append(nm,v,st,r1,r2,lab);cards.append(d);
-  }
-  c.append(cards);
-
-  // readout + slider
-  const ro=document.createElement("div");ro.className="readout";ro.id="ro";c.append(ro);
-
-  // legend
-  const lg=document.createElement("div");lg.className="legend";
-  for(const m of METHODS){const sp=document.createElement("span");const sv=el("svg",{width:30,height:10,"aria-hidden":"true"},[el("line",{x1:0,x2:30,y1:5,y2:5,stroke:m.color,"stroke-width":2.2,"stroke-dasharray":m.dash})]);sp.append(sv,document.createTextNode(m.label+": "+m.long));lg.append(sp)}
-  const sb=document.createElement("span");sb.append(el("svg",{width:30,height:10,"aria-hidden":"true"},[el("line",{x1:0,x2:30,y1:5,y2:5,stroke:"var(--budget)","stroke-width":1.5,"stroke-dasharray":"1 3"})]),document.createTextNode(`Budget R = ${fmt(R)}`));lg.append(sb);
-  c.append(lg);
-
-  // panels
-  S.panels=[];
-  PANELS.forEach((p,i)=>{
-    const box=document.createElement("section");box.className="panel";box.setAttribute("aria-label",p.title);
-    const h3=document.createElement("h3");h3.innerHTML=`${p.title}<span>${p.note}</span>`;box.append(h3);
-    const svg=el("svg",{class:"plot",role:"img","aria-label":`${p.title} against round, for ${p.methods.filter(m=>S.show[m.id]).map(m=>m.label).join(", ")}. Use the slider above to read values.`});
-    box.append(svg);c.append(box);S.panels.push({p,svg});
-    if(i===0){ // event strip right after the harm plot
-      const ev=document.createElement("section");ev.className="panel";ev.setAttribute("aria-label","Events");
-      const e3=document.createElement("h3");e3.innerHTML=`Events<span>for ${METHODS.find(m=>m.id===S.focus).label}; change it in the toolbar</span>`;ev.append(e3);
-      const esvg=el("svg",{class:"plot",role:"img","aria-label":"Event markers for the selected method"});ev.append(esvg);c.append(ev);S.evsvg=esvg;
-    }
-  });
-  // table
-  const det=document.createElement("details");const sm=document.createElement("summary");sm.textContent="Round-by-round table for "+METHODS.find(m=>m.id===S.focus).label;det.append(sm);
-  const tw=document.createElement("div");tw.className="tablewrap";det.append(tw);
-  det.addEventListener("toggle",()=>{if(det.open&&!tw.firstChild)tw.append(table())});c.append(det);
-  // scope and reproduction
-  const sc=document.createElement("p");sc.className="scope";sc.textContent=tr.scope;c.append(sc);
-  const rp=document.createElement("div");rp.className="repro";
-  const cd=document.createElement("code");cd.textContent=S.bundle[S.focus].reproduce;
-  const cp=document.createElement("button");cp.className="btn";cp.textContent="Copy command";cp.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(cd.textContent);
-  rp.append(cd,cp);c.append(rp);
-  const dg=document.createElement("p");dg.className="scope";dg.innerHTML=`Trace digest for the selected method: <span class="mono">${S.bundle[S.focus].digest}</span>`;c.append(dg);
-  const cv=tr.meta.code_version||{};const vp=document.createElement("p");vp.className="scope";
-  vp.innerHTML=`Code version: source hash <span class="mono">${cv.source_sha256||"n/a"}</span>${cv.commit?`, commit <span class="mono">${cv.commit}</span>`:", commit not recorded (run outside a checkout)"}.`;c.append(vp);
-  layout();
-}
-const M={l:46,r:12,t:8,b:20};
-function layout(){
-  const W=Math.max(320,($("#content").clientWidth||800)-26);
-  S.W=W;
-  S.panels.forEach(pn=>plot(pn,W));
-  strip(W);update();
-}
-function xscale(W){const w=W-M.l-M.r;return t=>M.l+(t-1)/(Math.max(1,S.T-1))*w}
-function plot({p,svg},W){
-  const H=150,ih=H-M.t-M.b,R=S.bundle.paced.meta.R;
-  svg.textContent="";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
-  const ms=p.methods.filter(m=>S.show[m.id]);
-  let lo=Infinity,hi=-Infinity;
-  for(const m of ms)for(const v of S.data[m.id][p.key])if(v!=null&&isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}
-  if(p.budget){hi=Math.max(hi,R*1.06);}
-  if(p.zero){lo=Math.min(lo,0)}
-  if(!isFinite(lo)){lo=0;hi=1}
-  if(p.key==="pending"||p.key==="W")lo=Math.min(lo,0);
-  if(hi===lo)hi=lo+1;
-  const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
-  const X=xscale(W),Y=v=>M.t+(1-(v-lo)/(hi-lo))*ih;
-  const g=el("g",{class:"axis"});
-  const ticks=niceTicks(lo,hi,4);
-  for(const v of ticks){g.append(el("line",{class:"grid",x1:M.l,x2:W-M.r,y1:Y(v),y2:Y(v)}));const tx=el("text",{x:M.l-6,y:Y(v)+4,"text-anchor":"end"});tx.textContent=fmt(v);g.append(tx)}
-  const tt=niceTicks(1,S.T,6);for(const t of tt){const tx=el("text",{x:X(t),y:H-5,"text-anchor":"middle"});tx.textContent=t;g.append(tx)}
-  svg.append(g);
-  if(p.budget){svg.append(el("line",{x1:M.l,x2:W-M.r,y1:Y(R),y2:Y(R),stroke:"var(--budget)","stroke-width":1.5,"stroke-dasharray":"1 3"}));const t=el("text",{class:"rlabel",x:W-M.r-2,y:Y(R)-4,"text-anchor":"end"});t.textContent="R";svg.append(t)}
-  if(p.zero){svg.append(el("line",{x1:M.l,x2:W-M.r,y1:Y(0),y2:Y(0),stroke:"var(--label-2)","stroke-width":1}))}
-  for(const m of ms){
-    const xs=S.data[m.id].t,ys=S.data[m.id][p.key];let d="",pen=false;
-    for(let i=0;i<xs.length;i++){const v=ys[i];if(v==null||!isFinite(v)){pen=false;continue}d+=(pen?"L":"M")+X(xs[i]).toFixed(1)+" "+Y(v).toFixed(1);pen=true}
-    svg.append(el("path",{d,fill:"none",stroke:m.color,"stroke-width":m.id===S.focus?2.6:2,"stroke-dasharray":m.dash,"stroke-linejoin":"round","stroke-linecap":"round"}));
-  }
-  const cur=el("line",{class:"cur",y1:M.t,y2:H-M.b,x1:0,x2:0});cur.dataset.cur="1";svg.append(cur);
-  const hit=el("rect",{x:M.l,y:0,width:W-M.l-M.r,height:H,fill:"transparent"});
-  hit.addEventListener("pointermove",e=>seek(e,svg,W));hit.addEventListener("pointerdown",e=>seek(e,svg,W));
-  svg.append(hit);
-}
-function seek(e,svg,W){const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;const t=Math.round(1+(x-M.l)/(W-M.l-M.r)*(S.T-1));S.t=Math.max(1,Math.min(S.T,t));update()}
 function niceTicks(lo,hi,n){const span=hi-lo,raw=span/n,mag=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/mag,step=(f<1.5?1:f<3?2:f<7?5:10)*mag;const out=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)out.push(Math.round(v/step)*step);return out}
-function strip(W){
-  const svg=S.evsvg,rows=EVROWS,rh=17,H=rows.length*rh+22;svg.textContent="";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
-  const X=xscale(W),d=S.data[S.focus],col=METHODS.find(m=>m.id===S.focus).color;
-  rows.forEach(([id,label,glyph],i)=>{
-    const y=8+i*rh;svg.append(el("line",{class:"grid",x1:M.l,x2:W-M.r,y1:y+rh/2,y2:y+rh/2}));
-    const t=el("text",{x:M.l-6,y:y+rh/2+4,"text-anchor":"end"});t.textContent=glyph==="|"?"│":glyph;t.style.fill=col;svg.append(t);
-    const lb=el("text",{x:M.l+4,y:y+rh/2-3,"font-size":10});lb.textContent=label;lb.style.cssText="paint-order:stroke;stroke:var(--bg-cell);stroke-width:3px;stroke-linejoin:round";svg.append(lb);
-    for(let k=0;k<d.t.length;k++){const ev=d.events[k];if(!ev)continue;if(ev.split("|").includes(id)){
-      const x=X(d.t[k]);
-      if(id==="sampled")svg.append(el("line",{x1:x,x2:x,y1:y+4,y2:y+rh-4,stroke:col,"stroke-width":1,opacity:.55}));
-      else{const m=el("text",{x,y:y+rh/2+4,"text-anchor":"middle"});m.textContent=glyph;m.style.fill=col;m.style.fontSize="11px";svg.append(m)}}}
-  });
-  const g=el("g",{class:"axis"});for(const t of niceTicks(1,S.T,6)){const tx=el("text",{x:X(t),y:H-5,"text-anchor":"middle"});tx.textContent=t;g.append(tx)}svg.append(g);
-  const cur=el("line",{class:"cur",y1:4,y2:H-18,x1:0,x2:0});cur.dataset.cur="1";svg.append(cur);
-  const hit=el("rect",{x:M.l,y:0,width:W-M.l-M.r,height:H,fill:"transparent"});hit.addEventListener("pointermove",e=>seek(e,svg,W));hit.addEventListener("pointerdown",e=>seek(e,svg,W));svg.append(hit);
+const M={l:40,r:12,t:10,b:20};
+const xscale=W=>t=>M.l+(t-1)/Math.max(1,S.T-1)*(W-M.l-M.r);
+function seek(e,svg,W){const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;S.t=Math.max(1,Math.min(S.T,Math.round(1+(x-M.l)/(W-M.l-M.r)*(S.T-1))));update()}
+function hitRect(svg,W,H){const hit=el("rect",{x:M.l,y:0,width:W-M.l-M.r,height:H,fill:"transparent"});hit.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="mouse")seek(e,svg,W)});hit.addEventListener("pointerdown",e=>seek(e,svg,W));svg.append(hit)}
+function axes(svg,W,H,lo,hi,Y,X,opts={}){
+  const g=el("g");
+  for(const v of niceTicks(lo,hi,opts.ticks||4)){g.append(el("line",{class:"grid",x1:M.l,x2:W-M.r,y1:Y(v),y2:Y(v)}));const tx=el("text",{x:M.l-6,y:Y(v)+4,"text-anchor":"end"});tx.textContent=fmt(v);g.append(tx)}
+  if(!opts.noX)for(const t of niceTicks(1,S.T,6)){const tx=el("text",{x:X(t),y:H-5,"text-anchor":"middle"});tx.textContent=t;g.append(tx)}
+  svg.append(g);
+}
+function linePath(xs,ys,X,Y){let d="",pen=false;for(let i=0;i<xs.length;i++){const v=ys[i];if(v==null||!isFinite(v)){pen=false;continue}d+=(pen?"L":"M")+X(xs[i]).toFixed(1)+" "+Y(v).toFixed(1);pen=true}return d}
+
+/* ---------- RUN view ---------- */
+function verdictText(){
+  const R=Rof(),over=METHODS.filter(m=>crossed(m.id)),shOver=over.filter(m=>m.grp==="shield");
+  const pk=m=>`${m.label} (peak ${fmt(peak(m.id))})`;
+  const sh=SHIELDS.map(m=>peak(m.id)),rng=Math.min(...sh)===Math.max(...sh)?fmt(sh[0]):`${fmt(Math.min(...sh))} to ${fmt(Math.max(...sh))}`;
+  if(!over.length)return `On this tape every rule stays within the budget <b>R = ${fmt(R)}</b>. The shield variants peak at ${rng}. Compare their peaks and costs in the table under “Data”.`;
+  if(shOver.length)return `Here ${shOver.map(m=>m.label).join(", ")} ended above R = ${fmt(R)} in this single run. The guarantee for paced sampling is probabilistic, so a rare run like this is part of the 1 − δ statement.`;
+  return `<b>${over.length} of ${METHODS.length} rules cross the budget R = ${fmt(R)}</b>: ${over.map(pk).join(", ")}. The three shield variants peak at ${rng}.`;
+}
+function drawRun(){
+  const v=$("#view");v.textContent="";
+  const P=preset();
+  v.append(h$("h2","",P.title));
+  v.append(h$("p","lede",`${P.blurb} <span class="fine">${P.T} rounds; a requested label comes back ${P.delay} rounds later.</span>`));
+
+  // controls
+  const c=h$("div","controls");c.setAttribute("role","group");c.setAttribute("aria-label","Run settings");
+  const f1=h$("div","field"),l1=h$("span","l","Tape");l1.id="tl";
+  const sel=h$("select","pick");sel.setAttribute("aria-labelledby","tl");
+  for(const [kind,title] of [["stress","Stress tapes"],["scenario","Simulated scenarios"]]){
+    const og=document.createElement("optgroup");og.label=title;
+    for(const p of S.cat.presets.filter(p=>p.kind===kind)){const o=document.createElement("option");o.value=p.name;o.textContent=p.title;o.selected=p.name===S.preset;og.append(o)}
+    sel.append(og);
+  }
+  sel.onchange=()=>{S.preset=sel.value;S.t=1;writeHash();load()};
+  f1.append(l1,sel);
+  const f3=h$("div","field"),l3=h$("span","l","Seed");l3.id="sl";
+  const st=h$("div","step");st.setAttribute("role","group");st.setAttribute("aria-labelledby","sl");
+  const bm=h$("button","","−");bm.setAttribute("aria-label","Previous seed");const bp=h$("button","","+");bp.setAttribute("aria-label","Next seed");
+  const out=h$("output","",S.seed);out.setAttribute("aria-live","polite");
+  bm.onclick=()=>{S.seed=Math.max(S.cat.seeds[0],S.seed-1);writeHash();load()};bp.onclick=()=>{S.seed=Math.min(S.cat.seeds[S.cat.seeds.length-1],S.seed+1);writeHash();load()};
+  st.append(bm,out,bp);f3.append(l3,st);
+  c.append(f1,headroomSeg(()=>{writeHash();load()}),f3);
+  v.append(c);
+
+  // verdict
+  const vd=h$("div","verdict",verdictText());vd.setAttribute("role","status");v.append(vd);
+
+  // chips
+  const chips=h$("div","chips");
+  for(const [g,name] of [["rule","Rules without a pathwise guarantee"],["shield","Harm-budget shield"]]){
+    chips.append(h$("div","gl",name));const row=h$("div","grp");
+    for(const m of METHODS.filter(m=>m.grp===g)){
+      const b=h$("button","chip");b.style.setProperty("--sw",m.color);b.setAttribute("aria-pressed",String(!!S.vis[m.id]));
+      const bad=crossed(m.id),sm=S.bundle[m.id].summary;
+      const n=h$("div","n");n.append(swatch(m,22),document.createTextNode(m.label));
+      b.append(n);
+      b.append(h$("div","v",`peak <b>${fmt(sm.sup_H)}</b> of R ${fmt(sm.R)} <span class="s ${bad?"bad":"ok"}">${bad?"✕ over":"✓ within"}</span>`));
+      b.title=m.short+". Click to show or hide on the charts.";
+      b.onclick=()=>{S.vis[m.id]=!S.vis[m.id];if(S.vis[m.id])S.focus=m.id;if(!visible().length)S.vis[m.id]=true;if(!S.vis[S.focus])S.focus=visible()[0].id;drawRun()};
+      row.append(b);
+    }
+    chips.append(row);
+  }
+  v.append(chips);
+
+  // hero
+  const hero=h$("section","panel");hero.setAttribute("aria-label","Realised harm");
+  hero.append(h$("h3","",`Realised harm H<span>excess loss against never switching, plus fees; above the dotted line is over budget</span>`));
+  const hs=el("svg",{class:"plot",role:"img","aria-label":`Realised harm against round for ${visible().map(m=>m.label).join(", ")}. Budget R = ${fmt(Rof())}. The slider below reads off values.`});
+  hero.append(hs);
+  const gs=el("svg",{class:"plot",role:"img","aria-label":"Challenger gain on each round where the models disagree"});hero.append(gs);
+  hero.append(h$("p","fine",`Lines that behave the same sit on top of one another. Lower strip: the challenger's gain on each disagreement (up helps, down harms); the controller does not see it until the label comes back.`));
+  v.append(hero);S.hs=hs;S.gs=gs;
+
+  // moment
+  const mo=h$("section","moment");mo.id="moment";mo.setAttribute("aria-label","Round reader");v.append(mo);
+
+  // sub views
+  const subs=h$("div","sub tabs");subs.setAttribute("role","tablist");
+  for(const [id,label] of [["books","What the shield books"],["events","Events"],["data","Data and reproduce"]]){
+    const b=h$("button","",label);b.setAttribute("aria-selected",String(S.sub===id));b.dataset.sub=id;b.onclick=()=>{S.sub=id;drawRun()};subs.append(b);
+  }
+  v.append(subs);
+  const body=h$("div");body.id="subbody";v.append(body);
+  if(S.sub==="books")drawBooks(body);else if(S.sub==="events")drawEvents(body);else drawData(body);
+  layoutHero();moment();
+}
+function layoutHero(){
+  const W=Math.max(300,($("#view").clientWidth||900)-30);S.W=W;
+  const R=Rof(),X=xscale(W);
+  {const svg=S.hs,H=250,ih=H-M.t-M.b;svg.textContent="";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+   let hi=R*1.15,lo=0;for(const m of visible())for(const v of S.data[m.id].H)if(isFinite(v)){hi=Math.max(hi,v);lo=Math.min(lo,v)}
+   hi*=1.05;const Y=v=>M.t+(1-(v-lo)/(hi-lo))*ih;
+   svg.append(el("rect",{x:M.l,y:M.t,width:W-M.l-M.r,height:Math.max(0,Y(R)-M.t),fill:"var(--budget-fill)"}));
+   axes(svg,W,H,lo,hi,Y,X);
+   svg.append(el("line",{x1:M.l,x2:W-M.r,y1:Y(R),y2:Y(R),stroke:"var(--budget)","stroke-width":1.6,"stroke-dasharray":"1 3"}));
+   const t=el("text",{class:"rlabel",x:M.l+4,y:Y(R)-5});t.textContent=`Budget R = ${fmt(R)}`;svg.append(t);
+   for(const m of visible()){const d=S.data[m.id];
+     svg.append(el("path",{d:linePath(d.t,d.H,X,Y),fill:"none",stroke:m.color,"stroke-width":m.id===S.focus?2.8:2.1,"stroke-dasharray":m.dash,"stroke-linejoin":"round","stroke-linecap":"round"}));
+     const i=d.H.findIndex(v=>v>R+EPS);if(i>=0){const x=el("text",{x:X(d.t[i]),y:Y(d.H[i])+4,"text-anchor":"middle"});x.textContent="✕";x.style.cssText=`fill:${m.color};font-size:14px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:3px`;svg.append(x)}}
+   const cur=el("line",{class:"cur",y1:M.t,y2:H-M.b,x1:0,x2:0});cur.dataset.cur="1";svg.append(cur);hitRect(svg,W,H);}
+  {const svg=S.gs,H=58;svg.textContent="";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+   const d=S.data.paced,mid=H/2,mx=Math.max(1e-9,...d.gain.map(Math.abs)),bw=Math.max(1,(W-M.l-M.r)/S.T*.8);
+   svg.append(el("line",{class:"grid",x1:M.l,x2:W-M.r,y1:mid,y2:mid}));
+   const tx=el("text",{x:M.l-6,y:mid+4,"text-anchor":"end"});tx.textContent="gain";svg.append(tx);
+   for(let i=0;i<S.T;i++){if(!d.exposed[i])continue;const g=d.gain[i],hh=Math.max(1,Math.abs(g)/mx*(mid-4));
+     svg.append(el("rect",{x:X(d.t[i])-bw/2,y:g>=0?mid-hh:mid,width:bw,height:hh,fill:g>=0?"var(--good-bar)":"var(--bad)",opacity:.75}))}
+   const cur=el("line",{class:"cur",y1:2,y2:H-2,x1:0,x2:0});cur.dataset.cur="1";svg.append(cur);hitRect(svg,W,H);}
+  update();
+}
+function narrate(m,i){
+  const d=S.data[m.id],evs=(d.events[i]||"").split("|").filter(Boolean),R=Rof(),out=[];
+  const st=d.action[i]?"the challenger is live":"the incumbent is live";
+  out.push(`${m.label}: ${st}, realised harm H = ${fmt(d.H[i])}${d.H[i]>R+EPS?` (above R = ${fmt(R)})`:""}.`);
+  const say={promotion:"promoted the challenger",rollback:"rolled back to the incumbent",veto:"refused a promotion because booking it would take W above R",forced_rollback:"was forced to roll back by the budget check",ride_out:"entered ride-out: the switch is now irrevocable and the rollback reserve is released",full_sampling:"queried this exposed round",sampled:"handled this exposed round by sampling",blind:"booked this exposed round at one unit without a query"};
+  const ev=evs.filter(e=>say[e]).map(e=>say[e]);
+  if(d.query[i]&&!evs.includes("full_sampling")&&!evs.includes("sampled"))ev.push(`bought a label (it returns in ${preset().delay} rounds)`);
+  if(ev.length)out.push("This round it "+ev.join(", and ")+".");
+  if(d.W&&d.W[i]!=null)out.push(`Booked bound W = ${fmt(d.W[i])} of R = ${fmt(R)}${d.riding&&d.riding[i]?" (ride-out: no rollback reserve)":""}; ${fmt(d.pending[i])} ${+d.pending[i]===1?"unit is":"units are"} booked for labels in transit.`);
+  return out;
+}
+function moment(){
+  const mo=$("#moment");if(!mo)return;mo.textContent="";
+  const vis=visible();if(!S.vis[S.focus])S.focus=vis[0].id;
+  const top=h$("div","top");top.append(h$("div","rd",`<span id="rd"></span>`));
+  const f=h$("div","field"),l=h$("span","l","Following");const sg=h$("div","seg");sg.setAttribute("role","group");sg.setAttribute("aria-label","Method to follow");
+  for(const m of vis){const b=h$("button","",m.label);b.setAttribute("aria-pressed",String(m.id===S.focus));b.onclick=()=>{S.focus=m.id;moment();layoutHero();redrawSub()};sg.append(b)}
+  f.append(l,sg);top.append(f);mo.append(top);
+  mo.append(h$("p","",""),h$("p","ev",""));mo.children[1].id="m1";mo.children[2].id="m2";
+  const sl=h$("input");sl.type="range";sl.min=1;sl.max=S.T;sl.value=S.t;sl.id="slider";sl.setAttribute("aria-label","Round");sl.oninput=()=>{S.t=+sl.value;update()};mo.append(sl);
+  // jumps
+  const jp=h$("div","jump");
+  const first=(id,pred)=>{const d=S.data[id];for(let i=0;i<d.t.length;i++)if(pred(d,i))return d.t[i];return null};
+  const jumps=[];
+  const cross=Math.min(...vis.map(m=>first(m.id,(d,i)=>d.H[i]>Rof()+EPS)??1e9));
+  if(cross<1e9)jumps.push([`First round above R`,cross]);
+  const d=S.data[S.focus];const pr=first(S.focus,(d,i)=>(d.events[i]||"").includes("promotion"));if(pr)jumps.push(["First promotion",pr]);
+  const ve=S.data[S.focus].events&&first(S.focus,(d,i)=>(d.events[i]||"").includes("veto"));if(ve)jumps.push(["First veto",ve]);
+  for(const [lab,t] of jumps){const b=h$("button","btn link",lab+" ("+t+")");b.onclick=()=>{S.t=t;update()};jp.append(b)}
+  mo.append(jp);
+  update();
 }
 function update(){
   const W=S.W,X=xscale(W),x=X(S.t);
   document.querySelectorAll("line[data-cur]").forEach(l=>{l.setAttribute("x1",x);l.setAttribute("x2",x)});
-  const ro=$("#ro");if(!ro)return;
-  const t=S.t,i=t-1,dp=S.data.paced;
-  ro.textContent="";
-  const head=document.createElement("div");
-  head.innerHTML=`<strong>Round ${t}</strong> of ${S.T}<div class="h">${dp.exposed[i]?"The models disagree":"The models agree"}${dp.exposed[i]?`, challenger gain ${fmt(dp.gain[i])} (not visible to the controller until its label returns)`:""}</div>`;
-  ro.append(head);
-  for(const m of METHODS){
-    const d=S.data[m.id],c=document.createElement("div");
-    const ev=d.events[i]?d.events[i].replace(/_/g," ").split("|").join(", "):"";
-    c.innerHTML=`<span class="h">${m.label}</span><br>H ${fmt(d.H[i])}${d.W[i]==null?"":` &middot; W ${fmt(d.W[i])}${d.riding&&d.riding[i]?" (ride-out: no rollback reserve)":""}`}<br>${d.action[i]?"challenger live":"incumbent live"}${d.query[i]?", label bought":""}${ev?`<div class="evlist">${ev}</div>`:""}`;
-    ro.append(c);
-  }
-  const sl=document.createElement("input");sl.type="range";sl.min=1;sl.max=S.T;sl.value=t;sl.setAttribute("aria-label","Round");sl.setAttribute("aria-valuetext",`Round ${t}`);
-  sl.oninput=()=>{S.t=+sl.value;update()};ro.append(sl);
+  document.querySelectorAll("line[data-cur2]").forEach(l=>{const w=+l.dataset.cur2,xx=M.l+(S.t-1)/Math.max(1,S.T-1)*(w-M.l-M.r);l.setAttribute("x1",xx);l.setAttribute("x2",xx)});
+  const rd=$("#rd");if(!rd)return;
+  const i=S.t-1,dp=S.data.paced;
+  rd.innerHTML=`Round ${S.t} of ${S.T} <span class="fine" style="font-weight:400">· ${dp.exposed[i]?`the models disagree; challenger gain ${fmt(dp.gain[i])}`:"the models agree"}</span>`;
+  const n=narrate(BY[S.focus],i);$("#m1").textContent=n[0];$("#m2").textContent=n.slice(1).join(" ")||"No change this round.";
+  const sl=$("#slider");if(sl&&+sl.value!==S.t)sl.value=S.t;
 }
-function table(){
-  const d=S.data[S.focus],t=document.createElement("table");
-  const cols=["t","exposed","gain","action","query","released","labels_left","H","W","pending","remaining","riding","events"];
-  const th=document.createElement("thead"),tr=document.createElement("tr");cols.forEach(c=>{const e=document.createElement("th");e.textContent=c;tr.append(e)});th.append(tr);t.append(th);
+function redrawSub(){const b=$("#subbody");if(!b)return;b.textContent="";if(S.sub==="books")drawBooks(b);else if(S.sub==="events")drawEvents(b);else drawData(b)}
+
+function miniPanel(title,note,key,ms,opts={}){
+  const box=h$("section","panel");box.append(h$("h3","",`${title}<span>${note}</span>`));
+  const W=Math.max(220,Math.floor((($("#view").clientWidth||900)-30)/(window.innerWidth>820?3:1)-8)),H=140,ih=H-M.t-M.b,R=Rof();
+  const svg=el("svg",{class:"plot",role:"img","aria-label":`${title} against round`,viewBox:`0 0 ${W} ${H}`,height:H});box.append(svg);
+  let lo=0,hi=-Infinity;for(const m of ms)for(const v of S.data[m.id][key])if(v!=null&&isFinite(v)){hi=Math.max(hi,v);lo=Math.min(lo,v)}
+  if(opts.budget)hi=Math.max(hi,R*1.05);if(!isFinite(hi)||hi===lo)hi=lo+1;hi*=1.05;
+  const X=t=>M.l+(t-1)/Math.max(1,S.T-1)*(W-M.l-M.r),Y=v=>M.t+(1-(v-lo)/(hi-lo))*ih;
+  axes(svg,W,H,lo,hi,Y,X,{ticks:3});
+  if(opts.budget){svg.append(el("line",{x1:M.l,x2:W-M.r,y1:Y(R),y2:Y(R),stroke:"var(--budget)","stroke-width":1.4,"stroke-dasharray":"1 3"}))}
+  for(const m of ms){const d=S.data[m.id];svg.append(el("path",{d:linePath(d.t,d[key],X,Y),fill:"none",stroke:m.color,"stroke-width":m.id===S.focus?2.6:1.8,"stroke-dasharray":m.dash,"stroke-linejoin":"round"}))}
+  const cur=el("line",{class:"cur",y1:M.t,y2:H-M.b,x1:X(S.t),x2:X(S.t)});cur.dataset.cur2=String(W);svg.append(cur);
+  return box;
+}
+function drawBooks(b){
+  const ms=SHIELDS.filter(m=>S.vis[m.id]);const use=ms.length?ms:[BY.paced];
+  b.append(h$("p","fine",`The shield keeps the <b>booked bound W</b> at or below R. W is not the harm that happened: it adds the rollback fee, resolved harm, and units booked for labels still in transit at their worst case${use.some(m=>m.id==="paced")?", plus a width term when it samples":""}. ${ms.length?"":"No shield is switched on in the chips above, so paced sampling is shown. "}Rules without a shield have no such account to show.`));
+  const g=h$("div","grid3");
+  g.append(miniPanel("Booked bound W","kept at or below R","W",use,{budget:true}),
+           miniPanel("Feedback in transit","units booked for labels not yet back","pending",use),
+           miniPanel("Budget remaining","R − W","remaining",use));
+  b.append(g);
+}
+function drawEvents(b){
+  const m=BY[S.focus],d=S.data[S.focus];const rows=EV_MAIN.concat(S.moreEv?EV_MORE:[]).filter(r=>S.focus in S.data&&(S.moreEv||true));
+  const pan=h$("section","panel");pan.append(h$("h3","",`Events for ${m.label}<span>change the method with “Following” above</span>`));
+  const W=S.W||900,rh=19,H=rows.length*rh+24,X=xscale(W);
+  const svg=el("svg",{class:"plot",role:"img","aria-label":"Event markers",viewBox:`0 0 ${W} ${H}`,height:H});
+  rows.forEach(([id,label,glyph],i)=>{
+    const y=6+i*rh;svg.append(el("line",{class:"grid",x1:M.l,x2:W-M.r,y1:y+rh/2,y2:y+rh/2}));
+    const lb=el("text",{x:M.l+4,y:y+rh/2-3,"font-size":10});lb.textContent=label;lb.style.cssText="paint-order:stroke;stroke:var(--card);stroke-width:3px";svg.append(lb);
+    for(let k=0;k<d.t.length;k++){const ev=d.events[k];if(ev&&ev.split("|").includes(id)){const x=X(d.t[k]);
+      if(id==="sampled")svg.append(el("line",{x1:x,x2:x,y1:y+4,y2:y+rh-4,stroke:m.color,"stroke-width":1,opacity:.55}));
+      else{const t=el("text",{x,y:y+rh/2+4,"text-anchor":"middle"});t.textContent=glyph;t.style.cssText=`fill:${m.color};font-size:11px`;svg.append(t)}}}
+  });
+  for(const t of niceTicks(1,S.T,6)){const tx=el("text",{x:X(t),y:H-5,"text-anchor":"middle"});tx.textContent=t;svg.append(tx)}
+  const cur=el("line",{class:"cur",y1:4,y2:H-18,x1:0,x2:0});cur.dataset.cur="1";svg.append(cur);hitRect(svg,W,H);
+  pan.append(svg);
+  if(!("W" in d))pan.append(h$("p","fine","This rule records promotions and rollbacks only."));
+  const tg=h$("button","btn link",S.moreEv?"Hide sampling events":"Show sampling events");tg.onclick=()=>{S.moreEv=!S.moreEv;redrawSub()};pan.append(tg);
+  b.append(pan);update();
+}
+function drawData(b){
+  const pan=h$("section","panel");pan.append(h$("h3","",`All six rules on this tape<span>seed ${S.seed}, h = ${S.h}</span>`));
+  const tw=h$("div","tablewrap");const t=document.createElement("table");
+  t.innerHTML=`<thead><tr><th>Rule</th><th>Peak H</th><th>Within R</th><th>Cost vs never</th><th>Promotions</th><th>Rollbacks</th><th>Labels</th><th>Guarantee</th></tr></thead>`;
   const tb=document.createElement("tbody");
-  for(let i=0;i<d.t.length;i++){const r=document.createElement("tr");cols.forEach(c=>{const e=document.createElement("td");e.textContent=d[c][i]==null?"":(c==="events"?d[c][i]:fmt(d[c][i]));r.append(e)});tb.append(r)}
-  t.append(tb);return t;
+  for(const m of METHODS){const s=S.bundle[m.id].summary,r=document.createElement("tr");
+    r.innerHTML=`<td>${m.label}</td><td>${fmt(s.sup_H)}</td><td>${s.within_budget?"✓ yes":"✕ no"}</td><td>${s.cost_vs_never==null?"–":fmt(s.cost_vs_never)}</td><td>${s.promotions}</td><td>${s.rollbacks}</td><td>${s.labels_used}</td><td style="text-align:left;white-space:normal">${m.guar}</td>`;tb.append(r)}
+  t.append(tb);tw.append(t);pan.append(tw);b.append(pan);
+  // round table
+  const d=S.data[S.focus],cols=S.bundle[S.focus].columns;
+  const det=h$("details","panel");det.append(h$("summary","",`Round-by-round table for ${BY[S.focus].label}`));
+  const w2=h$("div","tablewrap");det.addEventListener("toggle",()=>{if(det.open&&!w2.firstChild){const tt=document.createElement("table");
+    tt.innerHTML="<thead><tr>"+cols.map(c=>`<th>${c}</th>`).join("")+"</tr></thead>";const tb2=document.createElement("tbody");
+    for(let i=0;i<d.t.length;i++){const r=document.createElement("tr");r.innerHTML=cols.map(c=>`<td>${d[c][i]==null?"":(c==="events"?d[c][i]:fmt(d[c][i]))}</td>`).join("");tb2.append(r)}tt.append(tb2);w2.append(tt)}});
+  det.append(w2);b.append(det);
+  const rp=h$("section","panel");const tr=S.bundle[S.focus];
+  rp.append(h$("h3","","Reproduce this run"));
+  const cd=h$("code","",tr.reproduce);cd.style.display="block";cd.style.background="var(--fill)";cd.style.padding="8px 10px";cd.style.borderRadius="8px";
+  const row=h$("div","controls");row.style.marginTop="8px";
+  const cp=h$("button","btn","Copy command");cp.onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(tr.reproduce);
+  const dl=h$("button","btn","Download CSV");dl.onclick=downloadCsv;row.append(cp,dl);
+  const cv=S.bundle.paced.meta.code_version||{};
+  rp.append(cd,row,h$("p","fine",`Trace digest <span class="mono">${tr.digest}</span>. Code version: source hash <span class="mono">${cv.source_sha256||"n/a"}</span>${cv.commit?`, commit <span class="mono">${cv.commit}</span>`:", commit not recorded"}.`),h$("p","fine",S.bundle.paced.scope));
+  b.append(rp);
 }
 function downloadCsv(){
   const tr=S.bundle[S.focus],cols=tr.columns,lines=[cols.join(",")];
@@ -377,20 +436,102 @@ function downloadCsv(){
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"text/csv"}));
   a.download=`${S.preset.replace("/","_")}_${S.focus}_seed${S.seed}_h${S.h}.csv`;a.click();URL.revokeObjectURL(a.href);
 }
+async function load(){
+  const v=$("#view");v.innerHTML='<p class="fine" role="status">Running every rule on this tape.</p>';
+  try{S.bundle=await getBundle();if(!S.bundle)throw new Error("This configuration is not in the exported file.");
+    S.data={};for(const m of METHODS)S.data[m.id]=rowsOf(S.bundle[m.id]);S.T=S.bundle.paced.meta.T;S.t=Math.min(S.t,S.T);drawRun()}
+  catch(e){v.innerHTML="";v.append(h$("div","error","Could not run: "+e.message));v.lastChild.setAttribute("role","alert")}
+}
+
+/* ---------- SCOREBOARD view ---------- */
+async function drawScore(){
+  const v=$("#view");v.textContent="";
+  const sb=await getScoreboard(),cells=sb.cells[String(S.h)],names=Object.keys(cells),nSeed=sb.seeds.length;
+  v.append(h$("h2","","Scoreboard"));
+  v.append(h$("p","lede",`Every rule on all ${names.length} tapes with ${nSeed} seeds each (${names.length*nSeed} runs per rule at this headroom). A run is “within budget” when its peak realised harm never passes R = 2k + h.`));
+  const c=h$("div","controls");c.append(headroomSeg(()=>{writeHash();drawScore()}));v.append(c);
+  const tot=id=>names.reduce((a,n)=>a+cells[n][id].within,0),all=id=>Object.values(sb.cells).reduce((a,cc)=>a+Object.values(cc).reduce((b,r)=>b+r[id].within,0),0),allN=Object.keys(sb.cells).length*names.length*nSeed;
+  const panel=h$("section","panel");panel.append(h$("h3","",`Runs within budget<span>measured here; the line under each bar says what is guaranteed</span>`));
+  const bars=h$("div","bars");
+  for(const m of METHODS){
+    const k=tot(m.id),n=names.length*nSeed;
+    const nm=h$("div","nm");nm.append(swatch(m,22),document.createTextNode(m.label));
+    const tr=h$("div","track");const fb=h$("div","fillbar");fb.style.width=(100*k/n)+"%";fb.style.background=k===n?"var(--good-bar)":"var(--bad)";tr.append(fb);
+    const nu=h$("div","num",`${k}/${n}`);
+    const g=h$("div","g",`Guarantee: ${m.guar}. Across all ${Object.keys(sb.cells).length} headrooms: ${all(m.id)}/${allN}.`);
+    bars.append(nm,tr,nu,g);
+  }
+  panel.append(bars);
+  panel.append(h$("p","fine","The guarantee covers the paper's observation model (exogenous outcomes, non-anticipating label and delay rules). The counts are measurements on these synthetic tapes."));
+  v.append(panel);
+  // heat table
+  const hp=h$("section","panel");hp.append(h$("h3","",`Peak harm by tape<span>largest peak over ${nSeed} seeds; red means above R in at least one run</span>`));
+  const tw=h$("div","tablewrap");tw.style.maxHeight="none";const t=document.createElement("table");t.className="heat";
+  t.innerHTML=`<thead><tr><th>Tape</th><th>R</th>${METHODS.map(m=>`<th class="m">${m.label}</th>`).join("")}</tr></thead>`;
+  const tb=document.createElement("tbody");const lower=[];
+  for(const n of names){const row=cells[n],p=S.cat.presets.find(q=>q.name===n);
+    const r=document.createElement("tr");r.className="row";r.tabIndex=0;r.title="Open this tape";
+    r.innerHTML=`<td>${p?p.title:n}</td><td>${fmt(row.R)}</td>`+METHODS.map(m=>{const x=row[m.id],bad=x.within<x.n;return `<td class="cell ${bad?"bad":"ok"}">${fmt(x.peak)}${bad?" ✕":""}</td>`}).join("");
+    const open=()=>go("run",{preset:n,t:1});r.onclick=open;r.onkeydown=e=>{if(e.key==="Enter")open()};tb.append(r);
+    const bestRule=Math.min(...METHODS.filter(m=>m.grp==="rule").map(m=>row[m.id].peak)),bestShield=Math.min(...SHIELDS.map(m=>row[m.id].peak));
+    if(bestShield>bestRule+EPS)lower.push(`${p?p.title:n} (${fmt(bestShield)} against ${fmt(bestRule)})`);
+  }
+  t.append(tb);tw.append(t);hp.append(tw);
+  hp.append(h$("p","fine","✕ marks a rule that went above R in at least one seed. Click a row to replay that tape."));
+  v.append(hp);
+  if(lower.length)v.append(h$("div","note",`<b>The budget has a price.</b> The shield books worst cases, so on ${lower.length===1?"one tape":lower.length+" tapes"} its best peak is higher than the best existing rule's: ${lower.join("; ")}. Those peaks still sit inside R, which is the thing the budget promises.`));
+}
+
+/* ---------- HOW view ---------- */
+function drawHow(){
+  const v=$("#view");v.textContent="";
+  v.append(h$("h2","","How the budget works"));
+  v.append(h$("p","lede","Six steps from the paper's definitions. Each “Show me” button opens a tape where the step is visible."));
+  const steps=[
+    ["Pick a budget","R = 2k + h","R is how much worse than never switching you accept, in units of loss. It covers the fee k for the promotion and for a possible rollback, plus headroom h for harm. Realised harm H is the excess loss of the deployed model against never switching, plus the fees paid so far.","stress/A_all_harm","Every round harms"],
+    ["Feedback arrives late","a label requested at round t returns at t + d","The shield cannot see whether a round helped or hurt until its label comes back. A round that is still waiting is booked at its worst case, one unit of harm. Those units are the “feedback in transit”.","stress/B_delayed_reversal","Delayed reversal"],
+    ["Check before every promotion","W ≤ R","The shield keeps a booked bound W: resolved harm, units in transit, and the rollback fee k. If a promotion would push W above R it is refused (a veto), and if the check would otherwise fail while the challenger is live the shield forces a rollback. Because H never exceeds W, H stays at or below R.","stress/A_all_harm","Every round harms"],
+    ["Cover rounds without a label","three ways","<b>Full sampling</b> asks for the label of every exposed round, and its guarantee is deterministic. <b>The worst-case reserve</b> books every unqueried exposed round at one unit and never credits it back, also deterministic. <b>Paced sampling</b> asks for a share of labels and adds a width term for the rest; its guarantee holds with probability at least 1 − δ.","scenario/harmful_challenger","Harmful challenger"],
+    ["Ride-out","W = H_b alone","Late in the horizon, the remaining rounds cannot exhaust the budget any more. The switch is then irrevocable, so the rollback reserve is released and W drops by k. The Events view marks the round.","scenario/persistent_benefit","Persistent benefit"],
+    ["What the other rules do","no pathwise bound","<b>CUSUM rollback</b> watches labels that have already returned and rolls back when they turn bad, so it acts d rounds after the harm. <b>Stop-loss</b> is a naive budget: it counts resolved harm and fees and keeps no reserve for labels in transit. Neither carries a pathwise guarantee, and the Scoreboard shows what each did on these tapes.","stress/A_all_harm","Every round harms"]];
+  const wrap=h$("div","steps");
+  for(const [t,eq,txt,pr,lab] of steps){
+    const c=h$("div","step-card");
+    const b=h$("div");b.append(h$("h3","",t),h$("div","eq",eq),h$("p","",txt));
+    const bt=h$("button","btn link",`Show me: ${lab} →`);bt.onclick=()=>go("run",{preset:pr,t:1});b.append(bt);
+    c.append(b);wrap.append(c);
+  }
+  v.append(wrap);
+  v.append(h$("div","note","<b>Guarantee and measurement are different things.</b> The paper proves that, under exogenous outcomes and non-anticipating label and delay rules, the paced shield keeps P(sup H<sub>t</sub> &gt; R) ≤ δ, and that full sampling and the worst-case reserve keep H ≤ R surely. Everything on these pages is a run on a synthetic tape: it illustrates the accounting and is not evidence about a real deployment."));
+}
+
+/* ---------- shell ---------- */
+function render(){
+  if(S.tab==="run"){if(S.bundle)drawRun();else load()}
+  else if(S.tab==="score")drawScore().catch(e=>{$("#view").innerHTML="";$("#view").append(h$("div","error","Could not load the scoreboard: "+e.message))});
+  else drawHow();
+}
+function buildTabs(){
+  const t=$("#tabs");t.textContent="";
+  for(const [id,label] of [["run","Run a tape"],["score","Scoreboard"],["how","How it works"]]){
+    const b=h$("button","",label);b.dataset.tab=id;b.setAttribute("role","tab");b.setAttribute("aria-selected",String(id===S.tab));
+    b.onclick=()=>{if(id==="run"&&S.tab!=="run"){S.tab="run";document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",String(x.dataset.tab==="run")));writeHash();load()}else go(id)};t.append(b)}
+}
 document.addEventListener("keydown",e=>{
-  if(!S.bundle||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=="range")return;
-  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){S.t=Math.max(1,Math.min(S.T,S.t+(e.key==="ArrowRight"?1:-1)*(e.shiftKey?10:1)));update();const r=$("#ro input");if(r)r.value=S.t;}
+  if(S.tab!=="run"||!S.bundle||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=="range")return;
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){S.t=Math.max(1,Math.min(S.T,S.t+(e.key==="ArrowRight"?1:-1)*(e.shiftKey?10:1)));update()}
 });
-let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>S.bundle&&layout(),80)});
+let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S.tab==="run"&&S.bundle)drawRun();else if(S.tab==="score")drawScore()},120)});
+window.addEventListener("hashchange",()=>{ // a pasted or edited link changes the view
+  if(!S.cat)return;S.tab="run";readHash();buildTabs();if(S.tab==="run")load();else render();
+});
 (async function init(){
   try{
     S.cat=await getCatalogue();
-    const hs=decodeURIComponent(location.hash.slice(1)).split("|");
-    S.preset=S.cat.presets.some(p=>p.name===hs[0])?hs[0]:S.cat.presets.find(p=>p.kind==="stress"&&p.name.includes("B_"))?.name||S.cat.presets[0].name;
-    if(hs[1]&&S.cat.seeds.includes(+hs[1]))S.seed=+hs[1];
-    if(hs[2]&&S.cat.headrooms.includes(+hs[2]))S.h=+hs[2];
-    buildNav();buildControls();sync();await load();
-  }catch(e){$("#content").textContent="Could not start: "+e.message}
+    S.preset=S.cat.presets.find(p=>p.name==="stress/B_delayed_reversal")?.name||S.cat.presets[0].name;
+    readHash();buildTabs();
+    if(S.tab==="run")await load();else render();
+  }catch(e){$("#view").textContent="Could not start: "+e.message}
 })();
 })();
 </script>
