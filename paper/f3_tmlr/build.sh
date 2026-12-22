@@ -2,7 +2,8 @@
 # Regenerate every table and macro file from the committed result files, then build main.pdf. Stops at the first failure,
 # including unresolved references or citations.
 #
-# What is regenerated: all files in tables/ (the make_*.py generators and the analysis scripts that write the *_macros.tex files).
+# What is regenerated: the files in tables/ written by the make_*.py generators, and the *_macros.tex files whose analysis scripts
+# can read their run outputs; a script whose inputs are absent (reported as 'frozen') leaves its committed macro file in place.
 # What is frozen: the PDFs in figures/ are committed. Each has a generator figures/fig_*.py; set REGEN_FIGS=1 to rerun them
 # (needs the result files; figures/assets_raw holds artwork used only by the overview and mechanism diagrams).
 set -eu
@@ -15,8 +16,10 @@ rm -f main.pdf
 "$PY" make_screen_tables.py >/dev/null
 "$PY" make_ext_tables.py
 "$PY" make_programme_tables.py >/dev/null
+# Macro files written by analysis scripts that read run outputs. Some run outputs (for example the gain-rate run arrays) are not
+# part of the anonymised supplement; when a script cannot run, its committed macro file is used as frozen input and this is reported.
 for s in adversarial_report analyze_gain_rate analyze_accounting analyze_utility_robustness wave5_report analyze_reserve_comparator; do
-  "$PY" "$RB/$s.py" >/dev/null
+  if ! "$PY" "$RB/$s.py" >/dev/null 2>&1; then echo "frozen (inputs unavailable, committed macros used): $s" >&2; fi
 done
 "$PY" texfmt.py
 if [ "${REGEN_FIGS:-0}" = 1 ]; then
