@@ -19,25 +19,25 @@ Companion code for the TMLR submission *A Pathwise Harm Budget for Reversible Mo
 
 ## In plain words
 
-Think of a fund manager who is allowed to swap a proven benchmark holding for a new strategy.
+Think of trying a new shortcut on your drive home.
 
-- The strategy might beat the benchmark, but nobody knows yet. **Its true performance is only confirmed late**: some positions have not settled, and only some of them get a full audit.
-- Switching has a price: trading costs on the way in and on the way out. Those are the **fees**.
-- The mandate sets a **loss limit**: the strategy may trail the benchmark by at most a fixed amount, counting costs, at any point in time. That is the harm budget.
+- The shortcut might be faster, but you cannot tell yet. **The traffic reports for it arrive late**, and some stretches never report at all, so by the time you learn it was jammed you are already in it.
+- Switching costs time. Joining the shortcut takes a detour, and turning back to your usual road takes another. Those are the **fees**.
+- You decide in advance how much extra time you will accept: *at most 10 minutes later than my usual route, whatever happens*. That is the **harm budget**.
 
-A risk desk makes this limit hold. Before each trading day it adds up what the strategy has cost relative to the benchmark so far, **marks every unsettled position at its worst case**, reserves the cost of unwinding, and approves the position only if the total stays inside the limit. As confirmations arrive, the worst-case marks shrink and the limit frees up, so a strategy that is working earns more room and one that is not is unwound before the limit is reached.
+A good co-pilot makes that promise hold. Before each turn they add up the time the shortcut has cost you so far, **assume every stretch that has not reported yet is jammed**, keep back the time you would need to return to the main road, and say "stay on it" only while the total fits inside your 10 minutes. As the reports come in clear, the worst-case assumptions drop away and you get room to keep going, so a good shortcut earns its place and a bad one is abandoned while you can still get home on time.
 
-That desk is the **shield**. It does not pick strategies; the manager's own rule still does that. It guarantees that however the confirmations turn out, the swap never costs more than the loss limit.
+That co-pilot is the **shield**. It does not choose the route; your own navigation rule still does that. It guarantees that, however the reports turn out, you never arrive later than your allowance.
 
 | In the story | In the paper |
 |---|---|
-| benchmark holding / new strategy | deployed model / challenger |
-| late, partial settlement and audits | delayed and missing labels (some bought, some lost) |
-| trading costs in and out | switching fee k and a rollback reserve |
-| shortfall versus the benchmark so far | resolved harm |
-| unsettled positions, marked at worst case | pending feedback in transit |
-| the loss limit | harm budget R = 2k + h |
-| the risk desk | the shield (`W_t ≤ R` before every round) |
+| usual road / the shortcut | deployed model / challenger |
+| late, patchy traffic reports | delayed and missing labels (some bought, some lost) |
+| detour in, and back to the main road | switching fee k and a rollback reserve |
+| time lost so far, confirmed | resolved harm |
+| stretches that have not reported, assumed jammed | pending feedback in transit |
+| "at most 10 minutes later" | harm budget R = 2k + h |
+| the co-pilot | the shield (`W_t ≤ R` before every round) |
 
 ## The idea
 
