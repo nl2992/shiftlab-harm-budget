@@ -235,7 +235,7 @@ function draw(){
   const hb=document.createElement("div");hb.className="scope";hb.innerHTML=`<p><strong>The budget.</strong> R is how much worse than never switching you accept, in units of loss, including the fee k for each switch. Realised harm H is the excess loss of the deployed model against never switching, plus fees paid so far.</p>
   <p><strong>Four methods on the same tape.</strong> <em>No budget</em> is the inner promotion rule alone. <em>Full sampling</em> asks for the label of every round where the models disagree. <em>Paced sampling</em> asks for a share of them and adds a width term for the rounds it skips. <em>Worst-case reserve</em> books every unqueried round as a full unit of harm.</p>
   <p><strong>Pending feedback.</strong> A label requested now returns after the delay. Until it returns, the round is booked at its worst case (one unit of harm). The plot "Feedback in transit" counts those units.</p>
-  <p><strong>Realised versus booked.</strong> H is what actually happened on the tape. W is what the shield has booked: fees, a rollback reserve, resolved harm, pending harm at its worst case and, when sampling, a width term. W is the quantity the shield keeps at or below R, and it can sit well above H. "Within budget in this run" says whether H stayed at or below R in this one run.</p>`;hw.append(hb);c.append(hw);
+  <p><strong>Realised versus booked.</strong> H is what actually happened on the tape. W is what the shield has booked: fees, a rollback reserve (released once the shield rides out, since the switch is then irrevocable), resolved harm, pending harm at its worst case and, when sampling, a width term. W is the quantity the shield keeps at or below R, and it can sit well above H. "Within budget in this run" says whether H stayed at or below R in this one run.</p>`;hw.append(hb);c.append(hw);
 
   // summary cards
   const cards=document.createElement("div");cards.className="cards";
@@ -357,7 +357,7 @@ function update(){
   for(const m of METHODS){
     const d=S.data[m.id],c=document.createElement("div");
     const ev=d.events[i]?d.events[i].replace(/_/g," ").split("|").join(", "):"";
-    c.innerHTML=`<span class="h">${m.label}</span><br>H ${fmt(d.H[i])}${d.W[i]==null?"":` &middot; W ${fmt(d.W[i])}`}<br>${d.action[i]?"challenger live":"incumbent live"}${d.query[i]?", label bought":""}${ev?`<div class="evlist">${ev}</div>`:""}`;
+    c.innerHTML=`<span class="h">${m.label}</span><br>H ${fmt(d.H[i])}${d.W[i]==null?"":` &middot; W ${fmt(d.W[i])}${d.riding&&d.riding[i]?" (ride-out: no rollback reserve)":""}`}<br>${d.action[i]?"challenger live":"incumbent live"}${d.query[i]?", label bought":""}${ev?`<div class="evlist">${ev}</div>`:""}`;
     ro.append(c);
   }
   const sl=document.createElement("input");sl.type="range";sl.min=1;sl.max=S.T;sl.value=t;sl.setAttribute("aria-label","Round");sl.setAttribute("aria-valuetext",`Round ${t}`);
@@ -365,7 +365,7 @@ function update(){
 }
 function table(){
   const d=S.data[S.focus],t=document.createElement("table");
-  const cols=["t","exposed","gain","action","query","released","labels_left","H","W","pending","remaining","events"];
+  const cols=["t","exposed","gain","action","query","released","labels_left","H","W","pending","remaining","riding","events"];
   const th=document.createElement("thead"),tr=document.createElement("tr");cols.forEach(c=>{const e=document.createElement("th");e.textContent=c;tr.append(e)});th.append(tr);t.append(th);
   const tb=document.createElement("tbody");
   for(let i=0;i<d.t.length;i++){const r=document.createElement("tr");cols.forEach(c=>{const e=document.createElement("td");e.textContent=d[c][i]==null?"":(c==="events"?d[c][i]:fmt(d[c][i]));r.append(e)});tb.append(r)}

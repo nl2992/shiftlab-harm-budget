@@ -1,7 +1,7 @@
 """Code-version provenance for traces: which code produced a displayed result.
 
-`source_sha256` hashes the sandbox package and the repository modules it calls (the shield, the harness, the tape builders and
-the simulator) plus the frozen arm configuration, so it identifies the code in any copy of the repository, including an
+`source_sha256` hashes the whole paper3 and sandbox source trees (including the sandbox HTML) plus the frozen arm and regime
+configuration, so it identifies the code in any copy of the repository, including an
 archive without git history. `commit` is the git commit when the code is run from a checkout, otherwise null.
 """
 from __future__ import annotations
@@ -12,24 +12,28 @@ from functools import lru_cache
 from pathlib import Path
 
 _SRC = Path(__file__).resolve().parents[2]  # .../src
-_FILES = (
-    "shiftlab/paper3/riskbudget/shield_v2.py",
-    "shiftlab/paper3/riskbudget/adversarial_tapes.py",
-    "shiftlab/paper3/riskbudget/harness.py",
-    "shiftlab/paper3/simulation.py",
-    "shiftlab/paper3/contracts.py",
-    "shiftlab/paper3/joint/harness.py",
-)
+_ROOT = _SRC.parent
+# Hash the whole code tree the sandbox can reach (the paper3 package, the sandbox package and its HTML) plus every
+# configuration file it reads, instead of a hand-kept file list, so editing any dependency changes the fingerprint.
+_TREES = (("src/shiftlab/paper3", ("*.py",)), ("src/shiftlab/sandbox", ("*.py", "*.html", "*.md")), ("src/shiftlab/sandbox/ui", ("*.html",)))
+_CONFIGS = ("configs/paper3/f3_confirmation_arms_v1.json", "configs/tmlr_extension/regime_experiments.json")
+
+
+def _paths() -> list[Path]:
+    out: set[Path] = set()
+    for rel, pats in _TREES:
+        for pat in pats:
+            out.update(p for p in (_ROOT / rel).rglob(pat) if "__pycache__" not in p.parts)
+    out.update(_ROOT / c for c in _CONFIGS)
+    out.update((_ROOT / "configs" / "paper3").glob("*arms*.json"))
+    return sorted(p for p in out if p.is_file())
 
 
 @lru_cache(maxsize=1)
 def code_version() -> dict:
     h = hashlib.sha256()
-    paths = [_SRC / f for f in _FILES] + sorted((_SRC / "shiftlab" / "sandbox").glob("*.py"))
-    paths += sorted((_SRC.parent / "configs" / "paper3").glob("f3_confirmation_arms_v1.json"))
-    for p in paths:
-        if p.exists():
-            h.update(p.relative_to(_SRC.parent).as_posix().encode() + b"\0" + p.read_bytes() + b"\0")
+    for p in _paths():
+        h.update(p.relative_to(_ROOT).as_posix().encode() + b"\0" + p.read_bytes() + b"\0")
     commit = None
     try:
         r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=_SRC.parent, capture_output=True, text=True, timeout=5)

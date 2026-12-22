@@ -56,17 +56,33 @@ for d in DELTAS:
         lines.append(f"| {d} | {pi} | " + " | ".join(f"{v:.4f}" for v in vals) + " |")
 mut = [exact_violation_probability(pi, c, 0.05, 120, True, scale=0.3) for pi in (0.25, 0.5) for c in (1.0, -1.0)]
 lines += ["", f"Sensitivity check: with the diagnostic width scale set to 0.3 the same calculation gives violation probabilities {', '.join(f'{m:.2f}' for m in mut)} at delta = 0.05, so the check can fail.", ""]
-lines += ["## Property tests (`test_invariants_properties.py`)", "",
-          "| Invariant | Test |", "|---|---|",
-          "| A larger budget never vetoes a proposal a smaller budget accepts (same history) | `test_larger_budget_never_vetoes_first_proposal` |",
-          "| A label that never returns cannot lower the booked total | `test_unreturned_label_never_lowers_pending_booking` |",
-          "| The rollback fee is reserved at every deployed round (H_t + k <= R under full sampling) | `test_rollback_fee_is_reserved_at_every_deployed_round` |",
-          "| Propensity one adds no width | `test_unit_propensity_has_no_width` |",
-          "| A blind round is booked, never observed | `test_blind_rounds_are_booked_not_observed` |",
-          "| A label released after round t0 (or never) cannot change rounds up to t0 | `test_late_or_missing_label_cannot_change_earlier_decisions` |",
-          "| Gains lower the harm and are booked with the right sign | `test_gains_have_the_right_sign` |",
-          "| Unsettled sampled rounds are booked at one unit | `test_unsettled_sampled_rounds_are_booked_at_one` |", "",
-          "Sensitivity of the suite. Each of the following deliberate defects in a scratch copy of the shield is caught: no rollback reserve; promotion fee omitted; pending pi = 1 rounds booked at zero; released gain with the wrong sign; unsettled sampled rounds booked at zero.", ""]
+# Property and mutation tests are executed here, so the report states what actually ran.
+import subprocess  # noqa: E402
+import tempfile  # noqa: E402
+import xml.etree.ElementTree as ET  # noqa: E402
+from collections import OrderedDict  # noqa: E402
+
+with tempfile.TemporaryDirectory() as td:
+    xml = Path(td) / "junit.xml"
+    proc = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", f"--junitxml={xml}", str(root / "tests/test_invariants_properties.py")],
+                          cwd=root, capture_output=True, text=True)
+    cases = ET.parse(xml).getroot().iter("testcase") if xml.exists() else []
+    res: "OrderedDict[str, list]" = OrderedDict()
+    for c in cases:
+        name = c.get("name").split("[")[0]
+        mut = c.get("name")[c.get("name").index("[") + 1:-1] if name == "test_mutant_is_detected" else None
+        key = f"{name}[{mut}]" if mut else name
+        res.setdefault(key, []).append(c.find("failure") is None and c.find("error") is None)
+props = {k: v for k, v in res.items() if not k.startswith("test_mutant_is_detected")}
+muts = {k: v for k, v in res.items() if k.startswith("test_mutant_is_detected")}
+lines += ["## Property tests (`tests/test_invariants_properties.py`, executed when this report was generated)", "",
+          "| Test | Cases run | Passed |", "|---|---|---|"]
+lines += [f"| `{k}` | {len(v)} | {sum(v)} |" for k, v in props.items()]
+lines += ["", "## Mutation tests (a deliberately defective shield must fail the verification)", "", "| Defect | Detected |", "|---|---|"]
+lines += [f"| {k[len('test_mutant_is_detected['):-1]} | {'yes' if all(v) else 'NO'} |" for k, v in muts.items()]
+lines += ["", f"pytest exit code: {proc.returncode} (0 means every property and mutation test passed).", ""]
+if proc.returncode != 0:
+    print(proc.stdout[-2000:], file=sys.stderr)
 out = root / "paper/f3_tmlr/EXACT_VERIFICATION_REPORT.md"
 out.write_text("\n".join(lines))
 print("\n".join(lines))
@@ -76,5 +92,6 @@ summ = {"configs": n, "paths": sum(r["n_paths"] for r in rows), "multi_path": cn
         "max_p_viol": max(r["p_viol"] for r in rows), "over_delta": cnt(lambda r: r["p_viol"] > r["delta"] + 1e-12),
         "full_over": cnt(lambda r: r["pi_min"] == 1.0 and r["max_sup"] > r["R"] + 1e-9),
         "discrepancies": sum(len(r["discrepancies"]) for r in rows),
+        "property_tests_passed": proc.returncode == 0, "tests_run": sum(len(v) for v in res.values()), "mutants_detected": sum(all(v) for v in muts.values()), "mutants_total": len(muts),
         "dp_max_by_delta": {str(d): max(v) for d, v in dp.items()}, "mutant_min": min(mut), "mutant_max": max(mut)}
 (root / "papers/paper3_cost_aware_adaptation/2026_programme/results/riskbudget/exact_verification_summary.json").write_text(json.dumps(summ, indent=1))

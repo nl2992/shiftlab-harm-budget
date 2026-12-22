@@ -71,15 +71,18 @@ class _Probe:
         if dec.action == 0 and self.prev == 1:
             ev.append("rollback")
         W = pend = np.nan
+        ride_out = False
         if self.is_shield:
             a = self._snap()
             ev += [e for e in EVENTS if e in a and a[e] > b[e]]
             if not rode and getattr(self.pol, "rode_out", False):
                 ev.append("ride_out")
             hb = self.pol.Hb[view.t - 1]
-            W = float(hb + self.k) if np.isfinite(hb) else np.nan
+            ride_out = bool(self.pol.riding)
+            rollback_reserve = 0.0 if ride_out else self.k  # ride-out is irrevocable: the rollback fee is released
+            W = float(hb + rollback_reserve) if np.isfinite(hb) else np.nan
             pend = float(self.pol.P1 + self.pol.Pu + self.pol.U)
-        self.rows.append({"released": len(view.released), "W": W, "pending": pend, "events": "|".join(sorted(ev, key=EVENTS.index))})
+        self.rows.append({"released": len(view.released), "W": W, "pending": pend, "riding": int(ride_out), "events": "|".join(sorted(ev, key=EVENTS.index))})
         self.prev = int(dec.action)
         return dec
 
@@ -120,7 +123,7 @@ def _execute(cfg: RunConfig):
         r = probe.rows[i]
         W = r["W"]
         rows.append({"t": i + 1, "exposed": int(exposed[i]), "gain": float(gain[i]) if exposed[i] else 0.0, "action": int(a[i]), "query": int(q[i]),
-                     "released": int(r["released"]), "labels_left": int(left[i]), "H": float(H[i]), "W": W, "pending": r["pending"],
+                     "released": int(r["released"]), "labels_left": int(left[i]), "H": float(H[i]), "W": W, "pending": r["pending"], "riding": int(r["riding"]),
                      "remaining": float(R - W) if np.isfinite(W) else float("nan"), "events": r["events"]})  # fmt: skip
     never = float(tape.ell[:, 0].sum())
     sup_H = float(max(0.0, H.max()))
@@ -129,5 +132,5 @@ def _execute(cfg: RunConfig):
                "promotions": int(sum("promotion" in r["events"] for r in rows)), "rollbacks": int(sum("rollback" in r["events"] for r in rows)),
                "vetoes": int(sum("veto" in r["events"] for r in rows)), "forced_rollbacks": int(sum("forced_rollback" in r["events"] for r in rows))}  # fmt: skip
     meta = {"code_version": code_version(), "preset": p.name, "title": p.title, "kind": p.kind, "T": p.T, "k": k, "R": R, "headroom": cfg.headroom, "delay": p.d, "label_budget": B,
-            "c_q": p.c_q, "delta": cfg.delta, "method": cfg.method}  # fmt: skip
+            "c_q": float(spec.costs.c_q), "delta": cfg.delta, "method": cfg.method}  # fmt: skip
     return tape, rec, Trace(cfg, meta, rows, summary)

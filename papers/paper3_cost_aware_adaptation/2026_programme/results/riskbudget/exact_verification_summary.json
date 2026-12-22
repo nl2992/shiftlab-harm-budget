@@ -6,11 +6,15 @@
  "over_delta": 0,
  "full_over": 0,
  "discrepancies": 0,
+ "property_tests_passed": true,
+ "tests_run": 158,
+ "mutants_detected": 5,
+ "mutants_total": 5,
  "dp_max_by_delta": {
   "0.01": 0.0032766532009516434,
   "0.05": 0.015370281769427355,
   "0.1": 0.036475476683300465
  },
- "mutant_min": 0.6979278193244501,
- "mutant_max": 0.8487755581234714
+ "mutant_min": " ",
+ "mutant_max": "z"
 }

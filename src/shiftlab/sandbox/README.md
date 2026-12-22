@@ -37,7 +37,7 @@ k = 5, c_q = .05). Headroom h defaults to 14 (R = 2k + h = 24).
 ## Trace schema `sandbox_trace_v1`
 
 JSON with `config`, `meta`, `summary`, `scope`, `digest`, `reproduce`, `columns`, `rows`; CSV with the same columns. Column definitions are in
-`trace.py`. `W` is the shield's booked bound on harm plus the rollback fee (`Hb + k`); the trace has `R - W` as `remaining`.
+`trace.py`. `W` is the shield's booked bound on harm: `Hb + k` in ordinary deployment (the rollback fee is reserved) and `Hb` alone once the controller is in ride-out, where the rollback reserve is released; the persistent `riding` column marks ride-out rounds; the trace has `R - W` as `remaining`.
 
 ## Scope
 

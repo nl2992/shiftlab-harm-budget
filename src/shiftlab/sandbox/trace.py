@@ -10,10 +10,12 @@ Row fields (one row per round t = 1..T):
   released     labels released at the start of the round
   labels_left  label budget remaining after the round
   H            realised harm so far: excess loss against never switching on deployed disagreement rounds, plus k per switch
-  W            the shield's booked bound on H + k at the round (null when the shield does not deploy the challenger, and always
+  W            the shield's booked bound on H at the round: Hb plus the rollback fee k in ordinary deployment, Hb alone in ride-out (null when the shield does not deploy the challenger, and always
                null for the unconstrained method)
   pending      feedback in transit booked by the shield, in units of loss (null for the unconstrained method)
   remaining    R - W: budget left after the booking (null when W is null)
+  riding       1 while the controller is in ride-out (irrevocable; the rollback fee is no longer reserved), else 0; persistent,
+               unlike the one-round ride_out event
   events       '|'-joined names from: promotion, rollback, veto (promotion refused by the budget check), forced_rollback (rollback
                forced by the check), full_sampling (exposed round queried with propensity one), sampled (exposed round handled with
                a sampling coin at propensity below one; the label is requested only if the coin comes up), blind (exposed round
@@ -30,8 +32,8 @@ from dataclasses import dataclass, field
 
 from .config import RunConfig
 
-SCHEMA = "sandbox_trace_v1"
-COLUMNS = ("t", "exposed", "gain", "action", "query", "released", "labels_left", "H", "W", "pending", "remaining", "events")
+SCHEMA = "sandbox_trace_v2"
+COLUMNS = ("t", "exposed", "gain", "action", "query", "released", "labels_left", "H", "W", "pending", "remaining", "riding", "events")
 EVENTS = ("promotion", "rollback", "veto", "forced_rollback", "full_sampling", "sampled", "blind", "ride_out")
 SCOPE = ("The harm guarantee holds under the observation model O1 to O4 of the paper (exogenous outcomes; non-anticipating "
          "label and delay rules), with probability at least 1 - delta for the paced shield and surely for full sampling "
