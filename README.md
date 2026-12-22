@@ -19,6 +19,8 @@ Companion code for the TMLR submission *A Pathwise Harm Budget for Reversible Mo
 
 ## In plain words
 
+<p align="center"><img src="docs/drive_home.svg" alt="Animated cartoon: a car and its co-pilot try a shortcut. On a good shortcut the car carries on; on a jammed one the co-pilot turns back in time, and the extra time never passes the allowance." width="900"></p>
+
 Think of trying a new shortcut on your drive home.
 
 - The shortcut might be faster, but you cannot tell yet. **The traffic reports for it arrive late**, and some stretches never report at all, so by the time you learn it was jammed you are already in it.
