@@ -1,14 +1,30 @@
 #!/bin/sh
-# Regenerate tables from the committed result files, then build main.pdf. Stops at the first failure.
+# Regenerate every table and macro file from the committed result files, then build main.pdf. Stops at the first failure,
+# including unresolved references or citations.
+#
+# What is regenerated: all files in tables/ (the make_*.py generators and the analysis scripts that write the *_macros.tex files).
+# What is frozen: the PDFs in figures/ are committed. Each has a generator figures/fig_*.py; set REGEN_FIGS=1 to rerun them
+# (needs the result files; figures/assets_raw holds artwork used only by the overview and mechanism diagrams).
 set -eu
 cd "$(dirname "$0")"
+PY="${PYTHON:-python3}"
+RB=../../scripts/paper3/riskbudget
+export PYTHONPATH="../../src${PYTHONPATH:+:$PYTHONPATH}"
 rm -f main.pdf
-python3 make_tables.py
-python3 make_screen_tables.py >/dev/null
-python3 make_ext_tables.py
-python3 make_programme_tables.py >/dev/null
-python3 texfmt.py
+"$PY" make_tables.py
+"$PY" make_screen_tables.py >/dev/null
+"$PY" make_ext_tables.py
+"$PY" make_programme_tables.py >/dev/null
+for s in adversarial_report analyze_gain_rate analyze_accounting analyze_utility_robustness wave5_report analyze_reserve_comparator; do
+  "$PY" "$RB/$s.py" >/dev/null
+done
+"$PY" texfmt.py
+if [ "${REGEN_FIGS:-0}" = 1 ]; then
+  for f in figures/fig_*.py; do (cd figures && "$PY" "$(basename "$f")" >/dev/null) || { echo "figure script failed: $f" >&2; exit 1; }; done
+fi
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex >/dev/null 2>&1 || { grep -iE "^!|Error" main.log | head; echo "build failed" >&2; exit 1; }
 [ -s main.pdf ] || { echo "main.pdf was not produced" >&2; exit 1; }
-grep -iE "undefined|multiply" main.log | sort | uniq -c || true
+if grep -iE "undefined (control|citation|reference)|Reference .* undefined|Citation .* undefined|multiply defined|There were undefined" main.log; then
+  echo "unresolved references or citations" >&2; exit 1
+fi
 echo "built main.pdf"

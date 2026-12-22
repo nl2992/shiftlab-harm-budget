@@ -70,8 +70,8 @@ with tempfile.TemporaryDirectory() as td:
     res: "OrderedDict[str, list]" = OrderedDict()
     for c in cases:
         name = c.get("name").split("[")[0]
-        mut = c.get("name")[c.get("name").index("[") + 1:-1] if name == "test_mutant_is_detected" else None
-        key = f"{name}[{mut}]" if mut else name
+        mname = c.get("name")[c.get("name").index("[") + 1:-1] if name == "test_mutant_is_detected" else None
+        key = f"{name}[{mname}]" if mname else name
         res.setdefault(key, []).append(c.find("failure") is None and c.find("error") is None)
 props = {k: v for k, v in res.items() if not k.startswith("test_mutant_is_detected")}
 muts = {k: v for k, v in res.items() if k.startswith("test_mutant_is_detected")}
