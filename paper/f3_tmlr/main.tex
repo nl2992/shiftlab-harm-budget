@@ -7,7 +7,7 @@
 \usepackage{algorithm}
 \let\AND\relax
 \usepackage{algorithmic}
-\usepackage{array,longtable,placeins,dsfont}
+\usepackage{array,longtable,placeins,dsfont,needspace}
 \setlength{\belowcaptionskip}{5pt}
 \makeatletter\setlength{\@fptop}{0pt}\makeatother % float-only pages start at the top
 \setlength{\LTcapwidth}{\textwidth} % longtable captions span the text width
@@ -72,6 +72,7 @@ The guarantee is pathwise (Theorem~\ref{thm:main}). It holds for every fixed los
 
 The experiments (Section~\ref{sec:exp}) check the guarantee and measure what it costs. ``Registered'' means a protocol committed to the repository, with a hash of its configuration, before the runs it governs. In a registered simulation of \NRegimes{} regimes the full-sampling shield had \COneTotal{} violations and the paced arms \CTwoTotal, below their level. Against the other budget-respecting policy, the deterministic worst-case reserve, the paced shield kept a paired median \RcDiff{} points more of the unconstrained rule's gain in favourable cells (grouped bootstrap interval [\RcDiffGLo, \RcDiffGHi]; a post hoc analysis of the registered factorial runs). On \ConfAllPairs{} new stream-pairs from \ConfAllFamilies{} application families, built after the method was fixed, no shield arm exceeded its budget, and the shield cost less than never switching on all \ConfAllGainful{} gainful pairs. The exposure ratio $x=rd/h$, the disagreements expected in one delay window relative to the headroom $h=R-2k$, is an informative diagnostic of how much utility the guarantee preserves, with feedback availability as a complementary factor (Section~\ref{sec:theory}).
 
+\Needspace{9\baselineskip}
 \paragraph{Contributions.}
 \begin{itemize}\setlength\itemsep{0pt}
 \item \emph{Pathwise risk control.} A promotion-policy-independent shield with a time-uniform realised-harm guarantee under delayed and selectively acquired feedback, deterministic under full sampling (Theorem~\ref{thm:main} and Lemma~\ref{lem:coin}).
