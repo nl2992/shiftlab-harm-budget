@@ -17,6 +17,28 @@
 
 Companion code for the TMLR submission *A Pathwise Harm Budget for Reversible Model Promotion under Delayed, Missing and Scarce Feedback*.
 
+## In plain words
+
+Think of a manager trialling a new hire to replace a trusted veteran.
+
+- The new hire might be much better, but nobody knows yet. **Reviews of their work arrive weeks late**, and only some of the work gets reviewed at all.
+- Switching has a price: onboarding when they start, and a handover if it goes badly. Those are the **fees**.
+- The manager is happy to risk a fixed amount on the trial, say a quarter's worth of mistakes. That is the **harm budget**.
+
+A careful finance officer makes this work. Before each week the officer adds up what the trial has cost so far, books every piece of unreviewed work *at its worst case*, sets aside the handover cost in advance, and lets the new hire carry on only if the total stays under the allowance. When good reviews come back, the booked worst case shrinks and the budget frees up, so a strong hire earns more room and a weak one is handed back before the allowance runs out.
+
+That officer is the **shield**. It does not judge whether the new hire is talented; the manager's own hiring rule still decides that. The shield guarantees that the trial can never cost more than the allowance, however the reviews turn out.
+
+| In the story | In the paper |
+|---|---|
+| veteran / new hire | deployed model / challenger |
+| late, partial reviews | delayed and missing labels (some bought, some lost) |
+| onboarding and handover | switching fee k and a rollback reserve |
+| mistakes caught so far | resolved harm |
+| unreviewed work, booked at worst case | pending feedback in transit |
+| the allowance | harm budget R = 2k + h |
+| the finance officer | the shield (`W_t ≤ R` before every round) |
+
 ## The idea
 
 A team that wants to replace a deployed model with a challenger must decide when to switch while feedback is delayed, purchased or missing. The switch is reversible, but every promotion and rollback costs a fee, and while the challenger is live its mistakes pile up before any label can show them.
@@ -54,6 +76,33 @@ R = 2k + h for fee k and headroom h. The guarantee holds under exogenous outcome
     <source media="(prefers-color-scheme: dark)" srcset="docs/fig_factorial-dark.png">
     <img src="docs/fig_factorial-light.png" alt="Share of the unconstrained rule's gain kept by the shield, by exposure ratio, feedback availability and mechanism" width="900">
   </picture></p>
+
+## Where it applies
+
+The same pattern shows up wherever a team swaps a live model for a better one and the truth arrives late:
+
+- **Fraud and intrusion detection:** labels come from investigations that take days. The paper's real-data screens include three network-security benchmarks (CTU-13, UNSW-NB15, CIC-IDS2017); on UNSW-NB15 and CIC-IDS2017 the shield cut cost against never switching on the pair with a better challenger.
+- **Industrial sensing and predictive maintenance:** a failure shows up long after the model's call. Steel and metro-compressor streams are among the paper's gainful pairs.
+- **Text, transport and civic services:** retrained classifiers and forecasters in these families kept their budgets throughout.
+- **Natural fits beyond the studied streams:** credit decisions, content moderation, clinical decision support and recommender rollouts, anywhere a rollback is possible and outcomes mature slowly.
+
+What the budget means in practice: a rollout owner can state the most the switch is allowed to cost *before* it starts, get a check that holds along the whole path rather than only at the end, and still keep most of the benefit when the challenger is good. It complements the tools teams already use. Tests and change detectors judge whether the challenger is better; the budget bounds what trying it costs while that question is open.
+
+## Why existing work leaves a gap
+
+Neighbouring literature answers nearby questions, and each leaves one piece of this problem open. The paper's related-work section and positioning table place the harm budget next to them:
+
+| Line of work | What it controls | What the harm budget adds |
+|---|---|---|
+| Staged rollouts, canaries, always-valid A/B tests | false alarms and type I error while an effect is tested | a bound on the *cost* of the rollout itself, fees and rollback included |
+| Safe policy improvement, high-confidence off-policy evaluation | a one-shot lower bound on a new policy *before* deployment | protection *during* deployment, with rollback and feedback still pending |
+| Conservative and safe bandits | reward against a baseline, with immediate feedback | delayed, sampled and missing labels, and a switching fee |
+| Risk monitoring and drift controllers (for example Drift2Act) | current risk per window, with an alarm | cumulative harm along the whole path, as a budget that can be spent and refunded |
+| Challenger-switching and model-selection analyses | regret against an oracle, or label-efficient selection | a budget on realised harm, not regret |
+
+The harm budget is, among the works the paper compares against, the one that bounds the **realised cumulative excess loss of a reversible promotion at every round**, with fees, a rollback reserve and delayed or missing purchased labels, together with a lower bound on the reserve it needs.
+
+Part of the reason is that delayed feedback makes the more natural target out of reach. The paper proves that no rule can certify that a switch will *pay back* without restricting the future: two worlds can agree on every label seen so far while the challenger keeps winning in one and turns bad in the other. Bounding the harm actually incurred needs no such assumption, so the budget is the guarantee that delayed feedback leaves available. See the related-work section and the "Why not certify payback?" appendix in `paper/manuscript/main.tex`.
 
 ## Try the sandbox
 
