@@ -64,17 +64,25 @@ select.pick{appearance:none;-webkit-appearance:none;background:var(--card) url("
 .btn.link:hover{text-decoration:underline;background:none}
 
 /* verdict + chips */
-.verdict{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:12px;font-size:15px}
-.verdict b{font-weight:650}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 16px;margin-bottom:12px;font-size:15px}
 .chips{margin-bottom:12px}
-.chips .grp{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:6px}
-.chips .gl{font-size:11.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--label-2);margin-top:8px}
-.chip{display:flex;flex-direction:column;gap:1px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;min-width:150px;flex:1 1 150px;max-width:260px;transition:border-color .15s,opacity .15s}
+.verdict b{font-weight:650}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chips .gl{font-size:11.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--label-2);margin:0 2px 0 8px}
+.chips .gl:first-child{margin-left:0}
+.chip{display:inline-flex;align-items:center;gap:8px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:border-color .15s,opacity .15s}
 .chip[aria-pressed="false"]{opacity:.5}
 .chip[aria-pressed="true"]{border-color:var(--sw)}
 .chip .n{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px}
 .chip .v{font-size:13px;font-variant-numeric:tabular-nums;color:var(--label-2)}
 .chip .v b{color:var(--label);font-weight:650}
+.term{border-bottom:1px dotted var(--label-2);cursor:help}
+#tip{position:fixed;z-index:60;max-width:330px;background:var(--card);color:var(--label);border:1px solid var(--line);box-shadow:0 10px 34px rgba(0,0,0,.3);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .08s;left:0;top:0}
+#tip.on{opacity:1}
+#tip .tr{display:flex;align-items:center;gap:8px;margin-top:3px}
+#tip .tr span.v{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:650}
+#tip .dim{color:var(--label-2)}
+#tip .bad{color:var(--bad)}#tip .ok{color:var(--ok)}
 .chip .s{font-weight:650}.chip .s.ok{color:var(--ok)}.chip .s.bad{color:var(--bad)}
 
 /* panels */
@@ -86,13 +94,14 @@ svg text{font-family:var(--font);fill:var(--label-2);font-size:11px}
 svg .grid{stroke:var(--line);stroke-width:1}
 svg .cur{stroke:var(--label);stroke-width:1;stroke-dasharray:3 3}
 svg .rlabel{fill:var(--budget);font-weight:650}
-.moment{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.moment{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px 8px;margin-bottom:12px}
 .moment .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center}
 .moment .rd{font-weight:650}
 .moment p{margin:6px 0 0}
 .moment p.ev{color:var(--label-2);font-size:14px}
 .moment input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--accent);min-height:28px}
-.moment .jump{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}
+.moment .jump{display:flex;gap:2px;flex-wrap:wrap}
+.moment select.pick{min-height:30px;padding:4px 30px 4px 10px;font-weight:500;font-size:13px}
 .sub{display:flex;gap:2px;margin:18px 0 10px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .grid3 .panel{margin:0}
@@ -163,6 +172,57 @@ const el=(n,a={},kids=[])=>{const e=document.createElementNS(NS,n);for(const k i
 const h$=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 const fmt=v=>v==null||Number.isNaN(v)?"–":(Math.abs(v)>=100?v.toFixed(0):Math.round(v*100)/100).toString();
 const EPS=1e-9;
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const GLOSS={
+  R:"<b>Budget R.</b> How much worse than never switching you accept, in units of loss, fees included. R = 2k + h.",
+  h:"<b>Headroom h.</b> Room for harm beyond the two switching fees (one promotion, one rollback): R = 2k + h. Try 6, 14 or 24.",
+  k:"<b>Fee k.</b> The cost of each switch between the incumbent and the challenger (k = 5 on every tape here).",
+  H:"<b>Realised harm H.</b> Excess loss of the deployed model against never switching on the rounds where the models disagree, plus k for every switch. This is what actually happened on the tape.",
+  W:"<b>Booked bound W.</b> What the shield has booked: fees, a rollback reserve, resolved harm, units for labels still in transit at their worst case, and a width term when it samples. The shield keeps W at or below R, so W can sit above H.",
+  pending:"<b>Feedback in transit.</b> A requested label returns d rounds later. Until then the round is booked at its worst case, one unit of harm.",
+  veto:"<b>Veto.</b> A promotion the shield refuses because booking it would take W above R.",
+  ride:"<b>Ride-out.</b> Late in the horizon the remaining rounds can no longer exhaust the budget. The switch is then irrevocable, so the rollback reserve is released.",
+  exposed:"<b>Exposed round.</b> A round where the two models disagree. Only these rounds can add harm or gain.",
+  delay:"<b>Delay d.</b> The number of rounds between requesting a label and receiving it.",
+  delta:"<b>Risk level δ.</b> The paced guarantee is P(sup H > R) ≤ δ. Here δ = 0.05.",
+  peak:"<b>Peak.</b> The largest realised harm H reached at any round. A run is within budget when its peak is at most R.",
+  within:"<b>Within budget.</b> The run's peak realised harm never passed R."};
+const EVTIP={promotion:"The controller switched to the challenger (a fee k is paid).",rollback:"Back to the incumbent (a fee k is paid).",veto:GLOSS.veto,forced_rollback:"A rollback forced because the budget check would otherwise fail.",ride_out:GLOSS.ride,full_sampling:"An exposed round queried with propensity one.",sampled:"An exposed round handled with a sampling coin; the label is requested only if the coin comes up.",blind:"An exposed round booked at one unit with no query."};
+const term=(k,txt)=>`<span class="term" tabindex="0" data-tip="${esc(GLOSS[k])}">${txt}</span>`;
+const MINFO={
+  unconstrained:"The inner promotion rule with no budget. On the six scenarios it is the paper's Wald rule with a late-label cutoff; on the five stress tapes it follows a fixed script.",
+  cusum:"The same inner rule plus a one-sided CUSUM on labels that have returned while the challenger is live. It forces a rollback when the statistic passes h = 4. It only sees returned labels, so it reacts d rounds after the harm.",
+  stoploss:"A naive budget on the same R: it stops for good when fees plus resolved harm leave no room. It keeps no reserve for labels still in transit.",
+  full:"The shield with every exposed round queried. No sampling width is needed and the guarantee H ≤ R is deterministic.",
+  paced:"The shield with sampled labels, a width term for rounds it skips and a settlement check. The guarantee holds with probability at least 1 − δ.",
+  reserve:"The shield booking every unqueried exposed round at one unit and never crediting it back. The guarantee H ≤ R is deterministic."};
+function methodTip(m){
+  const s=S.bundle&&S.bundle[m.id].summary,bad=s&&s.sup_H>s.R+EPS;
+  let h=`<b>${esc(m.label)}</b><br>${MINFO[m.id]}<br><span class="dim">Guarantee: ${esc(m.guar)}</span>`;
+  if(s)h+=`<div class="tr">Peak H<span class="v ${bad?"bad":"ok"}">${fmt(s.sup_H)} of R ${fmt(s.R)} ${bad?"✕":"✓"}</span></div><div class="tr">Cost vs never switching<span class="v">${s.cost_vs_never==null?"–":fmt(s.cost_vs_never)}</span></div><div class="tr">Promotions · rollbacks · labels<span class="v">${s.promotions} · ${s.rollbacks} · ${s.labels_used}</span></div>`;
+  return h;
+}
+function roundTip(t){
+  const i=t-1,dp=S.data.paced,R=Rof();
+  let h=`<b>Round ${t} of ${S.T}</b><div class="dim">${dp.exposed[i]?`models disagree · challenger gain ${fmt(dp.gain[i])}`:"models agree"}</div>`;
+  for(const m of visible()){const d=S.data[m.id],ev=(d.events[i]||"").replace(/_/g," ").split("|").filter(Boolean).join(", "),bad=d.H[i]>R+EPS;
+    h+=`<div class="tr"><svg width="14" height="8" aria-hidden="true"><line x1="0" x2="14" y1="4" y2="4" stroke="${m.color==="var(--c-none)"?"currentColor":"currentColor"}" style="color:${m.color}" stroke-width="2.4" stroke-dasharray="${m.dash}"/></svg>${esc(m.label)}<span class="v ${bad?"bad":""}">H ${fmt(d.H[i])}</span></div><div class="dim" style="margin-left:22px">${d.action[i]?"challenger live":"incumbent live"}${ev?" · "+esc(ev):""}${d.W&&d.W[i]!=null?` · W ${fmt(d.W[i])}`:""}</div>`}
+  return h;
+}
+const tip=document.createElement("div");tip.id="tip";tip.setAttribute("role","tooltip");document.body.append(tip);
+let tipSrc=null;
+function placeTip(x,y){const r=tip.getBoundingClientRect();let L=x+16,T=y+18;if(L+r.width>innerWidth-8)L=x-r.width-16;if(L<8)L=8;if(T+r.height>innerHeight-8)T=y-r.height-14;tip.style.left=L+"px";tip.style.top=Math.max(8,T)+"px"}
+function hideTip(){tip.classList.remove("on");tipSrc=null}
+document.addEventListener("pointermove",e=>{
+  const t=e.target,d=t.closest&&t.closest("[data-tip]");
+  if(d){if(tipSrc!==d){tip.innerHTML=d.getAttribute("data-tip");tipSrc=d}tip.classList.add("on");placeTip(e.clientX,e.clientY)}
+  else if(t.dataset&&t.dataset.hit&&S.bundle){tip.innerHTML=roundTip(S.t);tipSrc=null;tip.classList.add("on");placeTip(e.clientX,e.clientY)}
+  else hideTip();
+});
+document.addEventListener("pointerleave",hideTip);document.addEventListener("scroll",hideTip,{passive:true});
+document.addEventListener("focusin",e=>{const d=e.target.closest&&e.target.closest("[data-tip]");if(d){tip.innerHTML=d.getAttribute("data-tip");tip.classList.add("on");const r=d.getBoundingClientRect();placeTip(r.left,r.bottom-14)}});
+document.addEventListener("focusout",hideTip);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()});
 
 /* ---------- data ---------- */
 const inl=()=>window.__SANDBOX_DATA__;
@@ -210,7 +270,7 @@ function niceTicks(lo,hi,n){const span=hi-lo,raw=span/n,mag=Math.pow(10,Math.flo
 const M={l:40,r:12,t:10,b:20};
 const xscale=W=>t=>M.l+(t-1)/Math.max(1,S.T-1)*(W-M.l-M.r);
 function seek(e,svg,W){const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;S.t=Math.max(1,Math.min(S.T,Math.round(1+(x-M.l)/(W-M.l-M.r)*(S.T-1))));update()}
-function hitRect(svg,W,H){const hit=el("rect",{x:M.l,y:0,width:W-M.l-M.r,height:H,fill:"transparent"});hit.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="mouse")seek(e,svg,W)});hit.addEventListener("pointerdown",e=>seek(e,svg,W));svg.append(hit)}
+function hitRect(svg,W,H){const hit=el("rect",{x:M.l,y:0,width:W-M.l-M.r,height:H,fill:"transparent"});hit.dataset.hit="1";hit.addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="mouse")seek(e,svg,W)});hit.addEventListener("pointerdown",e=>seek(e,svg,W));svg.append(hit)}
 function axes(svg,W,H,lo,hi,Y,X,opts={}){
   const g=el("g");
   for(const v of niceTicks(lo,hi,opts.ticks||4)){g.append(el("line",{class:"grid",x1:M.l,x2:W-M.r,y1:Y(v),y2:Y(v)}));const tx=el("text",{x:M.l-6,y:Y(v)+4,"text-anchor":"end"});tx.textContent=fmt(v);g.append(tx)}
@@ -224,15 +284,15 @@ function verdictText(){
   const R=Rof(),over=METHODS.filter(m=>crossed(m.id)),shOver=over.filter(m=>m.grp==="shield");
   const pk=m=>`${m.label} (peak ${fmt(peak(m.id))})`;
   const sh=SHIELDS.map(m=>peak(m.id)),rng=Math.min(...sh)===Math.max(...sh)?fmt(sh[0]):`${fmt(Math.min(...sh))} to ${fmt(Math.max(...sh))}`;
-  if(!over.length)return `On this tape every rule stays within the budget <b>R = ${fmt(R)}</b>. The shield variants peak at ${rng}. Compare their peaks and costs in the table under “Data”.`;
-  if(shOver.length)return `Here ${shOver.map(m=>m.label).join(", ")} ended above R = ${fmt(R)} in this single run. The guarantee for paced sampling is probabilistic, so a rare run like this is part of the 1 − δ statement.`;
-  return `<b>${over.length} of ${METHODS.length} rules cross the budget R = ${fmt(R)}</b>: ${over.map(pk).join(", ")}. The three shield variants peak at ${rng}.`;
+  if(!over.length)return `On this tape every rule stays within the ${term("R","budget")} <b>R = ${fmt(R)}</b>; the shield variants peak at ${rng}.`;
+  if(shOver.length)return `Here ${shOver.map(m=>m.label).join(", ")} ended above R = ${fmt(R)} in this single run; the paced guarantee is probabilistic (${term("delta","δ")}).`;
+  return `<b>${over.length} of ${METHODS.length} rules cross the ${term("R","budget")} R = ${fmt(R)}</b>: ${over.map(pk).join(", ")}. The shield variants peak at ${rng}.`;
 }
 function drawRun(){
-  const v=$("#view");v.textContent="";
+  hideTip();const v=$("#view");v.textContent="";
   const P=preset();
   v.append(h$("h2","",P.title));
-  v.append(h$("p","lede",`${P.blurb} <span class="fine">${P.T} rounds; a requested label comes back ${P.delay} rounds later.</span>`));
+  v.append(h$("p","lede",`${P.blurb} <span class="fine">${P.T} rounds · labels return after ${term("delay","d")} = ${P.delay} · ${term("k","fee k")} = ${P.k}</span>`));
 
   // controls
   const c=h$("div","controls");c.setAttribute("role","group");c.setAttribute("aria-label","Run settings");
@@ -257,31 +317,29 @@ function drawRun(){
   // verdict
   const vd=h$("div","verdict",verdictText());vd.setAttribute("role","status");v.append(vd);
 
-  // chips
-  const chips=h$("div","chips");
-  for(const [g,name] of [["rule","Rules without a pathwise guarantee"],["shield","Harm-budget shield"]]){
-    chips.append(h$("div","gl",name));const row=h$("div","grp");
+  // chips: one row of pills; hover or focus for the full description
+  const chips=h$("div","chips");chips.setAttribute("role","group");chips.setAttribute("aria-label","Rules to show");
+  for(const [g,name] of [["rule","Existing rules"],["shield","Shield"]]){
+    chips.append(h$("span","gl",name));
     for(const m of METHODS.filter(m=>m.grp===g)){
       const b=h$("button","chip");b.style.setProperty("--sw",m.color);b.setAttribute("aria-pressed",String(!!S.vis[m.id]));
       const bad=crossed(m.id),sm=S.bundle[m.id].summary;
-      const n=h$("div","n");n.append(swatch(m,22),document.createTextNode(m.label));
-      b.append(n);
-      b.append(h$("div","v",`peak <b>${fmt(sm.sup_H)}</b> of R ${fmt(sm.R)} <span class="s ${bad?"bad":"ok"}">${bad?"✕ over":"✓ within"}</span>`));
-      b.title=m.short+". Click to show or hide on the charts.";
+      b.append(swatch(m,20),h$("span","n",esc(m.label)),h$("span","v",`<b>${fmt(sm.sup_H)}</b> <span class="s ${bad?"bad":"ok"}">${bad?"✕":"✓"}</span>`));
+      b.setAttribute("data-tip",methodTip(m)+`<div class="dim" style="margin-top:4px">Click to ${S.vis[m.id]?"hide":"show"} on the chart.</div>`);
+      b.setAttribute("aria-label",`${m.label}: peak ${fmt(sm.sup_H)} of R ${fmt(sm.R)}, ${bad?"over":"within"} budget. ${S.vis[m.id]?"Shown":"Hidden"}; activate to toggle.`);
       b.onclick=()=>{S.vis[m.id]=!S.vis[m.id];if(S.vis[m.id])S.focus=m.id;if(!visible().length)S.vis[m.id]=true;if(!S.vis[S.focus])S.focus=visible()[0].id;drawRun()};
-      row.append(b);
+      chips.append(b);
     }
-    chips.append(row);
   }
   v.append(chips);
 
   // hero
   const hero=h$("section","panel");hero.setAttribute("aria-label","Realised harm");
-  hero.append(h$("h3","",`Realised harm H<span>excess loss against never switching, plus fees; above the dotted line is over budget</span>`));
+  hero.append(h$("h3","",`${term("H","Realised harm H")}<span>hover the chart to read any round · above the dotted line is over ${term("R","budget")}</span>`));
   const hs=el("svg",{class:"plot",role:"img","aria-label":`Realised harm against round for ${visible().map(m=>m.label).join(", ")}. Budget R = ${fmt(Rof())}. The slider below reads off values.`});
   hero.append(hs);
   const gs=el("svg",{class:"plot",role:"img","aria-label":"Challenger gain on each round where the models disagree"});hero.append(gs);
-  hero.append(h$("p","fine",`Lines that behave the same sit on top of one another. Lower strip: the challenger's gain on each disagreement (up helps, down harms); the controller does not see it until the label comes back.`));
+  hero.append(h$("p","fine",`Lower strip: the challenger's gain on each ${term("exposed","disagreement")}. Rules that behave alike overlap on the chart.`));
   v.append(hero);S.hs=hs;S.gs=gs;
 
   // moment
@@ -300,7 +358,7 @@ function drawRun(){
 function layoutHero(){
   const W=Math.max(300,($("#view").clientWidth||900)-30);S.W=W;
   const R=Rof(),X=xscale(W);
-  {const svg=S.hs,H=250,ih=H-M.t-M.b;svg.textContent="";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+  {const svg=S.hs,H=230,ih=H-M.t-M.b;svg.textContent="";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
    let hi=R*1.15,lo=0;for(const m of visible())for(const v of S.data[m.id].H)if(isFinite(v)){hi=Math.max(hi,v);lo=Math.min(lo,v)}
    hi*=1.05;const Y=v=>M.t+(1-(v-lo)/(hi-lo))*ih;
    svg.append(el("rect",{x:M.l,y:M.t,width:W-M.l-M.r,height:Math.max(0,Y(R)-M.t),fill:"var(--budget-fill)"}));
@@ -311,7 +369,7 @@ function layoutHero(){
      svg.append(el("path",{d:linePath(d.t,d.H,X,Y),fill:"none",stroke:m.color,"stroke-width":m.id===S.focus?2.8:2.1,"stroke-dasharray":m.dash,"stroke-linejoin":"round","stroke-linecap":"round"}));
      const i=d.H.findIndex(v=>v>R+EPS);if(i>=0){const x=el("text",{x:X(d.t[i]),y:Y(d.H[i])+4,"text-anchor":"middle"});x.textContent="✕";x.style.cssText=`fill:${m.color};font-size:14px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:3px`;svg.append(x)}}
    const cur=el("line",{class:"cur",y1:M.t,y2:H-M.b,x1:0,x2:0});cur.dataset.cur="1";svg.append(cur);hitRect(svg,W,H);}
-  {const svg=S.gs,H=58;svg.textContent="";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+  {const svg=S.gs,H=44;svg.textContent="";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
    const d=S.data.paced,mid=H/2,mx=Math.max(1e-9,...d.gain.map(Math.abs)),bw=Math.max(1,(W-M.l-M.r)/S.T*.8);
    svg.append(el("line",{class:"grid",x1:M.l,x2:W-M.r,y1:mid,y2:mid}));
    const tx=el("text",{x:M.l-6,y:mid+4,"text-anchor":"end"});tx.textContent="gain";svg.append(tx);
@@ -335,21 +393,22 @@ function moment(){
   const mo=$("#moment");if(!mo)return;mo.textContent="";
   const vis=visible();if(!S.vis[S.focus])S.focus=vis[0].id;
   const top=h$("div","top");top.append(h$("div","rd",`<span id="rd"></span>`));
-  const f=h$("div","field"),l=h$("span","l","Following");const sg=h$("div","seg");sg.setAttribute("role","group");sg.setAttribute("aria-label","Method to follow");
-  for(const m of vis){const b=h$("button","",m.label);b.setAttribute("aria-pressed",String(m.id===S.focus));b.onclick=()=>{S.focus=m.id;moment();layoutHero();redrawSub()};sg.append(b)}
-  f.append(l,sg);top.append(f);mo.append(top);
-  mo.append(h$("p","",""),h$("p","ev",""));mo.children[1].id="m1";mo.children[2].id="m2";
-  const sl=h$("input");sl.type="range";sl.min=1;sl.max=S.T;sl.value=S.t;sl.id="slider";sl.setAttribute("aria-label","Round");sl.oninput=()=>{S.t=+sl.value;update()};mo.append(sl);
-  // jumps
+  const f=h$("div","field"),l=h$("span","l","Following");l.id="fol";
+  const fs=h$("select","pick");fs.setAttribute("aria-labelledby","fol");
+  for(const m of vis){const o=document.createElement("option");o.value=m.id;o.textContent=m.label;o.selected=m.id===S.focus;fs.append(o)}
+  fs.onchange=()=>{S.focus=fs.value;moment();layoutHero();redrawSub()};
+  f.append(l,fs);
   const jp=h$("div","jump");
   const first=(id,pred)=>{const d=S.data[id];for(let i=0;i<d.t.length;i++)if(pred(d,i))return d.t[i];return null};
   const jumps=[];
   const cross=Math.min(...vis.map(m=>first(m.id,(d,i)=>d.H[i]>Rof()+EPS)??1e9));
-  if(cross<1e9)jumps.push([`First round above R`,cross]);
-  const d=S.data[S.focus];const pr=first(S.focus,(d,i)=>(d.events[i]||"").includes("promotion"));if(pr)jumps.push(["First promotion",pr]);
-  const ve=S.data[S.focus].events&&first(S.focus,(d,i)=>(d.events[i]||"").includes("veto"));if(ve)jumps.push(["First veto",ve]);
-  for(const [lab,t] of jumps){const b=h$("button","btn link",lab+" ("+t+")");b.onclick=()=>{S.t=t;update()};jp.append(b)}
-  mo.append(jp);
+  if(cross<1e9)jumps.push(["First round above R",cross]);
+  const pr=first(S.focus,(d,i)=>(d.events[i]||"").includes("promotion"));if(pr)jumps.push(["First promotion",pr]);
+  const ve=first(S.focus,(d,i)=>(d.events[i]||"").includes("veto"));if(ve)jumps.push(["First veto",ve]);
+  for(const [lab,t] of jumps){const b=h$("button","btn link",lab);b.title="Go to round "+t;b.onclick=()=>{S.t=t;update()};jp.append(b)}
+  top.append(f,jp);mo.append(top);
+  mo.append(h$("p","",""),h$("p","ev",""));mo.children[1].id="m1";mo.children[2].id="m2";
+  const sl=h$("input");sl.type="range";sl.min=1;sl.max=S.T;sl.value=S.t;sl.id="slider";sl.setAttribute("aria-label","Round");sl.oninput=()=>{S.t=+sl.value;update()};mo.append(sl);
   update();
 }
 function update(){
@@ -379,9 +438,9 @@ function miniPanel(title,note,key,ms,opts={}){
 }
 function drawBooks(b){
   const ms=SHIELDS.filter(m=>S.vis[m.id]);const use=ms.length?ms:[BY.paced];
-  b.append(h$("p","fine",`The shield keeps the <b>booked bound W</b> at or below R. W is not the harm that happened: it adds the rollback fee, resolved harm, and units booked for labels still in transit at their worst case${use.some(m=>m.id==="paced")?", plus a width term when it samples":""}. ${ms.length?"":"No shield is switched on in the chips above, so paced sampling is shown. "}Rules without a shield have no such account to show.`));
+  b.append(h$("p","fine",`The shield keeps its ${term("W","booked bound W")} at or below R. W is not the harm that happened: it adds ${term("pending","labels still in transit")} at their worst case and the rollback fee. ${ms.length?"":"No shield is switched on above, so paced sampling is shown. "}Existing rules keep no such account.`));
   const g=h$("div","grid3");
-  g.append(miniPanel("Booked bound W","kept at or below R","W",use,{budget:true}),
+  g.append(miniPanel("Booked bound W","hover the plot for the round","W",use,{budget:true}),
            miniPanel("Feedback in transit","units booked for labels not yet back","pending",use),
            miniPanel("Budget remaining","R − W","remaining",use));
   b.append(g);
@@ -393,7 +452,7 @@ function drawEvents(b){
   const svg=el("svg",{class:"plot",role:"img","aria-label":"Event markers",viewBox:`0 0 ${W} ${H}`,height:H});
   rows.forEach(([id,label,glyph],i)=>{
     const y=6+i*rh;svg.append(el("line",{class:"grid",x1:M.l,x2:W-M.r,y1:y+rh/2,y2:y+rh/2}));
-    const lb=el("text",{x:M.l+4,y:y+rh/2-3,"font-size":10});lb.textContent=label;lb.style.cssText="paint-order:stroke;stroke:var(--card);stroke-width:3px";svg.append(lb);
+    const lb=el("text",{x:M.l+4,y:y+rh/2-3,"font-size":10});lb.textContent=label;if(EVTIP[id])lb.setAttribute("data-tip",EVTIP[id]);lb.style.cssText="paint-order:stroke;stroke:var(--card);stroke-width:3px";svg.append(lb);
     for(let k=0;k<d.t.length;k++){const ev=d.events[k];if(ev&&ev.split("|").includes(id)){const x=X(d.t[k]);
       if(id==="sampled")svg.append(el("line",{x1:x,x2:x,y1:y+4,y2:y+rh-4,stroke:m.color,"stroke-width":1,opacity:.55}));
       else{const t=el("text",{x,y:y+rh/2+4,"text-anchor":"middle"});t.textContent=glyph;t.style.cssText=`fill:${m.color};font-size:11px`;svg.append(t)}}}
@@ -448,7 +507,7 @@ async function drawScore(){
   const v=$("#view");v.textContent="";
   const sb=await getScoreboard(),cells=sb.cells[String(S.h)],names=Object.keys(cells),nSeed=sb.seeds.length;
   v.append(h$("h2","","Scoreboard"));
-  v.append(h$("p","lede",`Every rule on all ${names.length} tapes with ${nSeed} seeds each (${names.length*nSeed} runs per rule at this headroom). A run is “within budget” when its peak realised harm never passes R = 2k + h.`));
+  v.append(h$("p","lede",`Every rule on all ${names.length} tapes with ${nSeed} seeds each (${names.length*nSeed} runs per rule at this headroom). A run is ${term("within","within budget")} when its ${term("peak","peak")} realised harm never passes ${term("R","R")} = 2k + h.`));
   const c=h$("div","controls");c.append(headroomSeg(()=>{writeHash();drawScore()}));v.append(c);
   const tot=id=>names.reduce((a,n)=>a+cells[n][id].within,0),all=id=>Object.values(sb.cells).reduce((a,cc)=>a+Object.values(cc).reduce((b,r)=>b+r[id].within,0),0),allN=Object.keys(sb.cells).length*names.length*nSeed;
   const panel=h$("section","panel");panel.append(h$("h3","",`Runs within budget<span>measured here; the line under each bar says what is guaranteed</span>`));
@@ -456,7 +515,8 @@ async function drawScore(){
   for(const m of METHODS){
     const k=tot(m.id),n=names.length*nSeed;
     const nm=h$("div","nm");nm.append(swatch(m,22),document.createTextNode(m.label));
-    const tr=h$("div","track");const fb=h$("div","fillbar");fb.style.width=(100*k/n)+"%";fb.style.background=k===n?"var(--good-bar)":"var(--bad)";tr.append(fb);
+    const tipHtml=`<b>${esc(m.label)}</b><br>${MINFO[m.id]}<br><span class="dim">Guarantee: ${esc(m.guar)}</span><div class="tr">Within budget<span class="v">${k} of ${n} runs</span></div>`;nm.setAttribute("data-tip",tipHtml);nm.tabIndex=0;
+    const tr=h$("div","track");tr.setAttribute("data-tip",tipHtml);const fb=h$("div","fillbar");fb.style.width=(100*k/n)+"%";fb.style.background=k===n?"var(--good-bar)":"var(--bad)";tr.append(fb);
     const nu=h$("div","num",`${k}/${n}`);
     const g=h$("div","g",`Guarantee: ${m.guar}. Across all ${Object.keys(sb.cells).length} headrooms: ${all(m.id)}/${allN}.`);
     bars.append(nm,tr,nu,g);
@@ -467,17 +527,17 @@ async function drawScore(){
   // heat table
   const hp=h$("section","panel");hp.append(h$("h3","",`Peak harm by tape<span>largest peak over ${nSeed} seeds; red means above R in at least one run</span>`));
   const tw=h$("div","tablewrap");tw.style.maxHeight="none";const t=document.createElement("table");t.className="heat";
-  t.innerHTML=`<thead><tr><th>Tape</th><th>R</th>${METHODS.map(m=>`<th class="m">${m.label}</th>`).join("")}</tr></thead>`;
+  t.innerHTML=`<thead><tr><th>Tape</th><th>${term("R","R")}</th>${METHODS.map(m=>`<th class="m" data-tip="${esc("<b>"+m.label+"</b><br>"+MINFO[m.id])}">${m.label}</th>`).join("")}</tr></thead>`;
   const tb=document.createElement("tbody");const lower=[];
   for(const n of names){const row=cells[n],p=S.cat.presets.find(q=>q.name===n);
     const r=document.createElement("tr");r.className="row";r.tabIndex=0;r.title="Open this tape";
-    r.innerHTML=`<td>${p?p.title:n}</td><td>${fmt(row.R)}</td>`+METHODS.map(m=>{const x=row[m.id],bad=x.within<x.n;return `<td class="cell ${bad?"bad":"ok"}">${fmt(x.peak)}${bad?" ✕":""}</td>`}).join("");
+    r.innerHTML=`<td>${p?p.title:n}</td><td>${fmt(row.R)}</td>`+METHODS.map(m=>{const x=row[m.id],bad=x.within<x.n;return `<td class="cell ${bad?"bad":"ok"}" data-tip="${esc(`<b>${m.label}</b> on ${p?p.title:n}<div class=\"tr\">Largest peak over ${x.n} seeds<span class=\"v\">${fmt(x.peak)}</span></div><div class=\"tr\">Budget R<span class=\"v\">${fmt(row.R)}</span></div><div class=\"tr\">Runs within budget<span class=\"v ${bad?"bad":"ok"}\">${x.within} of ${x.n}</span></div>`)}">${fmt(x.peak)}${bad?" ✕":""}</td>`}).join("");
     const open=()=>go("run",{preset:n,t:1});r.onclick=open;r.onkeydown=e=>{if(e.key==="Enter")open()};tb.append(r);
     const bestRule=Math.min(...METHODS.filter(m=>m.grp==="rule").map(m=>row[m.id].peak)),bestShield=Math.min(...SHIELDS.map(m=>row[m.id].peak));
     if(bestShield>bestRule+EPS)lower.push(`${p?p.title:n} (${fmt(bestShield)} against ${fmt(bestRule)})`);
   }
   t.append(tb);tw.append(t);hp.append(tw);
-  hp.append(h$("p","fine","✕ marks a rule that went above R in at least one seed. Click a row to replay that tape."));
+  hp.append(h$("p","fine","✕ marks a rule that went above R in at least one seed. Hover a cell for detail; click a row to replay that tape."));
   v.append(hp);
   if(lower.length)v.append(h$("div","note",`<b>The budget has a price.</b> The shield books worst cases, so on ${lower.length===1?"one tape":lower.length+" tapes"} its best peak is higher than the best existing rule's: ${lower.join("; ")}. Those peaks still sit inside R, which is the thing the budget promises.`));
 }
