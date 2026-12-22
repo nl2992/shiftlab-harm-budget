@@ -46,7 +46,7 @@ for i in range(M.shape[0]):
         elif j >= 5: ax.text(j, i, f"{v:.3f}".lstrip("0") if v > 0 else "0", ha="center", va="center", fontsize=_fs(6.5), color=P["dark"])
 cax = fig.add_axes([0.2, 0.085, 0.28, 0.018])
 cb = fig.colorbar(im, cax=cax, orientation="horizontal"); cb.set_label("exceedance rate of $R$=20 (runs above $R$ / 1,000)", fontsize=_fs(7))
-cb.outline.set_visible(False); cb.solids.set_rasterized(False); cb.solids.set_edgecolor("face"); cb.ax.tick_params(labelsize=6.5, length=2)
+cb.outline.set_visible(False); cb.solids.set_rasterized(False); cb.solids.set_edgecolor("face"); cb.ax.tick_params(labelsize=_fs(6.5), length=2)
 ax.text(0.5, -0.045, "", transform=ax.transAxes)
 
 # (b)
