@@ -156,8 +156,18 @@ Each term has a role. The first counts the fees paid so far, including this prom
 \paragraph{Queries and settlement.}
 If the incumbent remains deployed, the inner rule chooses whether to query, using the label balance reduced by a protected reserve so labels remain for monitoring after promotion. Once a promotion is accepted, the shield chooses the query rate and draws its coin on each exposed round, ignoring the inner rule's query decision, which keeps the propensity predictable as Lemma~\ref{lem:coin} requires. The paced variant sets $\pi$ from the labels remaining per expected exposed round and uses \emph{settlement accounting}: a sampled round is booked at one unit, whatever its coin showed, until a settlement window has passed, after which it enters the inverse-propensity sum and the width. The check stays a valid bound because an unsettled round contributes at most one unit (Appendix~\ref{app:v2}).
 
-\paragraph{A numerical sketch.}
-Take $k=\ExK$, $R=\ExR$ (so $h=\ExH$) and fixed delay $d=\ExD$, with every round a disagreement. Under full sampling each round pending after the promotion adds one unit to the check, so $W=2k+n$ at the $n$-th exposed round, and the shield deploys while $n\le\ExHold$ and rolls back at the $\ExRoll$th, when $W=\ExWroll>R$. If every round was harmful the harm at that moment is $k+\ExHold+k=\ExHarmAtRoll=R$. On a tape where the challenger is right in every round, returning labels show gains, $W$ falls, and the shield never rolls back. The full table and the mechanism figure are in Appendix~\ref{app:worked}.
+\paragraph{Running example.}
+Take $k=\ExK$, $R=\ExR$, $d=\ExD$, full sampling, every round exposed. At the first promotion all of $A,P,n_{\rm b}$ are zero and $D_\delta(0)=0$, so $W_1=k(0+1)+k+0+1=\ExWone$. With $\pi=\tfrac12$ the current round would be charged $2$ and the width would become positive, giving $\ExWhalfpi+D_\delta(\Psi_1(\tfrac12))$. Under full sampling every round pending after the promotion adds one unit, so with no label back the check at the $n$-th exposed round is $W=2k+n=6+n$ and the shield deploys while $n\le\ExHold$; at the $\ExRoll$th it computes $W=\ExWroll>\ExR$ and rolls back. If every round was harmful the harm at that moment is $k+\ExHold+k=\ExHarmAtRoll=R$.
+
+Labels start to return at the start of round $\ExFirstBack$, but a returned label on a harmful round shows loss $1$, the unit already booked, so $W=6+n$ is unchanged for every $n$ on the all-harm tape (first column of Table~\ref{tab:example}). On a tape on which the challenger is right in every round a returned label shows a gain: $W$ peaks at $2k+d=\ExPeakGood$ at round $5$, falls to $\ExWgoodSix$ at round $\ExFirstBack$ and to $\ExWgoodTen$ at round $10$, and the shield never rolls back. Figure~\ref{fig:mechanism} runs the shield and the naive stop-loss on a tape whose challenger turns harmful after ten rounds, and shows the two reserves at work.
+
+\begin{table}[t]
+\caption{Running example ($k=\ExK$, $R=\ExR$, $d=\ExD$, full sampling, every round exposed, promotion at round 1): the check $W$ at the $n$-th exposed round on a tape where every round is harmful and on one where every round benefits the challenger.}\label{tab:example}
+\centering\small
+\input{tables/ex_w.tex}
+\end{table}
+
+\input{figures/fig_mechanism.tex}
 
 \paragraph{Which version is run.}
 Table~\ref{tab:mvariants} lists the variants. The settlement-based paced shield is the principal empirical implementation: every paced result in Section~\ref{sec:exp} runs the settlement check, while the accounting construction above introduces the method and is what the full-sampling and worst-case-reserve arms run with $\pi=1$ and $\pi_{\min}=1$. The label-scarce v3 extension, the blind-round variant and the pacing menus are in Appendices~\ref{app:v3} and~\ref{app:comp} (Table~\ref{tab:variants}).
@@ -177,7 +187,7 @@ Paced shield & Predictable sampling; unsettled rounds booked at one unit, then a
 \end{table}
 
 \paragraph{Ride-out and exhausted labels.}
-Suppose the challenger is deployed ($a_{t-1}=1$) and the remaining horizon cannot exhaust the budget, that is, $kN_{t-1}+n_{\rm b}+A+P+D_\delta(\Psi)+T-t+1\le R$, with $T$ known in advance. The shield then \emph{rides out} to $T$ without queries and without the rollback reserve, booking every remaining exposed round as blind. Ride-out releases the rollback reserve because the shield no longer follows a rollback proposal once it starts. When the label cap is exhausted, the full-sampling variant uses blind rounds when its check permits them and otherwise rolls back. The proof of Theorem~\ref{thm:main} covers all variants, because it uses only that each deployed round outside ride-out has a verified upper bound on $H_t+k$ and that ride-out certifies $H_s\le R$ for all later rounds. Algorithm~\ref{alg:shield} summarises one round. A worked example with the mechanism figure is in Appendix~\ref{app:worked}.
+Suppose the challenger is deployed ($a_{t-1}=1$) and the remaining horizon cannot exhaust the budget, that is, $kN_{t-1}+n_{\rm b}+A+P+D_\delta(\Psi)+T-t+1\le R$, with $T$ known in advance. The shield then \emph{rides out} to $T$ without queries and without the rollback reserve, booking every remaining exposed round as blind. Ride-out releases the rollback reserve because the shield no longer follows a rollback proposal once it starts. When the label cap is exhausted, the full-sampling variant uses blind rounds when its check permits them and otherwise rolls back. The proof of Theorem~\ref{thm:main} covers all variants, because it uses only that each deployed round outside ride-out has a verified upper bound on $H_t+k$ and that ride-out certifies $H_s\le R$ for all later rounds. Algorithm~\ref{alg:shield} summarises one round. The running example is introduced in Appendix~\ref{app:worked}.
 
 \begin{algorithm}[t]
 \caption{One round of the risk-budget shield; paced settlement uses the accounting construction in Appendix~\ref{app:v2}.}\label{alg:shield}
@@ -575,22 +585,11 @@ The inner rule, CUSUM and the gate are tuned by a 32-configuration random search
 \input{tables/app_shield_arms.tex}
 \end{table}
 
-\section{Worked example and mechanism figure}\label{app:worked}
+\section{Worked example}\label{app:worked}
 \paragraph{Running example.}\label{par:example}
 Take $k=\ExK$, $R=\ExR$ (so $h=\ExH$) and fixed delay $d=\ExD$. Every round is a disagreement, labels are bought on exposed rounds, and the inner rule proposes the challenger from round 1. Each exposed round whose label has not returned could have caused one unit of harm, and the two fees use $2k$ of the budget, leaving $h$ units for exposure. With enough horizon for the rollback branch to bind, the shield permits at most $h$ disagreements in the feedback-blind window; on the all-harm tape one more would make the reserved rollback unaffordable. For $d\ge\ExRoll$, Proposition~\ref{prop:reserves} gives the matching lower bound, and the full-sampling shield attains $h$ when $d\ge h$ (Appendix~\ref{app:proofs}).
 
-\paragraph{Running example, continued.}
-Take $k=\ExK$, $R=\ExR$, $d=\ExD$, full sampling, every round exposed. At the first promotion all of $A,P,n_{\rm b}$ are zero and $D_\delta(0)=0$, so $W_1=k(0+1)+k+0+1=\ExWone$. With $\pi=\tfrac12$ the current round would be charged $2$ and the width would become positive, giving $\ExWhalfpi+D_\delta(\Psi_1(\tfrac12))$. Under full sampling every round pending after the promotion adds one unit, so with no label back the check at the $n$-th exposed round is $W=2k+n=6+n$ and the shield deploys while $n\le\ExHold$; at the $\ExRoll$th it computes $W=\ExWroll>\ExR$ and rolls back. If every round was harmful the harm at that moment is $k+\ExHold+k=\ExHarmAtRoll=R$.
-
-Labels start to return at the start of round $\ExFirstBack$, but a returned label on a harmful round shows loss $1$, the unit already booked, so $W=6+n$ is unchanged for every $n$ on the all-harm tape (first column of Table~\ref{tab:example}). On a tape on which the challenger is right in every round a returned label shows a gain: $W$ peaks at $2k+d=\ExPeakGood$ at round $5$, falls to $\ExWgoodSix$ at round $\ExFirstBack$ and to $\ExWgoodTen$ at round $10$, and the shield never rolls back. Figure~\ref{fig:mechanism} runs the shield and the naive stop-loss on a tape whose challenger turns harmful after ten rounds, and shows the two reserves at work.
-
-\begin{table}[t]
-\caption{Running example ($k=\ExK$, $R=\ExR$, $d=\ExD$, full sampling, every round exposed, promotion at round 1): the check $W$ at the $n$-th exposed round on a tape where every round is harmful and on one where every round benefits the challenger.}\label{tab:example}
-\centering\small
-\input{tables/ex_w.tex}
-\end{table}
-
-\input{figures/fig_mechanism.tex}
+The continuation of this example, its table and the mechanism figure are in Section~\ref{sec:method}.
 
 \section{Experimental setup details}\label{app:setupdetail}
 
