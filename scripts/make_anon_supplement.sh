@@ -26,8 +26,10 @@ find "$OUT" -name '*.bak' -delete
 
 # Absolute paths in the traceback fields of the build log of unbuildable streams
 for f in "$OUT"/data/confirmation_losses*/stats.json; do
-  sed -i.bak "s#$(pwd)#<repo>#g; s#/Users/[^/\"]*#<home>#g" "$f" && rm "$f.bak"
+  sed -i.bak "s#$(pwd)#<repo>#g; s#/Users/[^/\"]*#<home>#g; s#[A-Za-z]*/Desktop/Research/ICML/repos/shiftlab-harm-budget#<repo>#g; s#Desktop/Research/ICML/repos#<repos>#g" "$f" && rm "$f.bak"
 done
+# repository-name prefixes in the candidate-overlap record
+sed -i.bak 's#shiftlab-harm-budget:#repo:#g' "$OUT/configs/tmlr_extension/candidate_overlap.json" && rm "$OUT/configs/tmlr_extension/candidate_overlap.json.bak"
 
 cat > "$OUT/LICENSE" <<'EOF'
 MIT License (anonymised for review; the copyright holder is withheld).
@@ -104,7 +106,7 @@ find "$OUT" -name '__pycache__' -type d -prune -exec rm -rf {} +
 "${PYTHON:-python3}" scripts/paper3/riskbudget/build_repro_manifest.py --anon --supplement-dir "$OUT" >/dev/null
 
 # Identity scan: any hit fails the build
-if grep -r -I -n -i -E "nl2992|nigel|lucasli|lucas li|@gmail|columbia|/Users/|github\.com/nl|paper1-|-icml" "$OUT" --exclude=tmlr.bst; then
+if grep -r -I -n -i -E "nl2992|nigel|lucasli|lucas li|@gmail|columbia|/Users/|Desktop/Research|ICML/repos|shiftlab-harm-budget:|github\.com/nl|paper1-|-icml" "$OUT" --exclude=tmlr.bst; then
   echo "identifying strings found; supplement not zipped" >&2; exit 1
 fi
 (cd dist && zip -qr anon_supplement.zip anon_supplement)

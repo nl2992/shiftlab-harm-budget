@@ -38,6 +38,16 @@ M = {
 if a.anon:
     for k in ("generated", "git", "python", "platform", "sandbox_code_version"):
         M.pop(k)
+if a.anon and a.supplement_dir:
+    # the sanitised manifest lists the files as shipped (a few are scrubbed of local paths when the supplement is built)
+    _sd = Path(a.supplement_dir)
+    for _sec in ("protocols", "macro_files", "result_summaries", "loss_caches"):
+        for _rel, _h in M[_sec].items():
+            if (_sd / _rel).is_file():
+                M[_sec][_rel] = sha(_sd / _rel)
+    if (_sd / "paper/f3_tmlr/main.pdf").is_file():
+        M["manuscript"]["pdf"]["sha256"] = sha(_sd / "paper/f3_tmlr/main.pdf")
+        M["manuscript"]["tex_sha256"] = sha(_sd / "paper/f3_tmlr/main.tex")
 if a.supplement_dir:
     sd = Path(a.supplement_dir)
     tree = hashlib.sha256()
