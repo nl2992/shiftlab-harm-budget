@@ -36,7 +36,7 @@ def code_version() -> dict:
         h.update(p.relative_to(_ROOT).as_posix().encode() + b"\0" + p.read_bytes() + b"\0")
     commit = None
     try:
-        if not (_ROOT / ".git").exists():  # not a checkout of this repository (e.g. an archive inside another repository)
+        if not (_ROOT / ".git").exists():  # not a checkout of this repository (e.g. an unpacked archive)
             raise OSError("no git checkout")
         r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=_SRC.parent, capture_output=True, text=True, timeout=5)
         if r.returncode == 0 and r.stdout.strip():

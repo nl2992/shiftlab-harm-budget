@@ -2,7 +2,7 @@
 
 Purpose (review of 2026-12-13): reach at least 12 new streams overall (wave 1 built 10) and add sources outside the industrial family where a challenger plausibly helps. Wave 1 stays as it is; wave 2 is reported separately.
 
-Overlap check (patterns over the development manifest, the dataset-discovery files of this repository and the authors' other repositories): no hit for any candidate below. Online News Popularity was considered and dropped: it is used in another of the authors' projects.
+Overlap check (patterns over the development manifest, the dataset-discovery files of this repository): no hit for any candidate below. Online News Popularity was considered and dropped: it is already used in other registered data work.
 
 | # | family | source | file(s) | size | time order | label (prediction time) | why a challenger may help |
 |---|---|---|---|---|---|---|---|

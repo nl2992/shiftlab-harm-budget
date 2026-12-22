@@ -1,14 +1,10 @@
 """Core baselines behind the ``PolicyAdapter`` interface (labels: see ``LABELS``).
 
-Ported (arithmetic only, re-expressed on ``PolicyView``; deployed action is read from
-``view.prev_action`` rather than kept as hidden state, so a gate can override safely):
+Implemented here on ``PolicyView`` (the deployed action is read from ``view.prev_action``
+rather than kept as hidden state, so a gate can override safely):
   * Wald/LCB economic switcher with discounting (lam, gamma) and the late-label cutoff
-    ``stop_h``: research/paper1-eqsdp-foundation-2026-11-08@5bda4e73
-      scripts/qsg_methods_search/hurdles.py (WaldLCB._q) and scripts/qsg_methods_search/eqs_d.py
-      (_gain_away, observe rule), scripts/paper1_eqsdp/stage1_policies.py (keep(): cutoff
-      ``t + delay <= T - stop_h``).
-  * Budget-paced disagreement acquisition (PacedDisagreementAcquisition):
-    same ref, scripts/promising_directions/sota/competitors/controls.py.
+    ``stop_h`` (a label returning at ``t + delay`` is used only if ``t + delay <= T - stop_h``).
+  * Budget-paced disagreement acquisition (PacedDisagreementAcquisition).
 Everything else (CUSUM, Page-Hinkley, calendar/uniform acquisition, gate) is IN_HOUSE_HEURISTIC.
 No false-promotion guarantee is claimed for any baseline except as stated for ``Gate``.
 """
@@ -26,7 +22,7 @@ LABELS = {
     "never": "IN_HOUSE_HEURISTIC",
     "always": "IN_HOUSE_HEURISTIC",
     "periodic": "IN_HOUSE_HEURISTIC",
-    "wald_paced": "DOCUMENTED_ADAPTER (EQSDp-arm-R-style Wald/LCB, paced acquisition)",
+    "wald_paced": "DOCUMENTED_ADAPTER (Wald/LCB with discounting, paced acquisition)",
     "wald_paced_cutoff": "DOCUMENTED_ADAPTER (adds the late-label cutoff)",
     "wald_uniform": "IN_HOUSE_HEURISTIC (uniform random query + Wald switch)",
     "wald_calendar": "IN_HOUSE_HEURISTIC (fixed calendar query + Wald switch)",

@@ -8,7 +8,7 @@ native-source reproduction of a published method; none may be reported as "SOTA"
 | never | `baselines.NeverSwitch` | IN_HOUSE_HEURISTIC | reference | none |
 | always | `baselines.AlwaysChallenger` | IN_HOUSE_HEURISTIC | reference | none |
 | periodic | `baselines.PeriodicSwitch` | IN_HOUSE_HEURISTIC | reference | none |
-| wald_paced | `baselines.WaldEconomic(acq=paced)` | DOCUMENTED_ADAPTER | arithmetic port of EQSDp arm-R-style Wald/LCB with discounting (paper1-eqsdp-foundation@5bda4e73); re-expressed on PolicyView; not the original code path | lam in [.9,.999], gamma in [.05,.5] |
+| wald_paced | `baselines.WaldEconomic(acq=paced)` | DOCUMENTED_ADAPTER | Wald/LCB with discounting, implemented on PolicyView in this repository | lam in [.9,.999], gamma in [.05,.5] |
 | wald_cut | same + late-label cutoff `stop_h` | DOCUMENTED_ADAPTER | cutoff from stage1_policies.keep() | + stop in {5,10,15,20,30}% T |
 | wald_any | same, acquisition in {paced, uniform, calendar} | DOCUMENTED_ADAPTER / IN_HOUSE (uniform, calendar) | superset search | + acq, stop in {None,...} |
 | cusum | `baselines.CUSUM` | IN_HOUSE_HEURISTIC | two-sided CUSUM on released Z, paced acquisition, reset on switch | delta, h, stop |

@@ -1,18 +1,18 @@
 # Stage 4 confirmation stream candidates (2026-12-12, revision 2)
 
 **Nothing has been downloaded.** Each file below needs the user's approval before download.
-Overlap check: `scripts/paper3/riskbudget/check_candidate_overlap.py` → `candidate_overlap.json`, which matches each candidate against the 119 development streams and the sibling ShiftLab repositories.
+Overlap check: `candidate_overlap.json` records, for each candidate, whether it matches the 119 development streams or other registered data sources.
 Licence, file and size are as stated on each source page, read 2026-12-12. "Unverified" means the page could not be read without a login or a rendered view.
 
 ## Excluded by the overlap check (6)
 | candidate | reason |
 |---|---|
-| Gas Sensor Array Drift (UCI 224) | used by shiftlab-harm-monitoring (catalogue) and RBDP |
+| Gas Sensor Array Drift (UCI 224) | already used in other registered data work |
 | Room Occupancy Estimation (UCI 864) | same domain and source type as development stream `uci_occupancy` (atlas_v2) |
-| arXiv metadata | listed in RBDP real-data work |
-| INSECTS | in this repo's b3_plus discovery registry and RBDP attempts |
-| Intel Berkeley Lab sensors | evaluated in RBDP phase 10 |
-| Binance minute bars | used by RBDP and harm-monitoring |
+| arXiv metadata | already used in other registered data work |
+| INSECTS | already in the dataset-discovery registry and other registered data work |
+| Intel Berkeley Lab sensors | already used in other registered data work |
+| Binance minute bars | already used in other registered data work |
 
 ## Excluded on eligibility (1)
 | PEMS-SF (UCI 204) | 440 instances (one per day), no date field: not a stream of >= 2 x 2000 events |
