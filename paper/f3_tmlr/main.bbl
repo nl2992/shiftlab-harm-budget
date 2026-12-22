@@ -1,4 +1,4 @@
-\begin{thebibliography}{59}
+\begin{thebibliography}{58}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -328,12 +328,6 @@ Ali Sadeghian, Alireza Shafaei, Hamid Hadibeik, and Babak~Hossein Khalaj.
 \newblock Retrain, alert, or rollback? {A} three-response decision framework
   for production {ML} under concept drift.
 \newblock arXiv preprint arXiv:2611.02251, 2026.
-
-\bibitem[Sani et~al.(2014)Sani, Neu, and Lazaric]{sani2014easy}
-Amir Sani, Gergely Neu, and Alessandro Lazaric.
-\newblock Exploiting easy data in online optimization.
-\newblock In \emph{Advances in Neural Information Processing Systems},
-  volume~27, 2014.
 
 \bibitem[Sawarni et~al.(2025)Sawarni, Jin, Whitehouse, and
   Syrgkanis]{sawarni2025abstention}

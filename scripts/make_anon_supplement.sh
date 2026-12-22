@@ -8,10 +8,10 @@ OUT=dist/anon_supplement
 rm -rf "$OUT" dist/anon_supplement.zip
 mkdir -p "$OUT"
 P=papers/paper3_cost_aware_adaptation/2026_programme
-git archive HEAD src scripts configs data outputs pyproject.toml "$P" paper/f3_tmlr | tar -x -C "$OUT"
+git archive HEAD src tests scripts configs data outputs pyproject.toml "$P" paper/f3_tmlr | tar -x -C "$OUT"
 
 # Internal notes and files not needed to reproduce the paper
-rm -rf "$OUT/paper/f3_tmlr/main.pdf" "$OUT/paper/f3_tmlr/LICENSE" "$OUT/scripts/make_anon_supplement.sh"
+rm -rf "$OUT/paper/f3_tmlr/main.pdf" "$OUT/paper/f3_tmlr/REPRO_MANIFEST.json" "$OUT/paper/f3_tmlr/LICENSE" "$OUT/scripts/make_anon_supplement.sh"
 find "$OUT/paper/f3_tmlr" -maxdepth 1 \( -name '*.aux' -o -name '*.log' -o -name '*.blg' -o -name '*.fls' -o -name '*.fdb_latexmk' -o -name '*.out' \) -delete
 
 # Programme folder: keep only protocols, registrations, theory notes, ledger and results (not planning notes)
@@ -54,7 +54,13 @@ Anonymised code and data for the TMLR submission. CPU only; Python >= 3.11.
 
 ## Setup
     python -m venv .venv && . .venv/bin/activate
-    pip install -e .
+    pip install -e ".[test]"
+
+## Verification
+    python -m pytest -q                                              # property, exact-enumeration, sandbox and reproducibility tests
+    python scripts/paper3/riskbudget/exact_verification_report.py    # 6,300 configurations, 7,650 coin paths; runs the tests it reports
+    python scripts/paper3/riskbudget/reproduce_reserve_intervals.py  # paired reserve comparison (23 points; grouped interval 7 to 38)
+`sandbox.html` is a standalone page of the interactive sandbox (no server needed). `MANIFEST.json` lists the sha256 of the protocols, macro files and result summaries and a tree hash of this folder that excludes `MANIFEST.json` itself.
 
 ## Layout
 - `src/shiftlab/paper3/riskbudget/`: the shield, the selector, the comparators and the simulation harness.
@@ -62,6 +68,7 @@ Anonymised code and data for the TMLR submission. CPU only; Python >= 3.11.
 - `configs/`: frozen arm specifications, seed registry, regime design, calibrated comparators, and (`configs/tmlr_extension/`) the frozen method, the confirmation protocol and its amendment A1.
 - `papers/paper3_cost_aware_adaptation/2026_programme/`: protocols, run ledger (`ledger/`), result files read by the table generators (`results/`), and the progress log with every registered decision and its sha256.
 - `data/*_losses/`: cached per-row 0/1 losses of the model pairs (the inputs of every real-stream run). `data/confirmation_losses*/stats.json` describe each confirmation stream-pair; absolute paths in their traceback fields are replaced by `<repo>` / `<home>` (this changes their sha256 from the ones in the progress log; nothing else differs).
+- `tests/`: automated tests (accounting invariants, exact enumeration, mutation tests, sandbox, reproducibility).
 - `src/shiftlab/sandbox/`: an interactive sandbox over the same shield (`python -m shiftlab.sandbox serve`); see its README. Synthetic tapes, CPU only.
 - `outputs/`: run outputs read by the figures and screen tables.
 - `paper/f3_tmlr/`: LaTeX sources; `build.sh` regenerates every table and generated number from the committed result files and builds the PDF.
@@ -89,6 +96,12 @@ Second and third extensions (place under `data/raw/wave3/<source>/`; files in `c
 Natural-delay study: `scripts/paper3/riskbudget/build_natural_delay.py` derives release times from the hotel and NYC 311 files (`configs/tmlr_extension/natural_delay_ND1.json`).
 Provenance of the development streams: `data/atlas_v2_losses/README.md` and the protocols in `papers/.../2026_programme/`.
 EOF
+
+# Standalone sandbox page, exported from the extracted tree (no git history, so no commit is recorded)
+(cd "$OUT" && PYTHONPATH=src "${PYTHON:-python3}" -m shiftlab.sandbox export --out sandbox.html >/dev/null)
+find "$OUT" -name '__pycache__' -type d -prune -exec rm -rf {} +
+# Sanitised manifest (excludes itself from its tree hash)
+"${PYTHON:-python3}" scripts/paper3/riskbudget/build_repro_manifest.py --anon --supplement-dir "$OUT" >/dev/null
 
 # Identity scan: any hit fails the build
 if grep -r -I -n -i -E "nl2992|nigel|lucasli|lucas li|@gmail|columbia|/Users/|github\.com/nl|paper1-|-icml" "$OUT" --exclude=tmlr.bst; then
