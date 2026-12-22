@@ -76,7 +76,7 @@
   "group": "unsw_nb15",
   "status": "unbuildable",
   "reason": "RuntimeError('not downloaded: the source is a SharePoint folder share that serves no direct file download')",
-  "trace": "main\n    ss = build(stream, family, group, loader)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/scripts/paper3/riskbudget/build_confirmation.py\", line 148, in build\n    x, y, cat, text, delay, meta = loader()\n                                   ^^^^^^^^\n  File \"<home>/scripts/paper3/riskbudget/build_confirmation.py\", line 108, in f\n    raise RuntimeError(reason)\nRuntimeError: not downloaded: the source is a SharePoint folder share that serves no direct file download\n"
+  "trace": "main\n    ss = build(stream, family, group, loader)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/scripts/harmbudget/riskbudget/build_confirmation.py\", line 148, in build\n    x, y, cat, text, delay, meta = loader()\n                                   ^^^^^^^^\n  File \"<home>/scripts/harmbudget/riskbudget/build_confirmation.py\", line 108, in f\n    raise RuntimeError(reason)\nRuntimeError: not downloaded: the source is a SharePoint folder share that serves no direct file download\n"
  },
  {
   "name": "cic_ids2017",
@@ -85,7 +85,7 @@
   "group": "cic_ids2017",
   "status": "unbuildable",
   "reason": "RuntimeError('not downloaded: the source requires a registration form with personal details (name, email, institution); left for the user')",
-  "trace": "ly, group, loader)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/scripts/paper3/riskbudget/build_confirmation.py\", line 148, in build\n    x, y, cat, text, delay, meta = loader()\n                                   ^^^^^^^^\n  File \"<home>/scripts/paper3/riskbudget/build_confirmation.py\", line 108, in f\n    raise RuntimeError(reason)\nRuntimeError: not downloaded: the source requires a registration form with personal details (name, email, institution); left for the user\n"
+  "trace": "ly, group, loader)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/scripts/harmbudget/riskbudget/build_confirmation.py\", line 148, in build\n    x, y, cat, text, delay, meta = loader()\n                                   ^^^^^^^^\n  File \"<home>/scripts/harmbudget/riskbudget/build_confirmation.py\", line 108, in f\n    raise RuntimeError(reason)\nRuntimeError: not downloaded: the source requires a registration form with personal details (name, email, institution); left for the user\n"
  },
  {
   "name": "ctu13_s1",
@@ -94,7 +94,7 @@
   "group": "ctu13",
   "status": "unbuildable",
   "reason": "ValueError('one class in the first 15%')",
-  "trace": "Traceback (most recent call last):\n  File \"<home>/scripts/paper3/riskbudget/build_confirmation.py\", line 185, in main\n    ss = build(stream, family, group, loader)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/scripts/paper3/riskbudget/build_confirmation.py\", line 156, in build\n    raise ValueError(f\"one class in the {what}\")\nValueError: one class in the first 15%\n"
+  "trace": "Traceback (most recent call last):\n  File \"<home>/scripts/harmbudget/riskbudget/build_confirmation.py\", line 185, in main\n    ss = build(stream, family, group, loader)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<home>/scripts/harmbudget/riskbudget/build_confirmation.py\", line 156, in build\n    raise ValueError(f\"one class in the {what}\")\nValueError: one class in the first 15%\n"
  },
  {
   "name": "ctu13_s9__A",

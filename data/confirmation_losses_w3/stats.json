@@ -42,7 +42,7 @@
   "group": "cic_ids2017",
   "status": "unbuildable",
   "reason": "RuntimeError('not obtained: the official download requires a registration form with personal details; left for the user')",
-  "trace": "<repo>/scripts/paper3/riskbudget/build_confirmation.py\", line 256, in build\n    x, y, cat, text, delay, meta = loader()\n                                   ^^^^^^^^\n  File \"<home>/scripts/paper3/riskbudget/build_confirmation.py\", line 197, in cic\n    raise RuntimeError(\"not obtained: the official download requires a registration form with personal details; left for the user\")\nRuntimeError: not obtained: the official download requires a registration form with personal details; left for the user\n"
+  "trace": "<repo>/scripts/harmbudget/riskbudget/build_confirmation.py\", line 256, in build\n    x, y, cat, text, delay, meta = loader()\n                                   ^^^^^^^^\n  File \"<home>/scripts/harmbudget/riskbudget/build_confirmation.py\", line 197, in cic\n    raise RuntimeError(\"not obtained: the official download requires a registration form with personal details; left for the user\")\nRuntimeError: not obtained: the official download requires a registration form with personal details; left for the user\n"
  },
  {
   "name": "unsw_nb15__A",

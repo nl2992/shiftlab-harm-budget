@@ -1,7 +1,7 @@
 """Presets: five adversarial stress tapes (protocol AT1) and six simulated scenarios (regime simulator).
 
-Stress tapes come from ``shiftlab.paper3.riskbudget.adversarial_tapes.build_tape`` (deterministic, oblivious). Scenarios come
-from the regime simulator ``shiftlab.paper3.simulation.generate_tape`` with the base settings of
+Stress tapes come from ``shiftlab.harmbudget.riskbudget.adversarial_tapes.build_tape`` (deterministic, oblivious). Scenarios come
+from the regime simulator ``shiftlab.harmbudget.simulation.generate_tape`` with the base settings of
 ``configs/tmlr_extension/regime_experiments.json``. The inner promotion rule is the frozen Wald-with-cutoff rule on
 scenarios and a scripted proposal on stress tapes.
 """
@@ -12,9 +12,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from shiftlab.paper3.riskbudget.adversarial_tapes import build_tape
-from shiftlab.paper3.riskbudget.harness import ROOT
-from shiftlab.paper3.simulation import Tape
+from shiftlab.harmbudget.riskbudget.adversarial_tapes import build_tape
+from shiftlab.harmbudget.riskbudget.harness import ROOT
+from shiftlab.harmbudget.simulation import Tape
 
 REGIME_FILE = ROOT / "configs/tmlr_extension/regime_experiments.json"
 
@@ -79,8 +79,8 @@ def stress_tape(p: Preset):
 
 
 def scenario_tape(p: Preset, seed: int):
-    from shiftlab.paper3.contracts import Costs
-    from shiftlab.paper3.simulation import Regime, generate_tape, make_spec
+    from shiftlab.harmbudget.contracts import Costs
+    from shiftlab.harmbudget.simulation import Regime, generate_tape, make_spec
 
     b = base()
     r = 0.25

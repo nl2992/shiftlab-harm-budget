@@ -2084,22 +2084,22 @@
   "seed_registry_v1.json": "0821aeb8d167faa4ef1390ca29758111197b8ed07cd1d68597f4876d231db114"
  },
  "reference_implementations": {
-  "src/shiftlab/paper3/riskbudget/__init__.py": "717bfe74da62e43df6e9544be9a4c82d235362c1488976a22ed2397b6128f174",
-  "src/shiftlab/paper3/riskbudget/bounds.py": "12ea5676e0abf9fd16084ccd20343b76595a375a81b3697afa92337795af7439",
-  "src/shiftlab/paper3/riskbudget/bounds_v2.py": "75f76f75ac00bd6fe6ac6e0b8feb104543e7a5da63f2ea69b8ccba2acf6ee284",
-  "src/shiftlab/paper3/riskbudget/comparators.py": "2fadded31cb028254d59472069b5a6774d5bbc474276670223ddb0a923432039",
-  "src/shiftlab/paper3/riskbudget/comparators_cal.py": "2d460311301018afebf272725bb1b98295f31809f47f2afcc3304c931b287e1c",
-  "src/shiftlab/paper3/riskbudget/comparators_pending.py": "51dd017a5af08cfc22d3ac6987949dcd57adfd3f29e4be45fcfdb7bca2b45ab1",
-  "src/shiftlab/paper3/riskbudget/harness.py": "1a2a9cfc123245461975730eec02bb2eb542027d5704152b71c8c416caa8dacd",
-  "src/shiftlab/paper3/riskbudget/harness_v2.py": "d2869829d0a6f8eb09c776d8674fd38b588edc848af51f3673dce20eae59a45c",
-  "src/shiftlab/paper3/riskbudget/harness_v3.py": "8f8c3fbd1d07c7c2c4eedb12b45e3717c1ca318d6c2b82e256f62c75f8e53e01",
-  "src/shiftlab/paper3/riskbudget/metrics.py": "de2a9bf6b47d0f1608ae2877c29df4b89f7fe6bc0915d1e63f14d70905aa6a2a",
-  "src/shiftlab/paper3/riskbudget/real_streams.py": "eb904ca1767d887ad5d6d74d4f36a424a6dde576fb1817264c1995ede99fed31",
-  "src/shiftlab/paper3/riskbudget/shield.py": "138db231679786f32a31dd35a3174b003b443c227c2bb4e3fb5b7eeea8bd4f67",
-  "src/shiftlab/paper3/riskbudget/shield_v2.py": "5d3eecd5fe41225c50568fba6def776c1f786b12a8917945daaf2d8848b1dc6d",
-  "src/shiftlab/paper3/simulation.py": "aab63501d515a740d6dd0a623530e0a26d016ee8d9d7d251a2562afea381504d",
-  "src/shiftlab/paper3/contracts.py": "f6606ebe02bc82aed06271a30fb3855b6f9b031bd45623c81c663b77bf490144",
-  "src/shiftlab/paper3/baselines.py": "5fb2785de532df384e2b26c2f4f35cca8b4a160d5a5f3fcf185fb77c8415bd83"
+  "src/shiftlab/harmbudget/riskbudget/__init__.py": "717bfe74da62e43df6e9544be9a4c82d235362c1488976a22ed2397b6128f174",
+  "src/shiftlab/harmbudget/riskbudget/bounds.py": "12ea5676e0abf9fd16084ccd20343b76595a375a81b3697afa92337795af7439",
+  "src/shiftlab/harmbudget/riskbudget/bounds_v2.py": "75f76f75ac00bd6fe6ac6e0b8feb104543e7a5da63f2ea69b8ccba2acf6ee284",
+  "src/shiftlab/harmbudget/riskbudget/comparators.py": "2fadded31cb028254d59472069b5a6774d5bbc474276670223ddb0a923432039",
+  "src/shiftlab/harmbudget/riskbudget/comparators_cal.py": "2d460311301018afebf272725bb1b98295f31809f47f2afcc3304c931b287e1c",
+  "src/shiftlab/harmbudget/riskbudget/comparators_pending.py": "51dd017a5af08cfc22d3ac6987949dcd57adfd3f29e4be45fcfdb7bca2b45ab1",
+  "src/shiftlab/harmbudget/riskbudget/harness.py": "1a2a9cfc123245461975730eec02bb2eb542027d5704152b71c8c416caa8dacd",
+  "src/shiftlab/harmbudget/riskbudget/harness_v2.py": "d2869829d0a6f8eb09c776d8674fd38b588edc848af51f3673dce20eae59a45c",
+  "src/shiftlab/harmbudget/riskbudget/harness_v3.py": "8f8c3fbd1d07c7c2c4eedb12b45e3717c1ca318d6c2b82e256f62c75f8e53e01",
+  "src/shiftlab/harmbudget/riskbudget/metrics.py": "de2a9bf6b47d0f1608ae2877c29df4b89f7fe6bc0915d1e63f14d70905aa6a2a",
+  "src/shiftlab/harmbudget/riskbudget/real_streams.py": "eb904ca1767d887ad5d6d74d4f36a424a6dde576fb1817264c1995ede99fed31",
+  "src/shiftlab/harmbudget/riskbudget/shield.py": "138db231679786f32a31dd35a3174b003b443c227c2bb4e3fb5b7eeea8bd4f67",
+  "src/shiftlab/harmbudget/riskbudget/shield_v2.py": "5d3eecd5fe41225c50568fba6def776c1f786b12a8917945daaf2d8848b1dc6d",
+  "src/shiftlab/harmbudget/simulation.py": "aab63501d515a740d6dd0a623530e0a26d016ee8d9d7d251a2562afea381504d",
+  "src/shiftlab/harmbudget/contracts.py": "f6606ebe02bc82aed06271a30fb3855b6f9b031bd45623c81c663b77bf490144",
+  "src/shiftlab/harmbudget/baselines.py": "5fb2785de532df384e2b26c2f4f35cca8b4a160d5a5f3fcf185fb77c8415bd83"
  },
  "seed_registry": "configs/tmlr_extension/seed_registry.json"
 }

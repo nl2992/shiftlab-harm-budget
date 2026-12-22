@@ -1,6 +1,6 @@
 """Code-version provenance for traces: which code produced a displayed result.
 
-`source_sha256` hashes the whole paper3 and sandbox source trees (including the sandbox HTML) plus the frozen arm and regime
+`source_sha256` hashes the whole harmbudget and sandbox source trees (including the sandbox HTML) plus the frozen arm and regime
 configuration, so it identifies the code in any copy of the repository, including an
 archive without git history. `commit` is the git commit when the code is run from a checkout, otherwise null.
 """
@@ -13,10 +13,10 @@ from pathlib import Path
 
 _SRC = Path(__file__).resolve().parents[2]  # .../src
 _ROOT = _SRC.parent
-# Hash the whole code tree the sandbox can reach (the paper3 package, the sandbox package and its HTML) plus every
+# Hash the whole code tree the sandbox can reach (the harmbudget package, the sandbox package and its HTML) plus every
 # configuration file it reads, instead of a hand-kept file list, so editing any dependency changes the fingerprint.
-_TREES = (("src/shiftlab/paper3", ("*.py",)), ("src/shiftlab/sandbox", ("*.py", "*.html", "*.md")), ("src/shiftlab/sandbox/ui", ("*.html",)))
-_CONFIGS = ("configs/paper3/f3_confirmation_arms_v1.json", "configs/tmlr_extension/regime_experiments.json")
+_TREES = (("src/shiftlab/harmbudget", ("*.py",)), ("src/shiftlab/sandbox", ("*.py", "*.html", "*.md")), ("src/shiftlab/sandbox/ui", ("*.html",)))
+_CONFIGS = ("configs/harmbudget/f3_confirmation_arms_v1.json", "configs/tmlr_extension/regime_experiments.json")
 
 
 def _paths() -> list[Path]:
@@ -25,7 +25,7 @@ def _paths() -> list[Path]:
         for pat in pats:
             out.update(p for p in (_ROOT / rel).rglob(pat) if "__pycache__" not in p.parts)
     out.update(_ROOT / c for c in _CONFIGS)
-    out.update((_ROOT / "configs" / "paper3").glob("*arms*.json"))
+    out.update((_ROOT / "configs" / "harmbudget").glob("*arms*.json"))
     return sorted(p for p in out if p.is_file())
 
 

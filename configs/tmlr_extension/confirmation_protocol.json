@@ -26,7 +26,7 @@
   "c_q": 0.05,
   "delta": 0.05,
   "T": 2000,
-  "note": "feedback conditions reuse the corruption mechanics of src/shiftlab/paper3/riskbudget/real_streams.py; the roadmap's 'fixed delay' and 'delay with dropout' map to delay_adverse and dropout_adverse; B = 200 (B/T = 0.10) as in development; B/T = 0.25 dropped from the confirmation (label scarcity is studied in Stage 5 E2)"
+  "note": "feedback conditions reuse the corruption mechanics of src/shiftlab/harmbudget/riskbudget/real_streams.py; the roadmap's 'fixed delay' and 'delay with dropout' map to delay_adverse and dropout_adverse; B = 200 (B/T = 0.10) as in development; B/T = 0.25 dropped from the confirmation (label scarcity is studied in Stage 5 E2)"
  },
  "seeds": "50 paired policy seeds per episode from seed block ext_confirmation (configs/tmlr_extension/seed_registry.json), offset 0; identical across arms",
  "primary_cell": "h = 50, B/T = 0.10, clean",

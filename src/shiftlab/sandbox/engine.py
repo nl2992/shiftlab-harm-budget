@@ -6,11 +6,11 @@ import json
 
 import numpy as np
 
-from shiftlab.paper3.contracts import Costs, Paper3Decision, PolicyAdapter, ProblemSpec
-from shiftlab.paper3.joint.harness import make_policy
-from shiftlab.paper3.riskbudget.comparators import CusumRollback, StopLossPlugin
-from shiftlab.paper3.riskbudget.shield_v2 import RiskBudgetShieldV2
-from shiftlab.paper3.simulation import CONFIG_DIR, run_policy
+from shiftlab.harmbudget.contracts import Costs, Paper3Decision, PolicyAdapter, ProblemSpec
+from shiftlab.harmbudget.joint.harness import make_policy
+from shiftlab.harmbudget.riskbudget.comparators import CusumRollback, StopLossPlugin
+from shiftlab.harmbudget.riskbudget.shield_v2 import RiskBudgetShieldV2
+from shiftlab.harmbudget.simulation import CONFIG_DIR, run_policy
 
 from .config import RunConfig
 from .presets import PRESETS, scenario_tape, stress_tape

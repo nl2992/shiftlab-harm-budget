@@ -2,7 +2,7 @@
  "version": "tmlr_ext_regime_experiments_v1",
  "written": "2026-12-12, after freeze v2, before any Stage 5 run",
  "method": "configs/tmlr_extension/frozen_method.json (v2): full shield, paced shield, frozen selector; references never, wald_cut",
- "base": {"source": "configs/paper3/regimes_f3_scarce_v1.json defaults", "r": 0.25, "e_both": 0.1, "rho": 0.0, "x_scale": 1.0, "B": 200, "k": 5.0, "c_q": 0.05, "T": 2000,
+ "base": {"source": "configs/harmbudget/regimes_f3_scarce_v1.json defaults", "r": 0.25, "e_both": 0.1, "rho": 0.0, "x_scale": 1.0, "B": 200, "k": 5.0, "c_q": 0.05, "T": 2000,
           "paths": {"benstrong": [[0, 0.75]], "benweak": [[0, 0.62]], "latebenefit": [[0, 0.5], [0.5, 0.78]], "reversal": [[0, 0.8], [0.4, 0.25]], "harmful": [[0, 0.35]]}},
  "exposure": "x = r * d / h with h = R - 2k; d = max(1, round(x * h / r))",
  "window": "paced shield settlement window = declared base delay d in every experiment",

@@ -9,21 +9,21 @@ build/
 dist/
 outputs/*
 # run outputs the paper's figures and screen tables read
-!outputs/paper3/
-outputs/paper3/*
-!outputs/paper3/riskbudget/
-outputs/paper3/riskbudget/*
-!outputs/paper3/riskbudget/real/
-!outputs/paper3/riskbudget/screen100/
-!outputs/paper3/riskbudget/real_ablations/
-!outputs/paper3/riskbudget/noconf_control/
-!outputs/paper3/riskbudget/label_budget/
-!outputs/paper3/riskbudget/pending_estimate/
-!outputs/paper3/riskbudget/tmlr_extension/
-outputs/paper3/riskbudget/tmlr_extension/*
-!outputs/paper3/riskbudget/tmlr_extension/factorial/
-!outputs/paper3/riskbudget/tmlr_extension/gain_rate/
-!outputs/paper3/riskbudget/tmlr_extension/accounting/
+!outputs/harmbudget/
+outputs/harmbudget/*
+!outputs/harmbudget/riskbudget/
+outputs/harmbudget/riskbudget/*
+!outputs/harmbudget/riskbudget/real/
+!outputs/harmbudget/riskbudget/screen100/
+!outputs/harmbudget/riskbudget/real_ablations/
+!outputs/harmbudget/riskbudget/noconf_control/
+!outputs/harmbudget/riskbudget/label_budget/
+!outputs/harmbudget/riskbudget/pending_estimate/
+!outputs/harmbudget/riskbudget/tmlr_extension/
+outputs/harmbudget/riskbudget/tmlr_extension/*
+!outputs/harmbudget/riskbudget/tmlr_extension/factorial/
+!outputs/harmbudget/riskbudget/tmlr_extension/gain_rate/
+!outputs/harmbudget/riskbudget/tmlr_extension/accounting/
 *.aux
 *.log
 *.out
@@ -35,4 +35,4 @@ data/raw/
 data/raw/wave3/
 
 # local pre-stage snapshots
-paper/f3_tmlr/_pre_stage7/
+paper/manuscript/_pre_stage7/

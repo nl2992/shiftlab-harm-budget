@@ -3,7 +3,7 @@
  "written": "2026-12-14",
  "purpose": "Ledger E1: sensitivity of the economic cost J to the label price c_q and the label budget B. The harm budget R is unchanged and separate from the economic objective; c_q and B change only the cost accounting and the paced shield's query allowance.",
  "development_set": "None. All cells are new draws from the held-out families of HV1 (block ext_label_price).",
- "simulator": "Held-out family generators of src/shiftlab/paper3/riskbudget/heldout_families.py (F1 clustered, F2 drifting, F3 heavy-tailed outcome-dependent) on the persistent-benefit path, exactly as HV1, with nominal feedback availability eta = 1.0.",
+ "simulator": "Held-out family generators of src/shiftlab/harmbudget/riskbudget/heldout_families.py (F1 clustered, F2 drifting, F3 heavy-tailed outcome-dependent) on the persistent-benefit path, exactly as HV1, with nominal feedback availability eta = 1.0.",
  "grid": {
   "families": [
    "F1_clustered",

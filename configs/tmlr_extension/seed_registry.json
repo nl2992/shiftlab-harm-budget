@@ -1,7 +1,7 @@
 {
  "version": "tmlr_ext_seed_registry_v1",
  "created": "2026-12-12",
- "note": "Extends configs/paper3/seed_registry_v1.json. Blocks 5300-5303 are already consumed by the existing study (ledger riskbudget.jsonl: smoke 5300009xxx, dev 53010xxxxx-53010819xx, confirmation 53035xxxxx). New blocks below are disjoint from all of them.",
+ "note": "Extends configs/harmbudget/seed_registry_v1.json. Blocks 5300-5303 are already consumed by the existing study (ledger riskbudget.jsonl: smoke 5300009xxx, dev 53010xxxxx-53010819xx, confirmation 53035xxxxx). New blocks below are disjoint from all of them.",
  "blocks": {
   "ext_smoke": [
    5304000000,

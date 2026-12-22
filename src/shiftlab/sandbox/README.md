@@ -1,9 +1,9 @@
 # Harm-budget sandbox: backbone
 
-A thin layer over the repository's own implementation. The shield (`shiftlab.paper3.riskbudget.shield_v2.RiskBudgetShieldV2`),
-the frozen inner rule (Wald with cutoff, `configs/paper3/f3_confirmation_arms_v1.json`), the adversarial tapes
-(`riskbudget.adversarial_tapes.build_tape`), the regime simulator (`paper3.simulation.generate_tape`) and the simulation loop
-(`paper3.simulation.run_policy`) are imported, not copied. The sandbox adds presets, a run configuration, a probe that records the
+A thin layer over the repository's own implementation. The shield (`shiftlab.harmbudget.riskbudget.shield_v2.RiskBudgetShieldV2`),
+the frozen inner rule (Wald with cutoff, `configs/harmbudget/f3_confirmation_arms_v1.json`), the adversarial tapes
+(`riskbudget.adversarial_tapes.build_tape`), the regime simulator (`harmbudget.simulation.generate_tape`) and the simulation loop
+(`harmbudget.simulation.run_policy`) are imported, not copied. The sandbox adds presets, a run configuration, a probe that records the
 shield's state after each round without changing a decision, and a trace format.
 
 ## Run

@@ -1,6 +1,6 @@
 {
  "version": "adversarial_tapes_AT1",
- "written": "2026-12-15, before any adversarial tape was run against the shield (January ledger, item K1). The tape builders are in src/shiftlab/paper3/riskbudget/adversarial_tapes.py and are committed with this file.",
+ "written": "2026-12-15, before any adversarial tape was run against the shield (January ledger, item K1). The tape builders are in src/shiftlab/harmbudget/riskbudget/adversarial_tapes.py and are committed with this file.",
  "purpose": "Exercise the production shield on five deterministic tapes built to consume the budget. This checks the implementation of the accounting. It is not an experimental proof of the theorem, which holds for every fixed tape.",
  "tapes": {
   "A_all_harm": "Disagreement on every round, challenger worse by 1 on each. Maximum adverse exposure.",
@@ -17,7 +17,7 @@
  },
  "tiers": {
   "exact_enumeration": {
-   "what": "Exact P(sup_t H_t > R) by enumerating every coin path of the production shield (tests/paper3/riskbudget/exact_ref.py enumerate_paths, which also audits every decision against an independently re-derived accounting).",
+   "what": "Exact P(sup_t H_t > R) by enumerating every coin path of the production shield (tests/exact_ref.py enumerate_paths, which also audits every decision against an independently re-derived accounting).",
    "T": [8, 10],
    "k": 2.0,
    "R": [5.0, 7.0, 10.0],

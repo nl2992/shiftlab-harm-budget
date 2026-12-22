@@ -1,6 +1,6 @@
 """Harm-budget sandbox backbone.
 
-Runs the repository's own shield implementation (``shiftlab.paper3.riskbudget``) on a named preset tape and returns a
+Runs the repository's own shield implementation (``shiftlab.harmbudget.riskbudget``) on a named preset tape and returns a
 round-by-round trace. Nothing here re-implements the accounting: the shield, the inner rule, the tape generator and the
 simulation loop are imported from the repository, and this package only records what they do.
 

@@ -5,7 +5,7 @@
  "T": 2000, "k": 5.0, "hs": [14, 50],
  "seed_block": "ext_dev_screen", "seed_offset": 0, "n_seeds_round1": 30,
  "scenarios": {
-  "base": {"source": "configs/paper3/regimes_f3_scarce_v1.json", "r": [10, 25, 40], "d": [24, 100], "paths": ["benstrong", "benweak", "harmful", "reversal"], "B": 200},
+  "base": {"source": "configs/harmbudget/regimes_f3_scarce_v1.json", "r": [10, 25, 40], "d": [24, 100], "paths": ["benstrong", "benweak", "harmful", "reversal"], "B": 200},
   "budget": {"from": ["sc_r25_d100_benstrong", "sc_r25_d100_benweak", "sc_r25_d100_reversal"], "B": [100, 500]},
   "dropout": {"from": ["sc_r25_d100_benstrong", "sc_r25_d100_reversal"], "delay": {"kind": "dropout", "d": 100, "p_drop": 0.3}, "window": 100}
  },

@@ -1,6 +1,6 @@
 import numpy as np
 
-from shiftlab.paper3.riskbudget.exact import DELTAS, K, enumerate_paths, exact_violation_probability, factory, random_tape
+from shiftlab.harmbudget.riskbudget.exact import DELTAS, K, enumerate_paths, exact_violation_probability, factory, random_tape
 
 
 def test_coin_path_enumeration_has_no_discrepancies_and_respects_delta():

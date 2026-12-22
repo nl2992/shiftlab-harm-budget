@@ -1,5 +1,5 @@
 """Deliberately defective copies of the shield, used to confirm the suite can fail (mutation tests)."""
-from shiftlab.paper3.riskbudget.shield_v2 import RiskBudgetShieldV2
+from shiftlab.harmbudget.riskbudget.shield_v2 import RiskBudgetShieldV2
 
 
 class NoRollbackReserve(RiskBudgetShieldV2):
