@@ -47,7 +47,7 @@
 {\renewcommand{\thefootnote}{}\footnotetext{\textbf{[LLM disclosure: placeholder, to be completed before submission.]}}\addtocounter{footnote}{-1}}
 
 \begin{abstract}
-Deploying a challenger model under delayed, missing or selectively acquired feedback creates a risk of accumulating harm before its performance can be assessed. We introduce a pathwise harm-budget shield that wraps an arbitrary promotion rule and bounds cumulative excess loss relative to retaining the incumbent, including switching fees. Under exogenous outcomes, bounded losses and non-anticipating feedback, the shield guarantees that harm remains below a prespecified budget throughout deployment with probability at least $1-\delta$. The guarantee is deterministic under full sampling.
+Deploying a challenger model under delayed, missing or selectively acquired feedback creates a risk of accumulating harm before its performance can be assessed. We introduce a pathwise harm-budget shield that wraps an arbitrary promotion rule and bounds cumulative excess loss relative to retaining the incumbent, including switching fees. Under exogenous outcomes, bounded losses and non-anticipating feedback, the shield guarantees that harm remains within a prespecified budget throughout deployment with probability at least $1-\delta$. The guarantee is deterministic under full sampling.
 
 The shield reserves budget for pending feedback, rollback and unsampled losses. We establish lower bounds on the reserves any valid promotion rule must hold, and the shield attains the first-promotion bound. In a \FxCells-cell factorial study, the paced shield improved the median paired benefit retained over a deterministic worst-case reserve by \RcDiff{} percentage points in favourable exposure conditions, with a grouped 95\% bootstrap interval of \RcDiffGLo--\RcDiffGHi{} points. Evaluation on \ConfAllPairs{} new stream-pairs across \ConfAllFamilies{} application families kept every shield arm within its budget; utility improvements were concentrated in gainful model pairs.
 
@@ -290,7 +290,7 @@ These checks complement the theorem and do not replace it. Theorem~\ref{thm:main
 The most direct comparison is with the other controller that keeps the budget on every tape, the deterministic worst-case reserve, which books every unqueried exposed round at one unit and never credits it. Table~\ref{tab:reserve_main} compares the paced shield, full sampling and the reserve on the gainful cells of the factorial study with $x<.5$, matched on tapes, headroom, labels and seeds.
 
 \begin{table}[t]
-\caption{Share of the unconstrained rule's gain (Wald with cutoff) kept, median over gainful factorial cells with $x<.5$, matched on tapes, headroom, labels and seeds. All three controllers keep the harm budget. A post hoc analysis of the registered factorial runs.}\label{tab:reserve_main}
+\caption{Share of the unconstrained rule's gain (Wald with cutoff) kept, median over gainful factorial cells with $x<.5$, matched on tapes, headroom, label budget and seeds. All three controllers keep the harm budget. A post hoc analysis of the registered factorial runs.}\label{tab:reserve_main}
 \centering\small
 \begin{tabular}{lrrrr}
 \toprule
