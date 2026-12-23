@@ -1,0 +1,381 @@
+{
+ "clean_h14": {
+  "n_gainful": 6,
+  "paced_median": 0.2743228924602362,
+  "reserve_median": 0.24009083568193132,
+  "full_median": 0.4122675168371336,
+  "paced_minus_reserve_median": 0.01196565906089632,
+  "paced_ahead": 3,
+  "tied": 2,
+  "paced_behind": 1,
+  "max_gain_points": 5.492623553898158,
+  "runs_over_R_three_arms": 0,
+  "pairs": [
+   {
+    "name": "steel__A",
+    "group": "steel",
+    "x": 0.6865714285714286,
+    "paced": 0.8703828628274248,
+    "reserve": 0.8154566272884433,
+    "full": 0.9747324565427394
+   },
+   {
+    "name": "steel__B",
+    "group": "steel",
+    "x": 0.35185714285714287,
+    "paced": 0.9769340594668502,
+    "reserve": 0.9769358374627286,
+    "full": 0.9768913875657635
+   },
+   {
+    "name": "metropt3__A",
+    "group": "metropt3",
+    "x": 2.7925714285714287,
+    "paced": -0.35545253375428765,
+    "reserve": -0.3281141427711071,
+    "full": -0.4570378896130497
+   },
+   {
+    "name": "metropt3__B",
+    "group": "metropt3",
+    "x": 2.914285714285714,
+    "paced": -0.023054949332073044,
+    "reserve": -0.02057993577892406,
+    "full": 0.07101676420300534
+   },
+   {
+    "name": "unsw_nb15__A",
+    "group": "unsw_nb15",
+    "x": 0.5039285714285714,
+    "paced": 0.4262832982355236,
+    "reserve": 0.3817522807965848,
+    "full": 0.549362877369583
+   },
+   {
+    "name": "cic_ids2017__A",
+    "group": "cic_ids2017",
+    "x": 0.19214285714285714,
+    "paced": 0.1223624866849489,
+    "reserve": 0.09842939056727784,
+    "full": 0.2751721563046841
+   }
+  ]
+ },
+ "clean_h50": {
+  "n_gainful": 6,
+  "paced_median": 0.9781684363704014,
+  "reserve_median": 0.9776431221520742,
+  "full_median": 0.9768604785301129,
+  "paced_minus_reserve_median": 0.0011447328805955226,
+  "paced_ahead": 2,
+  "tied": 4,
+  "paced_behind": 0,
+  "max_gain_points": 53.599890184739884,
+  "runs_over_R_three_arms": 0,
+  "pairs": [
+   {
+    "name": "steel__A",
+    "group": "steel",
+    "x": 0.19224,
+    "paced": 0.9791290019086474,
+    "reserve": 0.9779965856615773,
+    "full": 0.9934231710892961
+   },
+   {
+    "name": "steel__B",
+    "group": "steel",
+    "x": 0.09852,
+    "paced": 0.9772078708321554,
+    "reserve": 0.977289658642571,
+    "full": 0.9772861026508141
+   },
+   {
+    "name": "metropt3__A",
+    "group": "metropt3",
+    "x": 0.7819200000000001,
+    "paced": 0.21378963835071624,
+    "reserve": -0.1324265672716137,
+    "full": 0.27948444754856017
+   },
+   {
+    "name": "metropt3__B",
+    "group": "metropt3",
+    "x": 0.816,
+    "paced": 0.834951486676212,
+    "reserve": 0.29895258482881315,
+    "full": 0.6761839892130833
+   },
+   {
+    "name": "unsw_nb15__A",
+    "group": "unsw_nb15",
+    "x": 0.1411,
+    "paced": 0.9811967431412596,
+    "reserve": 0.9800396936271386,
+    "full": 0.9764348544094119
+   },
+   {
+    "name": "cic_ids2017__A",
+    "group": "cic_ids2017",
+    "x": 0.0538,
+    "paced": 0.9867988648956207,
+    "reserve": 0.9870970743269113,
+    "full": 0.9825332771904376
+   }
+  ]
+ },
+ "dropout_adverse_h14": {
+  "n_gainful": 6,
+  "paced_median": 0.2737060468767002,
+  "reserve_median": 0.23919263060541654,
+  "full_median": 0.41209047416720945,
+  "paced_minus_reserve_median": 0.012067421003047078,
+  "paced_ahead": 3,
+  "tied": 2,
+  "paced_behind": 1,
+  "max_gain_points": 5.915098138963093,
+  "runs_over_R_three_arms": 0,
+  "pairs": [
+   {
+    "name": "steel__A",
+    "group": "steel",
+    "x": 0.6865714285714286,
+    "paced": 0.8727567227662613,
+    "reserve": 0.8136057413766303,
+    "full": 0.9615021832209931
+   },
+   {
+    "name": "steel__B",
+    "group": "steel",
+    "x": 0.35185714285714287,
+    "paced": 0.9772182105611626,
+    "reserve": 0.9772199808455231,
+    "full": 0.9771757237365033
+   },
+   {
+    "name": "metropt3__B",
+    "group": "metropt3",
+    "x": 2.914285714285714,
+    "paced": -0.024333765976943793,
+    "reserve": -0.02195341375305304,
+    "full": 0.07056419604883105
+   },
+   {
+    "name": "gas_sensor_drift__B",
+    "group": "uci_gas_drift",
+    "x": 1.1916666666666667,
+    "paced": -0.21172538010937061,
+    "reserve": -0.1835721355899209,
+    "full": -0.2798894964869283
+   },
+   {
+    "name": "unsw_nb15__A",
+    "group": "unsw_nb15",
+    "x": 0.5039285714285714,
+    "paced": 0.4279111064936666,
+    "reserve": 0.38302088624155384,
+    "full": 0.5510294977759308
+   },
+   {
+    "name": "cic_ids2017__A",
+    "group": "cic_ids2017",
+    "x": 0.19214285714285714,
+    "paced": 0.11950098725973383,
+    "reserve": 0.09536437496927924,
+    "full": 0.2731514505584881
+   }
+  ]
+ },
+ "dropout_adverse_h50": {
+  "n_gainful": 6,
+  "paced_median": 0.9802296895312624,
+  "reserve_median": 0.980102030995129,
+  "full_median": 0.9782977738320071,
+  "paced_minus_reserve_median": 0.0007100556574343719,
+  "paced_ahead": 2,
+  "tied": 4,
+  "paced_behind": 0,
+  "max_gain_points": 53.76605353825417,
+  "runs_over_R_three_arms": 0,
+  "pairs": [
+   {
+    "name": "steel__A",
+    "group": "steel",
+    "x": 0.19224,
+    "paced": 0.9830641400652848,
+    "reserve": 0.982802718781353,
+    "full": 0.9798573134370542
+   },
+   {
+    "name": "steel__B",
+    "group": "steel",
+    "x": 0.09852,
+    "paced": 0.9773952389972401,
+    "reserve": 0.9774766720778355,
+    "full": 0.9774731315091143
+   },
+   {
+    "name": "metropt3__B",
+    "group": "metropt3",
+    "x": 0.816,
+    "paced": 0.836511894449814,
+    "reserve": 0.2988513590672723,
+    "full": 0.6774516548618094
+   },
+   {
+    "name": "gas_sensor_drift__B",
+    "group": "uci_gas_drift",
+    "x": 0.33366666666666667,
+    "paced": 0.9713883525078307,
+    "reserve": 0.43447677154493947,
+    "full": 0.35300274230451345
+   },
+   {
+    "name": "unsw_nb15__A",
+    "group": "unsw_nb15",
+    "x": 0.1411,
+    "paced": 0.9838860799433595,
+    "reserve": 0.9827273899124226,
+    "full": 0.9791224161548999
+   },
+   {
+    "name": "cic_ids2017__A",
+    "group": "cic_ids2017",
+    "x": 0.0538,
+    "paced": 0.988951322760203,
+    "reserve": 0.9892510373120639,
+    "full": 0.9846642058103862
+   }
+  ]
+ },
+ "delay_adverse_h14": {
+  "n_gainful": 6,
+  "paced_median": 0.2780126636848149,
+  "reserve_median": 0.24478532893305605,
+  "full_median": 0.41584806776148775,
+  "paced_minus_reserve_median": 0.012015196156647909,
+  "paced_ahead": 3,
+  "tied": 2,
+  "paced_behind": 1,
+  "max_gain_points": 6.042425424904629,
+  "runs_over_R_three_arms": 0,
+  "pairs": [
+   {
+    "name": "steel__A",
+    "group": "steel",
+    "x": 0.6865714285714286,
+    "paced": 0.862625014452538,
+    "reserve": 0.8022007602034917,
+    "full": 0.9537238770378078
+   },
+   {
+    "name": "steel__B",
+    "group": "steel",
+    "x": 0.35185714285714287,
+    "paced": 0.9771975810536747,
+    "reserve": 0.9771994230779857,
+    "full": 0.9771533724702094
+   },
+   {
+    "name": "metropt3__A",
+    "group": "metropt3",
+    "x": 2.7925714285714287,
+    "paced": -0.34438943788706255,
+    "reserve": -0.31435927323030805,
+    "full": -0.43226401439705875
+   },
+   {
+    "name": "metropt3__B",
+    "group": "metropt3",
+    "x": 2.914285714285714,
+    "paced": -0.024326802828709516,
+    "reserve": -0.02195341375305304,
+    "full": 0.07054365476154
+   },
+   {
+    "name": "unsw_nb15__A",
+    "group": "unsw_nb15",
+    "x": 0.5039285714285714,
+    "paced": 0.4273797986401426,
+    "reserve": 0.3849573634742316,
+    "full": 0.549795180285314
+   },
+   {
+    "name": "cic_ids2017__A",
+    "group": "cic_ids2017",
+    "x": 0.19214285714285714,
+    "paced": 0.12864552872948729,
+    "reserve": 0.1046132943918805,
+    "full": 0.2819009552376614
+   }
+  ]
+ },
+ "delay_adverse_h50": {
+  "n_gainful": 6,
+  "paced_median": 0.9803414025191961,
+  "reserve_median": 0.979805055418796,
+  "full_median": 0.9780059036722868,
+  "paced_minus_reserve_median": 0.0007096897839612426,
+  "paced_ahead": 2,
+  "tied": 4,
+  "paced_behind": 0,
+  "max_gain_points": 74.92682989311092,
+  "runs_over_R_three_arms": 0,
+  "pairs": [
+   {
+    "name": "steel__A",
+    "group": "steel",
+    "x": 0.19224,
+    "paced": 0.9990398095155508,
+    "reserve": 0.998777857266736,
+    "full": 0.9957762458087641
+   },
+   {
+    "name": "steel__B",
+    "group": "steel",
+    "x": 0.09852,
+    "paced": 0.977658087131434,
+    "reserve": 0.9777428202497414,
+    "full": 0.9777391362011195
+   },
+   {
+    "name": "metropt3__A",
+    "group": "metropt3",
+    "x": 0.7819200000000001,
+    "paced": 0.9080938626771613,
+    "reserve": 0.1588255637460522,
+    "full": 0.9263591707601379
+   },
+   {
+    "name": "metropt3__B",
+    "group": "metropt3",
+    "x": 0.816,
+    "paced": 0.8365188575980482,
+    "reserve": 0.29854463238755224,
+    "full": 0.6774586180100436
+   },
+   {
+    "name": "unsw_nb15__A",
+    "group": "unsw_nb15",
+    "x": 0.1411,
+    "paced": 0.9830247179069583,
+    "reserve": 0.9818672905878507,
+    "full": 0.9782726711434541
+   },
+   {
+    "name": "cic_ids2017__A",
+    "group": "cic_ids2017",
+    "x": 0.0538,
+    "paced": 0.9889777509875892,
+    "reserve": 0.9892743566467775,
+    "full": 0.984700888740586
+   }
+  ]
+ },
+ "clean_pooled": {
+  "pairs": 12,
+  "ahead": 5,
+  "tied": 6,
+  "behind": 1,
+  "over": 0
+ }
+}

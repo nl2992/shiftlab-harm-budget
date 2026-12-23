@@ -60,5 +60,5 @@ if a.write:
     (ROOT / "study/results/riskbudget/reserve_replication.json").write_text(json.dumps(out, indent=1))
     pc = lambda v: f"{100 * v:.0f}"  # noqa: E731
     M = {"RpN": str(len(G)), "RpPaced": pc(out["paced_median"]), "RpDet": pc(out["reserve_median"]), "RpDiff": pc(med), "RpGLo": pc(grp_ci[0]), "RpGHi": pc(grp_ci[1]),
-         "RpNGroups": str(ng), "RpShare": pc(out["share_paced_ge_reserve"]), "RpOver": str(out["reserve_runs_above_R"]), "RpRuns": f"{out['runs_per_arm']:,}".replace(",", "{,}")}
+         "RpNGroups": str(ng), "RpShare": pc(out["share_paced_ge_reserve"]), "RpOver": str(out["reserve_runs_above_R"]), "RpPacedMax": f"{out['paced_max_cell_exceed_rate']:.2f}".lstrip("0"), "RpRuns": f"{out['runs_per_arm']:,}".replace(",", "{,}")}
     (ROOT / "paper/manuscript/tables/replication_macros.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in M.items()))

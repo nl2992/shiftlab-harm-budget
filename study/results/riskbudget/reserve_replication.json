@@ -1,0 +1,89 @@
+{
+ "n_gainful_lt05": 192,
+ "median_diff": 0.24320252015679317,
+ "cell_ci": [
+  0.14918634726113744,
+  0.30527055299503486
+ ],
+ "grouped_ci": [
+  0.08331071746365087,
+  0.37295957352328074
+ ],
+ "n_groups": 9,
+ "share_paced_ge_reserve": 0.8645833333333334,
+ "paced_median": 0.7855111032685489,
+ "reserve_median": 0.2413589241085396,
+ "R1_lower_bound_above_zero": true,
+ "strata": {
+  "fixed|14": {
+   "n": 15,
+   "paced": 0.5142716975372569,
+   "reserve": 0.007227969954320594,
+   "diff": 0.4821262177043627
+  },
+  "fixed|50": {
+   "n": 23,
+   "paced": 0.9672414957425011,
+   "reserve": 0.3460655490107229,
+   "diff": 0.35046392147841426
+  },
+  "fixed|100": {
+   "n": 29,
+   "paced": 0.9817577531750042,
+   "reserve": 0.7078546665760359,
+   "diff": 0.04301228745190555
+  },
+  "dropout30|14": {
+   "n": 15,
+   "paced": -0.029269822197178025,
+   "reserve": -0.020420232068453642,
+   "diff": 0.0009370241674138413
+  },
+  "dropout30|50": {
+   "n": 23,
+   "paced": 0.33675059245584443,
+   "reserve": 0.12471686502481194,
+   "diff": 0.26386090488082126
+  },
+  "dropout30|100": {
+   "n": 29,
+   "paced": 0.8627631022944005,
+   "reserve": 0.5468179779486507,
+   "diff": 0.1391687381881615
+  },
+  "dropout_adverse60|14": {
+   "n": 13,
+   "paced": 0.41342425259187837,
+   "reserve": 0.00046428556490235584,
+   "diff": 0.40770534345309134
+  },
+  "dropout_adverse60|50": {
+   "n": 20,
+   "paced": 0.9671958729983725,
+   "reserve": 0.15312928200563505,
+   "diff": 0.3096183735818969
+  },
+  "dropout_adverse60|100": {
+   "n": 25,
+   "paced": 0.9762359345168004,
+   "reserve": 0.6810194407295103,
+   "diff": 0.3061213123463029
+  }
+ },
+ "R2_by_stratum": {
+  "fixed|14": true,
+  "fixed|50": true,
+  "fixed|100": true,
+  "dropout30|14": true,
+  "dropout30|50": true,
+  "dropout30|100": true,
+  "dropout_adverse60|14": true,
+  "dropout_adverse60|50": true,
+  "dropout_adverse60|100": true
+ },
+ "R2_all": true,
+ "reserve_runs_above_R": 0,
+ "paced_max_cell_exceed_rate": 0.01,
+ "R3_safety": true,
+ "runs_per_arm": 32400
+}
