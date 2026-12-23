@@ -1,0 +1,15 @@
+{
+ "version": "factorial_replication_FX2",
+ "written": "2026-12-22, before any FX2 run",
+ "purpose": "Fresh-seed replication of the paced-shield versus worst-case-reserve comparison that was first made as a post hoc analysis of the registered factorial study FX1. FX2 turns that comparison into a registered, confirmatory one.",
+ "design": "Identical to configs/tmlr_extension/factorial_FX1.json (same 324 cells, simulator, arms specifications, budgets R = 2k + h, label budgets, delta = .05, gainful definition), with a new seed block. Arms run: never, wald_cut, paced, detpaced (reserve). Full sampling is not rerun.",
+ "seeds": "block ext_factorial_rep 5321000000-5321999999, offsets 0-99 per cell; the same seeds and tape for every arm of a cell; 324 cells x 100 seeds.",
+ "estimand": "Median over gainful cells with x < .5 of the paired difference (share of Wald's gain kept by the paced shield) - (share kept by the reserve). Gainful: Wald gain >= 5% of J_never in the FX2 runs. Cells are paired; the grouped 95% bootstrap interval resamples the (r, h) scenario groups (same function as reproduce_reserve_intervals.intervals, 5000 resamples).",
+ "hypotheses": {
+  "R1 (primary)": "The lower end of the grouped 95% bootstrap interval of the estimand is above 0.",
+  "R2 (stratified prediction, fixed before the run from FX1)": "Median paired difference by (feedback, headroom) stratum, over strata with at least 5 gainful cells: at least +10 points for fixed delay h in {14, 50}, 30% dropout h in {50, 100} and adverse dropout h in {14, 50, 100}; below +10 points for fixed delay h = 100 and 30% dropout h = 14.",
+  "R3 (safety)": "Zero runs above R for the reserve and the shield arms except the paced arm, whose exceedance rate per cell is at most .05."
+ },
+ "reporting": "All three hypotheses are reported with their values whether or not they hold, next to the FX1 values. FX1 numbers are not changed.",
+ "outputs": "outputs/harmbudget/riskbudget/tmlr_extension/factorial_rep/{runs.npz,cells.json}; study/results/riskbudget/reserve_replication.json; paper/manuscript/tables/replication_macros.tex"
+}
