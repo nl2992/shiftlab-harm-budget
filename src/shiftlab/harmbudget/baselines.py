@@ -57,16 +57,6 @@ class AlwaysChallenger(_Base):
         return Paper3Decision(1)
 
 
-class PeriodicSwitch(_Base):
-    """Toggle the deployed model every ``period`` rounds, no queries (naive scheduled rotation)."""
-
-    def __init__(self, period: int = 50):
-        self.period, self.name = period, f"periodic{period}"
-
-    def act(self, view: PolicyView) -> Paper3Decision:
-        return Paper3Decision(((view.t - 1) // self.period) % 2)
-
-
 # ---------------------------------------------------------------------------------- acquisition
 class PacedAcq:
     """Spend remaining budget evenly over expected remaining disagreements (floor p_min)."""

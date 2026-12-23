@@ -7,7 +7,6 @@ the v2 arm list. Frozen tuned configs are read from ``outputs/harmbudget/riskbud
 from __future__ import annotations
 
 import json
-import time
 
 import numpy as np
 
@@ -15,7 +14,6 @@ from ..joint.harness import make_policy
 from ..simulation import (
     SimulationEvaluator,
     generate_tape,
-    load_regimes,
     make_spec,
     run_policy,
 )
@@ -183,36 +181,5 @@ def _task(args):
 # ------------------------------------------------------------------------------------------
 _TREG = None
 _TARMS = None
-
-
-def _tinit(arms):
-    global _TREG, _TARMS
-    _TREG, _TARMS = load_regimes(), arms
-
-
-def _ttask(args):
-    rid, seed, T = args
-    reg = _TREG[rid]
-    tape, truth = generate_tape(reg, seed, T)
-    spec = make_spec(reg, T)
-    ev = SimulationEvaluator(tape, truth, spec.costs)
-    out = []
-    for arm in _TARMS:
-        t0 = time.time()
-        pol = make_arm_v2(arm, T)
-        rec = run_policy(pol, tape, spec, seed)
-        e = ev.evaluate(rec)
-        hs = harm_summary(tape, rec, spec.costs.k)
-        out.append(
-            {
-                "J": float(e["J"]),
-                "J_never": float(e["J_never"]),
-                "n_queries": float(e["n_queries"]),
-                "sup_harm": hs["sup_harm"],
-                "n_sampled": float(getattr(pol, "n_sampled", 0)),
-                "sec": time.time() - t0,
-            }
-        )
-    return rid, seed, out
 
 

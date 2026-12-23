@@ -10,7 +10,6 @@ from pathlib import Path
 
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon
 
 from style import PALETTE as P
@@ -45,13 +44,6 @@ def gradient_patch(ax, patch, c0, c1, vertical=True, zorder=2):
     patch.set_facecolor(tuple((a + b) / 2 for a, b in zip(to_rgb(c0), to_rgb(c1)))); patch.set_edgecolor("none")
     ax.add_patch(patch)
     return
-    x0, y0, x1, y1 = patch.get_path().get_extents().transformed(patch.get_patch_transform()).extents
-    g = np.linspace(0, 1, 96)
-    g = g.reshape(-1, 1) if vertical else g.reshape(1, -1)
-    im = ax.imshow(g, extent=(x0, x1, y0, y1), origin="lower", aspect="auto",
-                   cmap=LinearSegmentedColormap.from_list("g", [c0, c1]), zorder=zorder)
-    im.set_clip_path(patch)
-    return im
 
 
 def cell(ax, x, y, w, h, fill, ec=OUTLINE, lw=0.7, r=0.035, grad=None, zorder=3, ls="-", hatch=None):
@@ -64,15 +56,6 @@ def cell(ax, x, y, w, h, fill, ec=OUTLINE, lw=0.7, r=0.035, grad=None, zorder=3,
     else:
         ax.add_patch(patch)
     return patch
-
-
-def panel(ax, x, y, w, h, fill="white", ec=OUTLINE, lw=0.9, r=0.09, ls="-", zorder=1, shadow=False):
-    if shadow:
-        for k, a in ((0.035, 0.05), (0.022, 0.07), (0.01, 0.09)):
-            ax.add_patch(FancyBboxPatch((x + k * 0.6, y - k), w, h, boxstyle=f"round,pad=0,rounding_size={r}", fc="black",
-                                        ec="none", alpha=a, zorder=zorder - 0.05))
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", fc=fill, ec=ec, lw=lw, ls=ls,
-                                zorder=zorder))
 
 
 def frame(ax, x, y, w, h, color=None, lw=1.5, r=0.09, zorder=7):
