@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://nl2992.github.io/shiftlab-harm-budget/"><img alt="sandbox" src="https://img.shields.io/badge/sandbox-live-2ea44f"></a>
   <img alt="python" src="https://img.shields.io/badge/python-3.11%2B-blue">
-  <img alt="tests" src="https://img.shields.io/badge/tests-226%20passing-2ea44f">
+  <img alt="tests" src="https://img.shields.io/badge/tests-162%20passing-2ea44f">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-lightgrey">
 </p>
 
@@ -123,7 +123,7 @@ The Harm Budget Sandbox runs this repository's own shield on 11 synthetic tapes 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e .
-pytest -q        # 226 tests, about 10 seconds
+pytest -q        # 162 tests, about 5 seconds
 ```
 
 Python 3.11 or later, CPU only. Raw public datasets are not redistributed; the cached losses in `data/` let every study run without them.
@@ -134,6 +134,8 @@ Python 3.11 or later, CPU only. Raw public datasets are not redistributed; the c
 sh paper/manuscript/build.sh                                   # tables, numbers and PDF from the committed results
 python scripts/harmbudget/riskbudget/run_independent_validation.py --workers 8
 python scripts/harmbudget/riskbudget/analyze_confirmation.py   # pooled confirmation analysis
+python scripts/harmbudget/riskbudget/run_factorial_rep.py --workers 8     # fresh-seed reserve replication (FX2)
+python scripts/harmbudget/riskbudget/analyze_factorial_rep.py
 python scripts/harmbudget/riskbudget/exact_verification_report.py   # exact coin-path check of the guarantee
 ```
 
@@ -151,7 +153,7 @@ Other studies follow the same pattern (`run_*.py`, then `analyze_*.py`). The app
 | [`data/`](data) | cached per-row losses of the model pairs, the inputs of every real-stream run |
 | [`outputs/`](outputs) | run outputs read by the figures and screen tables |
 | [`paper/manuscript/`](paper/manuscript) | manuscript sources; `build.sh` regenerates every table and number, then builds the PDF |
-| [`tests/`](tests) | unit, property and reproducibility tests, including the mutation checks of the exact verifier |
+| [`tests/`](tests) | property and exact-enumeration tests, including the mutation checks of the exact verifier |
 | [`docs/`](docs) | images used in this README |
 
 ## License

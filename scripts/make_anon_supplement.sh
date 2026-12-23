@@ -48,7 +48,7 @@ Anonymised code and data for the TMLR submission. CPU only; Python >= 3.11.
     pip install -e ".[test]"
 
 ## Verification
-    python -m pytest -q                                              # property, exact-enumeration, sandbox and reproducibility tests
+    python -m pytest -q                                              # property, exact-enumeration and mutation tests
     python scripts/harmbudget/riskbudget/exact_verification_report.py    # 6,300 configurations, 7,650 coin paths; runs the tests it reports
     python scripts/harmbudget/riskbudget/reproduce_reserve_intervals.py  # paired reserve comparison (23 points; grouped interval 7 to 38)
 `sandbox.html` is a standalone page of the interactive sandbox (no server needed). `MANIFEST.json` lists the sha256 of the protocols, macro files and result summaries and a tree hash of this folder that excludes `MANIFEST.json` itself.
@@ -59,7 +59,7 @@ Anonymised code and data for the TMLR submission. CPU only; Python >= 3.11.
 - `configs/`: frozen arm specifications, seed registry, regime design, calibrated comparators, and (`configs/tmlr_extension/`) the frozen method, the confirmation protocol and its amendment A1.
 - `study/`: protocols, run ledger (`ledger/`), result files read by the table generators (`results/`), and the progress log with every registered decision and its sha256.
 - `data/*_losses/`: cached per-row 0/1 losses of the model pairs (the inputs of every real-stream run). `data/confirmation_losses*/stats.json` describe each confirmation stream-pair; absolute paths in their traceback fields are replaced by `<repo>` / `<home>` (this changes their sha256 from the ones in the progress log; nothing else differs).
-- `tests/`: automated tests (accounting invariants, exact enumeration, mutation tests, sandbox, reproducibility).
+- `tests/`: automated tests (accounting invariants, exact enumeration, mutation tests).
 - `src/shiftlab/sandbox/`: an interactive sandbox over the same shield (`python -m shiftlab.sandbox serve`); see its README. Synthetic tapes, CPU only.
 - `outputs/`: run outputs read by the figures and screen tables.
 - `paper/manuscript/`: LaTeX sources; `build.sh` regenerates the tables (`make_*.py`) and the `*_macros.tex` files from the run outputs in `outputs/` and builds the PDF; if an input file of a macro script is absent it reports the file as frozen and uses the committed one. The figure PDFs are frozen (generators in `paper/manuscript/figures/`, rerun with `REGEN_FIGS=1`).

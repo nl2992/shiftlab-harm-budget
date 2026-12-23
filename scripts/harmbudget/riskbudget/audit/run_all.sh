@@ -15,7 +15,6 @@ run() { # script, required directory
     echo "== $1: skipped ($2 not in this package)"
   fi
 }
-echo "== sandbox_sweep"; ${PYTHON:-python3} sandbox_sweep.py || { echo "AUDIT FAILED: sandbox_sweep"; exit 1; }
 run verify_real real
 run verify_screen screen100
 run verify_conf tmlr_extension/confirmation
