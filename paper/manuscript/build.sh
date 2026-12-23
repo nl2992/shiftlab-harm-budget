@@ -18,7 +18,7 @@ rm -f main.pdf
 "$PY" make_programme_tables.py >/dev/null
 # Macro files written by analysis scripts that read run outputs. A script is skipped (its committed macro file is used as frozen
 # input, and this is reported) only when an input file is missing; any other failure stops the build.
-for s in adversarial_report analyze_gain_rate analyze_accounting analyze_utility_robustness wave5_report analyze_reserve_comparator; do
+for s in adversarial_report analyze_gain_rate analyze_accounting analyze_utility_robustness wave5_report analyze_reserve_comparator analyze_factorial_rep analyze_confirmation_reserve; do
   if ! "$PY" "$RB/$s.py" >/dev/null 2>"${TMPDIR:-/tmp}/rb_$s.err"; then
     if grep -q "FileNotFoundError" "${TMPDIR:-/tmp}/rb_$s.err"; then echo "frozen (input missing, committed macros used): $s" >&2
     else cat "${TMPDIR:-/tmp}/rb_$s.err" >&2; echo "analysis script failed: $s" >&2; exit 1; fi

@@ -13,9 +13,10 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from reproduce_reserve_intervals import intervals  # noqa: E402
 
+DEFAULT_RUNS = ROOT / "outputs/harmbudget/riskbudget/tmlr_extension/factorial_rep"
 ap = argparse.ArgumentParser()
-ap.add_argument("--runs", default=str(ROOT / "outputs/harmbudget/riskbudget/tmlr_extension/factorial_rep"))
-ap.add_argument("--write", action="store_true")
+ap.add_argument("--runs", default=str(DEFAULT_RUNS))
+ap.add_argument("--no-write", action="store_true", help="print only")
 a = ap.parse_args()
 RUN = Path(a.runs)
 z = np.load(RUN / "runs.npz", allow_pickle=True)
@@ -56,7 +57,7 @@ out = {"n_gainful_lt05": len(G), "median_diff": med, "cell_ci": cell_ci, "groupe
 print(json.dumps({k: v for k, v in out.items() if k != "strata"}, indent=1))
 for k, v in strata.items():
     print(f"{k:22s} n={v['n']:3d} paced {100 * v['paced']:4.0f}% reserve {100 * v['reserve']:4.0f}% diff {100 * v['diff']:+4.0f}")
-if a.write:
+if not a.no_write and Path(a.runs) == DEFAULT_RUNS:
     (ROOT / "study/results/riskbudget/reserve_replication.json").write_text(json.dumps(out, indent=1))
     pc = lambda v: f"{100 * v:.0f}"  # noqa: E731
     M = {"RpN": str(len(G)), "RpPaced": pc(out["paced_median"]), "RpDet": pc(out["reserve_median"]), "RpDiff": pc(med), "RpGLo": pc(grp_ci[0]), "RpGHi": pc(grp_ci[1]),

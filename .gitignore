@@ -22,6 +22,8 @@ outputs/harmbudget/riskbudget/*
 !outputs/harmbudget/riskbudget/tmlr_extension/
 outputs/harmbudget/riskbudget/tmlr_extension/*
 !outputs/harmbudget/riskbudget/tmlr_extension/factorial/
+!outputs/harmbudget/riskbudget/tmlr_extension/factorial_rep/
+!outputs/harmbudget/riskbudget/tmlr_extension/confirmation_pooled4/
 !outputs/harmbudget/riskbudget/tmlr_extension/gain_rate/
 !outputs/harmbudget/riskbudget/tmlr_extension/accounting/
 *.aux

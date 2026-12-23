@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from run_adaptive_pacing import scenarios
+from grid_scenarios import scenarios
 
 from shiftlab.harmbudget.joint.harness import make_policy
 from shiftlab.harmbudget.riskbudget.comparators_cal import (
