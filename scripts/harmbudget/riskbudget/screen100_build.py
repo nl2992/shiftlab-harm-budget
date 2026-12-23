@@ -1,6 +1,6 @@
 """Build the 100-stream F3 real-data screen (protocol 05G_F3_REAL_SCREEN100_PROTOCOL.md).
 
-Construction is that of scripts/sota_sprint/fresh_real.py (incumbent LR on the first 15%,
+Construction follows the confirmation builder (incumbent LR on the first 15%,
 challenger HGB and preprocessing on the first 30%, 2000-event episodes, at most 20 per stream).
 Raw files are expected under data/raw/screen100/. Writes data/screen100_losses/<name>.npz and
 stats.json, including an entry for every stream that could not be built.
@@ -13,7 +13,6 @@ from __future__ import annotations
 import hashlib
 import io
 import json
-import sys
 import traceback
 import zipfile
 from pathlib import Path
@@ -24,8 +23,23 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "scripts" / "sota_sprint"))
-from fresh_real import prep  # noqa: E402
+
+
+def prep(xtr: pd.DataFrame, cat: list[str]):
+    """Train-only preprocessing: standard scaling of numeric columns, one-hot encoding of categorical ones."""
+    from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+    num = [c for c in xtr.columns if c not in cat]
+    sc = StandardScaler().fit(xtr[num])
+    oh = OneHotEncoder(handle_unknown="ignore", min_frequency=20, sparse_output=False).fit(xtr[cat]) if cat else None
+
+    def f(a):
+        parts = [sc.transform(a[num])]
+        if oh is not None:
+            parts.append(oh.transform(a[cat]))
+        return np.hstack(parts)
+
+    return f
 
 RAW = ROOT / "data/raw/screen100"
 OUT = ROOT / "data/screen100_losses"

@@ -21,7 +21,6 @@ sys.path.insert(0, str(ROOT / "scripts/harmbudget/riskbudget"))
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 from run_fair_comparators import arms, build  # noqa: E402
-from schematic import MONO  # noqa: E402
 from style import _fs, PALETTE as P, WIDTH, apply_style, panel_label, save  # noqa: E402
 
 from shiftlab.harmbudget.riskbudget.metrics import harm_path  # noqa: E402

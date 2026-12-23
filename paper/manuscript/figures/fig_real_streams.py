@@ -7,7 +7,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from style import _fs, OUT, PALETTE as P, WIDTH, apply_style, load_json, panel_label, save
+from style import _fs, OUT, PALETTE as P, WIDTH, apply_style, load_json, save
 
 HARMFUL = ["airlines", "bank"]
 BEN = ["criteo", "elec2", "openml_ldpa", "rialto", "spam", "uci_occupancy", "weather", "appliances",

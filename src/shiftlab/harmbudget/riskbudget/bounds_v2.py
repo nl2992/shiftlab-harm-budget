@@ -106,8 +106,3 @@ class CoinMixture:
     def D(self) -> float:
         return self.D_with()
 
-    def D_mix(self) -> float:
-        """Mixture width without the pathwise cap (for width comparisons)."""
-        if not np.any(self.Psi > 0.0):
-            return 0.0
-        return float(np.min(self._c + self.Psi / self.lams))

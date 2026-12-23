@@ -5,7 +5,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
-from style import _fs, PALETTE as P, WIDTH, apply_style, panel_label, save
+from style import _fs, PALETTE as P, WIDTH, apply_style, save
 from viol_data import *
 
 apply_style(8)

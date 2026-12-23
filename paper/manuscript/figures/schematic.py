@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Rectangle
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Polygon
 
 from style import PALETTE as P
 
@@ -36,17 +36,6 @@ def canvas(W: float, H: float):
     ax.axis("off")
     ax._W, ax._H = W, H
     return fig, ax
-
-
-def finish(ax):
-    """imshow resets limits and aspect; restore the inch frame."""
-    ax.set_xlim(0, ax._W)
-    ax.set_ylim(0, ax._H)
-    ax.set_aspect("auto")
-
-
-def inset(fig, W, H, x, y, w, h):
-    return fig.add_axes([x / W, y / H, w / W, h / H])
 
 
 # ----------------------------------------------------------------------------- fills
@@ -108,15 +97,6 @@ def zoom_cone(ax, src, dst, color=None, alpha=0.2, zorder=1.5, fade=True):
                    vertical=True, zorder=zorder)
 
 
-def block_arrow(ax, x, y, w, h, c0=BLUE_LIGHT, c1=P["blue_secondary"], head=0.34, zorder=2):
-    """Wide flat arrow with a left-to-right gradient, carrying the takeaway sentence."""
-    b = h * 0.62
-    yc = y + h / 2
-    pts = [(x, yc - b / 2), (x + w - head, yc - b / 2), (x + w - head, y), (x + w, yc), (x + w - head, y + h),
-           (x + w - head, yc + b / 2), (x, yc + b / 2)]
-    gradient_patch(ax, Polygon(pts, closed=True, fc="none", ec="none"), c0, c1, vertical=False, zorder=zorder)
-
-
 def fade_arrow(ax, x, y, w, h, color=None, head=None, body=0.5, lw=0.6, zorder=3):
     """Fat block arrow pointing right, filled with a white-to-colour gradient and a thin dark outline, as the module-to-
     module arrows of the ImmunoStruct and VIGIL composites. (x, y) is the tail's centre; w, h are length and head height."""
@@ -173,17 +153,6 @@ def rich(ax, x, y, parts, fs=7.7, ha="left", va="center", zorder=8, color=None):
     return total
 
 
-def callout(ax, x, y, w, h, lines, tint="green", fs=7.26, r=0.07, lw=0.9, ls="-", lead=0.155):
-    """Pale rounded callout; `lines` is a list of lines, each a list of (text, is_keyword) pairs."""
-    fill, edge, kc = CALLOUT[tint]
-    panel(ax, x, y, w, h, fill=fill, ec=edge, lw=lw, r=r, ls=ls, zorder=2)
-    n = len(lines)
-    y0 = y + h / 2 + (n - 1) * lead / 2
-    for i, line in enumerate(lines):
-        parts = [(t, dict(weight="normal", color=kc) if kw else dict(color=P["dark"])) for t, kw in line]
-        rich(ax, x + w / 2, y0 - i * lead, parts, fs=fs, ha="center")
-
-
 def mono(ax, x, y, s, fs=7.26, ha="left", va="center", color=None, weight="normal", **kw):
     ax.text(x, y, s, fontsize=fs, ha=ha, va=va, family=MONO, color=color or P["dark"], fontweight=weight, zorder=8, **kw)
 
@@ -192,34 +161,7 @@ def tag(ax, x, y, s, fs=11.0):
     ax.text(x, y, s, fontsize=fs, fontweight="normal", ha="left", va="center", zorder=9)
 
 
-def banner(ax, x, y, w, h, parts, fs=8.58):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.08", fc="white", ec=OUTLINE, lw=0.9,
-                                ls=(0, (4, 2.2)), zorder=2))
-    rich(ax, x + w / 2, y + h / 2, parts, fs=fs, ha="center")
-
-
 # ----------------------------------------------------------------------------- flat icons
-def icon_shield(ax, cx, cy, s=0.2, color=None, zorder=9):
-    c = color or P["blue_main"]
-    pts = [(cx - s * .5, cy + s * .5), (cx, cy + s * .62), (cx + s * .5, cy + s * .5), (cx + s * .5, cy - s * .02),
-           (cx + s * .3, cy - s * .35), (cx, cy - s * .6), (cx - s * .3, cy - s * .35), (cx - s * .5, cy - s * .02)]
-    ax.add_patch(Polygon(pts, closed=True, fc=c, ec=OUTLINE, lw=0.7, zorder=zorder, joinstyle="round"))
-    ax.plot([cx - s * .22, cx - s * .04, cx + s * .26], [cy - s * .02, cy - s * .2, cy + s * .2], color="white", lw=1.2,
-            zorder=zorder + 0.1, solid_capstyle="round")
-
-
-def icon_clock(ax, cx, cy, r=0.08, zorder=9):
-    ax.add_patch(Circle((cx, cy), r, fc="white", ec=OUTLINE, lw=0.8, zorder=zorder))
-    ax.plot([cx, cx], [cy, cy + r * .65], color=OUTLINE, lw=0.8, zorder=zorder + .1)
-    ax.plot([cx, cx + r * .5], [cy, cy - r * .1], color=OUTLINE, lw=0.8, zorder=zorder + .1)
-
-
-def icon_coin(ax, cx, cy, r=0.075, label="k", zorder=9):
-    ax.add_patch(Circle((cx, cy), r, fc="#F3C94F", ec="#A57B0B", lw=0.8, zorder=zorder))
-    ax.text(cx, cy - 0.003, label, fontsize=6.6, ha="center", va="center", fontweight="normal", color="#6B4E00",
-            zorder=zorder + .1, style="italic")
-
-
 def macros(*files):
     out = {}
     for f in files:
@@ -259,25 +201,5 @@ def cut_sheet(path, rows=2, cols=2):
 def paste(ax, rgba, cx, cy, height, zorder=6):
     """Place an RGBA icon centred at (cx, cy) with the given height in inches."""
     return 0.0  # icons are not drawn: the figures use plain vector shapes only
-    h, w = rgba.shape[:2]
-    wd = height * w / h
-    ax.imshow(rgba, extent=(cx - wd / 2, cx + wd / 2, cy - height / 2, cy + height / 2), zorder=zorder, aspect="auto")
-    return wd
 
 
-def bubble(ax, x, y, w, h, tail=None, fill="white", ec=OUTLINE, lw=0.9, r=0.07, zorder=2):
-    """Rounded speech card with an optional pointed tail towards `tail`=(tx, ty), as the question/answer cards in VIGIL."""
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", fc=fill, ec=ec, lw=lw, zorder=zorder))
-    if tail:
-        tx, ty = tail
-        cx = min(max(tx, x + r * 2), x + w - r * 2)
-        if ty < y:  # tail below
-            pts = [(cx - 0.05, y + 0.003), (cx + 0.05, y + 0.003), (tx, ty)]
-        elif ty > y + h:
-            pts = [(cx - 0.05, y + h - 0.003), (cx + 0.05, y + h - 0.003), (tx, ty)]
-        elif tx < x:
-            pts = [(x + 0.003, y + h / 2 - 0.05), (x + 0.003, y + h / 2 + 0.05), (tx, ty)]
-        else:
-            pts = [(x + w - 0.003, y + h / 2 - 0.05), (x + w - 0.003, y + h / 2 + 0.05), (tx, ty)]
-        ax.add_patch(Polygon(pts, closed=True, fc=fill, ec=ec, lw=lw, zorder=zorder + 0.1, joinstyle="round"))
-        ax.add_patch(Polygon(pts[:2] and [pts[0], pts[1], pts[1], pts[0]], closed=True, fc=fill, ec="none", zorder=zorder + 0.2))

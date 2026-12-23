@@ -148,10 +148,6 @@ def build_real_arms() -> list[dict]:
     return arms
 
 
-def arm_R(arm: dict) -> float | None:
-    return arm.get("R")
-
-
 def make_real_arm(arm: dict, delay: int):
     """Policy for one arm; the v2 window parameter is the stream's declared delay."""
     a = copy.deepcopy(arm)

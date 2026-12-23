@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import copy
 import json
-import time
-from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -172,35 +170,6 @@ def _task(args):
                 row[k] = float(getattr(pol, k))
         rows.append(row)
     return rid, seed, rows
-
-
-def run_regimes(tag_dir: Path, seed_list, workers=8, T=T_DEFAULT, log=print, regimes=None):
-    tag_dir.mkdir(parents=True, exist_ok=True)
-    arms = build_arms()
-    names = [a["name"] for a in arms]
-    rids = list(regimes or all_regimes().keys())
-    t0 = time.time()
-    with Pool(workers, initializer=_init) as pool:
-        for rid in rids:
-            path = tag_dir / f"{rid}.json"
-            if path.exists():
-                log(f"skip {rid} (exists)")
-                continue
-            tasks = [(rid, s, T) for s in seed_list]
-            res = {}
-            for _, s, rows in pool.imap_unordered(_task, tasks, chunksize=2):
-                res[s] = rows
-            fields = {}
-            for f in FIELDS + ("sup_harm",):
-                if f in fields:
-                    continue
-                fields[f] = [[res[s][i].get(f) for s in seed_list] for i in range(len(names))]
-            out = {"regime": rid, "seeds": list(seed_list), "arms": names, "fields": fields}
-            tmp = path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(out))
-            tmp.rename(path)
-            log(f"done {rid}  elapsed {time.time() - t0:.0f}s")
-    return time.time() - t0
 
 
 def load_results(tag_dir: Path):

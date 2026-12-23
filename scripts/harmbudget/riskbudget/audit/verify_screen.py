@@ -1,5 +1,5 @@
 """Independent recomputation of table cells from the raw run files in outputs/ (compares against paper/manuscript/tables/*.tex). Prints counts of cells compared and mismatches."""
-import json,glob,re,numpy as np
+import json,glob,numpy as np
 import pathlib
 ROOT=str(pathlib.Path(__file__).resolve().parents[4])+'/'
 O=ROOT+'outputs/harmbudget/riskbudget/screen100'; T=ROOT+'paper/manuscript/tables/'

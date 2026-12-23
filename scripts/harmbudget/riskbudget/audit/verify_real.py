@@ -64,7 +64,6 @@ for l in rows:
     if p[0] in names: cond=conds[names.index(p[0])]
     if not p[1].isdigit(): continue
     h=int(p[1]); c=cond
-    nev=np.mean([pooled_s[0] if False else 0 for pooled_s in [0]])
     streams=list(ab[c])
     def gain(key,arm=None):
         g=[]

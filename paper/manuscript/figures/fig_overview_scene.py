@@ -5,13 +5,12 @@ files (values asserted against tables/numbers.tex)."""
 import sys
 from pathlib import Path
 
-import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
-from schematic import CALLOUT, MONO, OUTLINE, bubble, cell, cut_sheet, frame, icon_coin, macros, mono, paste, rich, takeaway_arrow, zoom_cone
-from style import PALETTE as P, RES, apply_style, load_json
+from schematic import CALLOUT, MONO, OUTLINE, cell, cut_sheet, frame, macros, mono, paste, rich, takeaway_arrow, zoom_cone
+from style import PALETTE as P, apply_style
 
 HERE = Path(__file__).resolve().parent
 M = macros(HERE.parent / "tables/numbers.tex")

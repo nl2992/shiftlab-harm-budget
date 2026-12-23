@@ -6,7 +6,7 @@ Inputs: study/results/riskbudget/*.json|*.md
 Outputs: tables/*.tex (tables) and tables/numbers.tex (\\newcommand macros for inline numbers).
 Nothing is hand-entered: every value is read from a result file or computed from values read.
 """
-import json, math, os, re
+import json, math, re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -96,9 +96,6 @@ def rowdict(tab, arm):
         if r[0] == arm:
             return dict(zip(hdr, r))
     raise KeyError(arm)
-
-def first_int(s):
-    return int(re.search(r"(\d+)", s.split(";")[0] if "R24" not in s else s[s.index("R24:"):]).group(1))
 
 def exceed(s):
     """'R24:475 R60:66' -> 475 ; '311/4600' -> 311"""
@@ -407,16 +404,6 @@ body += "\\bottomrule\n\\end{tabular}\n"
 write("tab_harmful.tex", body)
 
 # appendix: all14 pooled tables per condition, plus harmful2/beneficial12 clean
-def full_real(cond, grp):
-    t = pooled(cond, grp); hdr, rows = t
-    body = "\\begin{tabular}{@{}l r r r r r r r r@{}}\n\\toprule\nArm & $J$ & $\\Delta J$ vs Wald & $\\Delta J$ vs never & max harm & viol./exceed & labels & deployed & forced rb \\\\\n\\midrule\n"
-    for r in rows:
-        d = dict(zip(hdr, r))
-        ex = d["violations (own R) or exceed"]
-        body += (f"{arm(r[0])} & {d['J']} & {sg(float(d['dJ vs wald_cut']),1)} & {sg(float(d['dJ vs never']),1)} & {d['max sup-harm']} & "
-                 f"{tex(ex.replace(' ', ', '))} & {d['labels']} & {d['deployed']} & {d['forced rb']} \\\\\n")
-    body += "\\bottomrule\n\\end{tabular}\n"
-    return body
 def merged_real():
     CO = [("clean", "clean feedback"), ("dropout_adverse", "adverse dropout"), ("delay_adverse", "adverse delay")]
     tabs = [pooled(c, "all14") for c, _ in CO]
@@ -513,13 +500,6 @@ mac("PFourTightEmpB", f"{tight2['forced_frac']:.3f}"); mac("PFourTightBoundB", f
 sc = parse_md(RES / "v3_scarce_tables.md"); og = parse_md(RES / "v3_orig30_tables.md"); rv = parse_md(RES / "real_v3_tables.md")
 full_precision(rv, RES / "real_v3_summary.json",
                lambda key, res: ("clean", "all14") if key[1] == "clean / all14: pooled (equal weight over streams)" else None)
-def v3rows(tab, arms, cols):
-    hdr, rows = tab
-    out = ""
-    for r in rows:
-        if r[0] in arms:
-            d = dict(zip(hdr, r)); out += tex(r[0]) + " & " + " & ".join(tex(d[c]) for c in cols) + " \\\\\n"
-    return out
 cols = ["J", "dJ vs wald_cut", "dJ vs never", "violation (own R) / exceedance rate of R24/60/110"]
 t = sc[("", "Pooled")]
 body = "\\begin{tabular}{@{}l r l l l@{}}\n\\toprule\nArm & $J$ & $\\Delta J$ vs Wald & $\\Delta J$ vs never & violations \\\\\n\\midrule\n"
@@ -556,7 +536,7 @@ cfg = json.load(open(HERE.parent.parent / "configs/harmbudget/regimes_f3_v1.json
 r_def, d_def, k_def = cfg["defaults"]["r"], cfg["defaults"]["delay"]["d"], cfg["defaults"]["costs"]["k"]
 for R_, nm in [(12, "Twelve"), (20, "Twenty"), (30, "Thirty")]:
     mac(f"DefX{nm}", f"{r_def*d_def/(R_-2*k_def):.2f}")
-mac("DefR", f"{r_def:.1f}".lstrip("0") if False else f"{r_def}"); mac("DefD", d_def)
+mac("DefR", f"{r_def}"); mac("DefD", d_def)
 t = pooled("clean")
 mac("RealSixVsNever", f"{abs(float(rowdict(t, 'f3_pi1_h6')['dJ vs never'])):.1f}")
 vals = [float(rowdict(pooled(c, "harmful2"), f"f3_pi1_h{h}")["dJ vs never"]) for c in ("dropout_adverse", "delay_adverse") for h in (6, 14, 24, 50, 100)]
@@ -696,8 +676,6 @@ write("app_comparators.tex", body)
 def shield_row(name, label, extra):
     a = arm_by[name]; sh = a["shield"]; ip = a["inner"]["params"]
     return (f"{arm(name).rsplit(', $', 1)[0]} & {label} & $\\lambda={g3(ip['lam'])}$, $\\gamma={g3(ip['gamma'])}$, cutoff {ip['stop']:g}$T$ & {extra} \\\\")
-def shp(sh, keys):
-    return ", ".join(f"{k_}$={sh[k_]}$" if not isinstance(sh[k_], (int, float)) or isinstance(sh[k_], bool) else f"{k_}$={sh[k_]:g}$" for k_ in keys if k_ in sh)
 sh1 = arm_by["f3_pi1_R20"]["shield"]; sh2 = arm_by["f3v2d_R20"]["shield"]; sh3 = arm_by["f3v2_R20_blind8"]["shield"]
 v3f = json.load(open(CFG / "f3_v3_frozen.json"))["shield"]
 body = "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{3.0cm}>{\\raggedright\\arraybackslash}p{2.5cm}>{\\raggedright\\arraybackslash}p{4.2cm}>{\\raggedright\\arraybackslash}p{5.3cm}@{}}\n\\toprule\narm & variant & inner rule (tuned) & shield settings \\\\\n\\midrule\n"
@@ -814,8 +792,6 @@ for a, l in lab.items():
     dnt = f"{dn['delta']:+.2f}".replace("-", "$-$") if dn else "0.00"
     rows.append(f"{l} & {v['J']:.2f} & {dnt} & {v.get('labels', 0):.1f} & {v.get('deployed', 0):.3f} & {viol} & {wr} \\\\")
 write("tab_calib.tex", "\\begin{tabular}{@{}l r r r r l l@{}}\n\\toprule\nController & $J$ & vs never & labels & deployed & worst-regime viol.\\ [Wilson] & worst regime \\\\\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n")
-def dm(a, ref, grp="all"):
-    return A[a]["d_never"][grp] if ref == "never" else None
 for R, L in ((12, "A"), (20, "B"), (30, "C")):
     v = A[f"stoploss_cal_R{R}"]
     mac(f"CalStopJ{L}", f"{v['J']:.2f}"); mac(f"CalStopDep{L}", f"{v['deployed']:.3f}")

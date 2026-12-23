@@ -10,8 +10,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
-from style import PALETTE as P, apply_style, save
-from schematic import CALLOUT, MONO, arrow, callout, cut_sheet, frame, paste, rich
+from style import PALETTE as P, apply_style
+from schematic import arrow, cut_sheet, paste, rich
 from mech_data import *  # noqa: F401,F403
 
 HERE = Path(__file__).resolve().parent

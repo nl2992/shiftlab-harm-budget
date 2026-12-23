@@ -11,8 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, to_hex
 from matplotlib.patches import Circle, FancyBboxPatch, Polygon
-from matplotlib.patches import Polygon as _Poly
-from schematic import MONO, OUTLINE, fade_arrow, gradient_patch, cut_sheet, macros, mono, paste, rich, takeaway_arrow
+from schematic import OUTLINE, fade_arrow, cut_sheet, macros, mono, paste, rich, takeaway_arrow
 from shiftlab.harmbudget.riskbudget.real_streams import STREAMS
 from style import CONFIGS, OUT, PALETTE as P, RES, apply_style, load_json
 
@@ -41,14 +40,6 @@ for ox, t, ic, tc in zip(OX, titles, (robot, None, envelope, shield), TITLE_C):
     mono(ov, ox + 0.02, 2.1, t, fs=8.36, weight="normal", color=tc)
     if ic is not None:
         paste(ov, ic, ox + SW - 0.12, 2.1, 0.27)
-
-
-def oarrow(x, y, w=0.17, h=0.12, head=0.06):
-    b = h * 0.5; yc = y
-    pts = [(x, yc - b / 2), (x + w - head, yc - b / 2), (x + w - head, yc - h / 2), (x + w, yc), (x + w - head, yc + h / 2),
-           (x + w - head, yc + b / 2), (x, yc + b / 2)]
-    gradient_patch(ov, _Poly(pts, closed=True, fc="none", ec="none"), "#F1F5F8", "#A9C5DA", vertical=False, zorder=2)
-    ov.add_patch(_Poly(pts, closed=True, fc="none", ec="#505860", lw=0.6, zorder=3))
 
 
 for i in range(3):

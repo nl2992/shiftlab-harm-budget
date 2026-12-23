@@ -230,17 +230,3 @@ class Gate(PolicyAdapter):
         return dec
 
 
-def default_baselines(T: int) -> list[PolicyAdapter]:
-    cut = max(int(0.15 * T), 1)
-    return [
-        NeverSwitch(),
-        AlwaysChallenger(),
-        PeriodicSwitch(max(T // 6, 1)),
-        WaldEconomic(0.98, 0.3, "paced", None, "wald_paced"),
-        WaldEconomic(0.98, 0.3, "paced", cut, "wald_paced_cutoff"),
-        WaldEconomic(0.98, 0.3, "uniform", None, "wald_uniform"),
-        WaldEconomic(0.98, 0.3, "calendar", None, "wald_calendar"),
-        CUSUM(),
-        PageHinkley(),
-        Gate(WaldEconomic(0.98, 0.3, "paced", None, "wald_paced")),
-    ]

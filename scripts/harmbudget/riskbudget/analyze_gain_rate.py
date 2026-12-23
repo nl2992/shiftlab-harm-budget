@@ -4,7 +4,7 @@ Writes results/riskbudget/gain_rate_summary.json, paper/manuscript/GAIN_RATE_REP
     .venv/bin/python scripts/harmbudget/riskbudget/analyze_gain_rate.py
 """
 import json
-from math import log, sqrt
+from math import sqrt
 from pathlib import Path
 
 import numpy as np

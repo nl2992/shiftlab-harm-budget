@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-from shiftlab.harmbudget.riskbudget.exact import Tape, enumerate_paths, harm_path  # noqa: E402
+from shiftlab.harmbudget.riskbudget.exact import Tape, enumerate_paths  # noqa: E402
 
 from shiftlab.harmbudget.contracts import Costs, Paper3Decision, Paper3Event, PolicyAdapter, PolicyView, ProblemSpec, ReleasedLabel  # noqa: E402
 from shiftlab.harmbudget.riskbudget.adversarial_tapes import AVAILABILITY, TAPES, build_tape  # noqa: E402

@@ -107,15 +107,3 @@ def _other(m: str) -> str:
     return "paced" if m == "full" else "full"
 
 
-def candidate_selectors(default: str = "full") -> list[Selector]:
-    """The pre-registered Stage 1 candidates (roadmap section 5.2)."""
-    out = [Selector("S0_full", "fixed", mode="full"), Selector("S1_paced", "fixed", mode="paced")]
-    for tau in (0.25, 0.5, 0.75, 1.0):
-        for low in MODES:
-            out.append(Selector(f"S2_x{tau}_low{low}", "exposure", tau_x=tau, low=low, default=default))
-    for tau in (0.25, 0.5, 1.0):
-        for tb in (0.1, 0.25, 0.5):
-            for low in MODES:
-                out.append(Selector(f"S3_x{tau}_b{tb}_low{low}", "resource", tau_x=tau, low=low, tau_b=tb,
-                                    scarce="paced", default=default))  # fmt: skip
-    return out

@@ -1,5 +1,5 @@
 """Independent recomputation of table cells from the raw run files in outputs/ (compares against paper/manuscript/tables/*.tex). Prints counts of cells compared and mismatches."""
-import json,numpy as np,csv,re
+import json,numpy as np,re
 from scipy.stats import spearmanr
 import pathlib
 ROOT=str(pathlib.Path(__file__).resolve().parents[4])+'/'

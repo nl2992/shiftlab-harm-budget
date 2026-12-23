@@ -5,10 +5,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
 from shiftlab.harmbudget.riskbudget.real_streams import STREAMS
-from style import CONFIGS, OUT, PALETTE as P, RES, WIDTH, apply_style, load_json, panel_label, save
+from style import CONFIGS, OUT, PALETTE as P, RES, load_json
 
 conf = load_json(RES / "confirm_summary.json")
 c3, c1, c2 = conf["C3"]["arms"], conf["C1"]["arms"], conf["C2"]["arms"]

@@ -8,7 +8,6 @@ from __future__ import annotations
 import dataclasses
 import json
 import time
-from multiprocessing import Pool
 
 import numpy as np
 
@@ -212,14 +211,6 @@ SPACES["A4_gate"] = (
 KIND_OF = {"wald_paced": "wald", "wald_cut": "wald", "wald_any": "wald"}
 
 
-def sample_configs(method: str, n: int, seed: int = 0) -> list[dict]:
-    """n specs for ``method``: the default first, then n-1 uniform random draws."""
-    sampler, default = SPACES[method]
-    r = np.random.default_rng([seed, sum(map(ord, method))])
-    cfgs = [dict(default)] + [sampler(r) for _ in range(n - 1)]
-    return [{"kind": KIND_OF.get(method, method), "params": c, "name": method} for c in cfgs]
-
-
 # --------------------------------------------------------------------------------------------
 # batch runner
 # --------------------------------------------------------------------------------------------
@@ -266,21 +257,6 @@ def _task(args):
     return out
 
 
-def run_batch(specs, regime_ids, seed_list, T=T_DEFAULT, workers=16, B_by_regime=None, log=None):
-    """Run every spec on every (regime, seed) tape. Returns flat list of row dicts."""
-    tasks = [
-        (rid, s, specs, T, (B_by_regime or {}).get(rid)) for rid in regime_ids for s in seed_list
-    ]
-    rows = []
-    t0 = time.time()
-    with Pool(workers, initializer=_init) as pool:
-        for i, out in enumerate(pool.imap_unordered(_task, tasks, chunksize=1)):
-            rows.extend(out)
-            if log and (i + 1) % max(len(tasks) // 5, 1) == 0:
-                log(f"  {i + 1}/{len(tasks)} tapes, {time.time() - t0:.0f}s")
-    return rows
-
-
 def regime_ids():
     return list(load_regimes().keys())
 
@@ -288,21 +264,6 @@ def regime_ids():
 # --------------------------------------------------------------------------------------------
 # aggregation / paired statistics
 # --------------------------------------------------------------------------------------------
-def to_array(rows, n_pid, rids, seed_list, key="J"):
-    """(n_pid, n_regime, n_seed) array."""
-    ri = {r: i for i, r in enumerate(rids)}
-    si = {s: i for i, s in enumerate(seed_list)}
-    A = np.full((n_pid, len(rids), len(seed_list)), np.nan)
-    for r in rows:
-        A[r["pid"], ri[r["regime"]], si[r["seed"]]] = r[key]
-    return A
-
-
-def tuning_score(Jarr, Jnever):
-    """Mean over regimes of (mean_seed J)/(mean_seed J_never) per config -> (n_pid,)."""
-    return (Jarr.mean(2) / Jnever.mean(1)[None, :]).mean(1)
-
-
 def paired_delta(JA, JB, n_boot=2000, seed=0):
     """JA, JB: (n_regime, n_seed) with identical tapes. Delta = JA - JB (negative = A better).
     Pooled = equal-weight mean over regimes per seed; cluster bootstrap over seeds."""

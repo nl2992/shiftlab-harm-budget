@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from style import _fs, PALETTE as P, RES, WIDTH, apply_style, load_json, panel_label, save
+from style import _fs, PALETTE as P, RES, WIDTH, apply_style, load_json, save
 
 c = load_json(RES / "calib_summary.json")
 cal, arms = c["calibration"]["calibration"], c["sim"]["arms"]

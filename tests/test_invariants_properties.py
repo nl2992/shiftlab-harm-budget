@@ -5,7 +5,7 @@ import pytest
 from shiftlab.harmbudget.riskbudget.exact import K, Tape, factory, harm_path, random_tape, run_production
 
 from _mutants import MUTANTS, mutant_factory
-from shiftlab.harmbudget.riskbudget.exact import audit_decisions, enumerate_paths
+from shiftlab.harmbudget.riskbudget.exact import enumerate_paths
 
 
 def _tapes(n, T, seed):
